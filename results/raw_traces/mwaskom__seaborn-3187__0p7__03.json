@@ -1,0 +1,12 @@
+{
+  "instance_id": "mwaskom__seaborn-3187",
+  "run_id": 3,
+  "temperature": 0.7,
+  "seed": 45,
+  "prompt_tokens": 1192,
+  "completion_tokens": 180,
+  "latency_sec": 57.5295,
+  "patch_valid_syntax": true,
+  "patch_diff": "diff --git a/seaborn/_core/scales.py b/seaborn/_core/scales.py\n--- a/seaborn/_core/scales.py\n+++ b/seaborn/_core/scales.py\n@@ -374,6 +374,8 @@ def _get_legend_label(self):\n         if self._label is not None:\n             return self._label\n \n+        formatter = self._get_formatter()\n+        offset = formatter.get_offset()\n         label = self._get_label()\n \n         if not label:\n@@ -381,6 +383,11 @@ def _get_legend_label(self):\n             return label\n \n         if self._label is not None:\n+            if offset:\n+                return f\"{label} {offset}\"\n+            else:\n+                return label\n+\n         return label",
+  "error": null
+}

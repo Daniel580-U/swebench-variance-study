@@ -1,0 +1,12 @@
+{
+  "instance_id": "django__django-11951",
+  "run_id": 2,
+  "temperature": 0.7,
+  "seed": 44,
+  "prompt_tokens": 628,
+  "completion_tokens": 102,
+  "latency_sec": 30.5034,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/django/db/models/query.py\n+++ b/django/db/models/query.py\n@@ -1194,7 +1194,7 @@ def bulk_create(self, objs, batch_size=None, ignore_conflicts=False):\n         if not batch_size:\n             batch_size = max_batch_size\n         else:\n-            batch_size = batch_size\n+            batch_size = min(batch_size, max_batch_size)\n \n         if not objs:\n             return",
+  "error": null
+}

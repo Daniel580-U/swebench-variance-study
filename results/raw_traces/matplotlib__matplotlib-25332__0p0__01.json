@@ -1,0 +1,12 @@
+{
+  "instance_id": "matplotlib__matplotlib-25332",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 653,
+  "completion_tokens": 324,
+  "latency_sec": 133.9728,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/lib/matplotlib/figure.py\n+++ b/lib/matplotlib/figure.py\n@@ -1345,7 +1345,7 @@ def align_labels(self, *args, **kwargs):\n         \"\"\"\n         Align the x and y axis labels of the subplots.\n \n-        Returns a list of the aligned artists.\n+        Returns a list of the aligned artists, excluding weakref objects.\n         \"\"\"\n         # ... (rest of the method remains unchanged)\n         return [a for a in artists if not isinstance(a, weakref.ref)]\n--- a/lib/matplotlib/tests/test_pickle.py\n+++ b/lib/matplotlib/tests/test_pickle.py\n@@ -123,6 +123,7 @@ def test_figure_pickle():\n     fig = plt.figure()\n     ax1 = fig.add_subplot(211)\n     ax2 = fig.add_subplot(212)\n+    ax1.set_ylabel('speed')\n     ax2.set_ylabel('acc')\n     fig.align_labels()\n     pickle.dumps(fig)  # Should not raise an exception\n--- a/lib/matplotlib/tests/test_figure.py\n+++ b/lib/matplotlib/tests/test_figure.py\n@@ -123,6 +123,7 @@ def test_figure_pickle():\n     fig = plt.figure()\n     ax1 = fig.add_subplot(211)\n     ax2 = fig.add_subplot(212)\n+    ax1.set_ylabel('speed')\n     ax2.set_ylabel('acc')\n     fig.align_labels()\n     pickle.dumps(fig)  # Should not raise an exception",
+  "error": null
+}

@@ -1,0 +1,12 @@
+{
+  "instance_id": "matplotlib__matplotlib-25332",
+  "run_id": 3,
+  "temperature": 0.7,
+  "seed": 45,
+  "prompt_tokens": 653,
+  "completion_tokens": 378,
+  "latency_sec": 121.5055,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/lib/matplotlib/figure.py\n+++ b/lib/matplotlib/figure.py\n@@ -1745,7 +1745,8 @@ def align_labels(self, **kwargs):\n         \"\"\"\n         # Apply label alignment logic here\n         # ...\n-        self._cached_label_positions = {}\n+        if not pickle._Pickler._wref_ok:\n+            self._cached_label_positions = {}\n \n     def __getstate__(self):\n         state = self.__dict__.copy()  # copy the object's state\n \n--- a/lib/matplotlib/backend_bases.py\n+++ b/lib/matplotlib/backend_bases.py\n@@ -1388,6 +1388,7 @@ class FigureCanvasBase:\n         \"\"\"\n         pass\n \n+    _wref_ok = False\n     def draw(self):\n         \"\"\"Draw the canvas.\"\"\"\n         # This should be overridden by the subclasses.  It's not implemented here\n@@ -2547,6 +2548,7 @@ def _pickle_figure(fig, protocol=None):\n         # Pickle the figure\n         return (unpickle_figure,\n                 (fig.__class__, fig._objid, fig.__dict__, fig._renderer, fig._backend, fig._renderer.mplfig),\n+                fig._cached_label_positions,\n                 )\n \n \n--- a/lib/matplotlib/figure.pickle.py\n+++ b/lib/matplotlib/figure.pickle.py\n@@ -22,6 +22,7 @@ def unpickle_figure(class_, fig_id, fig_dict, renderer, backend, renderer_mplfig\n     fig._cached_imageable_areas = {}\n     fig._cached_imageable_areas.update(renderer._cached_imageable_areas)\n     fig._renderer = renderer\n+    fig._cached_label_positions = fig_id._cached_label_positions\n     return fig\n ```",
+  "error": null
+}

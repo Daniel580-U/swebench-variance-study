@@ -1,0 +1,63 @@
+# ============================================================
+# Empirical Study Configuration
+# "How Reliable Are Code Benchmarks? Variance & Non-Determinism
+#  in LLM Agents Using SWE-bench"
+# ============================================================
+
+experiment:
+  name: "swebench_variance_study"
+  seed_base: 42          # base seed; individual runs use seed_base + run_id
+  k_repetitions: 3       # number of runs per instance per temperature
+
+dataset:
+  hf_repo_primary:   "princeton-nlp/SWE-bench_Verified"
+  hf_repo_fallback:  "princeton-nlp/SWE-bench_Lite"
+  split: "test"
+  pilot_n: 5             # instances for pilot phase
+  final_n: 50            # instances for full study
+  stratify_by: "repo"    # column used for stratified sampling
+  sample_file: "data/sample_instances.json"
+
+temperatures:
+  - 0.0    # deterministic
+  - 0.7    # stochastic
+
+# ---- LLM Backend ----
+# Set backend to "openai_compatible" or "ollama"
+llm:
+  backend: "ollama"   # options: openai_compatible | ollama
+
+  # OpenAI-compatible endpoint (OpenAI, Together, Groq, vLLM, LM Studio, etc.)
+  openai_compatible:
+    base_url: "https://api.openai.com/v1"   # override for local vLLM/LM Studio
+    model: "gpt-4o-mini"
+    api_key_env: "OPENAI_API_KEY"           # name of the env var holding the key
+    max_tokens: 2048
+    timeout_sec: 120
+    request_timeout: 180
+
+  # Ollama local backend
+  ollama:
+    base_url: "http://localhost:11434"
+    model: "qwen2.5:latest"
+    max_tokens: 2048
+    timeout_sec: 180
+
+# ---- Paths ----
+paths:
+  raw_traces:    "results/raw_traces"
+  summary_pilot: "results/summary_pilot.csv"
+  summary_final: "results/summary_final.csv"
+  figures:       "results/figures"
+
+# ---- Evaluation ----
+evaluation:
+  use_docker: false          # true → invoke swebench.harness.run_evaluation
+  docker_timeout_sec: 300
+  patch_apply_method: "git_apply"   # git_apply | python_patch
+
+# ---- Analysis ----
+analysis:
+  figure_dpi: 300
+  figure_format: "pdf"       # pdf | png
+  similarity_metric: "sequence_matcher"   # difflib.SequenceMatcher ratio
