@@ -1,0 +1,13 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-14496",
+  "perturbation": "reorder",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2907,
+  "completion_tokens": 16,
+  "latency_sec": 1.6357,
+  "patch_valid_syntax": false,
+  "patch_diff": "An error occurred during patch generation. Please check the diff rules and try again.",
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "instance_id": "sphinx-doc__sphinx-9258",
+  "perturbation": "paraphrase",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2784,
+  "completion_tokens": 194,
+  "latency_sec": 1.3668,
+  "patch_valid_syntax": true,
+  "patch_diff": "diff --git a/sphinx/domains/python.py b/sphinx/domains/python.py\n--- a/sphinx/domains/python.py\n+++ b/sphinx/domains/python.py\n@@ -107,6 +107,8 @@\n def parse_type(node: addnodes.desc_annotation, env: BuildEnvironment, typ: str) -> None:\n     # \"or\" is used instead of \"|\" for union types\n     parts = re.split(r'\\s+or\\s+|\\s*,\\s*', typ)\n+    if len(parts) == 1:\n+        parts = re.split(r'\\s*\\|\\s*', typ)\n     for index, part in enumerate(parts):\n         if index > 0:\n             node += addnodes.desc_sig_keyword(text, ' or ')",
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "instance_id": "psf__requests-1142",
+  "perturbation": "reorder",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2613,
+  "completion_tokens": 226,
+  "latency_sec": 2.2792,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/requests/models.py\n+++ b/requests/models.py\n@@ -358,7 +358,7 @@\n         \"\"\"Prepare the body given data and files.\"\"\"\n \n         # Check if Content-Length is already defined.\n-        content_length = headers and 'Content-Length' in headers\n+        has_content_length = headers and 'Content-Length' in headers\n \n         if not data and json is not None:\n             # urllib3 requires a string, not a unicode object, but we'll let\n@@ -402,7 +402,7 @@\n             body = None\n \n         # Add Content-Length if needed and not already set\n-        if not content_length:\n+        if not has_content_length and (body or self.method not in ('GET', 'HEAD', 'DELETE', 'OPTIONS')):\n             if body is not None:\n                 l = super_len(body)\n                 if l:",
+  "error": null
+}

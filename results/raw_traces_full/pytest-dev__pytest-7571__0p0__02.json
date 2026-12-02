@@ -1,0 +1,12 @@
+{
+  "instance_id": "pytest-dev__pytest-7571",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2274,
+  "completion_tokens": 102,
+  "latency_sec": 1.0254,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/src/_pytest/logging.py\n+++ b/src/_pytest/logging.py\n@@ -340,6 +340,7 @@\n         try:\n             yield\n         finally:\n+            self.handler.setLevel(old_handler_level)\n             for logger_name, level in old_levels.items():\n                 logger = logging.getLogger(logger_name)\n                 logger.setLevel(level)",
+  "error": null
+}

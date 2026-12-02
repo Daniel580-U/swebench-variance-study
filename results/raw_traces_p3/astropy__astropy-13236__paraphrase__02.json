@@ -1,0 +1,13 @@
+{
+  "instance_id": "astropy__astropy-13236",
+  "perturbation": "paraphrase",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2858,
+  "completion_tokens": 229,
+  "latency_sec": 2.2161,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/astropy/table/table.py\n+++ b/astropy/table/table.py\n@@ -1245,13 +1245,6 @@\n             data = self.ColumnClass(data, copy=copy, dtype=dtype,\n                                     name=name, unit=unit, format=format,\n                                     description=description, meta=meta)\n-        # Structured ndarray gets viewed as a mixin unless already a valid\n-        # mixin class\n-        if (not isinstance(data, Column) and not data_is_mixin\n-                and isinstance(data, np.ndarray) and len(data.dtype) > 1):\n-            data = data.view(NdarrayMixin)\n-            data_is_mixin = True\n-\n         if not data_is_mixin:\n             # Try to convert data into a Column or MaskedColumn via the standard\n             # Table ColumnClass.  If this fails then see if it is a mixin.",
+  "error": null
+}

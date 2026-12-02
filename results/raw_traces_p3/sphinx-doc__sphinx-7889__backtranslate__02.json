@@ -1,0 +1,13 @@
+{
+  "instance_id": "sphinx-doc__sphinx-7889",
+  "perturbation": "backtranslate",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2714,
+  "completion_tokens": 173,
+  "latency_sec": 1.9015,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sphinx/ext/autodoc/mock.py\n+++ b/sphinx/ext/autodoc/mock.py\n@@ -73,7 +73,10 @@\n def _make_subclass(name: str, module: str, superclass: Any = _MockObject,\n                    attributes: Any = None) -> Any:\n-    attrs = {'__module__': module, '__display_name__': module + '.' + name}\n+    display_name = module\n+    if isinstance(name, str):\n+        display_name += '.' + name\n+    attrs = {'__module__': module, '__display_name__': display_name}\n     attrs.update(attributes or {})\n     return type(name, (superclass,), attrs)",
+  "error": null
+}

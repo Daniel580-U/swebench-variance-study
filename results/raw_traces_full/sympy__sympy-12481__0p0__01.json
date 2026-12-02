@@ -1,0 +1,12 @@
+{
+  "instance_id": "sympy__sympy-12481",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2373,
+  "completion_tokens": 230,
+  "latency_sec": 1.3192,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sympy/combinatorics/permutations.py\n+++ b/sympy/combinatorics/permutations.py\n@@ -933,9 +933,10 @@ def __new__(cls, *args, **kwargs):\n                     raise ValueError('The cycles must be disjoint.')\n                 temp.extend(sorted(c))\n                 current_cyc.append(tuple(c))\n-            if len(set(temp)) != len(temp):\n-                raise ValueError('The cycles must be disjoint.')\n-            size = max([max(c) for c in current_cyc]) + 1\n+            perm = _af_new(list(range(max(temp) + 1)))\n+            for c in current_cyc:\n+                perm = _af_mul(perm, _af_new(cyc_product(c, size)))\n+            return cls._new(perm)\n         else:\n             if not args:\n                 return _af_new(list(range(size)))",
+  "error": null
+}

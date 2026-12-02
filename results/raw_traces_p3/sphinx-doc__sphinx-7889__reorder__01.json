@@ -1,0 +1,13 @@
+{
+  "instance_id": "sphinx-doc__sphinx-7889",
+  "perturbation": "reorder",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2756,
+  "completion_tokens": 169,
+  "latency_sec": 1.9779,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sphinx/ext/autodoc/mock.py\n+++ b/sphinx/ext/autodoc/mock.py\n@@ -55,8 +55,10 @@\n         return _make_subclass(key, self.__display_name__, self.__class__)()\n \n     def __getattr__(self, key: str) -> \"_MockObject\":\n+        if not isinstance(key, str):\n+            raise TypeError\n         return _make_subclass(key, self.__display_name__, self.__class__)()\n \n     def __call__(self, *args: Any, **kwargs: Any) -> Any:\n         if args and type(args[0]) in [type, FunctionType, MethodType]:",
+  "error": null
+}

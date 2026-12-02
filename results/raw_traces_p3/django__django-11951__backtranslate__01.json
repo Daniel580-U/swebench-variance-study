@@ -1,0 +1,13 @@
+{
+  "instance_id": "django__django-11951",
+  "perturbation": "backtranslate",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2601,
+  "completion_tokens": 26,
+  "latency_sec": 1.5108,
+  "patch_valid_syntax": false,
+  "patch_diff": "--- a/django/db/models/query.py\n+++ b/django/db/models/query.py",
+  "error": null
+}

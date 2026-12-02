@@ -1,0 +1,13 @@
+{
+  "instance_id": "sympy__sympy-24661",
+  "perturbation": "backtranslate",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2826,
+  "completion_tokens": 621,
+  "latency_sec": 2.8956,
+  "patch_valid_syntax": true,
+  "patch_diff": "An issue with `parse_expr(..., evaluate=False)` handling relationals/inequalities is that `EvaluateFalseTransformer` in `sympy/parsing/sympy_parser.py` lacks mappings for AST comparison operators (`ast.Compare`).\n\nLet's inspect where `EvaluateFalseTransformer` is defined in `sympy/parsing/sympy_parser.py` (around line 1102) and add support for `ast.Compare`.\n\n```diff\n--- a/sympy/parsing/sympy_parser.py\n+++ b/sympy/parsing/sympy_parser.py\n@@ -1095,6 +1095,12 @@\n         ast.Pow: 'Pow',\n         ast.Sub: 'Sub',\n         ast.USub: 'USub',\n+        ast.Lt: 'Lt',\n+        ast.Le: 'Le',\n+        ast.Gt: 'Gt',\n+        ast.Ge: 'Ge',\n+        ast.Eq: 'Eq',\n+        ast.NotEq: 'Ne',\n     }\n \n     def __init__(self, local_dict):\n@@ -1134,6 +1140,25 @@\n             new_node = ast.Call(func=ast.Name(id=sympy_class, ctx=ast.Load()),\n                                 args=[self.visit(node.left), self.visit(node.right)],\n                                 keywords=[ast.keyword(arg='evaluate', value=ast.NameConstant(value=False, ctx=ast.Load()))])\n+            return new_node\n+        return node\n+\n+    def visit_Compare(self, node):\n+        if len(node.ops) == 1 and len(node.comparators) == 1:\n+            op = type(node.ops[0])\n+            if op in self.operators:\n+                sympy_class = self.operators[op]\n+                new_node = ast.Call(func=ast.Name(id=sympy_class, ctx=ast.Load()),\n+                                    args=[self.visit(node.left), self.visit(node.comparators[0])],\n+                                    keywords=[ast.keyword(arg='evaluate', value=ast.NameConstant(value=False, ctx=ast.Load()))])\n+                return new_node\n+        # Fallback for chained comparisons or unhandled operators: transform children\n+        node.left = self.visit(node.left)\n+        node.comparators = [self.visit(c) for c in node.comparators]\n+        return node\n+\n     def visit_Name(self, node):\n         if node.id in self.local_dict:\n             res = ast.Call(\n```",
+  "error": null
+}

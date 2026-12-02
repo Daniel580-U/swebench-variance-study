@@ -1,0 +1,12 @@
+{
+  "instance_id": "mwaskom__seaborn-3187",
+  "run_id": 2,
+  "temperature": 0.7,
+  "seed": 44,
+  "prompt_tokens": 2020,
+  "completion_tokens": 302,
+  "latency_sec": 1.3523,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/seaborn/_core/scales.py\n+++ b/seaborn/_core/scales.py\n@@ -377,6 +377,8 @@\n             locs = locator.tick_values(vmin, vmax)\n             formatter.set_locs(locs)\n             labels = [formatter(x) for x in locs]\n+            if hasattr(formatter, \"get_offset\") and formatter.get_offset():\n+                labels = [f\"{l} {formatter.get_offset()}\" for l in labels]\n             # TODO We want a tick/label dataframe here\n             # with id for levels/values and positions\n             # or maybe a Series indexed by label/value?\n--- a/seaborn/_base.py\n+++ b/seaborn/_base.py\n@@ -1077,6 +1077,8 @@\n                 formatter.set_locs(locs)\n                 levels = [formatter(x) for x in locs]\n                 values = locs\n+                if hasattr(formatter, \"get_offset\") and formatter.get_offset():\n+                    levels = [f\"{l} {formatter.get_offset()}\" for l in levels]\n \n             if isinstance(artist, mpl.lines.Line2D):\n                 # TODO define somewhere else?",
+  "error": null
+}

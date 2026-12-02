@@ -1,0 +1,12 @@
+{
+  "instance_id": "sphinx-doc__sphinx-10673",
+  "run_id": 1,
+  "temperature": 0.7,
+  "seed": 43,
+  "prompt_tokens": 2628,
+  "completion_tokens": 359,
+  "latency_sec": 1.7191,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sphinx/environment/collectors/toctree.py\n+++ b/sphinx/environment/collectors/toctree.py\n@@ -230,7 +230,7 @@\n         all_files = set(env.found_docs)\n         for docname, toctrees in env.tocs.items():\n             for toctree in toctrees:\n-                for subdoc in toctree['entries']:\n+                for _, subdoc in toctree['entries']:\n                     if subdoc == '<project>':\n                         continue\n                     if subdoc not in all_files:\n--- a/sphinx/environment/adapters/toctree.py\n+++ b/sphinx/environment/adapters/toctree.py\n@@ -194,6 +194,8 @@\n                 refdoc = docname\n \n             toctrees = self.env.tocs.get(refdoc, [])\n+            if refdoc in ('genindex', 'modindex', 'search'):\n+                return None\n             if not toctrees:\n                 return None\n             # if the toctree is a placeholder, return it\n--- a/sphinx/directives/other.py\n+++ b/sphinx/directives/other.py\n@@ -87,7 +87,7 @@\n                 else:\n                     ref = docname\n                 entries.append((title, ref))\n-            elif docname:\n+            elif docname in ('genindex', 'modindex', 'search'):\n                 entries.append((title, docname))\n             else:\n                 node.document.reporter.warning(",
+  "error": null
+}

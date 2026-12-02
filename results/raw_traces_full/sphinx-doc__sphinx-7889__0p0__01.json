@@ -1,0 +1,12 @@
+{
+  "instance_id": "sphinx-doc__sphinx-7889",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2424,
+  "completion_tokens": 192,
+  "latency_sec": 1.3761,
+  "patch_valid_syntax": true,
+  "patch_diff": "An issue where autodoc's `_make_subclass` attempts to concatenate a string to a non-string object (like a `TypeVar`) when forming `__display_name__` can be solved by converting `module` to a string.\n\nHere is the patch:\n\n--- a/sphinx/ext/autodoc/mock.py\n+++ b/sphinx/ext/autodoc/mock.py\n@@ -73,3 +73,3 @@\n def _make_subclass(name: str, module: str, superclass: Any = _MockObject,\n                    attributes: Any = None) -> Any:\n-    attrs = {'__module__': module, '__display_name__': module + '.' + name}\n+    attrs = {'__module__': module, '__display_name__': str(module) + '.' + name}\n     attrs.update(attributes or {})",
+  "error": null
+}

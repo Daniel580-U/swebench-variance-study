@@ -1,0 +1,13 @@
+{
+  "instance_id": "django__django-13033",
+  "perturbation": "paraphrase",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 3772,
+  "completion_tokens": 169,
+  "latency_sec": 1.9493,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/django/db/models/sql/compiler.py\n+++ b/django/db/models/sql/compiler.py\n@@ -727,7 +727,7 @@\n             # If we get to this point and the field is a relation to another model,\n             # append the default ordering for that model unless it is the pk\n             # shortcut or the attribute name of the field that is specified.\n-            if field.is_relation and opts.ordered:\n+            if field.is_relation and opts.ordered and not attname.endswith('_id'):\n                 # Check if we are already ordering by the related model or if\n                 # the related model's ordering is already applied.\n                 for col, _ in order_by:",
+  "error": null
+}

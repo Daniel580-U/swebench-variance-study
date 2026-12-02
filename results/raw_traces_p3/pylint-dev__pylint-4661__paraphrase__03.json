@@ -1,0 +1,13 @@
+{
+  "instance_id": "pylint-dev__pylint-4661",
+  "perturbation": "paraphrase",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2862,
+  "completion_tokens": 649,
+  "latency_sec": 2.8302,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/pylint/__init__.py\n+++ b/pylint/__init__.py\n@@ -14,6 +14,7 @@\n import sys\n \n from pylint.__pkginfo__ import __version__\n+from pylint.utils import get_pylint_home\n \n # pylint: disable=import-outside-toplevel\n \n--- a/pylint/utils/__init__.py\n+++ b/pylint/utils/__init__.py\n@@ -10,6 +10,7 @@\n \n import os\n import sys\n+from pathlib import Path\n \n from pylint.utils.ast_walker import ASTWalker\n from pylint.utils.file_state import FileState\n@@ -21,11 +22,17 @@\n \n def get_pylint_home() -> str:\n     if \"PYLINTHOME\" in os.environ:\n-        return os.environ[\"PYLINTHOME\"]\n+        return os.path.expanduser(os.environ[\"PYLINTHOME\"])\n     if \"USERPROFILE\" in os.environ:\n-        return os.path.join(os.environ[\"USERPROFILE\"], \".pylint.d\")\n-    return os.path.join(\n-        os.path.expanduser(\"~\"), \".pylint.d\"\n+        return os.path.join(os.environ[\"USERPROFILE\"], \".local\", \"share\", \"pylint\")\n+    \n+    # XDG Base Directory Specification: $XDG_DATA_HOME or ~/.local/share\n+    xdg_data_home = os.environ.get(\"XDG_DATA_HOME\")\n+    if not xdg_data_home:\n+        xdg_data_home = os.path.join(os.path.expanduser(\"~\"), \".local\", \"share\")\n+    return os.path.join(\n+        xdg_data_home,\n+        \"pylint\",\n     )\n \n \n--- a/tests/lint/unittest_lint.py\n+++ b/tests/lint/unittest_lint.py\n@@ -53,7 +53,7 @@\n def test_pylint_home(monkeypatch):\n     monkeypatch.delenv(\"PYLINTHOME\", raising=False)\n     with patch(\"os.path.expanduser\", return_value=\"~\"):\n-        assert get_pylint_home() == os.path.join(\"~\", \".pylint.d\")\n+        assert get_pylint_home() == os.path.join(\"~\", \".local\", \"share\", \"pylint\")\n \n     monkeypatch.setenv(\"PYLINTHOME\", \"custom_home\")\n     assert get_pylint_home() == \"custom_home\"",
+  "error": null
+}

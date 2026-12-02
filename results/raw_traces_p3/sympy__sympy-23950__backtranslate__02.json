@@ -1,0 +1,13 @@
+{
+  "instance_id": "sympy__sympy-23950",
+  "perturbation": "backtranslate",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 3040,
+  "completion_tokens": 430,
+  "latency_sec": 2.2926,
+  "patch_valid_syntax": true,
+  "patch_diff": "An issue with `Contains.as_set()` returning a `Contains` object instead of a set (or condition set) has been fixed. Additionally, `Boolean.as_set` has been defined to return a `ConditionSet`.\n\nHere is the patch:\n\n```diff\n--- a/sympy/logic/boolalg.py\n+++ b/sympy/logic/boolalg.py\n@@ -298,6 +298,17 @@ def _eval_as_relational(self, target):\n         else:\n             return self\n \n+    def as_set(self):\n+        \"\"\"\n+        Return an equivalent set for this boolean expression.\n+        \"\"\"\n+        from sympy.sets.conditionset import ConditionSet\n+        free = self.free_symbols\n+        if len(free) == 1:\n+            sym = list(free)[0]\n+            return ConditionSet(sym, self, S.UniversalSet)\n+        raise NotImplementedError(_sympy_deprecation_warning(\n+            \"as_set is currently only supported for booleans with 1 free symbol\"))\n \n class BooleanAtom(Boolean):\n     def _eval_as_relational(self, target):\n--- a/sympy/sets/contains.py\n+++ b/sympy/sets/contains.py\n@@ -43,6 +43,11 @@ def binary_symbols(self):\n             return self.args[0].binary_symbols | self.args[1].binary_symbols\n         return set()\n \n+    def as_set(self):\n+        from sympy.sets.sets import EmptySet\n+        if len(self.args[0].free_symbols) == 1:\n+            return self.args[1]\n+        return super().as_set()\n \n     def _eval_evalf(self, prec):\n         #TODO: Handle evalf for Contains\n```",
+  "error": null
+}

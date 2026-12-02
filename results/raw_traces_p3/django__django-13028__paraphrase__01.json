@@ -1,0 +1,13 @@
+{
+  "instance_id": "django__django-13028",
+  "perturbation": "paraphrase",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 3152,
+  "completion_tokens": 199,
+  "latency_sec": 1.7888,
+  "patch_valid_syntax": true,
+  "patch_diff": "An issue where a model has a field named `filterable` causing a `NotSupportedError` during queries has been resolved by ensuring that `check_filterable()` only checks expressions that have `resolve_expression`.\n\nHere is the patch:\n\n```diff\n--- a/django/db/models/sql/query.py\n+++ b/django/db/models/sql/query.py\n@@ -1124,7 +1124,7 @@ class Query(BaseExpression):\n     def check_filterable(self, expression):\n         \"\"\"Raise an error if expression cannot be used in a WHERE clause.\"\"\"\n-        if not getattr(expression, 'filterable', True):\n+        if hasattr(expression, 'resolve_expression') and not getattr(expression, 'filterable', True):\n             raise NotSupportedError(\n                 expression.__class__.__name__ + ' is disallowed in the filter '\n                 'clause.'\n```",
+  "error": null
+}

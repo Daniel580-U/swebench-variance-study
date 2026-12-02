@@ -1,0 +1,13 @@
+{
+  "instance_id": "psf__requests-1142",
+  "perturbation": "paraphrase",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2616,
+  "completion_tokens": 192,
+  "latency_sec": 1.7621,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/requests/api.py\n+++ b/requests/api.py\n@@ -53,6 +53,7 @@\n     \"\"\"\n \n     kwargs.setdefault('allow_redirects', True)\n+    kwargs.setdefault('data', None)\n     return request('get', url, **kwargs)\n \n \n@@ -64,6 +65,7 @@\n     \"\"\"\n \n     kwargs.setdefault('allow_redirects', True)\n+    kwargs.setdefault('data', None)\n     return request('options', url, **kwargs)\n \n \n@@ -75,6 +77,7 @@\n     \"\"\"\n \n     kwargs.setdefault('allow_redirects', True)\n+    kwargs.setdefault('data', None)\n     return request('head', url, **kwargs)",
+  "error": null
+}

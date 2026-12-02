@@ -1,0 +1,12 @@
+{
+  "instance_id": "pylint-dev__pylint-6528",
+  "run_id": 3,
+  "temperature": 0.7,
+  "seed": 45,
+  "prompt_tokens": 3096,
+  "completion_tokens": 182,
+  "latency_sec": 1.1388,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/pylint/lint/pylinter.py\n+++ b/pylint/lint/pylinter.py\n@@ -673,7 +673,12 @@\n             files_or_dirs = []\n             for something in actual_files_or_dirs:\n                 if os.path.isdir(something):\n-                    files_or_dirs.extend(_discover_files(something))\n+                    files_or_dirs.extend(\n+                        [\n+                            f for f in _discover_files(something)\n+                            if not self._is_blacklisted(f)\n+                        ]\n+                    )\n                 else:\n                     files_or_dirs.append(something)\n             actual_files_or_dirs = files_or_dirs",
+  "error": null
+}

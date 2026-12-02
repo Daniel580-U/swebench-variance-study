@@ -1,0 +1,12 @@
+{
+  "instance_id": "sphinx-doc__sphinx-7889",
+  "run_id": 1,
+  "temperature": 0.7,
+  "seed": 43,
+  "prompt_tokens": 2424,
+  "completion_tokens": 209,
+  "latency_sec": 1.0952,
+  "patch_valid_syntax": true,
+  "patch_diff": "An issue with `_make_subclass` attempting to concatenate a `str` to a non-string or `TypeVar` (when generic-typed classes are encountered during mocking) can be resolved by converting `name` to a string using `str(name)`.\n\nHere is the unified diff patch:\n\n--- a/sphinx/ext/autodoc/mock.py\n+++ b/sphinx/ext/autodoc/mock.py\n@@ -71,7 +71,7 @@\n def _make_subclass(name: str, module: str, superclass: Any = _MockObject,\n                    attributes: Any = None) -> Any:\n-    attrs = {'__module__': module, '__display_name__': module + '.' + name}\n+    attrs = {'__module__': module, '__display_name__': module + '.' + str(name)}\n     attrs.update(attributes or {})\n     return type(name, (superclass,), attrs)",
+  "error": null
+}

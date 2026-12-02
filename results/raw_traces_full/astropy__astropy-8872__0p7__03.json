@@ -1,0 +1,12 @@
+{
+  "instance_id": "astropy__astropy-8872",
+  "run_id": 3,
+  "temperature": 0.7,
+  "seed": 45,
+  "prompt_tokens": 2914,
+  "completion_tokens": 344,
+  "latency_sec": 1.4943,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/astropy/units/quantity.py\n+++ b/astropy/units/quantity.py\n@@ -296,7 +296,7 @@\n         # we convert python float and complex to float64 and complex128.\n         # For other types, we leave them as is, except that integer types\n         # are cast to float64 if a unit is given.\n-        if not np.can_cast(np.float32, value.dtype):\n+        if not np.can_cast(np.float16, value.dtype):\n             if unit is not None and np.can_cast(value.dtype, np.inexact):\n                 value = value.astype(\n                     np.result_type(value.dtype, np.float64)\n@@ -376,7 +376,7 @@\n         # we convert python float and complex to float64 and complex128.\n         # For other types, we leave them as is, except that integer types\n         # are cast to float64 if a unit is given.\n-        if not np.can_cast(np.float32, value.dtype):\n+        if not np.can_cast(np.float16, value.dtype):\n             if unit is not None and np.can_cast(value.dtype, np.inexact):\n                 value = value.astype(\n                     np.result_type(value.dtype, np.float64)",
+  "error": null
+}

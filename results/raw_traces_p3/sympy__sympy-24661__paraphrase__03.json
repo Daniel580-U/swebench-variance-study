@@ -1,0 +1,13 @@
+{
+  "instance_id": "sympy__sympy-24661",
+  "perturbation": "paraphrase",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2826,
+  "completion_tokens": 146,
+  "latency_sec": 1.8731,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sympy/parsing/sympy_parser.py\n+++ b/sympy/parsing/sympy_parser.py\n@@ -1102,6 +1102,11 @@\n         ast.Mult: 'Mul',\n         ast.MatMult: 'MatMult',\n         ast.Pow: 'Pow',\n+        ast.Eq: 'Eq',\n+        ast.NotEq: 'Ne',\n+        ast.Lt: 'Lt',\n+        ast.LtE: 'Le',\n+        ast.Gt: 'Gt',\n+        ast.GtE: 'Ge',\n     }\n \n     functions = {",
+  "error": null
+}

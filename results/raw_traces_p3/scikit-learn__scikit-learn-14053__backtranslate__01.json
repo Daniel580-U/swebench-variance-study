@@ -1,0 +1,13 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-14053",
+  "perturbation": "backtranslate",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 3792,
+  "completion_tokens": 276,
+  "latency_sec": 1.217,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sklearn/tree/export.py\n+++ b/sklearn/tree/export.py\n@@ -876,7 +876,7 @@ def export_text(decision_tree, feature_names=None, max_depth=10,\n     if feature_names:\n         if len(feature_names) != decision_tree.n_features_:\n             raise ValueError(\"feature_names must contain \"\n-                             \"%d elements\" % decision_tree.n_features_)\n+                             \"%d elements\" % decision_tree.n_features_)    \n \n     check_is_fitted(decision_tree)\n \n@@ -887,6 +887,8 @@ def export_text(decision_tree, feature_names=None, max_depth=10,\n         if feature_names is None:\n             feature_names = [\"feature_%s\" % i for i in\n                              range(decision_tree.n_features_)]\n+        elif isinstance(feature_names, str):\n+            feature_names = [feature_names]\n \n     left = decision_tree.tree_.children_left\n     right = decision_tree.tree_.children_right",
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "instance_id": "astropy__astropy-13579",
+  "perturbation": "paraphrase",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 4094,
+  "completion_tokens": 349,
+  "latency_sec": 2.0002,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/astropy/wcs/wcsapi/wrappers/sliced_wcs.py\n+++ b/astropy/wcs/wcsapi/wrappers/sliced_wcs.py\n@@ -242,7 +242,7 @@\n         # We now need to construct full world coordinates from the sliced world\n         # coordinates and the dropped world coordinates.\n         full_world = []\n-        world_idx = 0\n+        pixel_idx = 0\n         for is_dropped, slice_ in zip(self._wcs_status, self._slice):\n             if is_dropped:\n                 if isinstance(slice_, (int, np.integer)):\n@@ -250,10 +250,10 @@\n                     # slice was an integer, we can just evaluate the world\n                     # coordinate at that pixel value.\n                     pixel = [0] * self._wcs.pixel_n_dim\n-                    pixel[self._ivallslice[world_idx]] = slice_\n+                    pixel[self._ivallslice[pixel_idx]] = slice_\n                     full_world.append(self._wcs.pixel_to_world_values(*pixel)[self._world_map[pixel_idx]])\n                 else:\n-                    raise NotImplementedError(\"Only integer slicing of WCS is currently supported\")\n+                    raise NotImplementedError(\"Only integer slicing of WCS is supported\")\n             else:\n                 full_world.append(world[world_idx])\n                 world_idx += 1",
+  "error": null
+}

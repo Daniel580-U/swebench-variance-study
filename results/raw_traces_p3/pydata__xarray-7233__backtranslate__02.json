@@ -1,0 +1,13 @@
+{
+  "instance_id": "pydata__xarray-7233",
+  "perturbation": "backtranslate",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2573,
+  "completion_tokens": 107,
+  "latency_sec": 0.7959,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/xarray/core/dataset.py\n+++ b/xarray/core/dataset.py\n@@ -6288,6 +6288,7 @@\n         variables = {\n             k: v._coarsen_construct(window_edge, coord_names)\n             for k, v in self._variables.items()\n+            if k in self._covariables\n         }\n         return self._replace(variables)",
+  "error": null
+}

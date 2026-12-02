@@ -1,0 +1,12 @@
+{
+  "instance_id": "astropy__astropy-8872",
+  "run_id": 2,
+  "temperature": 0.7,
+  "seed": 44,
+  "prompt_tokens": 2914,
+  "completion_tokens": 299,
+  "latency_sec": 1.4004,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/astropy/units/quantity.py\n+++ b/astropy/units/quantity.py\n@@ -296,7 +296,7 @@\n         # we convert python float and complex to float64 and complex128.\n         # (This is numpy's default behavior, though numpy uses float64/complex128\n         # regardless of platform)\n-        if not np.can_cast(np.float32, value.dtype):\n+        if not np.can_cast(np.float16, value.dtype):\n             value = value.astype(\n                 float if value.dtype.kind == 'f' else complex\n             )\n@@ -376,7 +376,7 @@\n         # As in __new__, ensure python float/complex are float64/complex128,\n         # but keep lower-precision floats if given.\n         # (The check is against float32, which can cast float16 as well)\n-        if not np.can_cast(np.float32, value.dtype):\n+        if not np.can_cast(np.float16, value.dtype):\n             value = value.astype(\n                 float if value.dtype.kind == 'f' else complex\n             )",
+  "error": null
+}

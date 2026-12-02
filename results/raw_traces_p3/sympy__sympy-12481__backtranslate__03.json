@@ -1,0 +1,13 @@
+{
+  "instance_id": "sympy__sympy-12481",
+  "perturbation": "backtranslate",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2359,
+  "completion_tokens": 209,
+  "latency_sec": 2.5356,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sympy/combinatorics/permutations.py\n+++ b/sympy/combinatorics/permutations.py\n@@ -930,9 +930,12 @@ def __new__(cls, *args, **kwargs):\n                     temp = flatten(args)\n                 if has_dups(temp):\n                     if is_cycle:\n-                        raise ValueError('there are duplicate elements in '\n-                            'the cycle %s' % list(args))\n+                        # non-disjoint cycles: construct via multiplication\n+                        return _af_new(Permutation._new_cyclic(args).array_form)\n                     else:\n+                        raise ValueError('there are duplicate elements in '\n+                            '%s' % list(args))\n+                else:\n                     raise ValueError('the elements must be 0..n-1')\n             if not size:\n                 size = max(temp) + 1",
+  "error": null
+}

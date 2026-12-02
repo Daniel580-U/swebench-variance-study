@@ -1,0 +1,12 @@
+{
+  "instance_id": "django__django-11848",
+  "run_id": 3,
+  "temperature": 0.7,
+  "seed": 45,
+  "prompt_tokens": 2387,
+  "completion_tokens": 235,
+  "latency_sec": 1.2278,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/django/utils/http.py\n+++ b/django/utils/http.py\n@@ -1,6 +1,7 @@\n import calendar\n import re\n import urllib.parse\n+from datetime import datetime\n from email.utils import parsedate_tz\n \n from django.utils.deprecation import RemovedInDjango30Warning\n@@ -176,8 +177,11 @@\n         try:\n             year = int(m.group('year'))\n             if year < 100:\n-                if year < 70:\n-                    year += 2000\n+                current_year = datetime.utcnow().year\n+                current_century = current_year - (current_year % 100)\n+                year += current_century\n+                if year > current_year + 50:\n+                    year -= 100\n                 else:\n                     year += 1900\n             month = MONTHS.index(m.group('mon').lower()) + 1",
+  "error": null
+}

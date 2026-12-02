@@ -1,0 +1,13 @@
+{
+  "instance_id": "pydata__xarray-6721",
+  "perturbation": "reorder",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 3676,
+  "completion_tokens": 622,
+  "latency_sec": 1.8954,
+  "patch_valid_syntax": true,
+  "patch_diff": "diff --git a/xarray/backends/zarr.py b/xarray/backends/zarr.py\nindex 92b8d4f4..37e8c31e 100644\n--- a/xarray/backends/zarr.py\n+++ b/xarray/backends/zarr.py\n@@ -69,6 +69,10 @@ class ZarrArrayWrapper(BackendArray):\n     def get_array(self):\n         return self.datastore.zarr_group[self.variable_name]\n \n+    @property\n+    def chunks(self):\n+        return self.get_array().chunks\n+\n     def __getitem__(self, key):\n         array = self.get_array()\n         if isinstance(key, indexing.BasicIndexer):\ndiff --git a/xarray/core/indexing.py b/xarray/core/indexing.py\nindex a15f6064..37ce2db8 100644\n--- a/xarray/core/indexing.py\n+++ b/xarray/core/indexing.py\n@@ -1077,6 +1077,10 @@ class BackendArray:\n     def dtype(self):\n         raise NotImplementedError()\n \n+    @property\n+    def chunks(self):\n+        return None\n+\n     def __array__(self, dtype=None):\n         return self.getitem(slice(None), dtype=dtype)\n \ndiff --git a/xarray/core/variable.py b/xarray/core/variable.py\nindex ebfe5461..5cfc64c7 100644\n--- a/xarray/core/variable.py\n+++ b/xarray/core/variable.py\n@@ -341,6 +341,12 @@ class Variable:\n         else:\n             return self.values\n \n+    @property\n+    def chunks(self):\n+        if hasattr(self._data, \"chunks\"):\n+            return self._data.chunks\n+        return None\n+\n     @property\n     def chunksizes(self) -> Mapping[Hashable, tuple[int, ...]]:\n         \"\"\"Mapping from dimension names to block lengths for this variable's data, or None if\n@@ -351,7 +357,7 @@ class Variable:\n         if self.ndim == 0:\n             return {}\n \n-        if hasattr(self.data, \"chunks\"):\n+        if self.chunks is not None:\n             return dict(zip(self.dims, self.chunks))\n         else:\n             return {}",
+  "error": null
+}

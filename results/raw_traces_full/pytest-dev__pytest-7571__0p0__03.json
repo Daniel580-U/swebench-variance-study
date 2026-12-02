@@ -1,0 +1,12 @@
+{
+  "instance_id": "pytest-dev__pytest-7571",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2274,
+  "completion_tokens": 105,
+  "latency_sec": 0.7913,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/src/_pytest/logging.py\n+++ b/src/_pytest/logging.py\n@@ -346,6 +346,7 @@\n         self._fixture_values.append(\n             (self.handler.level, self._captured_log_handler.level)\n         )\n+        self.handler.setLevel(level)\n         self._captured_log_handler.setLevel(level)\n \n     @contextmanager",
+  "error": null
+}

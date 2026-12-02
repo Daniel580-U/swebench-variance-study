@@ -1,0 +1,12 @@
+{
+  "instance_id": "astropy__astropy-8872",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2914,
+  "completion_tokens": 322,
+  "latency_sec": 1.5374,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/astropy/units/quantity.py\n+++ b/astropy/units/quantity.py\n@@ -296,7 +296,7 @@\n         # like float, but we want to avoid casting float64 to float32,\n         # while float16/32 should be cast to float64 for standard operations\n         # (unless dtype is explicitly specified)\n-        if not dtype and np.can_cast(np.float32, value.dtype):\n+        if not dtype and np.can_cast(np.float32, value.dtype) and value.dtype != np.float16:\n             value = np.array(value, dtype=float)\n \n         # by default, we coerce to ndarray if not already a Quantity or\n@@ -376,7 +376,7 @@\n             # If we are given something that can be interpreted as a\n             # Python float (including numpy float types), but no dtype\n             # was given, we default to float64.\n-            if not dtype and np.can_cast(np.float32, value.dtype):\n+            if not dtype and np.can_cast(np.float32, value.dtype) and value.dtype != np.float16:\n                 dtype = float\n \n             # If we are given a unit-like, then convert it to a Unit object",
+  "error": null
+}

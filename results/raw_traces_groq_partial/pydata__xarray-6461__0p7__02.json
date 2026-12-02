@@ -1,0 +1,12 @@
+{
+  "instance_id": "pydata__xarray-6461",
+  "run_id": 2,
+  "temperature": 0.7,
+  "seed": 44,
+  "prompt_tokens": 2223,
+  "completion_tokens": 1062,
+  "latency_sec": 25.5095,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/xarray/core/ops.py\n+++ b/xarray/core/ops.py\n@@\n-    if keep_attrs is True:\n-        # keep the attributes of x, the second parameter, by default to\n-        # be consistent with the `where` method of `DataArray` and `Dataset`\n-        keep_attrs = lambda attrs, context: attrs[1]\n+    if keep_attrs is True:\n+        # keep the attributes of x, the second parameter, by default to\n+        # be consistent with the `where` method of `DataArray` and `Dataset`\n+        # When ``other`` is a scalar, ``attrs`` may contain only a single\n+        # entry (for ``cond``). In that case, return an empty dict to avoid\n+        # an ``IndexError``.\n+        keep_attrs = lambda attrs, context: attrs[1] if len(attrs) > 1 else {}\n \n-    # alignment for three arguments is complicated, so don't support it yet\n-    return apply_ufunc(\n+    # alignment for three arguments is complicated, so don't support it yet\n+    return apply_ufunc(",
+  "error": null
+}

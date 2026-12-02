@@ -1,0 +1,12 @@
+{
+  "instance_id": "pylint-dev__pylint-4661",
+  "run_id": 2,
+  "temperature": 0.7,
+  "seed": 44,
+  "prompt_tokens": 2887,
+  "completion_tokens": 463,
+  "latency_sec": 1.8445,
+  "patch_valid_syntax": false,
+  "patch_diff": "--- a/pylint/__init__.py\n--- b/pylint/__init__.py\n@@ -13,6 +13,7 @@\n import sys\n \n from pylint.__pkginfo__ import __version__\n+from pylint.utils import get_pylint_home\n \n # pylint: disable=import-outside-toplevel\n \n@@ -81,7 +82,7 @@\n     if sys.platform == \"win32\":\n         # XXX a better default ?\n         default = \"~/_pylint.d\"\n-    elif \"PYLINTHOME\" in os.environ:\n-        default = os.environ[\"PYLINTHOME\"]\n     else:\n-        default = \"~/.pylint.d\"\n+        default = get_pylint_home()\n+    default = os.environ.get(\"PYLINTHOME\", default)\n--- a/pylint/utils/__init__.py\n--- b/pylint/utils/__init__.py\n@@ -13,6 +13,8 @@\n \n import os\n import sys\n+from pathlib import Path\n+from platformdirs import user_data_dir\n \n \n def decoding_stream(stream, errors=\"strict\"):\n@@ -53,3 +55,14 @@\n         return stream.encoding\n     return errors\n \n+\n+def get_pylint_home() -> str:\n+    \"\"\"Return the directory where pylint's persistent data is stored.\"\"\"\n+    if \"PYLINTHOME\" in os.environ:\n+        return os.environ[\"PYLINTHOME\"]\n+    \n+    # Check for legacy ~/.pylint.d or .pylint.d\n+    legacy_home = Path(\"~/.pylint.d\").expanduser()\n+    if legacy_home.exists() and legacy_home.is_dir():\n+        return str(legacy_home)\n+    return user_data_dir(\"pylint\", roaming=False)",
+  "error": null
+}

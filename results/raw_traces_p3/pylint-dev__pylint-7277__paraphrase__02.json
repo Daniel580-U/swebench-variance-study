@@ -1,0 +1,13 @@
+{
+  "instance_id": "pylint-dev__pylint-7277",
+  "perturbation": "paraphrase",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 1781,
+  "completion_tokens": 128,
+  "latency_sec": 1.2953,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/pylint/__init__.py\n+++ b/pylint/__init__.py\n@@ -96,7 +96,8 @@\n     # runs as a script, python inserts the script's directory into sys.path\n     # *as the first element*. This is not desirable when running pylint, so\n     # we pop it.\n-    if sys.path[0] == \"\":\n+    import os\n+    if sys.path[0] in (\"\", \".\", os.getcwd()):\n         sys.path.pop(0)",
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "instance_id": "pylint-dev__pylint-4661",
+  "perturbation": "reorder",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2887,
+  "completion_tokens": 228,
+  "latency_sec": 1.8392,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/pylint/__init__.py\n+++ b/pylint/__init__.py\n@@ -14,6 +14,8 @@\n import os\n import sys\n \n+from platformdirs import user_data_dir\n+\n from pylint.__pkginfo__ import __version__\n \n # pylint: disable=import-outside-toplevel\n@@ -82,7 +84,7 @@\n     if \"PYLINTHOME\" in os.environ:\n         pylint_home = os.environ[\"PYLINTHOME\"]\n     elif \"HOME\" in os.environ:\n-        pylint_home = os.path.join(os.environ[\"HOME\"], \".pylint.d\")\n+        pylint_home = user_data_dir(\"pylint\", roaming=False)\n     else:\n         pylint_home = \".pylint.d\"\n     if not os.path.exists(pylint_home):",
+  "error": null
+}

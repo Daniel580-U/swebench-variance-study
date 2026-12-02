@@ -1,0 +1,13 @@
+{
+  "instance_id": "pytest-dev__pytest-7521",
+  "perturbation": "reorder",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 1684,
+  "completion_tokens": 22,
+  "latency_sec": 1.501,
+  "patch_valid_syntax": false,
+  "patch_diff": "--- a/src/_pytest/capture.py\n+++ b/src/_pytest/capture.py",
+  "error": null
+}

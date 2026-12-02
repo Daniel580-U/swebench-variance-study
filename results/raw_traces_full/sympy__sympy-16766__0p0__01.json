@@ -1,0 +1,12 @@
+{
+  "instance_id": "sympy__sympy-16766",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 1603,
+  "completion_tokens": 133,
+  "latency_sec": 1.202,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sympy/printing/pycode.py\n+++ b/sympy/printing/pycode.py\n@@ -107,6 +107,10 @@\n     def _print_ComplexInfinity(self, expr):\n         return str(expr)\n \n+    def _print_Indexed(self, expr):\n+        base, *index = expr.args\n+        return \"{}[{}]\".format(str(base), \", \".join([self._print(ind) for ind in index]))\n+\n \n class MpmathPrinter(PythonCodePrinter):\n     \"\"\"",
+  "error": null
+}

@@ -1,0 +1,12 @@
+{
+  "instance_id": "matplotlib__matplotlib-20859",
+  "run_id": 3,
+  "temperature": 0.7,
+  "seed": 45,
+  "prompt_tokens": 3416,
+  "completion_tokens": 236,
+  "latency_sec": 1.1911,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/lib/matplotlib/figure.py\n+++ b/lib/matplotlib/figure.py\n@@ -750,6 +750,9 @@\n         artists = [self]\n         for ax in self.axes:\n             artists.extend(ax.get_default_bbox_extra_artists())\n+        for subfig in self.subfigs:\n+            artists.extend(subfig.get_default_bbox_extra_artists())\n+        artists.extend(self.legends)\n         return artists\n \n     def add_axobserver(self, func):\n--- a/lib/matplotlib/legend.py\n+++ b/lib/matplotlib/legend.py\n@@ -434,7 +434,7 @@\n         #        parameters\n         if isinstance(parent, Axes):\n             self.parent = parent\n-        elif isinstance(parent, Figure):\n+        elif isinstance(parent, FigureBase):\n             self.parent = parent\n         else:\n             raise TypeError(\"Legend needs either Axes or Figure as parent\")",
+  "error": null
+}

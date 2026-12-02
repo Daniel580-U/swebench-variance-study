@@ -1,0 +1,12 @@
+{
+  "instance_id": "sphinx-doc__sphinx-9258",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2776,
+  "completion_tokens": 181,
+  "latency_sec": 1.303,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sphinx/domains/python.py\n+++ b/sphinx/domains/python.py\n@@ -107,6 +107,8 @@ def parse_type(node: addnodes.desc_type, fieldarg: str) -> None:\n                 node += nodes.Text(', ')\n             node += addnodes.pending_xref(T, nodes.Text(T), refdomain='py',\n                                           reftype='obj')\n+    elif '|' in fieldarg:\n+        parse_type(node, ' or '.join(T.strip() for T in fieldarg.split('|')))\n     else:\n         node += addnodes.pending_xref(fieldarg, nodes.Text(fieldarg), refdomain='py',\n                                       reftype='obj')",
+  "error": null
+}

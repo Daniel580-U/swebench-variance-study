@@ -1,0 +1,13 @@
+{
+  "instance_id": "astropy__astropy-14995",
+  "perturbation": "paraphrase",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 3477,
+  "completion_tokens": 228,
+  "latency_sec": 2.0173,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/astropy/nddata/mixins/ndarithmetic.py\n+++ b/astropy/nddata/mixins/ndarithmetic.py\n@@ -470,8 +470,12 @@\n             return operand.mask, operand.mask\n         elif operand1.mask is None and operand2.mask is not None:\n             # operand1 has no mask, operand2 has a mask\n+            if handle_mask is _np_bitwise_or:\n+                return None, operand2.mask\n             return np.zeros_like(operand2.mask), operand2.mask\n         elif operand1.mask is not None and operand2.mask is None:\n             # operand1 has a mask, operand2 has no mask\n+            if handle_mask is _np_bitwise_or:\n+                return operand1.mask, None\n             return operand1.mask, np.zeros_like(operand1.mask)\n         else:\n             # both have a mask",
+  "error": null
+}

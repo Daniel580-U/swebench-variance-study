@@ -1,0 +1,12 @@
+{
+  "instance_id": "pylint-dev__pylint-7277",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 1790,
+  "completion_tokens": 118,
+  "latency_sec": 1.0905,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/pylint/__init__.py\n+++ b/pylint/__init__.py\n@@ -96,5 +96,6 @@\n     # runpy/python -m execution adds the current directory to sys.path\n     # pylint: disable=import-outside-toplevel\n     import sys\n-    if sys.path[0] == \"\":\n+    import os\n+    if sys.path and sys.path[0] in (\"\", \".\", os.getcwd()):\n         del sys.path[0]",
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "instance_id": "pytest-dev__pytest-7571",
+  "perturbation": "reorder",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2274,
+  "completion_tokens": 130,
+  "latency_sec": 1.8803,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/src/_pytest/logging.py\n+++ b/src/_pytest/logging.py\n@@ -346,6 +346,7 @@\n         self.handler.set_level(level)\n         if self._initial_handler_level is None:\n             self._initial_handler_level = current_level\n+        self._prepend_handler()\n \n     @contextmanager\n     def at_level(self, level: Union[int, str], logger: Optional[str] = None) -> Generator[None, None, None]:",
+  "error": null
+}

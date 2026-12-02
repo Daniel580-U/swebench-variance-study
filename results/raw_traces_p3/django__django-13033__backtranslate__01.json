@@ -1,0 +1,13 @@
+{
+  "instance_id": "django__django-13033",
+  "perturbation": "backtranslate",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 3712,
+  "completion_tokens": 179,
+  "latency_sec": 2.0511,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/django/db/models/sql/compiler.py\n+++ b/django/db/models/sql/compiler.py\n@@ -727,7 +727,7 @@ class SQLCompiler:\n             # If we get to this point and the field is a relation to another model,\n             # append the default ordering for that model unless it is the pk\n             # shortcut or the attribute name of the field that is specified.\n-            if field.is_relation and opts.ordering\n+            if field.is_relation and opts.ordering and not name.endswith('_id'):\n                 # Check if the field is the target of a relation (e.g. a\n                 # foreign key) and the join is already present.\n                 if alias and not self.query.dupe_select:",
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "instance_id": "pydata__xarray-6721",
+  "perturbation": "reorder",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 3676,
+  "completion_tokens": 168,
+  "latency_sec": 1.0765,
+  "patch_valid_syntax": true,
+  "patch_diff": "diff --git a/xarray/backends/zarr.py b/xarray/backends/zarr.py\nindex 9ec237bf..16cdebc5 10064...\n--- a/xarray/backends/zarr.py\n+++ b/xarray/backends/zarr.py\n@@ -66,6 +66,8 @@ class ZarrArrayWrapper(BackendArray):\n \n         dtype = array.dtype\n         self.dtype = dtype\n+        if hasattr(array, \"chunks\"):\n+            self.chunks = array.chunks\n \n     def get_array(self):\n         return self.datastore.zarr_group[self.variable_name]",
+  "error": null
+}

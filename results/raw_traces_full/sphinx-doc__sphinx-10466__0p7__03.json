@@ -1,0 +1,12 @@
+{
+  "instance_id": "sphinx-doc__sphinx-10466",
+  "run_id": 3,
+  "temperature": 0.7,
+  "seed": 45,
+  "prompt_tokens": 2717,
+  "completion_tokens": 178,
+  "latency_sec": 1.0082,
+  "patch_valid_syntax": true,
+  "patch_diff": "An issue with duplicate locations in gettext message catalogs can be solved by making sure the message locations are unique (e.g. using `set` or `dict.fromkeys`) in `Message.__init__` or when extracting them in `Catalog.__iter__`.\n\nHere is the unified diff patch:\n\n```diff\n--- a/sphinx/builders/gettext.py\n+++ b/sphinx/builders/gettext.py\n@@ -33,7 +33,7 @@\n     def __init__(self, text: str, locations: List[Tuple[str, int]], uuids: List[str]):\n         self.text = text\n-        self.locations = locations\n+        self.locations = list(dict.fromkeys(locations))\n         self.uuids = uuids\n \n \n```",
+  "error": null
+}

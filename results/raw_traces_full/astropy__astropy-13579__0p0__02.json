@@ -1,0 +1,12 @@
+{
+  "instance_id": "astropy__astropy-13579",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 4514,
+  "completion_tokens": 466,
+  "latency_sec": 1.9716,
+  "patch_valid_syntax": true,
+  "patch_diff": "An issue with `SlicedLowLevelWCS.world_to_pixel_values` causes world-to-pixel transformations to produce incorrect results when dimensions are coupled via a non-diagonal WCS rotation/PC matrix. Specifically, when evaluating `world_to_pixel_values` on a sliced WCS, the dropped axes were filled with `1` instead of the actual world coordinate values of the slice.\n\nHere is the patch to fix this issue:\n\n```diff\n--- a/astropy/wcs/wcsapi/wrappers/sliced_wcs.py\n+++ b/astropy/wcs/wcsapi/wrappers/sliced_wcs.py\n@@ -250,7 +250,7 @@\n             if isinstance(s, slice):\n                 world_full.insert(i, world_slice[i_slice])\n                 i_slice += 1\n-            else:\n+            elif isinstance(s, (int, np.integer)):\n                 # We need to evaluate the world coordinates at the sliced\n                 # pixel value to make sure that any cross-terms are correctly\n                 # accounted for. Since we need pixel coordinates to do this,\n@@ -263,6 +263,13 @@\n                 pixel_full = self._pixel_array_to_full(pixel_slice)\n                 world_full.insert(i, self._wcs.pixel_to_world_values(*pixel_full)[i])\n                 i_pixel += 1\n+            else:\n+                # For scalar/array int indices or similar where we evaluate\n+                pixel_slice = [p[0] for p in pixel_arrays]\n+                pixel_full = self._pixel_array_to_full(pixel_slice)\n+                world_full.insert(i, self._wcs.pixel_to_world_values(*pixel_full)[i])\n+                i_pixel += 1\n+                i_slice += 1\n \n         pixel_full = self._wcs.world_to_pixel_values(*world_full)\n \n```",
+  "error": null
+}

@@ -1,0 +1,12 @@
+{
+  "instance_id": "astropy__astropy-13579",
+  "run_id": 1,
+  "temperature": 0.7,
+  "seed": 43,
+  "prompt_tokens": 4514,
+  "completion_tokens": 211,
+  "latency_sec": 1.3757,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/astropy/wcs/wcsapi/wrappers/sliced_wcs.py\n+++ b/astropy/wcs/wcsapi/wrappers/sliced_wcs.py\n@@ -248,7 +248,7 @@\n         pixel = np.broadcast_arrays(*pixel)\n         world = list(self._world_keep)\n         for i, ip in enumerate(self._pixel_keep):\n-            world[ip] = pixel[i]\n+            world[ip] = self._wcs.pixel_to_world_values(*[w[j] for j in range(self._wcs.pixel_n_dim)])[ip]\n         for i, iw in enumerate(self._pixel_drop):\n             world[iw] = self._dropped_dimensions[i]['value']\n         return self._wcs.world_to_pixel_values(*world)",
+  "error": null
+}

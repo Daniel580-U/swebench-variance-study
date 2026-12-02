@@ -1,0 +1,12 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-25973",
+  "run_id": 2,
+  "temperature": 0.7,
+  "seed": 44,
+  "prompt_tokens": 3231,
+  "completion_tokens": 177,
+  "latency_sec": 1.3557,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sklearn/feature_selection/_sequential.py\n+++ b/sklearn/feature_selection/_sequential.py\n@@ -107,7 +107,7 @@\n         If an integer, it specifies the number of folds in ``(Stratified)KFold``,\n         if an object is used as a cv generator, ``cv.split(X, y)`` is iterated\n         yielding train/test splits.\n-        See :ref:`cross_validation` for the various cross-validation strategies\n+        See :ref:`cross_validation` for the various cross-validation strategies that can be used here, noting that the generator should be consumed only once and therefore an iterable like a list should be passed instead.\n         that can be used here.\n\n         .. versionchanged:: 0.24",
+  "error": null
+}

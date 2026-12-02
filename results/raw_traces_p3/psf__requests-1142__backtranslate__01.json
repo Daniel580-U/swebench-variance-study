@@ -1,0 +1,13 @@
+{
+  "instance_id": "psf__requests-1142",
+  "perturbation": "backtranslate",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2617,
+  "completion_tokens": 155,
+  "latency_sec": 2.0291,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/requests/models.py\n+++ b/requests/models.py\n@@ -342,7 +342,7 @@\n         self.body = data\n \n         # Add Content-Length if body is present or method is POST, PUT or PATCH\n-        if self.body is not None or self.method in ('POST', 'PUT', 'PATCH'):\n+        if self.body is not None or (self.method in ('POST', 'PUT', 'PATCH') and self.method != 'GET'):\n             if not 'Content-Length' in self.headers:\n                 try:\n                     self.headers['Content-Length'] = str(len(self.body))",
+  "error": null
+}

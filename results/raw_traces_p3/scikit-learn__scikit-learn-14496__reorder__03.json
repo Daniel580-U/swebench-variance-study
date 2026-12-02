@@ -1,0 +1,13 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-14496",
+  "perturbation": "reorder",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2907,
+  "completion_tokens": 646,
+  "latency_sec": 2.9201,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/doc/whats_new/v0.21.rst\n+++ b/doc/whats_new/v0.21.rst\n@@ -194,6 +194,9 @@\n     - :class:`cluster.OPTICS` now properly raises an error when\n       `min_samples` is out of bounds (<= 0 or > n_samples).\n       (:pr:`13478` by `Erich Schubert`_).\n     - :class:`cluster.OPTICS` now correctly handles `min_samples` when\n       passed as a float.\n+      (:pr:`13524` by `your_name_here`_).\n \n \n --- a/sklearn/cluster/optics_.py\n+++ b/sklearn/cluster/optics_.py\n@@ -433,8 +433,8 @@\n     n_samples = X.shape[0]\n     if min_samples > n_samples or min_samples < 1:\n         raise ValueError(\"min_samples must be between 1 and n_samples\")\n     if min_samples <= 1:\n-        min_samples = max(2, min_samples * n_samples)\n+        min_samples = int(max(2, min_samples * n_samples))\n \n     if max_eps < 0:\n         raise ValueError(\"max_eps must be positive\")\n@@ -628,8 +628,8 @@\n     n_samples = reachability.shape[0]\n     if min_samples > n_samples or min_samples < 1:\n         raise ValueError(\"min_samples must be between 1 and n_samples\")\n     if min_samples <= 1:\n-        min_samples = max(2, min_samples * n_samples)\n+        min_samples = int(max(2, min_samples * n_samples))\n \n     # TO-DO: Instead of generating an explicit predecessor array, we can walk\n     # the cluster tree recursively.\n--- a/sklearn/cluster/tests/test_optics.py\n+++ b/sklearn/cluster/tests/test_optics.py\n@@ -112,6 +112,13 @@\n     assert_raise_message(ValueError, \"max_eps must be positive\",\n                          clust.fit, X)\n \n+    # Test float min_samples\n+    clust = OPTICS(min_samples=0.1)\n+    clust.fit(X)\n+    clust = OPTICS(min_samples=0.1, cluster_method='xi',\n+                   xi=0.05, min_cluster_size=0.2)\n+    clust.fit(X)\n+\n \n def test_dbscan_wrapper():\n     # Test dbscan wrapper for OPTICS",
+  "error": null
+}

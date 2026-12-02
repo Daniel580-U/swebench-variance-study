@@ -1,0 +1,13 @@
+{
+  "instance_id": "pydata__xarray-6461",
+  "perturbation": "paraphrase",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2364,
+  "completion_tokens": 0,
+  "latency_sec": 2.8986,
+  "patch_valid_syntax": false,
+  "patch_diff": "An `IndexError` occurs when using `xr.where` with a scalar value (or an object without attributes) as the second argument because `keep_attrs` expects `attrs` to be a tuple corresponding to the inputs, but scalar arguments may not contribute to `attrs` in `apply_ufunc`.\n\nLet's check `xarray/core/computation.py` where `xr.where` is defined and `keep_attrs` is set up. Since `xarray/core/computation.py` is not fully in the repository file list, let's look for files where `keep_attrs` is handled for `xr.where`. Wait, let's check `xarray/core/computation.py` around line 1800 via searching or if it's available. Since it's not listed, let's check where `keep_attrs` is defined. Wait, the prompt lists relevant files, but not `xarray/core/computation.py`. Can we check if there are other files? Let's check `xarray/tests/test_computation.py` or search for `test_where_attrs`.\n\nWait, the prompt says:\n## Relevant Repository Files (with 1-based line numbers)\n### File: xarray/coding/variables.py\n### File: xarray/conventions.py\n\nWait, are there other files? No, only those two are listed in the prompt under \"Relevant Repository Files\". But wait, the patch can be made to whatever file is needed if we know it, or maybe we can check if `apply_ufunc` or `xr.where` is in another file, or we can use python/git/etc. Wait, we can only edit files in the repository. Let's see if we can find where `xr.where` is defined or if we can see other files in the repo.\nLet's check `xarray/core/computation.py` via standard file access if possible, or is it present in the working tree? Yes, the repository contains the whole codebase.\n\nLet's inspect `xarray/core/computation.py` around `where` to see how `keep_attrs` is defined.",
+  "error": null
+}

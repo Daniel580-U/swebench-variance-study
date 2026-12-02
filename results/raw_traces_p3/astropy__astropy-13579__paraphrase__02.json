@@ -1,0 +1,13 @@
+{
+  "instance_id": "astropy__astropy-13579",
+  "perturbation": "paraphrase",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 4094,
+  "completion_tokens": 278,
+  "latency_sec": 2.6565,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/astropy/wcs/wcsapi/wrappers/sliced_wcs.py\n+++ b/astropy/wcs/wcsapi/wrappers/sliced_wcs.py\n@@ -242,9 +242,16 @@\n         # For any axes that are sliced out, we need to insert the values of\n         # the sliced out coordinates.\n \n+        world_arrays = []\n         world_iter = iter(world)\n         for is_slicing in self._wcs_slicing:\n             if is_slicing:\n-                world_arrays.append(1)  # FIXME: what should this be?\n+                # Find the world value corresponding to the sliced pixel values\n+                pixel_in_full = [0] * self._naxis\n+                pixel_in_full[self._pixel_keep_to_full[i]] = slice_val\n+                world_in_full = self._wcs.pixel_to_world_values(*pixel_in_full)\n+                world_arrays.append(world_in_full[i])\n             else:\n                 world_arrays.append(next(world_iter))",
+  "error": null
+}

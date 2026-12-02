@@ -1,0 +1,13 @@
+{
+  "instance_id": "sphinx-doc__sphinx-9258",
+  "perturbation": "paraphrase",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2784,
+  "completion_tokens": 751,
+  "latency_sec": 3.1658,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sphinx/domains/python.py\n+++ b/sphinx/domains/python.py\n@@ -107,7 +107,7 @@\n         for part in type_to_role:\n             _type_to_role[part] = type_to_role[part]\n \n-field_type_re = re.compile(r'^\\s*(?:or|and)\\s*$', re.I)\n+field_type_re = re.compile(r'^\\s*(?:or|and|\\|)\\s*$', re.I)\n \n \n def _parse_annotation(annotation: str) -> List[Node]:\n@@ -140,6 +140,8 @@\n             return [nodes.Text(text)]\n         elif text == 'or':\n             return [nodes.Text(', '), addnodes.pending_xref('', nodes.Text(_('or')), refdomain='py', reftype='obj')]\n+        elif text == '|':\n+            return [nodes.Text(' | ')]\n         else:\n             return [addnodes.pending_xref('', nodes.Text(text), refdomain='py', reftype='obj')]\n \n@@ -155,7 +157,7 @@\n         elif node[0] == '[':\n             return ''.join(textify(n) for n in node[1:])\n         elif node[0] in ('or', 'and'):\n-            return ' %s ' % node[0]\n+            return ' %s ' % node[0] if node[0] == 'or' else node[0]\n         else:\n             return node[0]\n \n@@ -174,10 +176,10 @@\n \n     def parse(self) -> List[Node]:\n         try:\n-            tokens = list(re.finditer(r'(\\w+|[()[\\].,]|[\\s-]+)', self.content))\n+            tokens = list(re.finditer(r'(\\w+|[()[\\].,]|[\\s-]+|\\|)', self.content))\n             self.tokens = [t.group(0) for t in tokens if not t.group(0).isspace()]\n             self.pos = 0\n-            return self.parse_list()\n+            return self.parse_union()\n         except (IndexError, TypeError):\n             # fall back to simple node creation if parsing fails\n             return [nodes.Text(self.content)]\n@@ -185,6 +187,17 @@\n     def advance(self) -> None:\n         self.pos += 1\n \n+    def parse_union(self) -> List[Node]:\n+        result = self.parse_list()\n+        while self.pos < len(self.tokens) and self.tokens[self.pos] == '|':\n+            self.advance()\n+            result.append(nodes.Text('|'))\n+            next_nodes = self.parse_list()\n+            if next_nodes:\n+                result.extend(next_nodes)\n+\n+        return result\n+\n     def parse_list(self) -> List[Node]:\n         result = []\n         while self.pos < len(self.tokens):",
+  "error": null
+}

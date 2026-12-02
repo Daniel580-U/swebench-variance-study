@@ -1,0 +1,12 @@
+{
+  "instance_id": "matplotlib__matplotlib-20859",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 3416,
+  "completion_tokens": 329,
+  "latency_sec": 1.4665,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/lib/matplotlib/figure.py\n+++ b/lib/matplotlib/figure.py\n@@ -835,6 +835,9 @@\n     def get_default_bbox_extra_artists(self):\n         return [\n             artist\n+            for subfig in self.subfigs\n+            for artist in subfig.get_default_bbox_extra_artists()\n+        ] + [\n             artist\n             for ax in self.axes\n             for artist in ax.get_default_bbox_extra_artists()\n--- a/lib/matplotlib/legend.py\n+++ b/lib/matplotlib/legend.py\n@@ -438,7 +438,7 @@\n         #     stale = True\n         self.parent = parent\n         if isinstance(parent, Axes):\n-            self.axes = parent\n+            self.axes = parent  # type: ignore[assignment]\n         elif isinstance(parent, Figure):\n             self.axes = None  # type: ignore[assignment]\n         else:\n@@ -450,7 +450,7 @@\n             if not handles:\n                 handles, labels = parent.get_legend_handles_labels()\n                 if not handles:\n-                    raise TypeError(\"Legend needs either Axes or Figure as parent\")\n+                    raise TypeError(\"Legend needs either Axes or FigureBase as parent\")\n\n         # convert 'best' to appropriate integer\n         if loc in self.codes:",
+  "error": null
+}

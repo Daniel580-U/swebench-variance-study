@@ -1,0 +1,13 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-14053",
+  "perturbation": "reorder",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 3891,
+  "completion_tokens": 186,
+  "latency_sec": 1.6164,
+  "patch_valid_syntax": true,
+  "patch_diff": "diff --git a/sklearn/tree/_export.py b/sklearn/tree/_export.py\n--- a/sklearn/tree/_export.py\n+++ b/sklearn/tree/_export.py\n@@ -750,7 +750,7 @@ def export_text(decision_tree, feature_names=None, max_depth=10,\n             feature_names = [\n                 decision_tree.feature_names_[i]\n                 if decision_tree.feature_names_ is not None else\n-                \"feature_%s\" % i for i in tree_.feature\n+                \"feature_%s\" % i for i in range(decision_tree.n_features_)\n             ]\n         except AttributeError:\n             feature_names = [\"feature_%s\" % i for i in tree_.feature]",
+  "error": null
+}

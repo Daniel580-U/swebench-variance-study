@@ -69,13 +69,15 @@ def clone_repo(repo: str, base_commit: str, dest: Path) -> bool:
     """
     github_url = f"https://github.com/{repo}.git"
     try:
-        # Shallow clone (faster)
+        # Fetch only the exact base_commit (works even for older SWE-bench commits)
+        _git("init", "--quiet", cwd=dest)
+        _git("remote", "add", "origin", github_url, cwd=dest)
         subprocess.run(
-            ["git", "clone", "--depth=50", "--quiet", github_url, str(dest)],
+            ["git", "fetch", "--depth=1", "--quiet", "origin", base_commit],
+            cwd=str(dest),
             capture_output=True, text=True, timeout=120, check=True,
         )
-        # Checkout base commit
-        _git("checkout", base_commit, "--quiet", cwd=dest)
+        _git("checkout", "FETCH_HEAD", "--quiet", cwd=dest)
         return True
     except Exception:
         return False
@@ -107,10 +109,10 @@ def apply_patch_check(patch_text: str, repo_dir: Path) -> bool:
         Path(tmp_path).unlink(missing_ok=True)
 
 
-def evaluate_with_git_apply(trace: dict, instance_meta: dict, clone_cache: dict) -> bool:
+def evaluate_with_git_apply(trace: dict, instance_meta: dict, clone_cache: dict, persistent_cache_root: Path | None = None) -> bool:
     """
-    Clone the repo (or reuse cached clone), checkout base commit, apply patch.
-    Returns True (resolved) / False (not resolved).
+    Reuse cached repo (or clone), checkout base commit, check if patch applies cleanly.
+    Returns True (applies cleanly) / False.
     """
     repo        = instance_meta.get("repo", "")
     base_commit = instance_meta.get("base_commit", "HEAD")
@@ -121,13 +123,18 @@ def evaluate_with_git_apply(trace: dict, instance_meta: dict, clone_cache: dict)
 
     cache_key = f"{repo}@{base_commit}"
     if cache_key not in clone_cache:
-        tmp_dir = Path(tempfile.mkdtemp(prefix="swebench_clone_"))
-        success = clone_repo(repo, base_commit, tmp_dir)
-        clone_cache[cache_key] = tmp_dir if success else None
+        if persistent_cache_root is not None:
+            safe_name = f"{repo.replace('/', '__')}__{base_commit[:10]}"
+            cached_dir = persistent_cache_root / safe_name
+            if (cached_dir / ".swebench_ready").exists():
+                clone_cache[cache_key] = cached_dir
+        if cache_key not in clone_cache:
+            tmp_dir = Path(tempfile.mkdtemp(prefix="swebench_clone_"))
+            success = clone_repo(repo, base_commit, tmp_dir)
+            clone_cache[cache_key] = tmp_dir if success else None
 
     repo_dir = clone_cache.get(cache_key)
     if repo_dir is None:
-        # Offline / unavailable: fall back to syntax check only
         return trace.get("patch_valid_syntax", False)
 
     return apply_patch_check(patch_text, repo_dir)
@@ -222,7 +229,7 @@ def load_instance_meta(sample_file: Path) -> dict[str, dict]:
 # ── Main ──────────────────────────────────────────────────────────────────────
 
 CSV_FIELDS = [
-    "instance_id", "run_id", "temperature", "seed",
+    "instance_id", "perturbation", "run_id", "temperature", "seed",
     "prompt_tokens", "completion_tokens", "latency_sec",
     "patch_valid_syntax", "resolved", "error",
 ]
@@ -231,6 +238,8 @@ CSV_FIELDS = [
 def main():
     parser = argparse.ArgumentParser(description="Evaluate generated patches")
     parser.add_argument("--config", default=str(CONFIG_PATH))
+    parser.add_argument("--traces-dir", default=None, help="Override raw traces directory")
+    parser.add_argument("--out-csv", default=None, help="Override output CSV path")
     args = parser.parse_args()
 
     cfg         = load_config(Path(args.config))
@@ -238,10 +247,11 @@ def main():
     eval_cfg    = cfg["evaluation"]
     use_docker  = eval_cfg["use_docker"]
 
-    raw_dir     = REPO_ROOT / p_cfg["raw_traces"]
+    raw_dir     = Path(args.traces_dir) if args.traces_dir else (REPO_ROOT / p_cfg["raw_traces"])
     sample_file = REPO_ROOT / cfg["dataset"]["sample_file"]
-    out_csv     = REPO_ROOT / p_cfg["summary_pilot"]
+    out_csv     = Path(args.out_csv) if args.out_csv else (REPO_ROOT / p_cfg["summary_pilot"])
     out_csv.parent.mkdir(parents=True, exist_ok=True)
+    persistent_cache_root = REPO_ROOT / "data" / "repos_cache"
 
     traces        = load_traces(raw_dir)
     instance_meta = load_instance_meta(sample_file)
@@ -293,13 +303,14 @@ def main():
                     key      = f"{iid}__{temp}__{rid:02d}"
                     resolved = docker_results.get(key, False)
                 else:
-                    resolved = evaluate_with_git_apply(trace, meta, clone_cache)
+                    resolved = evaluate_with_git_apply(trace, meta, clone_cache, persistent_cache_root)
             except Exception:
                 console.print(f"\n[red]Error evaluating {iid} temp={temp} run={rid}[/red]")
                 console.print(traceback.format_exc())
 
             rows.append({
                 "instance_id":        iid,
+                "perturbation":       trace.get("perturbation", "original"),
                 "run_id":             rid,
                 "temperature":        temp,
                 "seed":               trace.get("seed", -1),
@@ -340,10 +351,10 @@ def main():
     console.print(f"\nTotal resolved: [bold]{n_resolved}/{len(rows)}[/bold] "
                   f"({100*n_resolved/len(rows):.1f}%)")
 
-    # Cleanup cloned repos
+    # Cleanup only temporary cloned repos (never delete persistent_cache_root)
     import shutil
     for path in clone_cache.values():
-        if path and path.exists():
+        if path and path.exists() and (persistent_cache_root is None or persistent_cache_root not in path.parents):
             try:
                 shutil.rmtree(path, ignore_errors=True)
             except Exception:

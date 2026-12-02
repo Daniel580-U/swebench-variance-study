@@ -1,0 +1,13 @@
+{
+  "instance_id": "pydata__xarray-3677",
+  "perturbation": "paraphrase",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2332,
+  "completion_tokens": 1344,
+  "latency_sec": 3.5,
+  "patch_valid_syntax": false,
+  "patch_diff": "An issue occurs when calling `ds.merge(da)` because `Dataset.merge()` processes the other object by converting `DataArray` to a dataset first or adjusting inputs, but currently `dataset_merge_method` in `xarray/core/merge.py` expects objects to be datasets or mappings, whereas `xarray.merge()` handles `DataArray` objects (e.g. by converting them or treating them as datasets via `to_dataset()`).\n\nLet's inspect `dataset_merge_method` in `xarray/core/merge.py`. Let's view the relevant part of `xarray/core/merge.py` around line 835.",
+  "error": null
+}

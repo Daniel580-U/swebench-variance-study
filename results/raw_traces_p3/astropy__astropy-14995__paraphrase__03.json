@@ -1,0 +1,13 @@
+{
+  "instance_id": "astropy__astropy-14995",
+  "perturbation": "paraphrase",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 3477,
+  "completion_tokens": 174,
+  "latency_sec": 1.7258,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/astropy/nddata/mixins/ndarithmetic.py\n+++ b/astropy/nddata/mixins/ndarithmetic.py\n@@ -512,11 +512,11 @@\n             operand_mask = operand.mask\n \n         if self.mask is None and operand_mask is None:\n             return None\n         elif self.mask is None:\n-            return np.zeros_like(operand_mask)\n+            return deepcopy(operand_mask)\n         elif operand_mask is None:\n-            return np.zeros_like(self.mask)\n+            return deepcopy(self.mask)\n         else:\n             return handle_mask(self.mask, operand_mask)",
+  "error": null
+}

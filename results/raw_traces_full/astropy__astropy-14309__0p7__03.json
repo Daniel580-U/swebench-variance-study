@@ -1,0 +1,12 @@
+{
+  "instance_id": "astropy__astropy-14309",
+  "run_id": 3,
+  "temperature": 0.7,
+  "seed": 45,
+  "prompt_tokens": 3635,
+  "completion_tokens": 329,
+  "latency_sec": 1.534,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/astropy/io/registry/base.py\n+++ b/astropy/io/registry/base.py\n@@ -313,7 +313,7 @@\n         for data_format, data_class in self._identifiers:\n             if self._is_best_match(data_class_required, data_class, self._identifiers):\n                 if self._identifiers[(data_format, data_class)](\n-                    origin, path, fileobj, *args, **kwargs\n+                    origin, path, fileobj, *args, **dict(kwargs)\n                 ):\n                     valid_formats.append(data_format)\n \n--- a/astropy/io/registry/core.py\n+++ b/astropy/io/registry/core.py\n@@ -361,7 +361,7 @@\n         \"\"\"\n         path, fileobj, args, kwargs = self._get_path_or_fileobj(args, kwargs)\n         args = _expand_user_in_args(args)\n-        return super().identify_format(origin, data_class_required, path, fileobj, args, kwargs)\n+        return super().identify_format(origin, data_class_required, path, fileobj, args, *kwargs)\n \n     def identify_format(self, origin, data_class_required, path, fileobj, *args, **kwargs):\n         \"\"\"Determine the format of input or output data.",
+  "error": null
+}

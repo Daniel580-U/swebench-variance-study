@@ -1,0 +1,13 @@
+{
+  "instance_id": "mwaskom__seaborn-3069",
+  "perturbation": "backtranslate",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2310,
+  "completion_tokens": 1195,
+  "latency_sec": 4.0717,
+  "patch_valid_syntax": false,
+  "patch_diff": "An issue with the categorical scales in seaborn object-based plots is that nominal scales (`so.Nominal`) do not automatically receive the same visual adjustments as standard categorical axes (e.g. +/- 0.5 limits, no grid, and inverted y-axis).\n\nLet's look into `seaborn/_core/plot.py` to see where `Plotter._finalize_figure` or scale finalization handles axis settings. Let's inspect `seaborn/_core/plot.py` around scale application and figure finalization.",
+  "error": null
+}

@@ -1,0 +1,12 @@
+{
+  "instance_id": "astropy__astropy-13236",
+  "run_id": 3,
+  "temperature": 0.7,
+  "seed": 45,
+  "prompt_tokens": 3068,
+  "completion_tokens": 252,
+  "latency_sec": 1.0844,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/astropy/io/fits/connect.py\n+++ b/astropy/io/fits/connect.py\n--- a/astropy/table/table.py\n+++ b/astropy/table/table.py\n@@ -1071,13 +1071,6 @@\n                 data = data[cols]\n             data = self.ColumnClass(data, copy=copy, dtype=dtype, **kwargs)\n \n-        # Structured ndarray gets viewed as a mixin unless already a valid\n-        # mixin class\n-        if (not isinstance(data, Column) and not data_is_mixin\n-                and isinstance(data, np.ndarray) and len(data.dtype) > 1):\n-            data = data.view(NdarrayMixin)\n-            data_is_mixin = True\n-\n         if not data_is_mixin and not isinstance(data, BaseColumn):\n             # Try to convert data to an iterable.  If this fails then it is\n             # a scalar-like object (or a 0-d array) which we might be able to",
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "instance_id": "psf__requests-5414",
+  "perturbation": "paraphrase",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2497,
+  "completion_tokens": 103,
+  "latency_sec": 1.641,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/requests/models.py\n+++ b/requests/models.py\n@@ -398,7 +398,7 @@\n         try:\n             scheme, auth, host, port, path, query, fragment = urlparse(url)\n-        except AttributeError:\n+        except (AttributeError, UnicodeError):\n             raise InvalidUrl(f\"Unable to parse URL: {url}\")\n \n         if not scheme:",
+  "error": null
+}

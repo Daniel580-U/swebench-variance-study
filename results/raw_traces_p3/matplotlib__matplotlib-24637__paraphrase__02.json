@@ -1,0 +1,13 @@
+{
+  "instance_id": "matplotlib__matplotlib-24637",
+  "perturbation": "paraphrase",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 3005,
+  "completion_tokens": 445,
+  "latency_sec": 2.4798,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/lib/matplotlib/offsetbox.py\n+++ b/lib/matplotlib/offsetbox.py\n--- a/lib/matplotlib/tests/test_backend_svg.py\n+++ b/lib/matplotlib/tests/test_backend_svg.py\n@@ -142,3 +142,16 @@\n     fig.canvas.draw()\n     svg = fig.canvas.tostring_svg().decode('utf-8')\n     assert 'id=\"bkground\"' in svg\n+\n+\n+def test_annotationbbox_gid():\n+    fig, ax = plt.subplots()\n+    imagebox = OffsetImage([[1]]),\n+    ab = AnnotationBbox(imagebox, (0, 0))\n+    ab.set_gid('my_gid')\n+    ax.add_artist(ab)\n+    fig.canvas.draw()\n+    svg = fig.canvas.tostring_svg().decode('utf-8')\n+    # Check that the gid is present in the SVG output\n+    assert 'id=\"my_gid\"' in svg\n--- a/lib/matplotlib/offsetbox.py\n+++ b/lib/matplotlib/offsetbox.py\n@@ -1451,10 +1451,14 @@\n         self.arrowprops = arrowprops\n         super().__init__(**kwargs)\n \n     def draw(self, renderer):\n         \"\"\"Update the location and draw the annotation box.\"\"\"\n+        if self.get_gid() is not None:\n+            renderer.open_group(self.get_gid(), gid=self.get_gid())\n         self.update_positions(renderer)\n         if self.arrowprops:\n             self.arrow.draw(renderer)\n         self.patch.draw(renderer)\n         self.offsetbox.draw(renderer)\n+        if self.get_gid() is not None:\n+            renderer.close_group()",
+  "error": null
+}

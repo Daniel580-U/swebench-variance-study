@@ -1,0 +1,13 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-14496",
+  "perturbation": "reorder",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2907,
+  "completion_tokens": 399,
+  "latency_sec": 2.3767,
+  "patch_valid_syntax": true,
+  "patch_diff": "An error was found where passing `min_samples` as a float to `OPTICS` results in a `TypeError` when instantiating `NearestNeighbors` because `min_samples` is not converted to an integer.\n\nHere is the patch resolving the issue:\n\n```diff\n--- a/sklearn/cluster/optics_.py\n+++ b/sklearn/cluster/optics_.py\n@@ -437,7 +437,7 @@ def compute_optics_graph(X, min_samples, max_eps, metric, p, metric_params,\n     n_samples = X.shape[0]\n \n     if min_samples <= 1:\n-        min_samples = max(2, min_samples * n_samples)\n+        min_samples = int(max(2, min_samples * n_samples))\n \n     if min_samples > n_samples or min_samples < 2:\n         raise ValueError(\"min_samples must be between 2 and len(X), \"\n@@ -632,6 +632,9 @@ def cluster_optics_xi(reachability, core_distances, ordering, min_samples,\n     n_samples = len(ordering)\n     labels = np.empty(n_samples, dtype=int)\n     labeled = np.zeros(n_samples, dtype=bool)\n+    if min_samples <= 1:\n+        min_samples = int(max(2, min_samples * n_samples))\n+\n     if min_samples > n_samples or min_samples < 2:\n         raise ValueError(\"min_samples must be between 2 and len(X), \"\n                          \"or a float between 0 and 1. Got %s\" % min_samples)\n```",
+  "error": null
+}

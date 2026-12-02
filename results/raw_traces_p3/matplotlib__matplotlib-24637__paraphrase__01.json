@@ -1,0 +1,13 @@
+{
+  "instance_id": "matplotlib__matplotlib-24637",
+  "perturbation": "paraphrase",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 3005,
+  "completion_tokens": 202,
+  "latency_sec": 1.9199,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/lib/matplotlib/offsetbox.py\n+++ b/lib/matplotlib/offsetbox.py\n@@ -1455,7 +1455,9 @@\n         self.arrowprops = arrowprops\n \n     def draw(self, renderer):\n-        if not self.get_visible():\n+        if not self._get_renderer_bool(renderer):\n             return\n         self.update_positions(renderer)\n-        self.offsetbox.draw(renderer)\n-        if self.arrow_patch is not None:\n-            self.arrow_patch.draw(renderer)\n+        with renderer.open_group(self.__class__.__name__, self.get_gid()):\n+            self.offsetbox.draw(renderer)\n+            if self.arrow_patch is not None:\n+                self.arrow_patch.draw(renderer)",
+  "error": null
+}

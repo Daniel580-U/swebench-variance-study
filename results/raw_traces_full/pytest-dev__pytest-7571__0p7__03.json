@@ -1,0 +1,12 @@
+{
+  "instance_id": "pytest-dev__pytest-7571",
+  "run_id": 3,
+  "temperature": 0.7,
+  "seed": 45,
+  "prompt_tokens": 2274,
+  "completion_tokens": 22,
+  "latency_sec": 0.5425,
+  "patch_valid_syntax": false,
+  "patch_diff": "--- a/src/_pytest/logging.py\n+++ b/src/_pytest/logging.py",
+  "error": null
+}

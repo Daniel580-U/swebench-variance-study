@@ -1,0 +1,12 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-14053",
+  "run_id": 3,
+  "temperature": 0.7,
+  "seed": 45,
+  "prompt_tokens": 3485,
+  "completion_tokens": 1200,
+  "latency_sec": 39.4491,
+  "patch_valid_syntax": false,
+  "patch_diff": "",
+  "error": null
+}

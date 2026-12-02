@@ -1,0 +1,13 @@
+{
+  "instance_id": "django__django-10999",
+  "perturbation": "paraphrase",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 3060,
+  "completion_tokens": 24,
+  "latency_sec": 1.5016,
+  "patch_valid_syntax": false,
+  "patch_diff": "--- a/django/utils/dateparse.py\n+++ b/django/utils/dateparse.py",
+  "error": null
+}

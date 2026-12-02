@@ -1,0 +1,13 @@
+{
+  "instance_id": "astropy__astropy-13579",
+  "perturbation": "paraphrase",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 4094,
+  "completion_tokens": 285,
+  "latency_sec": 2.174,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/astropy/wcs/wcsapi/wrappers/sliced_wcs.py\n+++ b/astropy/wcs/wcsapi/wrappers/sliced_wcs.py\n@@ -242,7 +242,13 @@\n         world_arrays = []\n         i_world_in_sliced = 0\n         for i_world in range(self.pixel_n_dim):\n-            if i_world in self._world_keep:\n+            if i_world not in self._world_keep:\n+                # Find the corresponding world value for the sliced pixel value\n+                full_pixel = self._pixel_keep_map.copy()\n+                full_pixel[self._pixel_drop] = self._sliced_pixel[self._pixel_drop]\n+                full_pixel[self._pixel_keep] = pixel_arrays[i_world_in_sliced]\n+                world_arrays.append(self._wcs.pixel_to_world_values(*full_pixel)[i_world])\n+            else:\n                 world_arrays.append(pixel_arrays[i_world_in_sliced])\n                 i_world_in_sliced += 1\n             else:",
+  "error": null
+}

@@ -1,0 +1,12 @@
+{
+  "instance_id": "astropy__astropy-8872",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2914,
+  "completion_tokens": 270,
+  "latency_sec": 1.3309,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/astropy/units/quantity.py\n+++ b/astropy/units/quantity.py\n@@ -296,7 +296,7 @@\n         # we check for standard types first to avoid expensive casting checks\n         if value.dtype.kind in 'iuf':\n             # if standard float, make sure it is at least float32\n-            if value.dtype.kind == 'f' and not np.can_cast(np.float32, value.dtype):\n+            if value.dtype.kind == 'f' and not np.can_cast(np.float16, value.dtype):\n                 value = value.astype(float)\n             # integer or float: ensure array\n             if not isinstance(value, np.ndarray):\n@@ -376,7 +376,7 @@\n             value = np.array(value)\n \n         if value.dtype.kind == 'f' and not np.can_cast(\n-                np.float32, value.dtype):\n+                np.float16, value.dtype):\n             value = value.astype(float)\n \n         return value, unit",
+  "error": null
+}

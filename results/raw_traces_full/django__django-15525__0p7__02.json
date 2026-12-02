@@ -1,0 +1,12 @@
+{
+  "instance_id": "django__django-15525",
+  "run_id": 2,
+  "temperature": 0.7,
+  "seed": 44,
+  "prompt_tokens": 3771,
+  "completion_tokens": 175,
+  "latency_sec": 1.0189,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/django/core/serializers/base.py\n+++ b/django/core/serializers/base.py\n@@ -332,7 +332,8 @@\n             and hasattr(default_manager, \"get_by_natural_key\")\n             and hasattr(Model, \"natural_key\")\n         ):\n-            natural_key = Model(**data).natural_key()\n+            obj = Model.from_db(db, [], data)\n+            natural_key = obj.natural_key()\n             try:\n                 data[Model._meta.pk.attname] = Model._meta.pk.to_python(\n                     default_manager.db_manager(db).get_by_natural_key(*natural_key).pk",
+  "error": null
+}

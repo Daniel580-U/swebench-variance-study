@@ -1,0 +1,13 @@
+{
+  "instance_id": "sphinx-doc__sphinx-9258",
+  "perturbation": "paraphrase",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2784,
+  "completion_tokens": 173,
+  "latency_sec": 1.9181,
+  "patch_valid_syntax": true,
+  "patch_diff": "diff --git a/sphinx/domains/python.py b/sphinx/domains/python.py\n--- a/sphinx/domains/python.py\n+++ b/sphinx/domains/python.py\n@@ -107,6 +107,9 @@\n     elif ' or ' in fieldarg:\n         # sphinx-style \"or\"\n         result.extend(parse_reftargets(fieldarg, ' or '))\n+    elif ' | ' in fieldarg:\n+        # PEP 604 style union type\n+        result.extend(parse_reftargets(fieldarg, ' | '))\n     else:\n         subnode = nodes.inline()\n         domain = env.ref_context.get('py:domain')",
+  "error": null
+}

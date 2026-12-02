@@ -1,0 +1,13 @@
+{
+  "instance_id": "matplotlib__matplotlib-20859",
+  "perturbation": "paraphrase",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 3099,
+  "completion_tokens": 263,
+  "latency_sec": 2.0051,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/lib/matplotlib/figure.py\n+++ b/lib/matplotlib/figure.py\n@@ -1071,6 +1071,8 @@\n         artists = [self.patch]\n         for ax in self.axes:\n             artists.extend(ax.get_default_bbox_extra_artists())\n+        for subfig in self.subfigs:\n+            artists.extend(subfig.get_default_bbox_extra_artists())\n         if self._suptitle is not None:\n             artists.append(self._suptitle)\n         for text in self.texts:\n--- a/lib/matplotlib/legend.py\n+++ b/lib/matplotlib/legend.py\n@@ -438,8 +438,8 @@\n         # and labelTupleStart is None\n         if isinstance(parent, Axes):\n             self.isaxes = True\n-        elif isinstance(parent, Figure):\n+        elif isinstance(parent, FigureBase):\n             self.isaxes = False\n         else:\n-            raise TypeError(\"Legend needs either Axes or Figure as parent\")\n+            raise TypeError(\"Legend needs either Axes or FigureBase as parent\")",
+  "error": null
+}

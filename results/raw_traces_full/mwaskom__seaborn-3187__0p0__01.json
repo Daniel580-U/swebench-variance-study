@@ -1,0 +1,12 @@
+{
+  "instance_id": "mwaskom__seaborn-3187",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2020,
+  "completion_tokens": 178,
+  "latency_sec": 1.0901,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/seaborn/utils.py\n+++ b/seaborn/utils.py\n@@ -647,2 +647,15 @@\n \n+def _get_lable_format_info(formatter, locs):\n+    \"\"\"Get format function and offset text from a matplotlib formatter.\"\"\"\n+    try:\n+        formatter.set_locs(locs)\n+        format_func = formatter.format_data_short\n+        offset_text = formatter.get_offset()\n+    except AttributeError:\n+        format_func = formatter\n+        offset_text = \"\"\n+\n+    return format_func, offset_text\n+\n+\n def locator_to_legend_entries(locator, limits, n_entries=5):",
+  "error": null
+}

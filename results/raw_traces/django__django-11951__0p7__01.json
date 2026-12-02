@@ -3,10 +3,10 @@
   "run_id": 1,
   "temperature": 0.7,
   "seed": 43,
-  "prompt_tokens": 628,
-  "completion_tokens": 168,
-  "latency_sec": 49.4842,
-  "patch_valid_syntax": true,
-  "patch_diff": "--- a/django/db/models/query.py\n+++ b/django/db/models/query.py\n@@ -1194,7 +1194,8 @@ def bulk_create(self, objs, batch_size=None, ignore_conflicts=False):\n         if batch_size is not None:\n             # Override the default batch size\n             self.batch_size = batch_size\n-        return self._batched_insert(objs, return_id=False, ignore_conflicts=ignore_conflicts)\n+        max_batch_size = self._get_max_batch_size()\n+        self.batch_size = min(batch_size, max_batch_size) if batch_size else max_batch_size\n         return self._batched_insert(objs, return_id=False, ignore_conflicts=ignore_conflicts)\n \n def _get_max_batch_size(self):",
+  "prompt_tokens": 684,
+  "completion_tokens": 2048,
+  "latency_sec": 12.869,
+  "patch_valid_syntax": false,
+  "patch_diff": "",
   "error": null
 }

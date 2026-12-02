@@ -1,0 +1,13 @@
+{
+  "instance_id": "matplotlib__matplotlib-22871",
+  "perturbation": "reorder",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2933,
+  "completion_tokens": 577,
+  "latency_sec": 3.4134,
+  "patch_valid_syntax": true,
+  "patch_diff": "```diff\n--- a/lib/matplotlib/dates.py\n+++ b/lib/matplotlib/dates.py\n@@ -876,8 +876,8 @@ class ConciseDateFormatter(Formatter):\n         # 4: hour, 5: minute, 6: second, 7: microsecond\n         # default shows year, month, day, hour, minute, second\n         # This is the default:\n-        # ['%Y', '%b', '%d', '%H:%M', '%H:%M', '%S', '%f']\n-        # but we can change this using set_formats()\n+        # ['\\n%Y', '%b', '%d', '%H:%M', '%H:%M', '%S', '%f']\n+        # but note that level 0 (year) is prepended to the first tick or offset.\n \n         # determine the correct tick label levels based on tick positions\n         # we need to check all levels even if show_offset is False because\n@@ -910,7 +910,7 @@ class ConciseDateFormatter(Formatter):\n                 zero_formats[i] = ''\n \n         # check if we need to add the year or month to first tick or offset:\n-        # default offset_formats:\n+        # default offset_formats (level 0 to 6):\n         # ['', '%Y', '%Y-%b', '%Y-%b-%d', '%Y-%b-%d', '%Y-%b-%d %H:%M', ...]\n         if show_offset:\n             # set default offset format:\n@@ -919,7 +919,7 @@ class ConciseDateFormatter(Formatter):\n             # check if any visible tick has the zero_format level:\n             # if it does, we need an offset to show the higher units\n             # (e.g. year or month)\n-            # this loops over tick values:\n+            has_higher = any(\n+                # if any tick is at a \"zero\" of its level (e.g., Jan 1 for month)\n+                # or if the range spans across a higher unit.\n+                # Specifically, check if any tick value equals the start of a higher unit\n+                # or if we are showing months/days/etc. without the year.\n+                False # placeholder, implemented below via `first_scale` check\n+            )\n```\n*(Wait, let's look at the actual `lib/matplotlib/dates.py` file around `ConciseDateFormatter` to make sure we make the exact correct patch).*",
+  "error": null
+}

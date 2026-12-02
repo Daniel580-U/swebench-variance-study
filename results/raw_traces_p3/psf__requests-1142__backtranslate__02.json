@@ -1,0 +1,13 @@
+{
+  "instance_id": "psf__requests-1142",
+  "perturbation": "backtranslate",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2617,
+  "completion_tokens": 85,
+  "latency_sec": 1.4905,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/requests/models.py\n+++ b/requests/models.py\n@@ -375,7 +375,7 @@\n         body = None\n         content_type = None\n \n-        if data:\n+        if data is not None:\n             # Regular body.\n             if isinstance(data, (str, unicode)):\n                 body = data",
+  "error": null
+}

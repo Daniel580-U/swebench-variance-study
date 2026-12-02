@@ -1,0 +1,12 @@
+{
+  "instance_id": "sympy__sympy-16766",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 1603,
+  "completion_tokens": 151,
+  "latency_sec": 0.806,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sympy/printing/pycode.py\n+++ b/sympy/printing/pycode.py\n@@ -194,6 +194,10 @@ class PythonCodePrinter(AbstractPythonCodePrinter):\n     def _print_Min(self, expr):\n         return \"min({})\".format(\", \".join(map(self._print, expr.args)))\n \n+    def _print_Indexed(self, expr):\n+        base, *index = expr.args\n+        return \"{}[{}]\".format(str(base), \", \".join([self._print(ind) for ind in index]))\n+\n \n _not_supported =हदी",
+  "error": null
+}

@@ -1,0 +1,12 @@
+{
+  "instance_id": "matplotlib__matplotlib-24637",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 3085,
+  "completion_tokens": 466,
+  "latency_sec": 2.0795,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/lib/matplotlib/offsetbox.py\n+++ b/lib/matplotlib/offsetbox.py\n@@ -1436,8 +1436,11 @@\n         self._renderer = renderer\n         self.update_positions(renderer)\n\n-        # draw child items\n-        self.packer.draw(renderer)\n+        with renderer.open_group(\"AnnotationBbox\", self.get_gid()):\n+            # draw child items\n+            self.packer.draw(renderer)\n+            if self.arrowprops is not None:\n+                self.arrow.draw(renderer)\n-        if self.arrowprops is not None:\n-            self.arrow.draw(renderer)\n\n     def get_children(self):\n         children = [self.offsetbox]\n--- a/lib/matplotlib/tests/test_backend_svg.py\n+++ b/lib/matplotlib/tests/test_backend_svg.py\n@@ -3,6 +3,7 @@\n import xml.etree.ElementTree as ET\n\n import matplotlib.pyplot as plt\n+from matplotlib.offsetbox import OffsetImage, AnnotationBbox\n from matplotlib.testing.decorators import image_compare\n\n\n@@ -128,3 +129,15 @@\n     svg = buf.getvalue().decode('utf-8')\n     tree = ET.fromstring(svg)\n     assert len(tree.findall(\".//*[@id='svg_group']\")) == 1\n+\n+\n+def test_annotationbbox_gid():\n+    fig, ax = plt.subplots()\n+    ab = AnnotationBbox(OffsetImage([[0]]), (0, 0))\n+    ab.set_gid('my_annotation_gid')\n+    ax.add_artist(ab)\n+\n+    buf = io.BytesIO()\n+    fig.savefig(buf, format=\"svg\")\n+    tree = ET.fromstring(buf.getvalue())\n+    assert len(tree.findall(\".//*[@id='my_annotation_gid']\")) == 1",
+  "error": null
+}

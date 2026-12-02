@@ -1,0 +1,12 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-14496",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2907,
+  "completion_tokens": 695,
+  "latency_sec": 2.1868,
+  "patch_valid_syntax": true,
+  "patch_diff": "An issue with `OPTICS` was identified when passing `min_samples` (or similarly parameters internally processed like `min_cluster_size`) as a float (fraction), as it resulted in a float instead of an integer. This caused a `TypeError` when initializing `NearestNeighbors`.\n\nHere is the minimal, correct patch to resolve the issue:\n\n```diff\n--- a/doc/whats_new/v0.21.rst\n+++ b/doc/whats_new/v0.21.rst\n@@ -107,6 +107,9 @@\n     - Fix bug in :class:`cluster.AgglomerativeClustering` where `memory` parameter\n       was not correctly passed when using string.\n       By `Manoj Kumar`_.\n+    - Fix bug in :class:`cluster.OPTICS` where passing `min_samples` as a float\n+      raised a `TypeError` when instantiating `NearestNeighbors`.\n+      By `Tom Duprat`_.\n \n \n :mod:`sklearn.compose`\n--- a/sklearn/cluster/optics_.py\n+++ b/sklearn/cluster/optics_.py\n@@ -437,7 +437,7 @@\n     n_samples = X.shape[0]\n \n     if min_samples <= 1:\n-        min_samples = max(2, min_samples * n_samples)\n+        min_samples = int(max(2, min_samples * n_samples))\n \n     if min_samples > n_samples or min_samples < 1:\n         raise ValueError(\"min_samples must be between 1 and \"\n@@ -627,7 +627,7 @@\n     n_samples = reachability.shape[0]\n \n     if min_cluster_size <= 1:\n-        min_cluster_size = max(2, min_cluster_size * n_samples)\n+        min_cluster_size = int(max(2, min_cluster_size * n_samples))\n \n     if min_cluster_size > n_samples or min_cluster_size < 1:\n         raise ValueError(\"min_cluster_size must be between 1 and \"\n--- a/sklearn/cluster/tests/test_optics.py\n+++ b/sklearn/cluster/tests/test_optics.py\n@@ -219,3 +219,10 @@\n     # test that duplicate points with reachability distance = 0 don't cause\n     # infinite recursion in xi extraction\n     cluster_optics_xi(reachability, ordering, X, min_cluster_size=5)\n+\n+\n+def test_optics_float_min_samples():\n+    # Test that float min_samples and min_cluster_size do not raise TypeError\n+    X, _ = make_blobs(n_samples=10, random_state=0)\n+    clust = OPTICS(min_samples=0.2, min_cluster_size=0.2)\n+    clust.fit(X)",
+  "error": null
+}

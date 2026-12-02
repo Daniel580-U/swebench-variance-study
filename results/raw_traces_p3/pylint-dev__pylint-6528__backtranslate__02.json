@@ -1,0 +1,13 @@
+{
+  "instance_id": "pylint-dev__pylint-6528",
+  "perturbation": "backtranslate",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2083,
+  "completion_tokens": 182,
+  "latency_sec": 1.6757,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/pylint/lint/pylinter.py\n+++ b/pylint/lint/pylinter.py\n@@ -671,7 +671,11 @@\n         \"\"\"Find all python files in the given files_or_directories.\"\"\"\n         result: list[str] = []\n         for root, _, files in os.walk(files_or_directories):\n-            for file in files:\n+            if any(\n+                self._is_ignored_file(os.path.join(root, file), [root])\n+                for file in files\n+            ):\n                 continue\n+            for file in files:\n                 if file.endswith(\".py\"):\n                     result.append(os.path.join(root, file))\n         return sorted(result)",
+  "error": null
+}

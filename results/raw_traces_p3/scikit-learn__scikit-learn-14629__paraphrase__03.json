@@ -1,0 +1,13 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-14629",
+  "perturbation": "paraphrase",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2975,
+  "completion_tokens": 20,
+  "latency_sec": 1.4758,
+  "patch_valid_syntax": false,
+  "patch_diff": "--- a/sklearn/multioutput.py\n+++ b/sklearn/multioutput.py",
+  "error": null
+}

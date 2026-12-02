@@ -1,0 +1,13 @@
+{
+  "instance_id": "pylint-dev__pylint-4970",
+  "perturbation": "reorder",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 3508,
+  "completion_tokens": 134,
+  "latency_sec": 2.1649,
+  "patch_valid_syntax": true,
+  "patch_diff": "An issue where setting `min-similarity-lines` to `0` didn't disable the duplicate code check has been fixed.\n\n```diff\n--- a/pylint/checkers/base.py\n+++ b/pylint/checkers/base.py\n@@ -1071,6 +1071,8 @@\n         # files stream (useful when stdin is analyzed)\n         pass\n \n+        if self.config.min_similarity_lines == 0:\n+            return\n         stats = self.stats\n         data = []\n         for stream in streams:\n```",
+  "error": null
+}

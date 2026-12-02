@@ -1,0 +1,12 @@
+{
+  "instance_id": "sympy__sympy-24661",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2838,
+  "completion_tokens": 166,
+  "latency_sec": 1.0373,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sympy/parsing/sympy_parser.py\n+++ b/sympy/parsing/sympy_parser.py\n@@ -1093,6 +1093,12 @@ class EvaluateFalseTransformer(ast.NodeTransformer):\n         ast.Pow: 'Pow',\n         ast.Sub: 'Add',\n         ast.USub: 'Mul',\n+        ast.Eq: 'Eq',\n+        ast.NotEq: 'Ne',\n+        ast.Lt: 'Lt',\n+        ast.LtE: 'Le',\n+        ast.Gt: 'Gt',\n+        ast.GtE: 'Ge',\n     }\n \n     def __init__(self, local_dict):",
+  "error": null
+}

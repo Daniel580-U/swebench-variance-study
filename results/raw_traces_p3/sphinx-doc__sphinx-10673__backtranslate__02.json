@@ -1,0 +1,13 @@
+{
+  "instance_id": "sphinx-doc__sphinx-10673",
+  "perturbation": "backtranslate",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2738,
+  "completion_tokens": 520,
+  "latency_sec": 2.4829,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sphinx/directives/other.py\n+++ b/sphinx/directives/other.py\n@@ -76,6 +76,8 @@\n         for entry in self.content:\n             if not entry.strip():\n                 continue\n+            if entry.strip() in ('genindex', 'modindex', 'search'):\n+                continue\n             # check for explicit titles and RST markup\n             match = explicit_title_re.match(entry)\n             if match:\n--- a/sphinx/environment/adapters/toctree.py\n+++ b/sphinx/environment/adapters/toctree.py\n@@ -107,7 +107,7 @@\n         for entry in toctree['entries']:\n             # entry is (title, href)\n             ref = entry[1]\n-            if url_re.match(ref) or ref == 'self':\n+            if url_re.match(ref) or ref in ('self', 'genindex', 'modindex', 'search'):\n                 toc.append(nodes.list_item('', *self._build_markup(ref, title,\n                                                                   toclinkfmt,\n                                                                   builder)))\n@@ -213,7 +213,7 @@\n             # entry is (title, ref)\n             title = entry[0]\n             ref = entry[1]\n-            if url_re.match(ref) or ref == 'self':\n+            if url_re.match(ref) or ref in ('self', 'genindex', 'modindex', 'search'):\n                 # TODO: all external links should be treated the same\n                 reference = nodes.reference('', '', internal=False,\n                                             refuri=ref,\n@@ -282,6 +282,8 @@\n         def get_refnodes(toctreenode: addnodes.toctree) -> List[Element]:\n             refnodes = []\n             for entry in toctreenode['entries']:\n+                if entry[1] in ('genindex', 'modindex', 'search'):\n+                    continue\n                 if url_re.match(entry[1]) or entry[1] == 'self':\n                     # FIXME: To be consistent with above, this should be a\n                     # reference, but that's not what's expected here.",
+  "error": null
+}

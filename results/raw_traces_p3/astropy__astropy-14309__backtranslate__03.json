@@ -1,0 +1,13 @@
+{
+  "instance_id": "astropy__astropy-14309",
+  "perturbation": "backtranslate",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 3342,
+  "completion_tokens": 262,
+  "latency_sec": 2.2434,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/astropy/io/registry/base.py\n+++ b/astropy/io/registry/base.py\n@@ -311,9 +311,10 @@\n         for data_format, data_class in self._identifiers:\n             if self._is_best_match(data_class_required, data_class, self._identifiers):\n                 if self._identifiers[(data_format, data_class)](\n-                    origin, path, fileobj, *args, **kwargs\n+                    origin, path, fileobj, *tuple(args), **kwargs\n                 ):\n                     valid_formats.append(data_format)\n \n         return valid_formats\n \n--- a/astropy/io/registry/core.py\n+++ b/astropy/io/registry/core.py\n@@ -21,7 +21,7 @@\n         if ex_user != args[0] and os.path.exists(os.path.dirname(ex_user)):\n             args = (ex_user,) + args[1:]\n-    return args\n+    return tuple(args)\n \n \n # -----------------------------------------------------------------------------",
+  "error": null
+}

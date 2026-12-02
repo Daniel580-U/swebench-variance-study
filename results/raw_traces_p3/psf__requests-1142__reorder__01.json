@@ -1,0 +1,13 @@
+{
+  "instance_id": "psf__requests-1142",
+  "perturbation": "reorder",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2613,
+  "completion_tokens": 140,
+  "latency_sec": 1.7062,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/requests/models.py\n+++ b/requests/models.py\n@@ -375,7 +375,7 @@\n         self.body = data\n \n         # Add Content-Length if data is provided and Content-Length isn't already\n-        if data is not None and not 'Content-Length' in self.headers:\n+        if data is not None and not 'Content-Length' in self.headers and self.method.lower() != 'get':\n             try:\n                 self.headers['Content-Length'] = str(len(data))\n             except (TypeError, AttributeError):",
+  "error": null
+}

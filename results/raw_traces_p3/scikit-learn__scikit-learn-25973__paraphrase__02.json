@@ -1,0 +1,13 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-25973",
+  "perturbation": "paraphrase",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 3178,
+  "completion_tokens": 287,
+  "latency_sec": 1.5717,
+  "patch_valid_syntax": false,
+  "patch_diff": "--- a/sklearn/feature_selection/_sequential.py\n--- b/sklearn/feature_selection/_sequential.py\n@@ -107,7 +107,8 @@\n         Determines the cross-validation splitting strategy.\n         Possible inputs for cv are:\n         - None, to use the default 5-fold cross validation,\n-        - integer, to specify the number of folds in `(Stratified)KFold`,\n+        - integer, to specify the number of folds in a `(Stratified)KFold`,\n+        - An iterable yielding (train, test) splits as arrays of indices.\n         - An object to be used as a cross-validator.\n         - An iterable yielding train/test splits.\n \n@@ -118,6 +119,9 @@\n         .. versionchanged:: 0.22\n             `cv` default value if None will change from 3-fold to 5-fold\n             in v0.22.\n+\n+        .. note::\n+            Taking generators as `cv` will not work because they are consumed by the first loop. `cv` should be an iterable like a list.\n \n     n_jobs : int, default=None\n         Number of CPUs to use while evaluating the cross-validation scores",
+  "error": null
+}

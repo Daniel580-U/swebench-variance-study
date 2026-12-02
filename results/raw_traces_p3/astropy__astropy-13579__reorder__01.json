@@ -1,0 +1,13 @@
+{
+  "instance_id": "astropy__astropy-13579",
+  "perturbation": "reorder",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 4514,
+  "completion_tokens": 320,
+  "latency_sec": 2.2806,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/astropy/wcs/wcsapi/wrappers/sliced_wcs.py\n+++ b/astropy/wcs/wcsapi/wrappers/sliced_wcs.py\n@@ -244,7 +244,7 @@\n         world_full = []\n         i_world = 0\n         for s in self._wcs_slice:\n-            if isinstance(s, slice):\n+            if isinstance(s, (slice, int, np.integer)):\n                 if isinstance(s, slice):\n                     # If the slice is a slice object, we take the next set of\n                     # coordinates from the user-provided world coordinates.\n@@ -253,7 +253,10 @@\n                     i_world += 1\n             else:\n                 # If the slice is a number, we use that number as the world coordinate\n-                world_full.append(1)\n+                # Wait, actually it should be the world coordinate corresponding to the\n+                # sliced pixel value.\n+                pixel_ref = [0] * self._wcs.pixel_n_dim\n+                world_full.append(self._wcs.pixel_to_world_values(*pixel_ref)[len(world_full)])\n \n         # We now need to re-order the world coordinates back to the order\n         # expected by the underlying WCS.",
+  "error": null
+}

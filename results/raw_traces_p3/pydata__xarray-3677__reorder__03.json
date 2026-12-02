@@ -1,0 +1,13 @@
+{
+  "instance_id": "pydata__xarray-3677",
+  "perturbation": "reorder",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2374,
+  "completion_tokens": 1389,
+  "latency_sec": 5.2644,
+  "patch_valid_syntax": false,
+  "patch_diff": "An issue with `ds.merge(da)` occurs because `dataset_merge_method` in `xarray/core/merge.py` tries to coerce pandas values by calling `.items()` on objects that might be a `DataArray`, which lacks an `items()` method. We can fix this by ensuring that if a `DataArray` is passed to `dataset_merge_method`, it is converted to a dataset (or treated appropriately via `to_dataset_or_dataframe()`, which is what `merge()` does).\n\nLet's check how `merge()` (top-level) handles objects. Top-level `merge()` converts its inputs using `merge_coerce` or similar, whereas `dataset_merge_method` assumes inputs are dataset-like mappings or datasets.\n\nLet's look at `xarray/core/merge.py` around line 820-850.",
+  "error": null
+}

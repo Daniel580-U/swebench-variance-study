@@ -1,0 +1,12 @@
+{
+  "instance_id": "django__django-11951",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2597,
+  "completion_tokens": 165,
+  "latency_sec": 1.1752,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/django/db/models/query.py\n+++ b/django/db/models/query.py\n@@ -1194,7 +1194,7 @@\n         # the maximum batch size allowed by the backends.\n         max_batch_size = connections[self.db].ops.bulk_batch_size(fields, objs)\n         if batch_size:\n-            assert batch_size > 0, 'batch_size must be a positive integer.'\n+            batch_size = min(batch_size, max_batch_size) if max_batch_size else batch_size\n         else:\n             batch_size = max_batch_size\n         inserted_rows = []",
+  "error": null
+}

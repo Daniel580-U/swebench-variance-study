@@ -1,0 +1,13 @@
+{
+  "instance_id": "pydata__xarray-7233",
+  "perturbation": "backtranslate",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2573,
+  "completion_tokens": 208,
+  "latency_sec": 1.1956,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/xarray/core/dataset.py\n+++ b/xarray/core/dataset.py\n@@ -6475,7 +6475,7 @@\n         variables = {}\n         for key, da in self._coarsen_dsp(\n             window_func,\n-            keep_attrs=keep_attrs,\n+            keep_attrs=keep_attrs,            \n         )._variables.items():\n             coords = {\n                 c: variable\n@@ -6483,6 +6483,8 @@\n                 if c in da.coords\n             }\n             variables[key] = da._to_temp_dataset()\n+        for c in self.coords:\n+            coords[c] = self._variables[c]\n         return self._construct_template(window_dim, target_data)._replace(\n             variables, coords=coords\n         )",
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "instance_id": "matplotlib__matplotlib-24637",
+  "perturbation": "reorder",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 3085,
+  "completion_tokens": 153,
+  "latency_sec": 1.8203,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/lib/matplotlib/offsetbox.py\n+++ b/lib/matplotlib/offsetbox.py\n@@ -1436,8 +1436,11 @@\n         self.arrowprops = arrowprops\n         self._arrow_relpath = None\n \n+    @artist.allow_rasterization\n     def draw(self, renderer):\n+        self._gid_tracker(renderer)\n         renderer.open_group(self.__class__.__name__, self.get_gid())\n         # self.update_positions(renderer)\n         self.stale = False\n         super().draw(renderer)\n+        renderer.close_group()",
+  "error": null
+}

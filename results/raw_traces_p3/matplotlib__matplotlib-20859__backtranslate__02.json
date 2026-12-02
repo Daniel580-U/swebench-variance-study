@@ -1,0 +1,13 @@
+{
+  "instance_id": "matplotlib__matplotlib-20859",
+  "perturbation": "backtranslate",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 3338,
+  "completion_tokens": 285,
+  "latency_sec": 2.0944,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/lib/matplotlib/figure.py\n+++ b/lib/matplotlib/figure.py\n@@ -1071,7 +1071,11 @@\n         \"\"\"\n         Return a list of default bbox extra artists.\n         \"\"\"\n-        return [*self.get_axes(), *self.legends]\n+        return [\n+            *self.get_axes(),\n+            *self.legends,\n+            *(subfig for subfig in self.subfigs for subfig in subfig.get_default_bbox_extra_artists())\n+        ]\n \n     def contains(self, mouseevent):\n         \"\"\"\n--- a/lib/matplotlib/legend.py\n+++ b/lib/matplotlib/legend.py\n@@ -434,8 +434,8 @@\n         # parent is either a Axes or a Figure or a SubFigure\n         if isinstance(parent, Axes):\n             self.parent = parent\n-        elif isinstance(parent, Figure):\n-            self.parent = parent\n+        elif hasattr(parent, 'subfigs'):  # FigureBase (Figure or SubFigure)\n+            self.parent = parent                \n         else:\n             raise TypeError(\"Legend needs either Axes or Figure as parent\")",
+  "error": null
+}

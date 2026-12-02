@@ -1,0 +1,13 @@
+{
+  "instance_id": "mwaskom__seaborn-3187",
+  "perturbation": "reorder",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2020,
+  "completion_tokens": 179,
+  "latency_sec": 1.6911,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/seaborn/utils.py\n+++ b/seaborn/utils.py\n@@ -647,2 +647,15 @@\n \n+def _get_lable_format_info(formatter, locs):\n+    \"\"\"Get format function and offset text from a matplotlib formatter.\"\"\"\n+    try:\n+        formatter.set_locs(locs)\n+        # Match matplotlib's internal Axis behavior for ScalarFormatter offset\n+        offset = formatter.get_offset() if hasattr(formatter, \"get_offset\") else \"\"\n+    except Exception:\n+        offset = \"\"\n+\n+    def format_func(x):\n+        return formatter.format_data_short(x)\n+\n+    return format_func, offset",
+  "error": null
+}

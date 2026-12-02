@@ -1,0 +1,12 @@
+{
+  "instance_id": "pylint-dev__pylint-6528",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 3096,
+  "completion_tokens": 197,
+  "latency_sec": 1.1476,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/pylint/lint/pylinter.py\n+++ b/pylint/lint/pylinter.py\n@@ -673,7 +673,12 @@\n             files_or_dirs = []\n             for curious in default_file_or_dir:\n                 if os.path.isdir(curious):\n-                    for root, _, filenames in os.walk(curious):\n+                    for root, dirs, filenames in os.walk(curious):\n+                        dirs[:] = [\n+                            d\n+                            for d in dirs\n+                            if not self._should_ignore(os.path.join(root, d))\n+                        ]\n                         for filename in filenames:\n                             if filename.endswith(\".py\"):\n                                 files_or_dirs.append(os.path.join(root, filename))",
+  "error": null
+}

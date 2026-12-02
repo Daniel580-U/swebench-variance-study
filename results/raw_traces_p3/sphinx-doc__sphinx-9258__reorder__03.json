@@ -1,0 +1,13 @@
+{
+  "instance_id": "sphinx-doc__sphinx-9258",
+  "perturbation": "reorder",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2774,
+  "completion_tokens": 171,
+  "latency_sec": 1.736,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sphinx/domains/python.py\n+++ b/sphinx/domains/python.py\n@@ -107,6 +107,8 @@ def parse_type(node: addnodes.desc_annotation, env: BuildEnvironment, typ: str)\n     # type: (addnodes.desc_annotation, BuildEnvironment, str) -> None\n     # support for \"or\", as in 3.0, but in a more general way\n     for part in re.split(r'\\s+or\\s+|\\s*\\|\\s*', typ):\n+        if not part.strip():\n+            continue\n         if part == 'or':\n             node += addnodes.desc_sig_keyword('or', ' or ')\n             continue",
+  "error": null
+}

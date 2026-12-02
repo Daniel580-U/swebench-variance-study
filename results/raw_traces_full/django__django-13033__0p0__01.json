@@ -1,0 +1,12 @@
+{
+  "instance_id": "django__django-13033",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 3779,
+  "completion_tokens": 242,
+  "latency_sec": 1.4436,
+  "patch_valid_syntax": true,
+  "patch_diff": "diff --git a/django/db/models/sql/compiler.py b/django/db/models/sql/compiler.py\nindex abbb1e37cb..a8f5b61fbe 100644\n--- a/django/db/models/sql/compiler.py\n+++ b/django/db/models/sql/compiler.py\n@@ -727,7 +727,7 @@ class SQLCompiler:\n             # If we get to this point and the field is a relation to another model,\n             # append the default ordering for that model unless it is the pk\n             # shortcut or the attribute name of the field that is specified.\n-            if field.is_relation and opts.order\n+            if field.is_relation and opts.ordering and not name.endswith('_id'):\n                 # Check if the field is a foreign key and if the\n                 # \"related_name\" or \"attname\" is specified in the ordering.\n                 # For example, if we order by `author__store`, the ordering",
+  "error": null
+}

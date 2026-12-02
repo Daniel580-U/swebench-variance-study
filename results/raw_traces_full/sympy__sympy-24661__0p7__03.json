@@ -1,0 +1,12 @@
+{
+  "instance_id": "sympy__sympy-24661",
+  "run_id": 3,
+  "temperature": 0.7,
+  "seed": 45,
+  "prompt_tokens": 2838,
+  "completion_tokens": 632,
+  "latency_sec": 1.8069,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sympy/parsing/sympy_parser.py\n+++ b/sympy/parsing/sympy_parser.py\n@@ -1090,6 +1090,12 @@\n         ast.Sub: 'Sub',\n         ast.Mult: 'Mul',\n         ast.Div: 'Div',\n+        ast.Eq: 'Eq',\n+        ast.NotEq: 'Ne',\n+        ast.Lt: 'Lt',\n+        ast.Lte: 'Le',\n+        ast.Gt: 'Gt',\n+        ast.Gte: 'Ge',\n         ast.Pow: 'Pow',\n         ast.USub: 'NegativeOne',\n         ast.UAdd: 'Symbol',\n@@ -1113,6 +1119,16 @@\n                 node.left, node.right, evaluate=False\n             )\n             return self.generic_visit(new_node)\n+        elif isinstance(node, (ast.Compare, ast.Eq, ast.NotEq, ast.Lt, ast.Lte, ast.Gt, ast.Gte)):\n+            if isinstance(node, ast.Compare):\n+                if len(node.ops) != 1:\n+                    return self.generic_visit(node)\n+                op = type(node.ops[0])\n+                left = node.left\n+                right = node.comparators[0]\n+            else:\n+                op = type(node)\n+                left, right = node.left, node.right\n         elif isinstance(node, ast.UnaryOp):\n             op = type(node.op)\n             operand = node.operand\n@@ -1124,7 +1140,7 @@\n             else:\n                 return self.generic_visit(node)\n         else:\n-            return node\n+            return self.generic_visit(node)\n \n         if op in self.operators:\n             new_node = ast.Call(\n@@ -1134,7 +1150,7 @@\n                     ast.Constant(value=False, kind=None)\n                 ],\n                 keywords=[ast.keyword(arg='evaluate', value=ast.Constant(value=False, kind=None))]\n-            )\n+            ) if op in (ast.Add, ast.Sub, ast.Mult, ast.Div, ast.Pow) else ast.Call(\n                 func=ast.Name(id=self.operators[op], ctx=ast.Load()),\n                 args=[\n                     self.visit(left),\n                     self.visit(right)\n                 ],\n                 keywords=[]\n             )\n             return self.generic_visit(new_node)\n \n         return self.generic_visit(node)",
+  "error": null
+}

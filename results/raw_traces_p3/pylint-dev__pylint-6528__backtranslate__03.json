@@ -1,0 +1,13 @@
+{
+  "instance_id": "pylint-dev__pylint-6528",
+  "perturbation": "backtranslate",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2083,
+  "completion_tokens": 172,
+  "latency_sec": 1.8573,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/pylint/lint/pylinter.py\n+++ b/pylint/lint/pylinter.py\n@@ -671,7 +671,11 @@\n         \"\"\"Find python files in all directories/files given.\"\"\"\n         result: list[str] = []\n         for anything in files_or_directories:\n-            if os.path.isdir(anything):\n+            if self._is_blacklisted(anything) or self._is_in_blacklisted_path(\n+                anything\n+            ):\n+                continue\n+            elif os.path.isdir(anything):\n                 for root, _, filenames in os.walk(anything):\n                     for filename in filenames:\n                         if not filename.endswith(\".py\"):",
+  "error": null
+}

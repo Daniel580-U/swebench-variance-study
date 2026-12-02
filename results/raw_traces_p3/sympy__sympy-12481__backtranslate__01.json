@@ -1,0 +1,13 @@
+{
+  "instance_id": "sympy__sympy-12481",
+  "perturbation": "backtranslate",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2359,
+  "completion_tokens": 181,
+  "latency_sec": 1.9709,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sympy/combinatorics/permutations.py\n+++ b/sympy/combinatorics/permutations.py\n@@ -930,8 +930,9 @@ def __new__(cls, *args, **kwargs):\n             # it's not disjoint\n             temp = flatten(args)\n             if len(temp) != len(set(temp)):\n-                raise ValueError('the cycles must be disjoint.')\n-            size = max(max(args), size) + 1\n+                return cls._new_rawargs(Cycle(*args).list())\n+            else:\n+                size = max(max(args), size) + 1\n             arr = list(range(size))\n             for c in args:\n                 for i in range(len(c)):",
+  "error": null
+}

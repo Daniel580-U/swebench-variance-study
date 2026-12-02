@@ -1,0 +1,12 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-14629",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 3027,
+  "completion_tokens": 279,
+  "latency_sec": 1.4793,
+  "patch_valid_syntax": true,
+  "patch_diff": "An issue with `cross_val_predict(method='predict_proba')` using `MultiOutputClassifier` occurs because `MultiOutputClassifier` does not define a `classes_` attribute. We can add a `classes_` property to `MultiOutputClassifier` that returns a list of `classes_` from each underlying estimator (similar to `ClassifierChain`).\n\nHere is the unified diff patch:\n\n```diff\n--- a/sklearn/multioutput.py\n+++ b/sklearn/multioutput.py\n@@ -107,6 +107,18 @@ class MultiOutputClassifier(ClassifierMixin, MetaEstimatorMixin,\n         self.estimators_ = Parallel(n_jobs=n_jobs)(\n             delayed(_fit_estimator)(clone(self.estimator), X, y[:, i],\n                                     sample_weight)\n             for i in range(y.shape[1]))\n         return self\n+\n+    @property\n+    def classes_(self):\n+        \"\"\"Returns a list of the unique classes of each estimator.\"\"\"\n+        check_is_fitted(self, \"estimators_\")\n+        return [estimator.classes_ for estimator in self.estimators_]\n+\n     def predict_proba(self, X):\n         \"\"\"Probability estimates.\n```",
+  "error": null
+}

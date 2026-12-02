@@ -1,0 +1,12 @@
+{
+  "instance_id": "astropy__astropy-13236",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 3068,
+  "completion_tokens": 325,
+  "latency_sec": 1.5068,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/astropy/io/fits/connect.py\n+++ b/astropy/io/fits/connect.py\n@@ -348,7 +348,7 @@\n         # If the column is multidimensional or structured then it is stored\n         # as a serialized column.  See serialize.represent_columns_as_dict().\n         # In this case do not convert.\n-        if len(col.shape) > 1 or len(col.dtype) > 1:\n+        if len(col.shape) > 1:\n             continue\n \n         # If not a recognized column format then let it be (e.g. Bool)\n--- a/astropy/table/table.py\n+++ b/astropy/table/table.py\n@@ -1245,12 +1245,6 @@\n             data = data_is_mixin\n             data_is_mixin = True\n \n-        # Structured ndarray gets viewed as a mixin unless already a valid\n-        # mixin class\n-        if (not isinstance(data, Column) and not data_is_mixin\n-                and isinstance(data, np.ndarray) and len(data.dtype) > 1):\n-            data = data.view(NdarrayMixin)\n-            data_is_mixin = True\n \n         if not data_is_mixin:\n             if isinstance(data, np.ndarray):",
+  "error": null
+}

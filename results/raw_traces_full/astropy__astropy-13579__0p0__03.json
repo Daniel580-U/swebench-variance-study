@@ -1,0 +1,12 @@
+{
+  "instance_id": "astropy__astropy-13579",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 4514,
+  "completion_tokens": 199,
+  "latency_sec": 1.1593,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/astropy/wcs/wcsapi/wrappers/sliced_wcs.py\n+++ b/astropy/wcs/wcsapi/wrappers/sliced_wcs.py\n@@ -250,7 +250,7 @@\n         world_full = []\n         i_world = 0\n         for s in self._wcs_slice:\n-            if isinstance(s, (int, np.integer)):\n+            if isinstance(s, (int, np.integer, slice)):\n                 # TODO: should this be CRVAL or something else?\n-                world_full.append(1)\n+                world_full.append(self._array_world_conserving[i_world])\n             else:\n                 world_full.append(world_args[i_world])\n                 i_world += 1",
+  "error": null
+}

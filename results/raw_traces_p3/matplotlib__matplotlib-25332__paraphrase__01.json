@@ -1,0 +1,13 @@
+{
+  "instance_id": "matplotlib__matplotlib-25332",
+  "perturbation": "paraphrase",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2121,
+  "completion_tokens": 153,
+  "latency_sec": 2.0484,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/lib/matplotlib/figure.py\n+++ b/lib/matplotlib/figure.py\n@@ -1071,7 +1071,7 @@\n         def _align(axs, get_label, get_ax, set_label):\n             # Group by axes layout/gridspec and call align_xlabels on each.\n             for key, group in itertools.groupby(\n-                    axs, key=lambda ax: getattr(ax, '_subplotspec', None)):\n+                    axs, key=lambda ax: getattr(ax, '_subplotspec', ax)):\n                 group = list(group)\n                 bboxes = []\n                 for ax in group:",
+  "error": null
+}

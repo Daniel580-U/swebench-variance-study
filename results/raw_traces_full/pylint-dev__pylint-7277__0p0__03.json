@@ -1,0 +1,12 @@
+{
+  "instance_id": "pylint-dev__pylint-7277",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 1790,
+  "completion_tokens": 183,
+  "latency_sec": 0.9418,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/pylint/__init__.py\n+++ b/pylint/__init__.py\n@@ -95,8 +95,9 @@\n     if len(sys.path) > 0 and sys.path[0] == \"\":\n         del sys.path[0]\n\n-    if len(sys.path) > 0 and os.path.abspath(sys.path[0]) == os.getcwd():\n-        del sys.path[0]\n+    if len(sys.path) > 0:\n+        if sys.path[0] in (\"\", \".\") or os.path.abspath(sys.path[0]) == os.getcwd():\n+            del sys.path[0]\n\n\n def run_pylint(argv: Sequence[str] | None = None) -> None:",
+  "error": null
+}

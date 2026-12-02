@@ -1,0 +1,13 @@
+{
+  "instance_id": "pydata__xarray-3677",
+  "perturbation": "paraphrase",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2332,
+  "completion_tokens": 242,
+  "latency_sec": 2.0877,
+  "patch_valid_syntax": true,
+  "patch_diff": "An issue occurs when passing a `DataArray` to `Dataset.merge()` because `dataset_merge_method` in `xarray/core/merge.py` expects objects to be datasets or mappings, but doesn't handle `DataArray` directly by converting it to a dataset (unlike the global `merge()` function).\n\nHere is the unified diff that fixes the issue by converting any `DataArray` argument in `dataset_merge_method` to a `Dataset`:\n\n```diff\n--- a/xarray/core/merge.py\n+++ b/xarray/core/merge.py\n@@ -825,6 +825,10 @@\n     priority_arg: Optional[int] = None,\n     fill_value: Any = Dtypes.NA,\n ) -> \"Dataset\":\n+    from .dataarray import DataArray\n+\n+    objs = [obj._to_temp_dataset() if isinstance(obj, DataArray) else obj for obj in objs]\n+\n     dict_like_args = [\n         inds\n         for inds, obj in enumerate(objs)\n```",
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "instance_id": "pydata__xarray-7233",
+  "perturbation": "paraphrase",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2561,
+  "completion_tokens": 151,
+  "latency_sec": 1.1321,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/xarray/core/dataset.py\n+++ b/xarray/core/dataset.py\n@@ -2329,6 +2329,7 @@\n         variables = {\n             k: v.coarsen(self.obj.chunks, **window_kwargs).construct(**coord_names)\n             for k, v in self.obj.data_vars.items()\n+            | {k: v.coarsen(self.obj.chunks, **window_kwargs).construct(**coord_names) for k, v in self.obj.coords.items()}\n         }\n         return self.obj._replace(variables)",
+  "error": null
+}

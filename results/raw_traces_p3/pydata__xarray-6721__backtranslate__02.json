@@ -1,0 +1,13 @@
+{
+  "instance_id": "pydata__xarray-6721",
+  "perturbation": "backtranslate",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 3215,
+  "completion_tokens": 369,
+  "latency_sec": 1.7826,
+  "patch_valid_syntax": false,
+  "patch_diff": "An issue where accessing `.chunks` on a non-chunked, zarr-backed xarray dataset causes eager loading of the data occurs because `get_chunksizes` iterates over variables and checks `hasattr(v.data, \"chunks\")`, which evaluates `v.data` (triggering a load via `Variable.values` for wrapped backend arrays that don't define `.chunks`). \n\nTo prevent this, `BackendArray` or zarr/netcdf backend wrappers should provide a `.chunks` attribute (or `chunksizes`), or `get_chunksizes` / variable chunk checking should be careful not to evaluate `.data` on arrays that do not support chunks.\n\nLet's check how `BackendArray` or `ZarrArrayWrapper` defines chunks or how `Variable.chunksizes` handles it.\nWait, `BackendArray` can define `chunks` or `chunksizes`. Let's check `xarray/backends/common.py` or `xarray/backends/zarr.py`. Since `ZarrArrayWrapper` is a `BackendArray`, zarr arrays actually have chunks (`array.chunks`).\n\nLet's check `ZarrArrayWrapper` in `xarray/backends/zarr.py`. Does it define `chunks`? Let's check where `BackendArray` subclasses are defined or how `chunksizes` is implemented on `Variable`.\nLet's see `xarray/core/variable.py` and `xarray/backends/zarr.py`.--- a/xarray/backends/zarr.py\n+++ b/xarray/backends/zarr.py\n--- a/xarray/core/variable.py\n+++ b/xarray/core/variable.py",
+  "error": null
+}

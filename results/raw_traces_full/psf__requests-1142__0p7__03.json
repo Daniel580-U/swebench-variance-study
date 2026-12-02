@@ -1,0 +1,12 @@
+{
+  "instance_id": "psf__requests-1142",
+  "run_id": 3,
+  "temperature": 0.7,
+  "seed": 45,
+  "prompt_tokens": 2613,
+  "completion_tokens": 75,
+  "latency_sec": 0.9464,
+  "patch_valid_syntax": false,
+  "patch_diff": "--- a/requests/api.py\n--- b/requests/api.py\n@@ -53,6 +53,7 @@\n     \"\"\"\n \n     kwargs.setdefault('allow_redirects', True)\n+    kwargs.setdefault('data', None)\n     return request('get', url, **kwargs)",
+  "error": null
+}

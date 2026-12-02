@@ -1,0 +1,12 @@
+{
+  "instance_id": "pydata__xarray-4629",
+  "run_id": 2,
+  "temperature": 0.7,
+  "seed": 44,
+  "prompt_tokens": 3122,
+  "completion_tokens": 135,
+  "latency_sec": 1.3612,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/xarray/core/merge.py\n+++ b/xarray/core/merge.py\n@@ -501,7 +501,7 @@\n     elif combine_attrs == \"no_conflicts\":\n         return _check_fill_value_merge_dicts(variable_attrs)\n     elif combine_attrs == \"override\":\n-        return variable_attrs[0]\n+        return dict(variable_attrs[0])\n     else:\n         raise ValueError(\n             f\"unrecognized combine_attrs={combine_attrs!r}, must be one \"",
+  "error": null
+}

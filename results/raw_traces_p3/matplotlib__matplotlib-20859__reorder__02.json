@@ -1,0 +1,13 @@
+{
+  "instance_id": "matplotlib__matplotlib-20859",
+  "perturbation": "reorder",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 3416,
+  "completion_tokens": 423,
+  "latency_sec": 2.1507,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/lib/matplotlib/figure.py\n+++ b/lib/matplotlib/figure.py\n@@ -829,8 +829,9 @@\n         \"\"\"\n         Return a list of artists to be added to the bbox calculation\n         for `matplotlib.axes.Axes.get_window_extent`.\n         \"\"\"\n-        return [self] + self.artists + self.axes\n+        return ([self] + self.artists + self.axes +\n+                [artist for subfig in self.subfigs for artist in subfig.get_default_bbox_extra_artists()])\n \n     def _get_renderer(self):\n         if self.canvas is not None:\n--- a/lib/matplotlib/legend.py\n+++ b/lib/matplotlib/legend.py\n@@ -438,7 +438,7 @@\n         \"\"\"\n         if not isinstance(parent, (Axes, Figure)):\n-            raise TypeError(\"Legend needs either Axes or Figure as parent\")\n+            raise TypeError(\"Legend needs either Axes, Figure or SubFigure as parent\")\n \n         self.parent = parent\n \n--- a/lib/matplotlib/tests/test_legend.py\n+++ b/lib/matplotlib/tests/test_legend.py\n@@ -862,3 +862,11 @@\n     fig, ax = plt.subplots()\n     ax.plot([1, 2], label=\"y\")\n     ax.legend(title=\"title\", title_fontproperties={'size': 20})\n+\n+\n+def test_subfigure_legend():\n+    fig = plt.figure()\n+    subfig = fig.subfigures()\n+    ax = subfig.subplots()\n+    ax.plot([0, 1, 2], [0, 1, 2], label=\"test\")\n+    subfig.legend()",
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "instance_id": "sympy__sympy-24661",
+  "perturbation": "backtranslate",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2826,
+  "completion_tokens": 507,
+  "latency_sec": 2.5074,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sympy/parsing/sympy_parser.py\n+++ b/sympy/parsing/sympy_parser.py\n@@ -1113,6 +1113,11 @@\n         ast.Sub: 'Sub',\n         ast.Mult: 'Mul',\n         ast.Div: 'Mul',\n+        ast.Lt: 'Lt',\n+        ast.Le: 'Le',\n+        ast.Gt: 'Gt',\n+        ast.Ge: 'Ge',\n+        ast.Eq: 'Eq',\n         ast.Pow: 'Pow',\n         ast.USub: 'Symbol(\\'_eval_undefined\\')',\n         ast.UAdd: 'Symbol(\\'_eval_undefined\\')',\n@@ -1134,6 +1139,12 @@\n             return ast.fix_missing_locations(new_node)\n         elif isinstance(node, ast.BinOp) and type(node.op) in self.operators:\n             return self.flatten(node, node.op, left, right)\n+        elif isinstance(node, ast.Compare) and len(node.ops) == 1 and type(node.ops[0]) in self.operators:\n+            op = type(node.ops[0])\n+            left = self.visit(node.left)\n+            right = self.visit(node.comparators[0])\n+            new_node = ast.Call(func=ast.Name(id=self.operators[op], ctx=ast.Load()), args=[left, right], keywords=[ast.keyword(arg='evaluate', value=ast.Constant(value=False))])\n+            return ast.fix_missing_locations(new_node)\n         elif isinstance(node, ast.UnaryOp) and type(node.op) in self.operators:\n             if isinstance(node.op, ast.USub):\n                 new_node = ast.Call(func=ast.Name(id='Mul', ctx=ast.Load()), args=[self.visit(node.operand), ast.UnaryOp(op=ast.USub(), operand=ast.Constant(1))], keywords=[ast.keyword(arg='evaluate', value=ast.Constant(value=False))])",
+  "error": null
+}

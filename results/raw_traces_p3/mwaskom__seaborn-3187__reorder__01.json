@@ -1,0 +1,13 @@
+{
+  "instance_id": "mwaskom__seaborn-3187",
+  "perturbation": "reorder",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2020,
+  "completion_tokens": 600,
+  "latency_sec": 2.7358,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/seaborn/utils.py\n+++ b/seaborn/utils.py\n@@ -539,3 +539,12 @@\n     else:\n         # TODO We could also accept objects with `.name`\n         return None\n+\n+\n+def _get_lable_number_offset(formatter):\n+    \"\"\"Extract offset text from a matplotlib formatter.\"\"\"\n+    offset = getattr(formatter, \"offset\", 0)\n+    if offset == 0:\n+        return \"\"\n+    sci_text = formatter.format_scientific_notation(f\"1e{int(np.log10(abs(offset)))}\")\n+    return sci_text.split(\"e\")[0].rstrip(\".\").rstrip(\"x\")\n--- a/seaborn/_core/scales.py\n+++ b/seaborn/_core/scales.py\n@@ -3,6 +3,7 @@\n import numpy as np\n import matplotlib as mpl\n from matplotlib.ticker import Formatter, Locator\n+from seaborn.utils import _get_lable_number_offset\n \n from seaborn._core.properties import ObjectCollection\n \n@@ -377,6 +378,9 @@\n         formatter.set_locs(locs)\n         labels = [formatter(x) for x in ticks]\n         # TODO we might want the offset/sci notation component?\n+        offset = _get_lable_number_offset(formatter)\n+        if offset and not any(offset in label for label in labels):\n+            labels = [f\"{lbl} {offset}\" for lbl in labels]\n \n         return ticks, labels\n \n--- a/seaborn/_base.py\n+++ b/seaborn/_base.py\n@@ -19,6 +19,7 @@\n from ._statistics import EstimateAggregator\n from .utils import (\n     _default_color,\n+    _get_lable_number_offset,\n     _skip_na,\n     vector_out,\n )\n@@ -938,6 +939,10 @@\n             # TODO: This is somewhat inefficient as tick formatting is done twice\n             formatter.set_locs(locator.tick_values(vmin, vmax))\n             labels = [formatter(x) for x in breaks]\n+            offset = _get_lable_number_offset(formatter)\n+            if offset and not any(offset in label for label in labels):\n+                labels = [f\"{lbl} {offset}\" for lbl in labels]\n+\n             artist_kws = {}\n             if var_type == \"numeric\":\n                 # TODO this is a hack because legend() assumes categorical",
+  "error": null
+}

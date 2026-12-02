@@ -1,0 +1,13 @@
+{
+  "instance_id": "pytest-dev__pytest-7571",
+  "perturbation": "backtranslate",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2263,
+  "completion_tokens": 207,
+  "latency_sec": 1.6051,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/src/_pytest/logging.py\n+++ b/src/_pytest/logging.py\n@@ -345,6 +345,7 @@\n         \"\"\"\n         import warnings\n \n+        self._initial_handler_level = self.handler.level\n         warnings.warn(_SET_LEVEL_WARNING, stacklevel=2)\n         self.handler.setLevel(level)\n \n@@ -367,7 +368,7 @@\n         self.handler.setFormatter(formatter)\n \n     def finish(self) -> None:\n-        if self._initial_handler_level is not None:\n+        if getattr(self, \"_initial_handler_level\", None) is not None:\n             self.handler.setLevel(self._initial_handler_level)\n         self.handler.setFormatter(self._initial_formatter)\n         # restore root logger level",
+  "error": null
+}

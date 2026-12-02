@@ -1,0 +1,13 @@
+{
+  "instance_id": "mwaskom__seaborn-3187",
+  "perturbation": "paraphrase",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2003,
+  "completion_tokens": 4,
+  "latency_sec": 1.5232,
+  "patch_valid_syntax": false,
+  "patch_diff": "```neur\n```",
+  "error": null
+}

@@ -3,10 +3,10 @@
   "run_id": 1,
   "temperature": 0.0,
   "seed": 43,
-  "prompt_tokens": 653,
-  "completion_tokens": 324,
-  "latency_sec": 133.9728,
+  "prompt_tokens": 697,
+  "completion_tokens": 740,
+  "latency_sec": 9.1896,
   "patch_valid_syntax": true,
-  "patch_diff": "--- a/lib/matplotlib/figure.py\n+++ b/lib/matplotlib/figure.py\n@@ -1345,7 +1345,7 @@ def align_labels(self, *args, **kwargs):\n         \"\"\"\n         Align the x and y axis labels of the subplots.\n \n-        Returns a list of the aligned artists.\n+        Returns a list of the aligned artists, excluding weakref objects.\n         \"\"\"\n         # ... (rest of the method remains unchanged)\n         return [a for a in artists if not isinstance(a, weakref.ref)]\n--- a/lib/matplotlib/tests/test_pickle.py\n+++ b/lib/matplotlib/tests/test_pickle.py\n@@ -123,6 +123,7 @@ def test_figure_pickle():\n     fig = plt.figure()\n     ax1 = fig.add_subplot(211)\n     ax2 = fig.add_subplot(212)\n+    ax1.set_ylabel('speed')\n     ax2.set_ylabel('acc')\n     fig.align_labels()\n     pickle.dumps(fig)  # Should not raise an exception\n--- a/lib/matplotlib/tests/test_figure.py\n+++ b/lib/matplotlib/tests/test_figure.py\n@@ -123,6 +123,7 @@ def test_figure_pickle():\n     fig = plt.figure()\n     ax1 = fig.add_subplot(211)\n     ax2 = fig.add_subplot(212)\n+    ax1.set_ylabel('speed')\n     ax2.set_ylabel('acc')\n     fig.align_labels()\n     pickle.dumps(fig)  # Should not raise an exception",
+  "patch_diff": "--- a/lib/matplotlib/figure.py\n+++ b/lib/matplotlib/figure.py\n@@\n class Figure:\n@@\n     def __getstate__(self):\n         \"\"\"\n         Return state information for pickling.\n         \"\"\"\n-        state = self.__dict__.copy()\n+        # Copy the instance dictionary but omit attributes that are not\n+        # pickleable.  ``_label_aligner`` (created by ``align_labels``) holds\n+        # weak references to Axes objects which cannot be pickled.  Removing it\n+        # restores the ability to pickle a Figure after label alignment.\n+        state = self.__dict__.copy()\n+        state.pop('_label_aligner', None)\n         # The canvas attribute is not picklable; it will be recreated on\n         # unpickling.\n         state['canvas'] = None\n         return state\n*** End of File ***",
   "error": null
 }

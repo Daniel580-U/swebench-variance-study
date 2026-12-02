@@ -1,0 +1,13 @@
+{
+  "instance_id": "psf__requests-1142",
+  "perturbation": "backtranslate",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2617,
+  "completion_tokens": 144,
+  "latency_sec": 1.873,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/requests/models.py\n+++ b/requests/models.py\n@@ -375,7 +375,7 @@\n         self.prepare_auth(auth, url)\n \n         # Note: All prep operations modify data, and ensure it's a byte string\n-        self.prepare_body(data, files)\n+        self.prepare_body(data, files) if data or files or method.lower() not in ('get', 'head', 'options') else None\n         self.prepare_headers(headers)\n         self.prepare_cookies(cookies)\n         self.prepare_hooks(hooks)",
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-14053",
+  "perturbation": "backtranslate",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 3792,
+  "completion_tokens": 303,
+  "latency_sec": 1.5318,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sklearn/tree/export.py\n+++ b/sklearn/tree/export.py\n@@ -877,7 +877,7 @@ def export_text(decision_tree, feature_names=None, max_depth=10,\n     if feature_names:\n         if len(feature_names) != decision_tree.n_features_:\n             raise ValueError(\"feature_names must contain \"\n-                             \"%d elements\" % decision_tree.n_features_)\n+                             \"%d elements\" % decision_tree.n_features_)    \n \n     check_is_fitted(decision_tree, '[left_child_id not found]')\n     tree_ = decision_tree.tree_\n@@ -896,7 +896,7 @@ def export_text(decision_tree, feature_names=None, max_depth=10,\n         if feature_names:\n             feature_name = feature_names[feature[depth]]\n         else:\n-            feature_name = \"feature_%d\" % feature[depth]\n+            feature_name = \"feature_{}\".format(feature[depth])\n \n         value_text = value_fmt.format(value[depth]) if show_weights else \"\"\n         if threshold[depth] != _tree.TREE_UNDEFINED:",
+  "error": null
+}

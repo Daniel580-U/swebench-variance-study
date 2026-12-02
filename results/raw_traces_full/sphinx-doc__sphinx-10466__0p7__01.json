@@ -1,0 +1,12 @@
+{
+  "instance_id": "sphinx-doc__sphinx-10466",
+  "run_id": 1,
+  "temperature": 0.7,
+  "seed": 43,
+  "prompt_tokens": 2717,
+  "completion_tokens": 17,
+  "latency_sec": 0.7876,
+  "patch_valid_syntax": false,
+  "patch_diff": "An error occurred when generating the patch. Please check the repository state and try again.",
+  "error": null
+}

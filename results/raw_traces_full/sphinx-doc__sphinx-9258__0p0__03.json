@@ -1,0 +1,12 @@
+{
+  "instance_id": "sphinx-doc__sphinx-9258",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2776,
+  "completion_tokens": 220,
+  "latency_sec": 1.521,
+  "patch_valid_syntax": true,
+  "patch_diff": "To support union types specified using `|` (vertical bar/pipe) in Python domains/info field lists, we need to update the domain type parsing logic in `sphinx/domains/python.py`. Let's check the code and submit the patch.\n\n```diff\n--- a/sphinx/domains/python.py\n+++ b/sphinx/domains/python.py\n@@ -107,6 +107,8 @@ def parse_type(node: addnodes.desc_name, env: BuildEnvironment) -> None:\n                 node += addnodes.pending_xref('', refnode, refdomain='py', reftype='obj')\n                 node += nodes.Text(' ')\n                 node += nodes.Text(part)\n+    elif '|' in text:\n+        parse_type(node, env, [p.strip() for p in text.split('|')])\n     else:\n         refnode = make_refnode(env, node, text)\n         if refnode:\n```",
+  "error": null
+}

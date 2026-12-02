@@ -1,0 +1,13 @@
+{
+  "instance_id": "sphinx-doc__sphinx-9258",
+  "perturbation": "backtranslate",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2775,
+  "completion_tokens": 374,
+  "latency_sec": 2.3789,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sphinx/domains/python.py\n+++ b/sphinx/domains/python.py\n@@ -107,7 +107,7 @@\n         elif part:\n             if part == 'or' and add_spaces:\n                 nodes.append(addnodes.desc_sig_keyword('', 'or'))\n-            elif part in ('and', 'or', 'not', 'of', ','):\n+            elif part in ('and', 'or', 'not', 'of', ',', '|'):\n                 nodes.append(addnodes.desc_sig_punctuation('', part))\n             elif add_spaces:\n                 nodes.append(nodes.Text(' '))\n@@ -148,8 +148,8 @@\n         # type: (str) -> List[Tuple[str, str]]\n         \"\"\"Parse type and return a list of nodes (text and reference) and\n         andisecved.\n-        Supports \"or\" and \",\" as separators.\n         \"\"\"\n+        # Supports \"or\", \",\", and \"|\" as separators.\n         result = []\n         pos = 0\n         for match in type_separator_re.finditer(type_):\n@@ -1189,7 +1189,7 @@\n         return ret\n \n \n-type_separator_re = re.compile(r'\\b\\s*(and|or|,)\\s*\\b')\n+type_separator_re = re.compile(r'\\s*(?:\\b\\s*(and|or|,)\\s*\\b|\\|)\\s*')\n \n \n def setup(app: Sphinx) -> Dict[str, Any]:",
+  "error": null
+}

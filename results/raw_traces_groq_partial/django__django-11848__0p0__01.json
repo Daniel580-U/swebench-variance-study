@@ -1,0 +1,12 @@
+{
+  "instance_id": "django__django-11848",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2180,
+  "completion_tokens": 1200,
+  "latency_sec": 55.1686,
+  "patch_valid_syntax": false,
+  "patch_diff": "",
+  "error": null
+}

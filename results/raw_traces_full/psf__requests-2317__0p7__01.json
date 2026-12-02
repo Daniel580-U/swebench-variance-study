@@ -1,0 +1,12 @@
+{
+  "instance_id": "psf__requests-2317",
+  "run_id": 1,
+  "temperature": 0.7,
+  "seed": 43,
+  "prompt_tokens": 2463,
+  "completion_tokens": 231,
+  "latency_sec": 1.3248,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/requests/sessions.py\n+++ b/requests/sessions.py\n@@ -16,7 +16,7 @@\n from .auth import _basic_auth_str\n-from .compat import cookielib, OrderedDict, urljoin, urlparse, builtin_str\n+from .compat import cookielib, OrderedDict, urljoin, urlparse\n from .cookies import (\n     cookiejar_from_dict, extract_cookies_to_jar, RequestsCookieJar, merge_cookies)\n from .models import Request, PreparedRequest, DEFAULT_REDIRECT_LIMIT\n-from .utils import to_key_val_list, default_headers, to_native_string\n+from .utils import to_key_val_list, default_headers, to_native_string, to_native_str\n from .exceptions import (\n@@ -470,3 +470,3 @@\n \n-        method = builtin_str(method)\n+        method = to_native_str(method)",
+  "error": null
+}

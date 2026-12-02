@@ -1,0 +1,12 @@
+{
+  "instance_id": "matplotlib__matplotlib-22871",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2934,
+  "completion_tokens": 22,
+  "latency_sec": 0.8575,
+  "patch_valid_syntax": false,
+  "patch_diff": "--- a/lib/matplotlib/dates.py\n+++ b/lib/matplotlib/dates.py",
+  "error": null
+}

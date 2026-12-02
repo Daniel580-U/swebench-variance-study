@@ -1,0 +1,13 @@
+{
+  "instance_id": "psf__requests-5414",
+  "perturbation": "backtranslate",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2512,
+  "completion_tokens": 99,
+  "latency_sec": 1.6939,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/requests/models.py\n+++ b/requests/models.py\n@@ -398,7 +398,7 @@\n         try:\n             scheme, auth, host, port, path, query, fragment = urlparse(url)\n-        except ValueError:\n+        except (ValueError, UnicodeError):\n             raise InvalidUrl(f\"Invalid URL {url}: No schema specified\")\n \n         if not scheme:",
+  "error": null
+}

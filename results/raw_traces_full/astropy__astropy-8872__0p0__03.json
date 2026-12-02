@@ -1,0 +1,12 @@
+{
+  "instance_id": "astropy__astropy-8872",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2914,
+  "completion_tokens": 282,
+  "latency_sec": 1.2542,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/astropy/units/quantity.py\n+++ b/astropy/units/quantity.py\n@@ -296,7 +296,7 @@\n         # we convert python float and complex to float64 and complex128\n         if isinstance(value, float):\n             value = np.array(value, dtype=float)\n-        elif not np.can_cast(np.float32, value.dtype):\n+        elif not np.can_cast(np.float16, value.dtype):\n             pass\n         elif value.dtype.kind == 'i':\n             value = value.astype(np.float64)\n@@ -376,7 +376,7 @@\n         # we convert python float and complex to float64 and complex128\n         if isinstance(value, float):\n             value = np.array(value, dtype=float)\n-        elif not np.can_cast(np.float32, value.dtype):\n+        elif not np.can_cast(np.float16, value.dtype):\n             pass\n         elif value.dtype.kind == 'i':\n             value = value.astype(np.float64)",
+  "error": null
+}

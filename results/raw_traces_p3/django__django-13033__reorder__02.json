@@ -1,0 +1,13 @@
+{
+  "instance_id": "django__django-13033",
+  "perturbation": "reorder",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 3779,
+  "completion_tokens": 211,
+  "latency_sec": 1.7606,
+  "patch_valid_syntax": true,
+  "patch_diff": "An issue with self-referencing foreign keys sorting incorrectly when referencing `_id` fields has been resolved in `django/db/models/sql/compiler.py`.\n\nHere is the minimal, correct patch:\n\n--- a/django/db/models/sql/compiler.py\n+++ b/django/db/models/sql/compiler.py\n@@ -727,7 +727,7 @@ class SQLCompiler:\n             # If we get to this point and the field is a relation to another model,\n             # append the default ordering for that model unless it is the pk\n             # shortcut or the attribute name of the field that is specified.\n-            if field.is_relation and opts.ordering\n+            if field.is_relation and opts.ordering and not name.endswith('_id'):\n                 # Check if we are already ordering on the primary key, either\n                 # by the field name or by the pk shortcut.\n                 if not any(",
+  "error": null
+}

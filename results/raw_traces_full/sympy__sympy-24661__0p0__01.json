@@ -1,0 +1,12 @@
+{
+  "instance_id": "sympy__sympy-24661",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2838,
+  "completion_tokens": 579,
+  "latency_sec": 2.0194,
+  "patch_valid_syntax": true,
+  "patch_diff": "An issue with `parse_expr` ignoring `evaluate=False` for relationals can be fixed by mapping relational AST operators (`ast.Lt`, `ast.Le`, `ast.Gt`, `ast.Ge`, `ast.Eq`, `ast.NotEq`) to their corresponding SymPy relational classes in `EvaluateFalseTransformer`.\n\nHere is the unified diff:\n\n--- a/sympy/parsing/sympy_parser.py\n+++ b/sympy/parsing/sympy_parser.py\n@@ -1102,6 +1102,12 @@ class EvaluateFalseTransformer(ast.NodeTransformer):\n         ast.Mult: 'Mul',\n         ast.Pow: 'Pow',\n         ast.Sub: 'Add',\n+        ast.Lt: 'Lt',\n+        ast.Le: 'Le',\n+        ast.Gt: 'Gt',\n+        ast.Ge: 'Ge',\n+        ast.Eq: 'Eq',\n+        ast.NotEq: 'Ne',\n     }\n \n     def __init__(self):\n@@ -1155,6 +1161,26 @@ def visit_BinOp(self, node):\n             new_node.keywords.append(ast.keyword(arg='evaluate', value=ast.Constant(value=False)))\n             return new_node\n \n+    def visit_Compare(self, node):\n+        self.generic_visit(node)\n+        if len(node.ops) == 1 and len(node.comparators) == 1:\n+            op_type = type(node.ops[0])\n+            if op_type in self.operators:\n+                sympy_op = self.operators[op_type]\n+                left = node.left\n+                right = node.comparators[0]\n+                if op_type is ast.Sub:\n+                    right = ast.UnaryOp(op=ast.UAdd(), operand=right) # handled by generic binop/add\n+                new_node = ast.Call(\n+                    func=ast.Name(id=sympy_op, ctx=ast.Load()),\n+                    args=[left, right],\n+                    keywords=[ast.keyword(arg='evaluate', value=ast.Constant(value=False))]\n+                )\n+                return new_node\n+        # Fallback for chained comparisons or unhandled ops\n+        return node\n+\n     def visit_UnaryOp(self, node):\n         self.generic_visit(node)\n         if isinstance(node.op, ast.USub):",
+  "error": null
+}

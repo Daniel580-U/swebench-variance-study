@@ -1,0 +1,13 @@
+{
+  "instance_id": "pylint-dev__pylint-7277",
+  "perturbation": "reorder",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 1790,
+  "completion_tokens": 141,
+  "latency_sec": 1.6937,
+  "patch_valid_syntax": true,
+  "patch_diff": "### File: pylint/__init__.py\n```python\n--- a/pylint/__init__.py\n+++ b/pylint/__init__.py\n@@ -96,5 +96,6 @@\n     # runpy/python -m switches sys.path[0] from '' to the directory\n     # of the module.\n-    if len(sys.path) > 0 and sys.path[0]:\n+    cwd = os.getcwd()\n+    if len(sys.path) > 0 and sys.path[0] in (\"\", \".\", cwd):\n         sys.path.pop(0)\n```",
+  "error": null
+}

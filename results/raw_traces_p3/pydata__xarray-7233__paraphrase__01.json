@@ -1,0 +1,13 @@
+{
+  "instance_id": "pydata__xarray-7233",
+  "perturbation": "paraphrase",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2561,
+  "completion_tokens": 325,
+  "latency_sec": 1.6318,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/xarray/core/dataset.py\n+++ b/xarray/core/dataset.py\n@@ -2329,7 +2329,10 @@\n         # TODO: implement this with the new indexing stack/Indexes\n         # (see pandas.core.window.rolling.Rolling.construct)\n         from .rolling import Coarsen\n \n-        return Coarsen.construct(self, window_dim)\n+        result = Coarsen.construct(self, window_dim)\n+        coords = {k: v for k, v in self.coords.items() if k in result}\n+        return result.set_coords(coords)\n \n     def reduce(\n         self,\n@@ -4826,7 +4829,10 @@\n         # TODO: implement this with the new indexing stack/Indexes\n         # (see pandas.core.window.rolling.Rolling.construct)\n         from .rolling import Coarsen\n \n-        return Coarsen.construct(self, window_dim)\n+        result = Coarsen.construct(self, window_dim)\n+        coords = {k: v for k, v in self.coords.items() if k in result}\n+        return result.set_coords(coords)\n \n     def rolling_exp(self, window: Mapping[Any, int] | None = None, **window_kwargs):\n         \"\"\"",
+  "error": null
+}

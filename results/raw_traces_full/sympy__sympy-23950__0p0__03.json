@@ -1,0 +1,12 @@
+{
+  "instance_id": "sympy__sympy-23950",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 3060,
+  "completion_tokens": 370,
+  "latency_sec": 1.7328,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sympy/logic/boolalg.py\n+++ b/sympy/logic/boolalg.py\n@@ -340,6 +340,16 @@ def to_nnf(self, simplify=True):\n         \"\"\"\n         return to_nnf(self, simplify=simplify)\n \n+    def as_set(self):\n+        from sympy.sets.conditionset import ConditionSet\n+        free = self.free_symbols\n+        if len(free) == 1:\n+            x = free.pop()\n+            return ConditionSet(x, self, S.UniversalSet)\n+        elif not free:\n+            return S.UniversalSet if self else S.EmptySet\n+        raise NotImplementedError(\"as_set is not implemented for booleans with more than one free variable\")\n+\n \n class BooleanTrue(Boolean):\n     \"\"\"\n--- a/sympy/sets/contains.py\n+++ b/sympy/sets/contains.py\n@@ -43,6 +43,12 @@ def binary_symbols(self):\n     def fv(self):\n         return self.args[0]\n \n+    def as_set(self):\n+        from sympy.sets.sets import EmptySet\n+        if len(self.free_symbols) == 1 and self.args[0] in self.free_symbols:\n+            return self.args[1]\n+        return super().as_set()\n+\n     def _eval_evalf(self, prec):\n         # TODO: Handle ConditionSet/Piecewise/etc.\n         return self",
+  "error": null
+}

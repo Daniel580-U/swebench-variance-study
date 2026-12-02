@@ -1,0 +1,13 @@
+{
+  "instance_id": "django__django-13033",
+  "perturbation": "paraphrase",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 3772,
+  "completion_tokens": 168,
+  "latency_sec": 2.4366,
+  "patch_valid_syntax": false,
+  "patch_diff": "--- a/django/db/models/sql/compiler.py\n--- b/django/db/models/sql/compiler.py\n@@ -727,7 +727,7 @@\n             # If we get to this point and the field is a relation to another model,\n             # append the default ordering for that model unless it is the pk\n             # shortcut or the attribute name of the field that is specified.\n-            if field.is_relation and opts.ordering\n+            if field.is_relation and opts.ordering and not name.endswith('_id')\n             ):\n                 # Separate out the lookup parts and join table\n                 join_method = self.query.join_parent_model if opts.proxy else self.query.setup_joins",
+  "error": null
+}

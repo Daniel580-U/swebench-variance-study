@@ -1,0 +1,13 @@
+{
+  "instance_id": "matplotlib__matplotlib-22871",
+  "perturbation": "paraphrase",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2912,
+  "completion_tokens": 0,
+  "latency_sec": 3.26,
+  "patch_valid_syntax": false,
+  "patch_diff": "An issue with `ConciseDateFormatter` causes the year to be omitted when the time span is less than 12 months but does not include January. We can adjust the condition in `ConciseDateFormatter` that decides whether to show the year.\n\nLooking at `lib/matplotlib/dates.py`, let's locate `ConciseDateFormatter` and fix the condition checking for the year presence or span.\n\nLet's inspect `lib/matplotlib/dates.py` around `ConciseDateFormatter`.",
+  "error": null
+}

@@ -1,0 +1,12 @@
+{
+  "instance_id": "mwaskom__seaborn-3069",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2322,
+  "completion_tokens": 607,
+  "latency_sec": 2.8493,
+  "patch_valid_syntax": true,
+  "patch_diff": "An issue with nominal scales in seaborn objects (`so.Nominal`) is that they were not being rendered with categorical-axis-specific tweaks (margins at +/- 0.5, no grid by default, and inverted y-axis).\n\nHere is the patch implementing these tweaks for nominal axes in `Plotter._finalize_figure`.\n\n```diff\n--- a/seaborn/_core/plot.py\n+++ b/seaborn/_core/plot.py\n@@ -1659,6 +1659,31 @@\n             for axis, name in [(ax.xaxis, \"x\"), (ax.yaxis, \"y\")]:\n                 if name in scales and isinstance(scales[name], Nominal):\n                     axis.set_major_locator(mpl.ticker.FixedLocator(axis.get_majorticklocs()))\n+                    # 1. 0.5 margin / sticky edges\n+                    # Matplotlib categorical axis behavior: limits extend by 0.5\n+                    # and do not use normal margin logic.\n+                    if name == \"x\":\n+                        ax.set_xlim(-0.5, len(scales[\"x\"].tick_values) - 0.5, autoscale=False)\n+                    elif name == \"y\":\n+                        ax.set_ylim(len(scales[\"y\"].tick_values) - 0.5, -0.5, autoscale=False)\n+\n+                    # 2. Hide grid by default on nominal axes\n+                    axis.grid(False)\n+\n+                    # 3. If on y axis, invert it (already handled by limits above if set correctly,\n+                    # but let's make sure it matches categorical behavior).\n+                    # Wait, categorical plots invert y so that first category is at the top.\n+                    # Let's check how categorical scales are usually handled in matplotlib/seaborn.\n+                    # In seaborn, categorical y-axis is inverted: ylim is (N - 0.5, -0.5).\n+                    # Above, for y, we set ylim=(len(...) - 0.5, -0.5), which correctly inverts it.\n+\n+            # More robust handling for nominal scales matching categorical axes:\n+            for axis_name, axis in [(\"x\", ax.xaxis), (\"y\", ax.yaxis)]:\n+                if axis_name in scales and isinstance(scales[axis_name], Nominal):\n+                    axis.grid(False)\n+                    if axis_name == \"y\":\n+                        ax.set_ylim(ax.get_ylim()[::-1])\n+                    ax.set_margins(0)\n \n         # --- Finalize labels and legend\n         self._label_axes()\n```",
+  "error": null
+}

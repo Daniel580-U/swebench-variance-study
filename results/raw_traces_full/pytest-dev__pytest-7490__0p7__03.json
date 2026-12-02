@@ -1,0 +1,12 @@
+{
+  "instance_id": "pytest-dev__pytest-7490",
+  "run_id": 3,
+  "temperature": 0.7,
+  "seed": 45,
+  "prompt_tokens": 1132,
+  "completion_tokens": 24,
+  "latency_sec": 0.5572,
+  "patch_valid_syntax": false,
+  "patch_diff": "--- a/src/_pytest/skipping.py\n+++ b/src/_pytest/skipping.py",
+  "error": null
+}

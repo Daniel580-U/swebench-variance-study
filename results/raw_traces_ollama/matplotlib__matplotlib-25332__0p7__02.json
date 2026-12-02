@@ -1,0 +1,12 @@
+{
+  "instance_id": "matplotlib__matplotlib-25332",
+  "run_id": 2,
+  "temperature": 0.7,
+  "seed": 44,
+  "prompt_tokens": 653,
+  "completion_tokens": 104,
+  "latency_sec": 30.9442,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/lib/matplotlib/figure.py\n+++ b/lib/matplotlib/figure.py\n@@ -1854,6 +1854,7 @@ def align_labels(self, *args, **kwargs):\n         self._cached_figure.align_labels(*args, **kwargs)\n         for ax in self.axes:\n             ax.callbacks.process(\"pick_event\")\n+        self.callbacks.process(\"pick_event\")\n \n     def get_label_alignment(self, axis):\n         return self._cached_figure.get_label_alignment(axis)",
+  "error": null
+}

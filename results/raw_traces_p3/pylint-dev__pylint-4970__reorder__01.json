@@ -1,0 +1,13 @@
+{
+  "instance_id": "pylint-dev__pylint-4970",
+  "perturbation": "reorder",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 3508,
+  "completion_tokens": 153,
+  "latency_sec": 1.5566,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/pylint/checkers/base.py\n+++ b/pylint/checkers/base.py\n@@ -1075,6 +1075,9 @@\n     def open(self):\n         \"\"\"initialize similar checker\"\"\"\n         self.stats = self.linter.stats\n+        if self.config.min_similarity_lines == 0:\n+            self.linter.disable(\"duplicate-code\")\n+            return\n         min_lines = self.config.min_similarity_lines\n         ignore_comments = self.config.ignore_comments\n         ignore_docstrings = self.config.ignore_docstrings",
+  "error": null
+}

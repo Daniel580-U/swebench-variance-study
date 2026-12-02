@@ -1,0 +1,13 @@
+{
+  "instance_id": "matplotlib__matplotlib-24637",
+  "perturbation": "reorder",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 3085,
+  "completion_tokens": 696,
+  "latency_sec": 3.2418,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/lib/matplotlib/offsetbox.py\n+++ b/lib/matplotlib/offsetbox.py\n@@ -1436,8 +1436,11 @@\n         self.arrowprops = arrowprops\n         self.set_bbox_props(bbox_props)\n \n+    @_api.deprecated(\"3.6\", alternative=\"Artist.get_gid and Artist.set_gid\")\n     @property\n     def _gid(self):\n+        return self.get_gid()\n+\n     @_gid.setter\n     def _gid(self, gid):\n         self.set_gid(gid)\n@@ -1486,13 +1489,16 @@\n         renderer.open_group(\"AnnotationBbox\", gid=self.get_gid())\n         self.patch.draw(renderer)\n         # draw offset box\n-        # FIXME: Passing gid down to renderer?\n+        if self.get_gid() is not None:\n+            renderer.open_group(self.get_gid(), gid=self.get_gid())\n         if isinstance(self.arrowprops, dict):\n             if \"xy\" in self.arrowprops:\n                 # TODO: make this warning a warning!\n                 pass\n             self.arrow_patch.draw(renderer)\n         self.contained_artist.draw(renderer)\n+        if self.get_gid() is not None:\n+            renderer.close_group(self.get_gid())\n         renderer.close_group(\"AnnotationBbox\")\n         self.stale = False\n \n--- a/lib/matplotlib/tests/test_backend_svg.py\n+++ b/lib/matplotlib/tests/test_backend_svg.py\n@@ -3,6 +3,7 @@\n import io\n import xml.etree.ElementTree as ET\n \n+from matplotlib.offsetbox import AnnotationBbox, OffsetImage\n import matplotlib.pyplot as plt\n from matplotlib.testing.decorators import image_comparison\n \n@@ -282,3 +283,21 @@\n     svg = buf.getvalue().decode('utf-8')\n     # Check that clip path url is not empty\n     assert 'clip-path=\"url(#\"' in svg\n+\n+\n+def test_annotationbbox_gid():\n+    fig, ax = plt.subplots()\n+    ab = AnnotationBbox(\n+        OffsetImage([[0]], zoom=1),\n+        (0, 0),\n+        xybox=(0, 0),\n+        arrowprops=dict(arrowstyle=\"->\"),\n+    )\n+    ab.set_gid('my_annotation_gid')\n+    ax.add_artist(ab)\n+\n+    buf = io.BytesIO()\n+    fig.savefig(buf, format=\"svg\")\n+    svg = buf.getvalue().decode('utf-8')\n+    root = ET.fromstring(svg)\n+    assert root.find(\".//*[@id='my_annotation_gid']\") is not None",
+  "error": null
+}

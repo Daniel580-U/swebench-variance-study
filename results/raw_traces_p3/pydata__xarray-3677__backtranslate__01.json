@@ -1,0 +1,13 @@
+{
+  "instance_id": "pydata__xarray-3677",
+  "perturbation": "backtranslate",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2332,
+  "completion_tokens": 1195,
+  "latency_sec": 3.8481,
+  "patch_valid_syntax": false,
+  "patch_diff": "An issue occurs when using the `Dataset.merge()` method with a `DataArray` argument because it expects a mapping or dataset-like structure with `items()`. When a `DataArray` is provided, it tries to call `.items()` on it, leading to an `AttributeError`.\n\nWe can fix this by converting a `DataArray` (or checking/converting it via `to_dataset()`) in `dataset_merge_method` (or similar helper functions in `xarray/core/merge.py`).\n\nLet's check how `merge` handles objects in `xarray/core/merge.py`. Let's inspect lines 810-850 of `xarray/core/merge.py`.",
+  "error": null
+}

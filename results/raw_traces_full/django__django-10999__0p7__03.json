@@ -1,0 +1,12 @@
+{
+  "instance_id": "django__django-10999",
+  "run_id": 3,
+  "temperature": 0.7,
+  "seed": 45,
+  "prompt_tokens": 3037,
+  "completion_tokens": 164,
+  "latency_sec": 0.8454,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/django/utils/dateparse.py\n+++ b/django/utils/dateparse.py\n@@ -32,7 +32,7 @@\n     r'(?:(?P<days>-?\\d+) (days?, )?)?'\n-    r'((?:(?P<hours>-?\\d+):)(?=\\d+:\\d+))?'\n+    r'((?:(?P<hours>-?\\d+):)(?=-?\\d+:-?\\d+))?'\n     r'(?:(?P<minutes>-?\\d+):)?'\n     r'(?P<seconds>-?\\d+)'\n     r'(?:\\.(?P<microseconds>\\d{1,6})\\d{0,6})?'",
+  "error": null
+}

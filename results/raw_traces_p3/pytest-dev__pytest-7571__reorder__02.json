@@ -1,0 +1,13 @@
+{
+  "instance_id": "pytest-dev__pytest-7571",
+  "perturbation": "reorder",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2274,
+  "completion_tokens": 113,
+  "latency_sec": 1.7441,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/src/_pytest/logging.py\n+++ b/src/_pytest/logging.py\n@@ -345,6 +345,7 @@\n         self.handler.setLevel(level)\n \n     def _finalize(self) -> None:\n+        self.handler.setLevel(self._orig_handler_level)\n         if self._old_log_level is not None:\n             self.logger.setLevel(self._old_log_level)",
+  "error": null
+}

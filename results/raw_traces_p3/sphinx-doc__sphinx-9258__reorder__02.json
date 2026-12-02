@@ -1,0 +1,13 @@
+{
+  "instance_id": "sphinx-doc__sphinx-9258",
+  "perturbation": "reorder",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2774,
+  "completion_tokens": 592,
+  "latency_sec": 3.2998,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sphinx/domains/python.py\n+++ b/sphinx/domains/python.py\n@@ -107,6 +107,8 @@ def parse_type(node: addnodes.desc_annotation, env: BuildEnvironment, typ: str)\n             node += addnodes.pending_xref('', refnode, refdomain='py', reftype='class')\n             last_obj = identifier\n         elif part.strip():\n+            if part.strip() == '|':\n+                continue\n             node += nodes.Text(part)\n \n \n@@ -876,8 +878,8 @@ class PyField(Field):\n         elif parts[0] == 'type':\n             # find target and import id\n             if len(parts) == 1:\n-                # e.g. :type: ...\n-                return [nodes.field(item, nodes.field_name('', fieldarg), body)]\n+                # e.g. :type text: bytes | str\n+                return [self.make_field(types, '', body)]\n             elif parts[0] == 'type':\n                 # e.g. :type param: ...\n                 name = parts[1]\n@@ -910,7 +912,7 @@ class PyTypedField(TypedField):\n         if not types:\n             return\n \n-        def make_field_body(nodes: List[nodes.Node]) -> nodes.field_body:\n+        def make_field_body(node_list: List[nodes.Node]) -> nodes.field_body:\n             paragraph = nodes.paragraph('', *node_list)\n             return nodes.field_body('', paragraph)\n \n@@ -930,7 +932,18 @@ class PyTypedField(TypedField):\n                     fieldarg,\n                     nodes.paragraph('', '', *concat(typedata))\n                 )\n-            field.body += make_field_body(types)\n+            \n+            # support union types separated by '|'\n+            list_types = []\n+            for i, typ in enumerate(types):\n+                if i > 0:\n+                    list_types.append(nodes.Text(' | '))\n+                if isinstance(typ, list):\n+                    list_types.extend(typ)\n+                else:\n+                    list_types.append(typ)\n+\n+            field.body += make_field_body(list_types)\n             return field\n         else:\n             return super().make_field(types, domain, items, env=env)",
+  "error": null
+}

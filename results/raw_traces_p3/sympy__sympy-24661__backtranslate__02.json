@@ -1,0 +1,13 @@
+{
+  "instance_id": "sympy__sympy-24661",
+  "perturbation": "backtranslate",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2826,
+  "completion_tokens": 578,
+  "latency_sec": 2.5611,
+  "patch_valid_syntax": true,
+  "patch_diff": "An issue with `parse_expr` ignoring `evaluate=False` for relationals (such as `<`, `>`, `<=`, `>=`, `==`, `!=`) is that `EvaluateFalseTransformer` does not know how to handle comparison AST nodes (`ast.Compare`).\n\nLet's find `EvaluateFalseTransformer` in `sympy/parsing/sympy_parser.py` and add support for `ast.Compare` mapping to the appropriate SymPy relational classes (`Lt`, `Le`, `Gt`, `Ge`, `Eq`, `Ne`).\n\nHere is the unified diff resolving the issue:\n\n--- a/sympy/parsing/sympy_parser.py\n+++ b/sympy/parsing/sympy_parser.py\n@@ -1095,6 +1095,14 @@ class EvaluateFalseTransformer(ast.NodeTransformer):\n         ast.Pow: 'Pow',\n         ast.Sub: 'Add',\n         ast.USub: 'Mul',\n+        ast.Eq: 'Eq',\n+        ast.NotEq: 'Ne',\n+        ast.Lt: 'Lt',\n+        ast.LtE: 'Le',\n+        ast.Gt: 'Gt',\n+        ast.GtE: 'Ge',\n+        ast.In: 'Contains',\n+        ast.NotEq: 'Ne',\n     }\n \n     def __init__(self, local_dict):\n@@ -1124,6 +1132,19 @@ class EvaluateFalseTransformer(ast.NodeTransformer):\n             new_node = ast.Call(func=node_name, args=[node.operand], keywords=[keywords])\n             return ast.copy_location(new_node, node)\n \n+    def visit_Compare(self, node):\n+        self.generic_visit(node)\n+        if len(node.ops) == 1 and len(node.comparators) == 1:\n+            op = type(node.ops[0])\n+            if op in self.operators:\n+                node_name = ast.Name(id=self.operators[op], ctx=ast.Load())\n+                keywords = ast.keyword(arg='evaluate', value=ast.Constant(value=False))\n+                new_node = ast.Call(\n+                    func=node_name,\n+                    args=[node.left, node.comparators[0]],\n+                    keywords=[keywords])\n+                return ast.copy_location(new_node, node)\n+        return node\n \n def eval_expr(code, local_dict, global_dict):\n     \"\"\"",
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "instance_id": "pylint-dev__pylint-6528",
+  "perturbation": "paraphrase",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2071,
+  "completion_tokens": 149,
+  "latency_sec": 1.8186,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/pylint/lint/pylinter.py\n+++ b/pylint/lint/pylinter.py\n@@ -673,7 +673,9 @@\n             for root, _, files in os.walk(sought_file):\n                 for file in files:\n                     if file.endswith(\".py\"):\n-                        callback(os.path.join(root, file))\n+                        filename = os.path.join(root, file)\n+                        if not self._should_ignore_file(filename):\n+                            callback(filename)\n         else:\n             callback(sought_file)",
+  "error": null
+}

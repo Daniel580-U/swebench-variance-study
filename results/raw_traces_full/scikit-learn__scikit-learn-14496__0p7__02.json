@@ -1,0 +1,12 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-14496",
+  "run_id": 2,
+  "temperature": 0.7,
+  "seed": 44,
+  "prompt_tokens": 2907,
+  "completion_tokens": 685,
+  "latency_sec": 1.9656,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/doc/whats_new/v0.21.rst\n+++ b/doc/whats_new/v0.21.rst\n@@ -193,6 +193,9 @@\n     - :class:`cluster.OPTICS` now checks if the input array contains\n       `np.nan` or `np.inf`.\n       :pr:`13175` by `Jerome Louvel <https://github.com/jlouvel>`_.\n     - Fixed a bug in :class:`cluster.OPTICS` where passing `min_samples` as a\n       float resulted in a `TypeError` during NearestNeighbors fitting.\n+      :pr:`13476` by `Adrin Jalali <https://github.com/adrinjalali>`_.\n \n \n - :mod:`sklearn.compose`\n--- a/sklearn/cluster/tests/test_optics.py\n+++ b/sklearn/cluster/tests/test_optics.py\n@@ -124,6 +124,13 @@\n     assert_array_equal(res1[1], res2[1])\n \n \n+def test_optics_float_min_samples():\n+    # Check that min_samples as a float works and doesn't raise a TypeError\n+    X, _ = make_blobs(n_samples=10, random_state=0)\n+    clust = OPTICS(min_samples=0.1)\n+    clust.fit(X)\n+\n+\n def test_cluster_optics_dbscan():\n     # Check that extracting clusters using DBSCAN method works properly.\n     X, _ = make_blobs(n_samples=50, random_state=0)\n--- a/sklearn/cluster/optics_.py\n+++ b/sklearn/cluster/optics_.py\n@@ -370,7 +370,7 @@\n \n     Parameters\n     ----------\n-    min_samples : int > 1 or float between 0 and 1\n+    min_samples : int > 1 or float between 0 and 1 (default=5)\n         The number of samples in a neighborhood for a point to be considered as\n         a core point. Also, up and down steep regions can't have more then\n         ``min_samples`` consecutive non-steep points. Expressed as an absolute\n@@ -436,8 +436,8 @@\n     n_samples = X.shape[0]\n \n     if min_samples <= 1:\n-        min_samples = max(2, min_samples * n_samples)\n+        min_samples = int(max(2, min_samples * n_samples))\n \n     if min_cluster_size <= 1:\n-        min_cluster_size = max(2, min_cluster_size * n_samples)\n+        min_cluster_size = int(max(2, min_cluster_size * n_samples))",
+  "error": null
+}

@@ -1,0 +1,12 @@
+{
+  "instance_id": "astropy__astropy-14995",
+  "run_id": 2,
+  "temperature": 0.7,
+  "seed": 44,
+  "prompt_tokens": 3571,
+  "completion_tokens": 187,
+  "latency_sec": 1.2757,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/astropy/nddata/mixins/ndarithmetic.py\n+++ b/astropy/nddata/mixins/ndarithmetic.py\n@@ -512,11 +512,11 @@\n         # If only one is None return the other (or None)\n         if operand1 is None and operand2 is None:\n             return None\n-        elif operand1 is None:\n-            return operand2\n-        elif operand2 is None:\n-            return operand1\n \n+        if operand1 is None:\n+            return deepcopy(operand2)\n+        if operand2 is None:\n+            return deepcopy(operand1)\n         # If both are not None apply the handle_mask\n         return handle_mask(operand1, operand2)",
+  "error": null
+}

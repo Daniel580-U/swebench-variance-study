@@ -1,0 +1,13 @@
+{
+  "instance_id": "psf__requests-2317",
+  "perturbation": "reorder",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2463,
+  "completion_tokens": 226,
+  "latency_sec": 2.1266,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/requests/sessions.py\n+++ b/requests/sessions.py\n@@ -16,7 +16,7 @@\n from .compat import cookielib, OrderedDict, urljoin, urlparse, builtin_str\n from .cookies import (\n     cookiejar_from_dict, extract_cookies_to_jar, RequestsCookieJar, merge_cookies)\n-from .models import Request, PreparedRequest, DEFAULT_REDIRECT_LIMIT\n+from .models import Request, PreparedRequest, DEFAULT_REDIRECT_LIMIT, to_native_string\n from .hooks import default_hooks, dispatch_hook\n from .utils import to_key_val_list, default_headers, to_native_string\n from .exceptions import (\n@@ -351,7 +351,7 @@\n             )\n         )\n \n-        method = builtin_str(method)\n+        method = to_native_string(method)\n \n         # Create the Request.\n         req = Request(",
+  "error": null
+}

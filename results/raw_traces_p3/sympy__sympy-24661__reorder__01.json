@@ -1,0 +1,13 @@
+{
+  "instance_id": "sympy__sympy-24661",
+  "perturbation": "reorder",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2838,
+  "completion_tokens": 438,
+  "latency_sec": 2.2199,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sympy/parsing/sympy_parser.py\n+++ b/sympy/parsing/sympy_parser.py\n@@ -1100,6 +1100,11 @@ class EvaluateFalseTransformer(ast.NodeTransformer):\n         ast.Pow: 'Pow',\n         ast.Sub: 'Add',\n         ast.USub: 'Mul',\n+        ast.Lt: 'Lt',\n+        ast.Lte: 'Le',\n+        ast.Gt: 'Gt',\n+        ast.Gte: 'Ge',\n+        ast.Eq: 'Eq',\n     }\n\n     def __init__(self):\n@@ -1124,6 +1129,24 @@ class EvaluateFalseTransformer(ast.NodeTransformer):\n             new_node = ast.Call(func=name, args=args, keywords=[keyword])\n             return ast.copy_location(new_node, node)\n         return node\n+\n+    def visit_Compare(self, node):\n+        self.generic_visit(node)\n+        if len(node.ops) == 1 and len(node.comparators) == 1:\n+            op = type(node.ops[0])\n+            if op in self.operators:\n+                name = ast.Name(id=self.operators[op], ctx=ast.Load())\n+                left = node.left\n+                right = node.comparators[0]\n+                keyword = ast.keyword(\n+                    arg='evaluate',\n+                    value=ast.Constant(value=False)\n+                )\n+                new_node = ast.Call(\n+                    func=name, args=[left, right], keywords=[keyword]\n+                )\n+                return ast.copy_location(new_node, node)\n+        return node\n\n     def visit_UnaryOp(self, node):\n         self.generic_visit(node)",
+  "error": null
+}

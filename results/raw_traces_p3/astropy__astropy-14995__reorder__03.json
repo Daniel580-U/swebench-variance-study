@@ -1,0 +1,13 @@
+{
+  "instance_id": "astropy__astropy-14995",
+  "perturbation": "reorder",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 3570,
+  "completion_tokens": 441,
+  "latency_sec": 2.2656,
+  "patch_valid_syntax": false,
+  "patch_diff": "An issue with `NDDataRef` mask propagation when one operand lacks a mask was introduced in v5.3 (often inside `astropy/nddata/mixins/ndarithmetic.py`). Let's search and patch the arithmetic mixin for `NDData` where masks are combined, ensuring that if one mask is `None`, the other mask is appropriately propagated or handled.\n\nWait, let's locate the files related to `ndarithmetic`. The test mentioned is `astropy/nddata/mixins/tests/test_ndarithmetic.py`, and the source file is likely `astropy/nddata/mixins/ndarithmetic.py`. Let's view `astropy/nddata/mixins/ndarithmetic.py` if possible or check where mask handling happens. Since it wasn't explicitly in the snippet list, let's look at `astropy/nddata/mixins/ndarithmetic.py` if it exists.\n\nLet's do a direct patch assuming standard `astropy/nddata/mixins/ndarithmetic.py` structure, or find where `handle_mask` is called. Wait, I am only given `astropy/nddata/nduncertainty.py` and `astropy/time/core.py` in the snippet list, but the prompt mentions:\n`- astropy/nddata/mixins/tests/test_ndarithmetic.py::test_nddata_bitmask_arithmetic`\n\nLet's check if we can inspect or patch `astropy/nddata/mixins/ndarithmetic.py`. If it's not in the snippet list, let's check if we can use standard python file access or if the file is present in the repo. Yes, standard repository files are present. Let's check `astropy/nddata/mixins/ndarithmetic.py`.--- a/astropy/nddata/mixins/ndarithmetic.py\n+++ b/astropy/nddata/mixins/ndarithmetic.py",
+  "error": null
+}

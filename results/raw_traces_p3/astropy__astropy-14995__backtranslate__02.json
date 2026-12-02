@@ -1,0 +1,13 @@
+{
+  "instance_id": "astropy__astropy-14995",
+  "perturbation": "backtranslate",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 3504,
+  "completion_tokens": 227,
+  "latency_sec": 1.7093,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/astropy/nddata/mixins/ndarithmetic.py\n+++ b/astropy/nddata/mixins/ndarithmetic.py\n@@ -527,10 +527,10 @@\n         # If only one operand has a mask, use that.\n         if self.mask is None and operand.mask is not None:\n             return deepcopy(operand.mask)\n-        elif self.mask is not None and operand.mask is None:\n+        elif self.mask is not None and getattr(operand, \"mask\", None) is None:\n             return deepcopy(self.mask)\n-        elif self.mask is None and operand.mask is None:\n-            return None\n+        elif self.mask is None and getattr(operand, \"mask\", None) is None:\n+            return None  # noqa: RET501\n \n         # Now handle the case where both operands have a mask\n         if handle_mask is None:",
+  "error": null
+}

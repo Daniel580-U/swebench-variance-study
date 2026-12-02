@@ -1,0 +1,13 @@
+{
+  "instance_id": "psf__requests-5414",
+  "perturbation": "reorder",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2574,
+  "completion_tokens": 18,
+  "latency_sec": 1.8077,
+  "patch_valid_syntax": false,
+  "patch_diff": "--- a/requests/models.py\n+++ b/requests/models.py",
+  "error": null
+}

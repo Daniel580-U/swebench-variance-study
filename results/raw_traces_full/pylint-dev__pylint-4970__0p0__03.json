@@ -1,0 +1,12 @@
+{
+  "instance_id": "pylint-dev__pylint-4970",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 3508,
+  "completion_tokens": 140,
+  "latency_sec": 1.1076,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/pylint/checkers/similar.py\n+++ b/pylint/checkers/similar.py\n@@ -194,6 +194,8 @@\n     def _iter_sims(self) -> Iterator[Tuple[int, Similar]]:\n         \"\"\"return a list of similar code chunks\"\"\"\n         min_lines = self.config.min_similarity_lines\n+        if min_lines == 0:\n+            return\n         if self.linter.is_message_enabled(\"duplicate-code\"):\n             # compare lines\n             buffered_lines = self.lines",
+  "error": null
+}

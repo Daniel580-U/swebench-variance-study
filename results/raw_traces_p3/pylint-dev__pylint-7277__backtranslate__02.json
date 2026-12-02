@@ -1,0 +1,13 @@
+{
+  "instance_id": "pylint-dev__pylint-7277",
+  "perturbation": "backtranslate",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 1779,
+  "completion_tokens": 22,
+  "latency_sec": 1.532,
+  "patch_valid_syntax": false,
+  "patch_diff": "--- a/pylint/__init__.py\n+++ b/pylint/__init__.py",
+  "error": null
+}

@@ -1,0 +1,12 @@
+{
+  "instance_id": "pydata__xarray-6721",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 3126,
+  "completion_tokens": 964,
+  "latency_sec": 32.7173,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/xarray/core/common.py\n+++ b/xarray/core/common.py\n@@\n-    for v in variables:\n-        if hasattr(v.data, \"chunks\"):\n-            for dim, c in v.chunksizes.items():\n-                if dim in chunks and c != chunks[dim]:\n-                    raise ValueError(\n-                        f\"variables have mismatched chunk sizes for dimension {dim}\"\n-                    )\n-                chunks[dim] = c\n+    for v in variables:\n+        # Use the underlying backend array to check for chunk information\n+        # without triggering eager loading via the Variable.data property.\n+        backend_array = getattr(v, \"_data\", None)\n+        if backend_array is not None and hasattr(backend_array, \"chunks\"):\n+            for dim, c in v.chunksizes.items():\n+                if dim in chunks and c != chunks[dim]:\n+                    raise ValueError(\n+                        f\"variables have mismatched chunk sizes for dimension {dim}\"\n+                    )\n+                chunks[dim] = c\n*** End of Patch ***",
+  "error": null
+}

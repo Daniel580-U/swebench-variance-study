@@ -1,0 +1,12 @@
+{
+  "instance_id": "sympy__sympy-12481",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2373,
+  "completion_tokens": 480,
+  "latency_sec": 2.1337,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sympy/combinatorics/permutations.py\n+++ b/sympy/combinatorics/permutations.py\n@@ -930,10 +930,14 @@ def __new__(cls, *args, **kwargs):\n                     if has_dups(temp):\n                         raise ValueError('the elements must be unique')\n                     temp = Cycle(*(tuple(temp),))\n-                    if not temp.is_disjoint:\n-                        raise ValueError('the cycles must be disjoint')\n                     cycles.append(temp)\n-                if not Cycle._check_cycles(*cycles):\n+                if cycles:\n+                    # combine non-disjoint cycles in left-to-right order\n+                    from sympy.combinatorics.named_groups import SymmetricGroup\n+                    size = max([max(c) for c in cycles]) + 1\n+                    perm = SymmetricGroup(size).identity\n+                    for c in cycles:\n+                        perm = perm * Permutation(c)\n+                    temp = perm.array_form\n                 arr = _af_new(list(range(max(temp.keys()) + 1)))\n             else:\n                 # it's a list/tuple\n@@ -961,10 +965,11 @@ def __new__(cls, *args, **kwargs):\n                     if has_dups(temp):\n                         raise ValueError('the elements must be unique')\n                     temp = Cycle(*(tuple(temp),))\n-                    if not temp.is_disjoint:\n-                        raise ValueError('the cycles must be disjoint')\n-                    cycles.extend(temp.list())\n-                temp = Cycle._af_new(cycles)\n+                size = max([max(c) for c in cycles]) + 1\n+                perm = SymmetricGroup(size).identity\n+                for c in cycles:\n+                    perm = perm * Permutation(c)\n+                temp = perm.array_form\n                 arr = _af_new(list(range(len(temp))))\n             # counting elements starting from 0;\n             # `size` is strictly greater than the maximum element",
+  "error": null
+}

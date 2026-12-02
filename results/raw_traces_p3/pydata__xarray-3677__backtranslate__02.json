@@ -1,0 +1,13 @@
+{
+  "instance_id": "pydata__xarray-3677",
+  "perturbation": "backtranslate",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2332,
+  "completion_tokens": 0,
+  "latency_sec": 2.2525,
+  "patch_valid_syntax": false,
+  "patch_diff": "An issue where merging a `DataArray` into a `Dataset` via the `ds.merge()` method fails with an `AttributeError` can be resolved by ensuring `DataArray` objects are properly converted or handled in `dataset_merge_method`. \n\nLet's check `dataset_merge_method` in `xarray/core/merge.py` or `Dataset.merge` in `xarray/core/dataset.py`.\nLet's view `dataset_merge_method` in `xarray/core/merge.py` around line 830.",
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "instance_id": "sympy__sympy-23950",
+  "perturbation": "paraphrase",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 3062,
+  "completion_tokens": 11,
+  "latency_sec": 1.13,
+  "patch_valid_syntax": false,
+  "patch_diff": "An error occurred when trying to process the code changes.",
+  "error": null
+}

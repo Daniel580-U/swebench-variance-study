@@ -1,0 +1,12 @@
+{
+  "instance_id": "pylint-dev__pylint-6528",
+  "run_id": 2,
+  "temperature": 0.7,
+  "seed": 44,
+  "prompt_tokens": 3096,
+  "completion_tokens": 172,
+  "latency_sec": 1.3707,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/pylint/lint/pylinter.py\n+++ b/pylint/lint/pylinter.py\n@@ -674,7 +674,13 @@\n             for root, _, files in os.walk(arg):\n                 if any(os.path.basename(root).startswith(s) for s in (\".\", \"_\")):\n                     continue\n+                files = [\n+                    f\n+                    for f in files\n+                    if not self._is_ignored_file(os.path.join(root, f))\n+                ]\n                 for file in files:\n                     if file.endswith(\".py\"):\n                         sfiles.append(os.path.join(root, file))\n         else:",
+  "error": null
+}

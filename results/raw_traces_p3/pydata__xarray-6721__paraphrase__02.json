@@ -1,0 +1,13 @@
+{
+  "instance_id": "pydata__xarray-6721",
+  "perturbation": "paraphrase",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 3243,
+  "completion_tokens": 0,
+  "latency_sec": 2.4993,
+  "patch_valid_syntax": false,
+  "patch_diff": "An issue with querying `.chunks` on a non-chunked Zarr dataset is that backend array wrappers (or underlying indexing adapters like `ZarrArrayWrapper`) might not define `chunks`, causing xarray to fallback to evaluating `.values` (which loads the array into RAM). \n\nLet's check how `get_chunksizes` works in `xarray/core/common.py` or how Zarr arrays expose chunks. Wait, let's look at `xarray/backends/zarr.py` or `xarray/core/common.py` for `chunks` / `chunksizes`. Let's inspect `xarray/core/common.py` around line 1815 where `get_chunksizes` is defined, and `xarray/backends/zarr.py` to see if `ZarrArrayWrapper` has a `chunks` property.\n\nLet's check `xarray/backends/zarr.py` around `ZarrArrayWrapper`. Let's view the rest of `ZarrArrayWrapper` or add `chunks` attribute/property to `ZarrArrayWrapper`.\nWait, let's view `xarray/backends/zarr.py` to see how `ZarrArrayWrapper` is implemented.",
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "instance_id": "sphinx-doc__sphinx-10466",
+  "perturbation": "reorder",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2717,
+  "completion_tokens": 177,
+  "latency_sec": 1.7762,
+  "patch_valid_syntax": true,
+  "patch_diff": "An issue with duplicate locations in gettext message catalogs has been resolved by ensuring that the locations list is unique when constructing `Message` objects in `Catalog.__iter__`.\n\nHere is the unified diff patch:\n\n--- a/sphinx/builders/gettext.py\n+++ b/sphinx/builders/gettext.py\n@@ -60,6 +60,7 @@\n     def __iter__(self) -> Generator[Message, None, None]:\n         for message in self.messages:\n             positions = [(source, line) for source, line, uuid in self.metadata[message]]\n+            positions = sorted(set(positions), key=positions.index)\n             uuids = [uuid for source, line, uuid in self.metadata[message]]\n             yield Message(message, positions, uuids)",
+  "error": null
+}

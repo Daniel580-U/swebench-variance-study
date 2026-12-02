@@ -1,0 +1,12 @@
+{
+  "instance_id": "sympy__sympy-23950",
+  "run_id": 2,
+  "temperature": 0.7,
+  "seed": 44,
+  "prompt_tokens": 3060,
+  "completion_tokens": 320,
+  "latency_sec": 1.5023,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sympy/logic/boolalg.py\n+++ b/sympy/logic/boolalg.py\n@@ -348,6 +348,15 @@ def _eval_as_set(self):\n         # TODO: implement for general booleans\n         raise NotImplementedError\n \n+    def as_set(self):\n+        from sympy.sets.sets import EmptySet\n+        from sympy.sets.conditionset import ConditionSet\n+        free = self.free_symbols\n+        if len(free) == 1:\n+            sym = list(free)[0]\n+            return ConditionSet(sym, self)\n+        raise NotImplementedError\n+\n \n class BooleanTrue(Boolean, Atom):\n     \"\"\"\n--- a/sympy/sets/contains.py\n+++ b/sympy/sets/contains.py\n@@ -44,6 +44,11 @@ def binary_symbols(self):\n     def fargs(self):\n         return self.args\n \n+    def as_set(self):\n+        if len(self.free_symbols) == 1 and self.args[0] in self.free_symbols:\n+            return self.args[1]\n+        return super().as_set()\n+\n     def _eval_evalf(self, prec):\n         # supports evaluating\n         res = self.rewrite(And)",
+  "error": null
+}

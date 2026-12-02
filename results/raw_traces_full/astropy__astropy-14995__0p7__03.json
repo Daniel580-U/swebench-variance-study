@@ -1,0 +1,12 @@
+{
+  "instance_id": "astropy__astropy-14995",
+  "run_id": 3,
+  "temperature": 0.7,
+  "seed": 45,
+  "prompt_tokens": 3571,
+  "completion_tokens": 361,
+  "latency_sec": 1.8564,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/astropy/nddata/mixins/ndarithmetic.py\n+++ b/astropy/nddata/mixins/ndarithmetic.py\n@@ -512,14 +512,17 @@\n         elif operand.mask is None and self.mask is not None:\n             # This means self has a mask but operand does not.\n             if handle_mask is None:\n-                return None\n+                return deepcopy(self.mask)\n             else:\n-                # TODO: Does this case even make sense?\n-                # If operand does not have a mask it's equivalent to a\n-                # mask of only False values (or zeros).\n-                operand_mask = np.zeros_like(self.data, dtype=bool)\n+                if self.shape != operand.shape and operand.data.size == 1:\n+                    operand_mask = np.zeros_like(self.mask, dtype=bool)\n+                else:\n+                    operand_mask = np.zeros_like(operand.data, dtype=bool)\n+                    if self.shape != operand.shape:\n+                        operand_mask = np.broadcast_to(operand_mask, self.shape)\n+                self_mask = self.mask\n \n-        return handle_mask(self.mask, operand_mask, **kwds)\n+        return handle_mask(self_mask, operand_mask, **kwds)\n \n     def _arithmetic_uncertainty(self, operation, operand, result_data, **kwargs):\n         \"\"\"",
+  "error": null
+}

@@ -1,0 +1,12 @@
+{
+  "instance_id": "matplotlib__matplotlib-24637",
+  "run_id": 2,
+  "temperature": 0.7,
+  "seed": 44,
+  "prompt_tokens": 3085,
+  "completion_tokens": 518,
+  "latency_sec": 1.91,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/lib/matplotlib/offsetbox.py\n+++ b/lib/matplotlib/offsetbox.py\n@@ -1436,8 +1436,13 @@\n         self.arrowprops = arrowprops\n         self.set_figure(axes.figure)\n         self.pchanged()\n-\n+        self._gid = None\n+\n     @property\n+    def _get_gid(self):\n+        return self.get_gid()\n+\n+    @property\n     def xycoords(self):\n         return self._xycoords\n \n@@ -1486,7 +1491,8 @@\n         self.stale = False\n \n         renderer.open_group(\n-            \"annotationbbox\", gid=getattr(self, \"_gid\", None))\n+            \"annotationbbox\",\n+            gid=self._get_gid if self._get_gid is not None else getattr(self, \"_gid\", None))\n \n         # draw arrow\n         if self.arrowprops is not None and self.arrow_patch is not None:\n--- a/lib/matplotlib/tests/test_backend_svg.py\n+++ b/lib/matplotlib/tests/test_backend_svg.py\n@@ -10,6 +10,7 @@\n \n from matplotlib.testing.decorators import image_comparison\n import matplotlib.pyplot as plt\n+from matplotlib.offsetbox import OffsetImage, AnnotationBbox\n \n \n def test_svg_xml_declaration():\n@@ -216,3 +217,14 @@\n     svg = StringIO()\n     fig.savefig(svg, format='svg')\n     assert 'id=\"matplotlib.inline\"' in svg.getvalue()\n+\n+\n+def test_annotationbbox_gid():\n+    fig, ax = plt.subplots()\n+    imagebox = OffsetImage([[1]], zoom=1)\n+    ab = AnnotationBbox(imagebox, [0.3, 0.55])\n+    ab.set_gid('My_label')\n+    ax.add_artist(ab)\n+    svg = StringIO()\n+    fig.savefig(svg, format='svg')\n+    assert 'id=\"My_label\"' in svg.getvalue()",
+  "error": null
+}

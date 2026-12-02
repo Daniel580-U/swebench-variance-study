@@ -1,0 +1,13 @@
+{
+  "instance_id": "astropy__astropy-13579",
+  "perturbation": "reorder",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 4514,
+  "completion_tokens": 374,
+  "latency_sec": 1.904,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/astropy/wcs/wcsapi/wrappers/sliced_wcs.py\n+++ b/astropy/wcs/wcsapi/wrappers/sliced_wcs.py\n@@ -248,7 +248,7 @@\n         world_new = []\n         i_world_in_sliced = 0\n         for s in self._wcs_slice:\n-            if isinstance(s, slice):\n+            if isinstance(s, (slice, int, np.integer)):\n                 if isinstance(s, slice):\n                     world_new.append(world_sliced[i_world_in_sliced])\n                     i_world_in_sliced += 1\n@@ -256,7 +256,12 @@\n                     # For an integer slice, we put a placeholder value.\n                     # Since this dimension is dropped, any value should\n                     # give the correct inverse transform.\n-                    world_new.append(1)\n+                    if isinstance(s, int):\n+                        world_new.append(self._wcs.pixel_to_world_values(*([0] * self._wcs.pixel_n_dim))[s])\n+                    else:\n+                        # It's an integer array / scalar numpy integer\n+                        pixel_coord = [0] * self._wcs.pixel_n_dim\n+                        world_new.append(self._wcs.pixel_to_world_values(*pixel_coord)[int(s)])\n             else:\n                 # TODO: handle general pixel/world coordinate indices\n                 raise TypeError(\"Only slice and integer indices are supported\")",
+  "error": null
+}

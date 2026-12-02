@@ -1,0 +1,13 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-14629",
+  "perturbation": "paraphrase",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2975,
+  "completion_tokens": 324,
+  "latency_sec": 2.1801,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sklearn/multioutput.py\n+++ b/sklearn/multioutput.py\n@@ -102,6 +102,30 @@\n         self.estimators_ = Parallel(n_jobs=self.n_jobs)(\n             delayed(_fit_estimator)(\n                 clone(self.estimator), X, y[:, i], cast_to_integer=True)\n+            for i in range(y.shape[1]))\n+\n+        return self\n+\n+    @property\n+    def classes_(self):\n+        \"\"\"\n+        Returns a list of the unique classes found in the training data for\n+        each output.\n+\n+        Returns\n+        -------\n+        classes_ : list of ndarray of shape (n_outputs,)\n+            A list of length `n_outputs` where each element is an array of\n+            shape `(n_classes,)` representing the classes for each output.\n+        \"\"\"\n+        check_is_fitted(self, attributes=[\"estimators_\"])\n+        if not hasattr(self.estimators_[0], \"classes_\"):\n+            raise AttributeError(\n+                \"Estimator {} does not have classes_ attribute.\".format(\n+                    type(self.estimator).__name__\n+                )\n+            )\n+        return [member.classes_ for member in self.estimators_]\n \n \n class MultiOutputClassifier(MultiOutputEstimator, ClassifierMixin):",
+  "error": null
+}

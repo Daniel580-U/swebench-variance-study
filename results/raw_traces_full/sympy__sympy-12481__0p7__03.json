@@ -1,0 +1,12 @@
+{
+  "instance_id": "sympy__sympy-12481",
+  "run_id": 3,
+  "temperature": 0.7,
+  "seed": 45,
+  "prompt_tokens": 2373,
+  "completion_tokens": 228,
+  "latency_sec": 1.5955,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sympy/combinatorics/permutations.py\n+++ b/sympy/combinatorics/permutations.py\n@@ -370,11 +370,11 @@ class Permutation(Atom):\n             # disjoint cycles\n             if size is None:\n                 size = 0\n-            if has_dups(flatten(args)):\n-                raise ValueError('elements must be disjoint')\n-            temp = {}\n+            temp = range(size)\n+            temp = {i: i for i in temp}\n             for c in args:\n-                temp.update(zip(c, c[1:] + c[:1]))\n+                for i in range(len(c)):\n+                    temp[c[i]] = c[(i + 1) % len(c)]\n             size = max(max(temp.keys()), size)\n             # make sure it's complete\n             missing = set(range(size + 1)) - set(temp.keys())",
+  "error": null
+}

@@ -1,0 +1,12 @@
+{
+  "instance_id": "psf__requests-1142",
+  "run_id": 2,
+  "temperature": 0.7,
+  "seed": 44,
+  "prompt_tokens": 2613,
+  "completion_tokens": 232,
+  "latency_sec": 1.1152,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/requests/api.py\n+++ b/requests/api.py\n@@ -54,6 +54,8 @@\n     \"\"\"\n \n     kwargs.setdefault('allow_redirects', True)\n+    if 'data' not in kwargs:\n+        kwargs.setdefault('data', None)\n     return request('get', url, **kwargs)\n \n \n--- a/requests/sessions.py\n+++ b/requests/sessions.py\n@@ -359,7 +359,7 @@\n         # If data is not provided, but we have a default body, let's use it.\n         if data is None and request.body is None:\n             # If we're setting a new Content-Length, we need to remove the old one.\n-            if 'Content-Length' in headers:\n+            if 'Content-Length' in headers and method.lower() != 'get':\n                 del headers['Content-Length']\n         else:\n             if hasattr(data, 'read'):",
+  "error": null
+}

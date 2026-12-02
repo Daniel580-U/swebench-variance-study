@@ -1,0 +1,12 @@
+{
+  "instance_id": "astropy__astropy-14995",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 3571,
+  "completion_tokens": 153,
+  "latency_sec": 0.904,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/astropy/nddata/mixins/ndarithmetic.py\n+++ b/astropy/nddata/mixins/ndarithmetic.py\n@@ -522,7 +522,7 @@\n         # If only one mask is present we need to know if we should copy it or\n         # not.\n         if (self.mask is None) ^ (operand.mask is None):\n-            if handle_mask is None:\n+            if handle_mask is None or not self._arithmetic_should_propagate_mask():\n                 return None\n             elif self.mask is None:\n                 return deepcopy(operand.mask)",
+  "error": null
+}

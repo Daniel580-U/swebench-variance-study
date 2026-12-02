@@ -1,0 +1,12 @@
+{
+  "instance_id": "sympy__sympy-23950",
+  "run_id": 3,
+  "temperature": 0.7,
+  "seed": 45,
+  "prompt_tokens": 3060,
+  "completion_tokens": 538,
+  "latency_sec": 1.9927,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sympy/logic/boolalg.py\n+++ b/sympy/logic/boolalg.py\n@@ -375,6 +375,19 @@\n         \"\"\"\n         raise NotImplementedError(\"A Set representing this Expression is not implemented\")\n \n+    def as_set(self):\n+        from sympy.sets.sets import EmptySet, UniversalSet\n+        from sympy.sets.conditionset import ConditionSet\n+        free = self.free_symbols\n+        if len(free) == 1:\n+            x = free.pop()\n+            return ConditionSet(x, self)\n+        elif not free:\n+            if self:\n+                return UniversalSet()\n+            return EmptySet()\n+        raise NotImplementedError(\"as_set is not implemented for multiple free symbols\")\n+\n \n class BooleanTrue(Boolean):\n     \"\"\"\n--- a/sympy/sets/contains.py\n+++ b/sympy/sets/contains.py\n@@ -44,3 +44,11 @@\n \n     def _eval_as_set(self):\n         return self.args[1]\n+\n+    def as_set(self):\n+        from sympy.sets.sets import EmptySet\n+        element, set = self.args\n+        if element.is_Symbol:\n+            return set\n+        return super().as_set()\n+\n--- a/sympy/sets/tests/test_sets.py\n+++ b/sympy/sets/tests/test_sets.py\n@@ -1949,6 +1949,11 @@\n     assert Piecewise((1, Contains(x, S.Integers)), (0, True)).as_set() == \\\n         Union(Intersection(S.Integers, Interval(-oo, oo)), Intersection(S.UniversalSet, Complement(S.UniversalSet, S.Integers)))\n \n+    # test Contains.as_set and Boolean.as_set\n+    assert Contains(x, Reals).as_set() == Reals\n+    assert Contains(2, Reals).as_set() == S.UniversalSet\n+    assert Contains(I, Reals).as_set() == EmptySet\n+\n \n def test_issue_11710():\n     assert S.UniversalSet.as_set() == S.UniversalSet",
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "instance_id": "pydata__xarray-6721",
+  "perturbation": "backtranslate",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 3215,
+  "completion_tokens": 258,
+  "latency_sec": 1.3165,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/xarray/backends/zarr.py\n+++ b/xarray/backends/zarr.py\n@@ -57,7 +57,7 @@\n class ZarrArrayWrapper(BackendArray):\n-    __slots__ = (\"datastore\", \"dtype\", \"shape\", \"variable_name\")\n+    __slots__ = (\"datastore\", \"dtype\", \"shape\", \"variable_name\", \"_chunks\")\n \n     def __init__(self, variable_name, datastore):\n         self.datastore = datastore\n@@ -69,6 +69,7 @@\n         dtype = array.dtype\n         self.dtype = dtype\n \n+        self._chunks = array.chunks\n+\n     def get_array(self):\n         return self.datastore.zarr_group[self.variable_name]\n \n@@ -107,3 +108,7 @@\n \n     def __array__(self, dtype=None):\n         return self.get_array()[:]\n+\n+    @property\n+    def chunks(self):\n+        return self._chunks",
+  "error": null
+}

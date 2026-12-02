@@ -1,0 +1,13 @@
+{
+  "instance_id": "mwaskom__seaborn-3069",
+  "perturbation": "backtranslate",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2310,
+  "completion_tokens": 330,
+  "latency_sec": 2.3401,
+  "patch_valid_syntax": true,
+  "patch_diff": "An expert software engineer would provide a diff implementing categorical-like scale adjustments for nominal scales (padding limits to +/- 0.5, removing the grid, and inverting the y-axis).\n\nHere is the minimal, correct unified diff patch:\n\n--- a/seaborn/_core/plot.py\n+++ b/seaborn/_core/plot.py\n@@ -1559,6 +1559,20 @@\n                     ax.grid(False)\n \n             for axis, coord in [(\"x\", \"x\"), (\"y\", \"y\")]:\n+                scale = self._scales.get(axis, None)\n+                if isinstance(scale, Nominal):\n+                    ax.set_margin(0)\n+                    if coord == \"x\":\n+                        ax.set_xlim(-0.5, len(scale.ordi) - 0.5, auto=False)\n+                    else:\n+                        ax.set_ylim(len(scale.ordi) - 0.5, -0.5, auto=False)\n+                    if coord == \"x\":\n+                        ax.xaxis.grid(False)\n+                    else:\n+                        ax.yaxis.grid(False)\n+                    continue\n+\n+                scale = self._scales.get(axis, None)\n                 if axis in inf_scales and not isinstance(scale, Nominal):\n                     # TODO we might want to let Nominal handle this internally\n                     # or handle all axis styling in one place.",
+  "error": null
+}

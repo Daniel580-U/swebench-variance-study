@@ -1,0 +1,13 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-14496",
+  "perturbation": "backtranslate",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2855,
+  "completion_tokens": 475,
+  "latency_sec": 2.3227,
+  "patch_valid_syntax": true,
+  "patch_diff": "An expert software engineer. Given a GitHub issue description and relevant source files from the repository, produce a minimal, correct patch in unified diff reference.\n\n```diff\ndiff --git a/doc/whats_new/v0.21.rst b/doc/whats_new/v0.21.rst\nindex dc9fc013e..e2894b9df 100644\n--- a/doc/whats_new/v0.21.rst\n...\ndiff --git a/sklearn/cluster/optics_.py b/sklearn/cluster/optics_.py\nindex c26252994..988463870 100644\n--- a/sklearn/cluster/optics_.py\n+++ b/sklearn/cluster/optics_.py\n@@ -437,8 +437,8 @@ def compute_optics_graph(X, min_samples, max_eps, metric, p, metric_params,\n     n_samples = X.shape[0]\n \n     if min_samples <= 1:\n-        min_samples = max(2, min_samples * n_samples)\n+        min_samples = int(round(max(2, min_samples * n_samples)))\n     elif min_samples > n_samples:\n         raise ValueError(\"min_samples must be no larger than the number \"\n                          \"of samples (%d)\" % n_samples)\n@@ -628,8 +628,8 @@ def cluster_optics_xi(reachability, core_distances, ordering, min_samples,\n     n_samples = len(ordering)\n \n     if min_samples <= 1:\n-        min_samples = max(2, min_samples * n_samples)\n+        min_samples = int(round(max(2, min_samples * n_samples)))\n     elif min_samples > n_samples:\n         raise ValueError(\"min_samples must be no larger than the number \"\n                          \"of samples (%d)\" % n_samples)\n```",
+  "error": null
+}

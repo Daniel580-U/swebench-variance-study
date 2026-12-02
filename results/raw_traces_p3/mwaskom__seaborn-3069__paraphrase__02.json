@@ -1,0 +1,13 @@
+{
+  "instance_id": "mwaskom__seaborn-3069",
+  "perturbation": "paraphrase",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2270,
+  "completion_tokens": 583,
+  "latency_sec": 3.2044,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/seaborn/_core/plot.py\n+++ b/seaborn/_core/plot.py\n@@ -1654,6 +1654,30 @@\n                 axis.set_major_locator(mpl.ticker.FixedLocator(major_locs))\n                 axis.set_major_formatter(mpl.ticker.FixedFormatter(major_fmt))\n \n+            # Apply categorical-axis adjustments for Nominal scales\n+            from seaborn._core.scales import Nominal\n+            scale = self._scales.get(dim)\n+            if isinstance(scale, Nominal):\n+                if dim == \"x\":\n+                    ax.set_xlim(-0.5, len(axis.get_majorticklocs()) - 0.5, autosplit=True)\n+                    ax.xaxis.set_units(mpl.units.ConversionInterface())\n+                    ax.xaxis.get_major_locator().set_view_interval(-0.5, len(axis.get_majorticklocs()) - 0.5)\n+                    # Sticky edges workaround for margins on categorical axes\n+                    patch = mpl.patches.Rectangle((-0.5, 0), 0, 0, visible=False, Zorder=-100)\n+                    patch.set_sticky((-0.5, 0))\n+                    ax.add_patch(patch)\n+                    patch2 = mpl.patches.Rectangle((len(axis.get_majorticklocs()) - 0.5, 0), 0, 0, visible=False, Zorder=-100)\n+                    patch2.set_sticky((len(axis.get_majorticklocs()) - 0.5, 0))\n+                    ax.add_patch(patch2)\n+                    ax.margins(x=0)\n+                    ax.xaxis.grid(False)\n+                elif dim == \"y\":\n+                    ax.set_ylim(len(axis.get_majorticklocs()) - 0.5, -0.5, autosplit=True)\n+                    ax.yaxis.set_units(mpl.units.ConversionInterface())\n+                    ax.yaxis.get_major_locator().set_view_interval(-0.5, len(axis.get_majorticklocs()) - 0.5)\n+                    ax.margins(y=0)\n+                    ax.yaxis.grid(False)\n+                    ax.invert_yaxis()\n \n     def _finalize_legend(self) -> None:",
+  "error": null
+}

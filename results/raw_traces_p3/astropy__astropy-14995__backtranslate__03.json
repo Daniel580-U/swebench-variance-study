@@ -1,0 +1,13 @@
+{
+  "instance_id": "astropy__astropy-14995",
+  "perturbation": "backtranslate",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 3504,
+  "completion_tokens": 192,
+  "latency_sec": 1.7828,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/astropy/nddata/mixins/ndarithmetic.py\n+++ b/astropy/nddata/mixins/ndarithmetic.py\n@@ -512,9 +512,9 @@\n         elif operand.mask is None and self.mask is not None:\n             # Our mask is not None, but the operand's mask is None\n             if handle_mask is None:\n-                return None\n+                return deepcopy(self.mask)\n             else:\n-                return handle_mask(self.mask, np.zeros_like(self.mask))\n+                return deepcopy(self.mask)\n         elif operand.mask is not None and self.mask is None:\n             # Our mask is None, but the operand's mask is not None\n             if handle_mask is None:",
+  "error": null
+}

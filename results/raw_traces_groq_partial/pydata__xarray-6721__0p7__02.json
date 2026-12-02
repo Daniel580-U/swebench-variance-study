@@ -1,0 +1,12 @@
+{
+  "instance_id": "pydata__xarray-6721",
+  "run_id": 2,
+  "temperature": 0.7,
+  "seed": 44,
+  "prompt_tokens": 3126,
+  "completion_tokens": 1200,
+  "latency_sec": 33.3474,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/xarray/core/common.py\n+++ b/xarray/core/common.py\n@@\n-    for v in variables:\n-        if hasattr(v.data, \"chunks\"):\n-            for dim, c in v.chunksizes.items():\n-                if dim in chunks and c != chunks[dim]:\n-                    raise ValueError(\n-                        f\"Variable {v.name} has different chunk sizes for dimension {dim}\"\n-                    )\n-                chunks[dim] = c\n+",
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "instance_id": "django__django-11848",
+  "perturbation": "paraphrase",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2391,
+  "completion_tokens": 22,
+  "latency_sec": 1.5063,
+  "patch_valid_syntax": false,
+  "patch_diff": "--- a/django/utils/http.py\n+++ b/django/utils/http.py",
+  "error": null
+}

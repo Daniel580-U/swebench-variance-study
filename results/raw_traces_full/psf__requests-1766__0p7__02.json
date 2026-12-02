@@ -1,0 +1,12 @@
+{
+  "instance_id": "psf__requests-1766",
+  "run_id": 2,
+  "temperature": 0.7,
+  "seed": 44,
+  "prompt_tokens": 2535,
+  "completion_tokens": 138,
+  "latency_sec": 1.0424,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/requests/auth.py\n+++ b/requests/auth.py\n@@ -172,7 +172,7 @@\n             res.append('nc=%s' % self.nonce_count)\n             res.append('cnonce=\"%s\"' % cnonce)\n             res.append('qop=%s' % qop)\n-            res.append('nc=%s' % self.nonce_count)\n+            res.append('qop=\"%s\"' % qop)\n \n         if opaque:\n             res.append('opaque=\"%s\"' % opaque)",
+  "error": null
+}

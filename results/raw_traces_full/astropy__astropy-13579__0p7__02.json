@@ -1,0 +1,12 @@
+{
+  "instance_id": "astropy__astropy-13579",
+  "run_id": 2,
+  "temperature": 0.7,
+  "seed": 44,
+  "prompt_tokens": 4514,
+  "completion_tokens": 199,
+  "latency_sec": 1.1881,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/astropy/wcs/wcsapi/wrappers/sliced_wcs.py\n+++ b/astropy/wcs/wcsapi/wrappers/sliced_wcs.py\n@@ -248,7 +248,8 @@\n             world_arrays.insert(i, self._pixel_arrays[i])\n \n         if self._wcs.world_n_dim == 1:\n-            world_arrays = world_arrays[0]\n+            # For a 1D world, the sliced coordinate value needs to be passed\n+            world_arrays = self._world_arrays[0]\n             pixel_arrays = self._wcs.world_to_pixel_values(world_arrays)\n         else:\n             pixel_arrays = self._wcs.world_to_pixel_values(*world_arrays)",
+  "error": null
+}

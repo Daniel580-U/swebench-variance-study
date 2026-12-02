@@ -1,0 +1,12 @@
+{
+  "instance_id": "pydata__xarray-3677",
+  "run_id": 3,
+  "temperature": 0.7,
+  "seed": 45,
+  "prompt_tokens": 2374,
+  "completion_tokens": 174,
+  "latency_sec": 1.3159,
+  "patch_valid_syntax": true,
+  "patch_diff": "An issue where merging a `DataArray` using `Dataset.merge()` fails due to an `AttributeError` when coercing values has been fixed by converting `DataArray` objects to `Dataset` objects in `dataset_merge_method`.\n\nHere is the patch:\n\n```diff\n--- a/xarray/core/merge.py\n+++ b/xarray/core/merge.py\n@@ -825,6 +825,8 @@\n     compat: str = \"broadcast_equals\",\n     join: str = \"outer\",\n ):\n+    from .dataarray import DataArray\n+    objs = [obj.to_dataset() if isinstance(obj, DataArray) else obj for obj in objs]\n     return merge_core(\n         objs,\n         compat,\n```",
+  "error": null
+}

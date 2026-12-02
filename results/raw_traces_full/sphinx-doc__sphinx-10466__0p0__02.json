@@ -1,0 +1,12 @@
+{
+  "instance_id": "sphinx-doc__sphinx-10466",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2717,
+  "completion_tokens": 60,
+  "latency_sec": 0.6923,
+  "patch_valid_syntax": false,
+  "patch_diff": "An issue with duplicate locations in gettext message catalogs can be solved by making the list of `positions` unique while preserving their order.\n\nHere is the unified diff patch:\n\n--- a/sphinx/builders/gettext.py\n+++ b/sphinx/builders/gettext.py",
+  "error": null
+}

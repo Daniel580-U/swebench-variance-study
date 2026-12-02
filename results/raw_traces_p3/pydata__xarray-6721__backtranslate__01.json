@@ -1,0 +1,13 @@
+{
+  "instance_id": "pydata__xarray-6721",
+  "perturbation": "backtranslate",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 3215,
+  "completion_tokens": 26,
+  "latency_sec": 0.6467,
+  "patch_valid_syntax": false,
+  "patch_diff": "--- a/xarray/backends/zarr.py\n+++ b/xarray/backends/zarr.py",
+  "error": null
+}

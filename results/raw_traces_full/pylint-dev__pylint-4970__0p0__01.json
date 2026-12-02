@@ -1,0 +1,12 @@
+{
+  "instance_id": "pylint-dev__pylint-4970",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 3508,
+  "completion_tokens": 126,
+  "latency_sec": 0.8674,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/pylint/checkers/base.py\n+++ b/pylint/checkers/base.py\n@@ -1071,6 +1071,8 @@\n         \"\"\"\n         if not self.linter.is_message_enabled(\"duplicate-code\"):\n             return\n+        if self.config.min_similarity_lines == 0:\n+            return\n         # statistics on files\n         stats = self.linter.stats\n         # keep a reference on current stream to be able to close it",
+  "error": null
+}

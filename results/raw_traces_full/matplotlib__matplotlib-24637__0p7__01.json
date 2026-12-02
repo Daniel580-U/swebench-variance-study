@@ -1,0 +1,12 @@
+{
+  "instance_id": "matplotlib__matplotlib-24637",
+  "run_id": 1,
+  "temperature": 0.7,
+  "seed": 43,
+  "prompt_tokens": 3085,
+  "completion_tokens": 461,
+  "latency_sec": 1.8848,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/lib/matplotlib/offsetbox.py\n+++ b/lib/matplotlib/offsetbox.py\n@@ -1455,7 +1455,9 @@\n         if not self.get_visible():\n             return\n         self.update_positions(renderer)\n-        self.offsetbox.draw(renderer)\n+        with renderer.open_group(self.__class__.__name__, self.get_gid()):\n+            self.offsetbox.draw(renderer)\n+\n         # if self.arrowprops is not None:\n         #    if self.arrow is None:\n         #        self._generate_arrow()\n--- a/lib/matplotlib/tests/test_backend_svg.py\n+++ b/lib/matplotlib/tests/test_backend_svg.py\n@@ -5,6 +5,7 @@\n import numpy as np\n \n from matplotlib import pyplot as plt\n+from matplotlib.offsetbox import AnnotationBbox, OffsetImage\n from matplotlib.testing.decorators import image_comparison\n \n \n@@ -156,3 +157,17 @@\n     # check that figure size / DPI changes didn't affect text position\n     text_node = root.find(\".//{http://www.w3.org/2000/svg}text\")\n     assert text_node.attrib['y'] == '-149.288'\n+\n+\n+def test_annotationbbox_gid():\n+    fig, ax = plt.subplots()\n+    ab = AnnotationBbox(\n+        OffsetImage(np.zeros((10, 10, 4))),\n+        (0.3, 0.55),\n+    )\n+    ab.set_gid('my_annotation_gid')\n+    ax.add_artist(ab)\n+\n+    bio = io.BytesIO()\n+    fig.savefig(bio, format=\"svg\")\n+    assert b'id=\"my_annotation_gid\"' in bio.getvalue()",
+  "error": null
+}

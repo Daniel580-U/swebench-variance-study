@@ -1,0 +1,13 @@
+{
+  "instance_id": "pylint-dev__pylint-4970",
+  "perturbation": "backtranslate",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 3506,
+  "completion_tokens": 146,
+  "latency_sec": 2.3118,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/pylint/checkers/base.py\n+++ b/pylint/checkers/base.py\n@@ -1071,6 +1071,8 @@\n     def _report_similarities(self, persister=None):\n         \"\"\"compute and report similarities between files\"\"\"\n         min_lines = self.config.min_similarity_lines\n+        if min_lines == 0:\n+            return\n         ignore_comments = self.config.ignore_comments\n         ignore_docstrings = self.config.ignore_docstrings\n         ignore_imports = self.config.ignore_imports",
+  "error": null
+}

@@ -1,0 +1,12 @@
+{
+  "instance_id": "django__django-13033",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 3779,
+  "completion_tokens": 181,
+  "latency_sec": 1.1231,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/django/db/models/sql/compiler.py\n+++ b/django/db/models/sql/compiler.py\n@@ -727,7 +727,7 @@\n             # If we get to this point and the field is a relation to another model,\n             # append the default ordering for that model unless it is the pk\n             # shortcut or the attribute name of the field that is specified.\n-            if field.is_relation and opts.ordering:\n+            if field.is_relation and opts.ordering and getattr(field, 'attname', None) != name:\n                 # 0 to 2 are: (field, is_reversed, name).\n                 if len(col) < 3 or col[2] != name:\n                     for order in opts.ordering:",
+  "error": null
+}

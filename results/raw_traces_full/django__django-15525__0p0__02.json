@@ -1,0 +1,12 @@
+{
+  "instance_id": "django__django-15525",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 3771,
+  "completion_tokens": 16,
+  "latency_sec": 0.7136,
+  "patch_valid_syntax": false,
+  "patch_diff": "An error occurred during the patch generation. Please review the input and try again.",
+  "error": null
+}

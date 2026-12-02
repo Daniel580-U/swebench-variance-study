@@ -1,0 +1,13 @@
+{
+  "instance_id": "pylint-dev__pylint-6528",
+  "perturbation": "paraphrase",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2071,
+  "completion_tokens": 175,
+  "latency_sec": 1.8537,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/pylint/lint/pylinter.py\n+++ b/pylint/lint/pylinter.py\n@@ -671,7 +671,11 @@\n         \"\"\"\n         files_to_lint = []\n         for something in files_or_modules:\n-            if os.path.isdir(something) and recursive:\n+            if os.path.isdir(something) and recursive:\n+                if self._should_ignore(something):\n+                    continue\n                 for root, _, filenames in os.walk(something):\n+                    if self._should_ignore(root):\n+                        continue\n                     for filename in filenames:\n                         if filename.endswith(\".py\"):\n                             fullname = os.path.join(root, filename)",
+  "error": null
+}

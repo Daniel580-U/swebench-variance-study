@@ -1,0 +1,12 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-25973",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 3231,
+  "completion_tokens": 146,
+  "latency_sec": 1.3231,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sklearn/feature_selection/_sequential.py\n+++ b/sklearn/feature_selection/_sequential.py\n@@ -107,7 +107,7 @@\n         If an integer, it is the number of folds in `KFold`.\n         If an object is used to determine cross-validation,\n         it can be any iterable yielding (train, test) splits.\n-        See the :ref:`User Guide <cross_validation>` for the various\n+        Note that the iterable yielded by `cv` should not be a generator.\n         cross-validation strategies that can be used here.\n \n         .. versionadded:: 0.24",
+  "error": null
+}

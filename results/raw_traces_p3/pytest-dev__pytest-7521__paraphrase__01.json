@@ -1,0 +1,13 @@
+{
+  "instance_id": "pytest-dev__pytest-7521",
+  "perturbation": "paraphrase",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 1534,
+  "completion_tokens": 130,
+  "latency_sec": 1.6663,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/src/_pytest/capture.py\n+++ b/src/_pytest/capture.py\n@@ -176,7 +176,7 @@\n         encoding = getattr(self.buffer, \"encoding\", \"utf-8\")\n         errors = getattr(self.buffer, \"errors\", \"strict\")\n         super().__init__(\n-            self.buffer, encoding=encoding, errors=errors, newline=\"\\n\"\n+            self.buffer, encoding=encoding, errors=errors, newline=\"\"\n         )\n\n     def write(self, s: str) -> int:",
+  "error": null
+}

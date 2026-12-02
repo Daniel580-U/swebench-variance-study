@@ -1,0 +1,12 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-14496",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2907,
+  "completion_tokens": 15,
+  "latency_sec": 0.9955,
+  "patch_valid_syntax": false,
+  "patch_diff": "An error occurred during patch generation. Please check the edits and try again.",
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "instance_id": "pydata__xarray-7233",
+  "perturbation": "reorder",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2603,
+  "completion_tokens": 159,
+  "latency_sec": 1.096,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/xarray/core/rolling.py\n+++ b/xarray/core/rolling.py\n@@ -957,7 +957,10 @@\n                 res[k] = var.data.reshape(new_shape)\n         \n         if isinstance(self.obj, DataArray):\n-            return self.obj._from_temp_dataset(res)\n+            result = self.obj._from_temp_dataset(res)\n+            result.coords.update(self.obj.coords)\n+            return result\n         else:\n-            return res\n+            res.set_coords(self.obj.coords, inplace=True)\n+            return res",
+  "error": null
+}

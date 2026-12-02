@@ -1,0 +1,13 @@
+{
+  "instance_id": "pylint-dev__pylint-7277",
+  "perturbation": "paraphrase",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 1781,
+  "completion_tokens": 175,
+  "latency_sec": 1.6736,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/pylint/__init__.py\n+++ b/pylint/__init__.py\n@@ -93,7 +93,8 @@\n     # sys.path[0] is the directory containing the script used to invoke\n     # python. If we were invoked via python -m pylint, sys.path[0] is\n     # the user's current working directory (or empty string), not pylint's dir.\n-    if sys.path[0] in (\"\", \".\", os.getcwd()):\n+    import os\n+    if sys.path and sys.path[0] in (\"\", \".\", os.getcwd()):\n         sys.path.pop(0)\n \n def run_pylint(argv: Sequence[str] | None = None) -> None:",
+  "error": null
+}

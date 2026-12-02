@@ -1,0 +1,13 @@
+{
+  "instance_id": "pylint-dev__pylint-4970",
+  "perturbation": "paraphrase",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 3506,
+  "completion_tokens": 128,
+  "latency_sec": 2.0534,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/pylint/checkers/base.py\n+++ b/pylint/checkers/base.py\n@@ -1071,6 +1071,8 @@\n     def close(self):\n         \"\"\"compute similarities and generate messages\"\"\"\n         min_lines = self.config.min_similarity_lines\n+        if min_lines == 0:\n+            return\n         # no need to process if min_lines is greater than total processed lines\n         if min_lines > self.stats[\"statement\"]:\n             return",
+  "error": null
+}

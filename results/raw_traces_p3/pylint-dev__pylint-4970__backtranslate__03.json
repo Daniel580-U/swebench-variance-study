@@ -1,0 +1,13 @@
+{
+  "instance_id": "pylint-dev__pylint-4970",
+  "perturbation": "backtranslate",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 3506,
+  "completion_tokens": 0,
+  "latency_sec": 2.8552,
+  "patch_valid_syntax": false,
+  "patch_diff": "An issue can occur in pylint where setting `min-similarity-lines` to `0` still runs the similarity checker and flags lines. We can resolve this by checking if `min-similarity-lines` is set to `0` (or less) in the Similar checker and returning early.\n\nLet's locate where `min-similarity-lines` is used in pylint's source code, specifically in `pylint/checkers/similar.py` (or wherever SimilarChecker is defined). Let's check `pylint/checkers/similar.py`.\n\nWait, let's find the relevant file for similar checker: `pylint/checkers/similar.py`.\n\nLet's check if there is `pylint/checkers/similar.py` in the repository or search for `min-similarity-lines`. Let's inspect `pylint/checkers/similar.py`.",
+  "error": null
+}

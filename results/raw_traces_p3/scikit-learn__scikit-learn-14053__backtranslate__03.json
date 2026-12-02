@@ -1,0 +1,13 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-14053",
+  "perturbation": "backtranslate",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 3792,
+  "completion_tokens": 144,
+  "latency_sec": 1.1494,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sklearn/tree/_export.py\n+++ b/sklearn/tree/_export.py\n@@ -796,7 +796,7 @@ def export_text(decision_tree, feature_names=None, max_depth=10,\n     value_fmt = \"{}{} value: {}\\n\"\n     if feature_names:\n         feature_names_ = [\n-            n if n is not None else \"feature_%d\" % i\n+            n if n is not None else f\"feature_{i}\"\n             for i, n in enumerate(feature_names)\n         ]\n     else:",
+  "error": null
+}

@@ -1,0 +1,12 @@
+{
+  "instance_id": "sympy__sympy-23950",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 3060,
+  "completion_tokens": 340,
+  "latency_sec": 1.671,
+  "patch_valid_syntax": true,
+  "patch_diff": "An issue where `Contains.as_set()` incorrectly returns a `Contains` object instead of a set has been resolved. Now, `Contains` overrides `as_set()` to return its set argument, and the `Boolean` class defines a general `as_set()` method returning a `ConditionSet`.\n\nHere is the patch:\n\n```diff\n--- a/sympy/logic/boolalg.py\n+++ b/sympy/logic/boolalg.py\n@@ -370,6 +370,12 @@ class Boolean(Basic):\n         \"\"\"\n         return _tor(self)\n \n+    def as_set(self):\n+        from sympy.sets.conditionset import ConditionSet\n+        free = self.free_symbols\n+        if len(free) == 1:\n+            return ConditionSet(iter(free).__next__(), self)\n+\n \n class BooleanAtom(Boolean):\n \n--- a/sympy/sets/contains.py\n+++ b/sympy/sets/contains.py\n@@ -44,6 +44,9 @@ def as_relational(self, target):\n         from sympy.logic.boolalg import And\n         return And(*(Eq(l, r) for l, r in zip(self.args, target)))\n \n+    def as_set(self):\n+        return self.args[1]\n+\n     def _eval_evalf(self, prec):\n         #TODO: eval Contains to True or False if numeric\n         return self\n```",
+  "error": null
+}

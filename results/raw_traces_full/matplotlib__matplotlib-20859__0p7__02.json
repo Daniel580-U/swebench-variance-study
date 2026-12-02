@@ -1,0 +1,12 @@
+{
+  "instance_id": "matplotlib__matplotlib-20859",
+  "run_id": 2,
+  "temperature": 0.7,
+  "seed": 44,
+  "prompt_tokens": 3416,
+  "completion_tokens": 352,
+  "latency_sec": 1.6805,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/lib/matplotlib/figure.py\n+++ b/lib/matplotlib/figure.py\n@@ -829,8 +829,9 @@\n         \"\"\"\n         Return a list of artists to be considered when \"tightly\" bounding\n         the figure.\n         \"\"\"\n-        return [*self.axes]\n+        return [*self.axes, *[subfig for subfig in self.subfigs\n+                             for subfig in subfig.get_default_bbox_extra_artists()]]\n \n     def add_axobserver(self, func):\n         \"\"\"\n--- a/lib/matplotlib/legend.py\n+++ b/lib/matplotlib/legend.py\n@@ -435,7 +435,7 @@\n         # local import to avoid circular references\n         from matplotlib.axes import Axes\n         from matplotlib.figure import Figure\n-        if isinstance(parent, Axes):\n+        if isinstance(parent, (Axes, FigureBase)):\n             self.parent = parent  # legend is a child of Axes or Figure.\n             self.axes = parent if isinstance(parent, Axes) else None\n             if isinstance(parent, Axes):\n@@ -445,7 +445,7 @@\n             self.axes = parent.axes\n             self.parent = parent.axes\n         else:\n-            raise TypeError(\"Legend needs either Axes or Figure as parent\")\n+            raise TypeError(\"Legend needs either Axes, Figure, or SubFigure as parent\")\n \n         # set the zorder of the legend\n         if zorder is None:",
+  "error": null
+}

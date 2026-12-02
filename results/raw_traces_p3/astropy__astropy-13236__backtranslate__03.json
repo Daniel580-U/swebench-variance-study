@@ -1,0 +1,13 @@
+{
+  "instance_id": "astropy__astropy-13236",
+  "perturbation": "backtranslate",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 3026,
+  "completion_tokens": 426,
+  "latency_sec": 2.5954,
+  "patch_valid_syntax": true,
+  "patch_diff": "```diff\ndiff --git a/astropy/io/fits/connect.py b/astropy/io/fits/connect.py\n--- a/astropy/io/fits/connect.py\n+++ b/astropy/io/fits/connect.py\n@@ -370,12 +370,6 @@\n         col = table.columns[colname]\n         if col.ndim > 1:\n             col = col.view(Column)\n-        elif col.dtype.names:\n-            # If a column is a structured array, FITS io reads it as an\n-            # NdarrayMixin. However, `table_to_hdu` expects columns with\n-            # structured dtype to be `Column` objects (or subclasses), so we\n-            # view it as a Column.\n-            col = col.view(Column)\n         columns.append(col)\n \n     # Make a new table from the list of columns.\ndiff --git a/astropy/table/table.py b/astropy/table/table.py\n--- a/astropy/table/table.py\n+++ b/astropy/table/table.py\n@@ -1245,12 +1245,6 @@\n             data = data.__array__()\n             data_is_mixin = True\n \n-        # Structured ndarray gets viewed as a mixin unless already a valid\n-        # mixin class\n-        if (not isinstance(data, Column) and not data_is_mixin\n-                and isinstance(data, np.ndarray) and len(data.dtype) > 1):\n-            data = data.view(NdarrayMixin)\n-            data_is_mixin = True\n \n         # If data is a list or tuple, check if it is a list of Mixin or Column\n         # or can be converted to an array.",
+  "error": null
+}

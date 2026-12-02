@@ -1,0 +1,13 @@
+{
+  "instance_id": "django__django-11951",
+  "perturbation": "reorder",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2597,
+  "completion_tokens": 164,
+  "latency_sec": 1.9704,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/django/db/models/query.py\n+++ b/django/db/models/query.py\n@@ -1193,7 +1193,7 @@\n         with connections[self.db].cursor() as cursor:\n             max_batch_size = cursor.connection.ops.bulk_batch_size(fields, objs)\n         if batch_size:\n-            assert batch_size > 0, 'batch_size must be a positive integer.'\n+            batch_size = min(batch_size, max_batch_size) if max_batch_size else batch_size\n         else:\n             batch_size = max_batch_size\n         inserted_rows = []",
+  "error": null
+}

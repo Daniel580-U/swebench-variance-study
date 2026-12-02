@@ -1,0 +1,12 @@
+{
+  "instance_id": "matplotlib__matplotlib-20859",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 3416,
+  "completion_tokens": 419,
+  "latency_sec": 1.544,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/lib/matplotlib/figure.py\n+++ b/lib/matplotlib/figure.py\n@@ -879,6 +879,8 @@\n         artists = [self, *self.patches, *self.texts, *self.artists,\n                    *self._axstack.as_list(),\n                    *self.lines, *self.collections, *self.images]\n+        if self.subfigs:\n+            artists.extend([artist for subfig in self.subfigs for artist in subfig.get_default_bbox_extra_artists()])\n         return artists\n \n     def contains(self, mouseevent):\n--- a/lib/matplotlib/legend.py\n+++ b/lib/matplotlib/legend.py\n@@ -434,8 +434,8 @@\n         \"\"\"\n         from matplotlib.axes import Axes\n         from matplotlib.figure import Figure\n-        if isinstance(parent, Axes):\n+        if isinstance(parent, (Axes, Figure)):\n             self.parent = parent\n-        elif isinstance(parent, Figure):\n-            self.parent = parent\n         else:\n-            raise TypeError(\"Legend needs either Axes or Figure as parent\")\n+            raise TypeError(\"Legend needs either Axes, Figure or SubFigure as parent\")\n--- /dev/null\n+++ b/lib/matplotlib/tests/test_legend.py\n@@ -0,0 +1,9 @@\n+import matplotlib.pyplot as plt\n+\n+\n+def test_subfigure_legend():\n+    subfig = plt.figure().subfigures()\n+    ax = subfig.subplots()\n+    ax.plot([0, 1, 2], [0, 1, 2], label=\"test\")\n+    legend = subfig.legend()\n+    assert legend in subfig.get_default_bbox_extra_artists()",
+  "error": null
+}

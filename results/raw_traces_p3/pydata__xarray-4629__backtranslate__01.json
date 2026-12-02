@@ -1,0 +1,13 @@
+{
+  "instance_id": "pydata__xarray-4629",
+  "perturbation": "backtranslate",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 3025,
+  "completion_tokens": 130,
+  "latency_sec": 1.485,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/xarray/core/merge.py\n+++ b/xarray/core/merge.py\n@@ -501,7 +501,7 @@\n     elif combine_attrs == \"no_conflicts\":\n         return merge_attrs(variable_attrs, combine_attrs)\n     elif combine_attrs == \"override\":\n-        return variable_attrs[0]\n+        return dict(variable_attrs[0])\n     else:\n         raise ValueError(\n             \"Unrecognized value for combine_attrs={}\".format(combine_attrs)",
+  "error": null
+}

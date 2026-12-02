@@ -1,0 +1,12 @@
+{
+  "instance_id": "django__django-11951",
+  "run_id": 2,
+  "temperature": 0.7,
+  "seed": 44,
+  "prompt_tokens": 2597,
+  "completion_tokens": 185,
+  "latency_sec": 1.3253,
+  "patch_valid_syntax": false,
+  "patch_diff": "An issue with `bulk_create` where the `batch_size` parameter completely overrides the database's maximum compatible batch size has been fixed.\n\nHere is the unified diff:\n\n--- a/django/db/models/query.py\n+++ b/django/db/models/query.py\n@ -1194,7 +1194,7 @@\n         # the maximum number of SQLite variables.\n         max_batch_size = connections[self.db].ops.bulk_batch_size(fields, objs)\n         if batch_size:\n-            batch_size = max(batch_size, 0)\n+            batch_size = min(batch_size, max_batch_size) if batch_size else max_batch_size\n         else:\n             batch_size = max_batch_size",
+  "error": null
+}

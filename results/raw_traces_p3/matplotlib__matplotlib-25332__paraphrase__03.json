@@ -1,0 +1,13 @@
+{
+  "instance_id": "matplotlib__matplotlib-25332",
+  "perturbation": "paraphrase",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2121,
+  "completion_tokens": 1195,
+  "latency_sec": 5.2739,
+  "patch_valid_syntax": false,
+  "patch_diff": "To fix the issue where figures containing aligned labels cannot be pickled due to storing weak references (`weakref.ReferenceType`) in `fig._align_label_groups`, we can make those weak references optional or handle them so that pickling works (e.g., using standard lists or clearing/recreating weakrefs, or properly pickling them by storing the underlying objects or transforming them). \n\nLet's find where `_align_label_groups` is defined in the repository. Let's look up `_align_label_groups` or search across the python files. Since we know `fig.align_labels()` uses `_align_label_groups`, let's search where `_align_label_groups` or `align_xlabels` is implemented in `lib/matplotlib/figure.py`.",
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "instance_id": "astropy__astropy-8872",
+  "perturbation": "paraphrase",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2875,
+  "completion_tokens": 261,
+  "latency_sec": 2.0561,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/astropy/units/quantity.py\n+++ b/astropy/units/quantity.py\n@@ -296,7 +296,7 @@ class Quantity(np.ndarray, metaclass=INEXACT):\n             # numpy float or integer scalar (or python float or int)\n             # but not e.g. complex, datetime, string\n             if dtype is None:\n-                if np.can_cast(np.float32, value.dtype):\n+                if np.can_cast(np.float16, value.dtype):\n                     dtype = np.float64\n                 else:\n                     dtype = value.dtype\n@@ -376,7 +376,7 @@ class Quantity(np.ndarray, metaclass=INEXACT):\n             if dtype is None:\n                 if isinstance(value, np.ndarray):\n                     dtype = value.dtype\n-                    if np.can_cast(np.float32, dtype):\n+                    if np.can_cast(np.float16, dtype):\n                         dtype = np.float64\n                 else:\n                     # list, tuple, etc.",
+  "error": null
+}

@@ -134,7 +134,7 @@ def apply_publication_style():
 
 
 TEMP_COLORS = {0.0: "#2176AE", 0.7: "#E84855"}
-TEMP_LABELS = {0.0: "T=0.0 (deterministic)", 0.7: "T=0.7 (stochastic)"}
+TEMP_LABELS = {0.0: "T=0.0 (determinista)", 0.7: "T=0.7 (estocástica)"}
 
 
 # ── Figure 1: Consistency per instance ───────────────────────────────────────
@@ -151,12 +151,12 @@ def plot_consistency(agg: pd.DataFrame, out_path: Path, fmt: str):
     n_temps      = len(temperatures)
     n_metrics    = 3
     metric_cols  = ["pass_at_1", "pass_at_k", "pass_hat_k"]
-    metric_names = ["Pass@1", "Pass@k", "Pass^k (consistency)"]
+    metric_names = ["Pass@1", "Pass@k", "Cons@k (consistencia)"]
     metric_hatches = ["", "//", ".."]
 
     # Layout: one cluster of bars per instance, subdivided by temp × metric
     fig, axes = plt.subplots(
-        1, n_temps, figsize=(max(8, n_inst * 1.4 * n_temps), 4),
+        1, n_temps, figsize=(max(8, n_inst * 1.4 * n_temps), 4.2),
         sharey=True,
     )
     if n_temps == 1:
@@ -202,14 +202,14 @@ def plot_consistency(agg: pd.DataFrame, out_path: Path, fmt: str):
              for inst in instances],
             rotation=35, ha="right", fontsize=7,
         )
-        ax.set_ylim(0, 1.15)
+        ax.set_ylim(0, 1.25)
         ax.yaxis.set_major_formatter(ticker.PercentFormatter(xmax=1))
-        ax.legend(loc="upper right", framealpha=0.7)
+        ax.legend(loc="upper center", ncol=3, framealpha=0.9, fontsize=7.5)
         if ax_idx == 0:
-            ax.set_ylabel("Rate")
+            ax.set_ylabel("Tasa")
 
     fig.suptitle(
-        "Benchmark Reliability: Pass@1, Pass@k, Consistency (Pass^k)\nper Instance × Temperature",
+        "Confiabilidad del benchmark: Pass@1, Pass@k y Cons@k (consistencia)\npor instancia y temperatura",
         fontweight="bold", y=1.02,
     )
     fig.tight_layout()
@@ -246,17 +246,17 @@ def plot_tokens_latency(df: pd.DataFrame, out_path: Path, fmt: str):
         ax.scatter(
             sub_res["completion_tokens"], sub_res["latency_sec"],
             c="#2ecc71", marker=marker, alpha=0.75, s=60,
-            label=f"Resolved (T={temp})", edgecolors="k", linewidths=0.4,
+            label=f"Aplica (T={temp})", edgecolors="k", linewidths=0.4,
         )
         ax.scatter(
             sub_fail["completion_tokens"], sub_fail["latency_sec"],
             c="#e74c3c", marker=marker, alpha=0.75, s=60,
-            label=f"Failed   (T={temp})", edgecolors="k", linewidths=0.4,
+            label=f"Falla  (T={temp})", edgecolors="k", linewidths=0.4,
         )
 
-    ax.set_xlabel("Completion Tokens")
-    ax.set_ylabel("Latency (s)")
-    ax.set_title("Completion Tokens vs Latency\n(coloured by resolved status)")
+    ax.set_xlabel("Tokens de completado")
+    ax.set_ylabel("Latencia (s)")
+    ax.set_title("Tokens de completado vs. Latencia\n(según aplicabilidad del parche)")
     ax.legend(fontsize=7, ncol=2)
 
     # ── Right panel: token variance per instance ──────────────────────────────
@@ -282,13 +282,13 @@ def plot_tokens_latency(df: pd.DataFrame, out_path: Path, fmt: str):
         [i.split("__")[-1] if "__" in i else i[:18] for i in ids],
         rotation=35, ha="right", fontsize=7,
     )
-    ax2.set_xlabel("Instance")
-    ax2.set_ylabel("Std-Dev of Completion Tokens")
-    ax2.set_title("Token Usage Variance per Instance\n(within k repetitions)")
+    ax2.set_xlabel("Instancia")
+    ax2.set_ylabel("Desv. estándar de tokens de completado")
+    ax2.set_title("Varianza de tokens por instancia\n(entre k=3 repeticiones)")
     ax2.legend(fontsize=7)
 
     fig.suptitle(
-        "Latency & Token Dispersion Across Runs",
+        "Dispersión de latencia y consumo de tokens entre corridas",
         fontweight="bold", y=1.01,
     )
     fig.tight_layout()

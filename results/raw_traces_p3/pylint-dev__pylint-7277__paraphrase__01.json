@@ -1,0 +1,13 @@
+{
+  "instance_id": "pylint-dev__pylint-7277",
+  "perturbation": "paraphrase",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 1781,
+  "completion_tokens": 136,
+  "latency_sec": 1.9639,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/pylint/__init__.py\n+++ b/pylint/__init__.py\n@@ -96,5 +96,6 @@\n     # runpy changes sys.path[0] to the directory of the module.\n     # This is often not what we want (e.g. if we run pylint on a test directory\n     # and the package is not installed).\n-    if sys.path[0] == \"\":\n+    import os\n+    if sys.path[0] in (\"\", \".\", os.getcwd()):\n         sys.path.pop(0)",
+  "error": null
+}

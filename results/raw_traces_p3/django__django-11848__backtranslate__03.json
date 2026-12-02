@@ -1,0 +1,13 @@
+{
+  "instance_id": "django__django-11848",
+  "perturbation": "backtranslate",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2389,
+  "completion_tokens": 243,
+  "latency_sec": 1.9793,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/django/utils/http.py\n+++ b/django/utils/http.py\n@@ -1,3 +1,4 @@\n+import datetime\n import re\n import calendar\n from email.utils import parsedate_tz\n@@ -151,8 +152,11 @@\n         year = int(m.group('year'))\n         month = MONTHS.index(m.group('mon').lower()) + 1\n         day = int(m.group('day'))\n-        if year < 70:\n-        elif year < 100:\n+        if year < 100:\n+            current_year = datetime.datetime.utcnow().year\n+            current_century = current_year - (current_year % 100)\n+            if year - (current_year % 100) > 50:\n+                current_century -= 100\n             year += current_century\n         hour = int(m.group('hour'))\n         min = int(m.group('min'))",
+  "error": null
+}

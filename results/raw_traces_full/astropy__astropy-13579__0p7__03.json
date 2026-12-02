@@ -1,0 +1,12 @@
+{
+  "instance_id": "astropy__astropy-13579",
+  "run_id": 3,
+  "temperature": 0.7,
+  "seed": 45,
+  "prompt_tokens": 4514,
+  "completion_tokens": 309,
+  "latency_sec": 1.6465,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/astropy/wcs/wcsapi/wrappers/sliced_wcs.py\n+++ b/astropy/wcs/wcsapi/wrappers/sliced_wcs.py\n@@ -250,7 +250,7 @@\n         world_args = []\n         i_world = 0\n         for s in self._wcs_slice:\n-            if isinstance(s, (int, np.integer)):\n+            if isinstance(s, (int, np.integer, slice)):\n                 # TODO: what if world coordinate is not angle/linear?\n                 # We currently assume the default world coordinate for a sliced\n                 # out dimension is 0. Ideally this would be e.g. the CRVAL or\n@@ -260,7 +265,10 @@\n                 # coordinate values for the sliced-out dimensions.\n                 # For now, we just pass 0, but this might need to be improved.\n                 # Note that we use dimensionless quantities for now.\n-                world_args.append(0)\n+                if isinstance(s, slice):\n+                    world_args.append(s.start)\n+                else:\n+                    world_args.append(s)\n             else:\n                 world_args.append(world[i_world])\n                 i_world += 1",
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "instance_id": "psf__requests-2317",
+  "perturbation": "paraphrase",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2491,
+  "completion_tokens": 272,
+  "latency_sec": 2.1219,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/requests/sessions.py\n+++ b/requests/sessions.py\n@@ -16,7 +16,7 @@\n from .compat import cookielib, OrderedDict, urljoin, urlparse, builtin_str\n from .cookies import (\n     cookiejar_from_dict, extract_cookies_to_jar, RequestsCookieJar, merge_cookies)\n from .models import Request, PreparedRequest, DEFAULT_REDIRECT_LIMIT\n from .hooks import default_hooks, dispatch_hook\n-from .utils import to_key_val_list, default_headers, to_native_string\n+from .utils import to_key_val_list, default_headers, to_native_string, to_native_str\n from .exceptions import (\n     TooManyRedirects, InvalidSchema, ChunkedEncodingError, ContentDecodingError)\n from .structures import CaseInsensitiveDict\n@@ -450,7 +450,7 @@\n         # Default Parameters\n         redirect = kwargs.get('allow_redirects', self.allow_redirects)\n\n-        method = builtin_str(method)\n+        method = to_native_str(method)\n\n         # Create the Request.\n         req = Request(",
+  "error": null
+}

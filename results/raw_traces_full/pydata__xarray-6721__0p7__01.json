@@ -1,0 +1,12 @@
+{
+  "instance_id": "pydata__xarray-6721",
+  "run_id": 1,
+  "temperature": 0.7,
+  "seed": 43,
+  "prompt_tokens": 3678,
+  "completion_tokens": 160,
+  "latency_sec": 1.0255,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/xarray/backends/zarr.py\n+++ b/xarray/backends/zarr.py\n@@ -58,9 +58,11 @@\n     __slots__ = (\"datastore\", \"dtype\", \"shape\", \"variable_name\")\n \n     def __init__(self, variable_name, datastore):\n         self.datastore = datastore\n         self.variable_name = variable_name\n \n         array = self.get_array()\n         self.shape = array.shape\n \n         dtype = array.dtype\n         self.dtype = dtype\n+        if hasattr(array, \"chunks\"):\n+            self.chunks = array.chunks",
+  "error": null
+}

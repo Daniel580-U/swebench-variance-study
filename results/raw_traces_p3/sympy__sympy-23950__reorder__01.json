@@ -1,0 +1,13 @@
+{
+  "instance_id": "sympy__sympy-23950",
+  "perturbation": "reorder",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 3060,
+  "completion_tokens": 385,
+  "latency_sec": 2.5293,
+  "patch_valid_syntax": true,
+  "patch_diff": "diff --git a/sympy/logic/boolalg.py b/sympy/logic/boolalg.py\n--- a/sympy/logic/boolalg.py\n+++ b/sympy/logic/boolalg.py\n@@ -293,6 +293,17 @@\n         \"\"\"\n         return _as_Boolean(self)\n \n+    def as_set(self):\n+        \"\"\"\n+        Return the set corresponding to the Boolean condition.\n+        \"\"\"\n+        from sympy.sets.conditionset import ConditionSet\n+        free = self.free_symbols\n+        if len(free) == 1:\n+            sym = list(free)[0]\n+            return ConditionSet(sym, self, S.UniversalSet)\n+        raise NotImplementedError(\"as_set is not implemented for conditions with more than one free symbol\")\n+\n \n class BooleanAtom(Boolean):\n     \"\"\"Base class for Boolean atoms (True and False)\"\"\"\ndiff --git a/sympy/sets/contains.py b/sympy/sets/contains.py\n--- a/sympy/sets/contains.py\n+++ b/sympy/sets/contains.py\n@@ -48,6 +48,13 @@\n     def fermat_hint(self):\n         return False\n \n+    def as_set(self):\n+        from sympy.sets.sets import EmptySet\n+        element, set = self.args\n+        if element.is_Symbol:\n+            return set\n+        return super().as_set()\n+\n     def _eval_evalf(self, prec):\n         # Get the containing set\n         s = self.args[1]",
+  "error": null
+}

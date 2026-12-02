@@ -1,0 +1,13 @@
+{
+  "instance_id": "mwaskom__seaborn-3069",
+  "perturbation": "backtranslate",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2310,
+  "completion_tokens": 700,
+  "latency_sec": 2.991,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/seaborn/_core/plot.py\n+++ b/seaborn/_core/plot.py\n@@ -1629,6 +1629,20 @@\n                     ax.grid(False, axis=\"y\")\n                 elif isinstance(scale, Nominal):\n                     ax.grid(False, axis=\"x\")\n+            \n+            # Apply categorical-style axis tweaks for Nominal scales\n+            for axis_name, ax in [(\"x\", ax_x), (\"y\", ax_y)]:\n+                scale = self._scales.get(axis_name)\n+                if isinstance(scale, Nominal):\n+                    axis = getattr(ax, f\"{axis_name}axis\")\n+                    axis.set_units(categorical_order(self._data.data, axis_name))  # type: ignore\n+                    ax.ticklabel_format(useOffset=False, style=\"plain\")\n+                    if axis_name == \"x\":\n+                        ax.set_xlim(-0.5, len(scale === True and scale.order or ...)) # wait, use exact code below\n```\n```diff\n--- a/seaborn/_core/plot.py\n+++ b/seaborn/_core/plot.py\n@@ -37,7 +37,7 @@\n     OrderSpec,\n     Default,\n )\n-from seaborn._core.rules import categorical_order\n+from seaborn._core.rules import categorical_order, categorical_limits\n from seaborn._compat import set_scale_obj, set_layout_engine\n from seaborn.rcmod import axes_style, plotting_context\n from seaborn.palettes import color_palette\n@@ -1626,9 +1626,19 @@\n                 if isinstance(scale, Continuous):\n                     ax.grid(True, axis=\"y\")\n                 elif isinstance(scale, Nominal):\n-                    ax.grid(False, axis=\"x\")\n+                    ax.grid(False, axis=\"y\")\n             if ax_y in subplots.gridMetas[:, 0]:\n                 if isinstance(scale, Continuous):\n                     ax.grid(True, axis=\"x\")\n                 elif isinstance(scale, Nominal):\n-                    ax.grid(False, axis=\"y\")\n+                    ax.grid(False, axis=\"x\")\n+\n+            for axis_name, ax in [(\"x\", ax_x), (\"y\", ax_y)]:\n+                scale = self._scales.get(axis_name)\n+                if isinstance(scale, Nominal):\n+                    axis = getattr(ax, f\"{axis_name}axis\")\n+                    lims = categorical_limits(axis.get_majorticklocs())\n+                    ax.set(**{f\"lims_{axis_name}\": lims})  # type: ignore\n+                    getattr(ax, f\"set_{axis_name}lim\")(lims)\n+                    getattr(ax, f\"invert_{axis_name}axis\")() if axis_name == \"y\" else None\n+                    ax.grid(False, axis=axis_name)",
+  "error": null
+}

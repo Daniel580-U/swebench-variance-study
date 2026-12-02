@@ -1,0 +1,13 @@
+{
+  "instance_id": "astropy__astropy-13236",
+  "perturbation": "paraphrase",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2858,
+  "completion_tokens": 203,
+  "latency_sec": 1.2762,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/astropy/table/table.py\n+++ b/astropy/table/table.py\n@@ -1025,12 +1025,6 @@\n                 data = _convert_sequence_data_to_array(data, copy)\n \n         data_is_mixin = isinstance(data, MixinInfo) or hasattr(data, 'info')\n-        # Structured ndarray gets viewed as a mixin unless already a valid\n-        # mixin class\n-        if (not isinstance(data, Column) and not data_is_mixin\n-                and isinstance(data, np.ndarray) and len(data.dtype) > 1):\n-            data = data.view(NdarrayMixin)\n-            data_is_mixin = True\n \n         if not data_is_mixin:\n             if isinstance(data, np.ndarray):",
+  "error": null
+}

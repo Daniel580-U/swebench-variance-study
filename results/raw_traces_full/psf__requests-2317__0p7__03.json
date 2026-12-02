@@ -1,0 +1,12 @@
+{
+  "instance_id": "psf__requests-2317",
+  "run_id": 3,
+  "temperature": 0.7,
+  "seed": 45,
+  "prompt_tokens": 2463,
+  "completion_tokens": 224,
+  "latency_sec": 1.1671,
+  "patch_valid_syntax": true,
+  "patch_diff": "An issue with `builtin_str(method)` converting byte strings incorrectly into their representation string rather than decoding them in Python 3 can be fixed by using `to_native_string` instead.\n\nHere is the patch:\n\n--- a/requests/sessions.py\n+++ b/requests/sessions.py\n@@ -16,7 +16,7 @@\n from .auth import _basic_auth_str\n-from .compat import cookielib, OrderedDict, urljoin, urlparse, builtin_str\n+from .compat import cookielib, OrderedDict, urljoin, urlparse\n from .cookies import (\n     cookiejar_from_dict, extract_cookies_to_jar, RequestsCookieJar, merge_cookies)\n from .models import Request, PreparedRequest, DEFAULT_REDIRECT_LIMIT\n@@ -536,3 +536,3 @@\n         # Default headers, cookies and auth.\n-        method = builtin_str(method)\n+        method = to_native_string(method)",
+  "error": null
+}

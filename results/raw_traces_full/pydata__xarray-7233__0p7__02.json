@@ -1,0 +1,12 @@
+{
+  "instance_id": "pydata__xarray-7233",
+  "run_id": 2,
+  "temperature": 0.7,
+  "seed": 44,
+  "prompt_tokens": 2603,
+  "completion_tokens": 140,
+  "latency_sec": 1.2606,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/xarray/core/dataset.py\n+++ b/xarray/core/dataset.py\n@@ -2329,7 +2329,7 @@\n         variables = {\n             k: v._coarsen_construct(window_dim, target_shape, roll_coords)\n             for k, v in self._variables.items()\n-            if k in self._data_vars or k in window_dim\n+            if k in self._data_vars or k in self._coords or k in window_dim\n         }\n         return self._replace(variables)",
+  "error": null
+}

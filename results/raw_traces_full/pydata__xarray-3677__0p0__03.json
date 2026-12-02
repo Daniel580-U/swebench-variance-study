@@ -1,0 +1,12 @@
+{
+  "instance_id": "pydata__xarray-3677",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2374,
+  "completion_tokens": 701,
+  "latency_sec": 4.1908,
+  "patch_valid_syntax": false,
+  "patch_diff": "An issue occurs because `Dataset.merge()` (via `dataset_merge_method`) passes the other objects to `merge_core`, which coerces pandas values but expects `DataArray` objects to be converted or handled appropriately, whereas `coerce_pandas_values` or similar checks assume mappings or dictionaries. Looking further into `merge.py`, let's check how `merge` handles `DataArray` objects (e.g. converting them to datasets via `to_dataset()`).\n\nLet's inspect lines in `xarray/core/merge.py` where objects are processed or coerced, particularly `merge_core` or `Dataset.merge`. Let's view `xarray/core/merge.py` around line 800-850 and line 530-560.",
+  "error": null
+}

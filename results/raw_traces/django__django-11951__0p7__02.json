@@ -3,10 +3,10 @@
   "run_id": 2,
   "temperature": 0.7,
   "seed": 44,
-  "prompt_tokens": 628,
-  "completion_tokens": 102,
-  "latency_sec": 30.5034,
+  "prompt_tokens": 684,
+  "completion_tokens": 565,
+  "latency_sec": 18.1018,
   "patch_valid_syntax": true,
-  "patch_diff": "--- a/django/db/models/query.py\n+++ b/django/db/models/query.py\n@@ -1194,7 +1194,7 @@ def bulk_create(self, objs, batch_size=None, ignore_conflicts=False):\n         if not batch_size:\n             batch_size = max_batch_size\n         else:\n-            batch_size = batch_size\n+            batch_size = min(batch_size, max_batch_size)\n \n         if not objs:\n             return",
+  "patch_diff": "--- a/django/db/models/query.py\n+++ b/django/db/models/query.py\n@@\n-        max_batch_size = connection.features.max_batch_size\n-        if batch_size is None:\n-            batch_size = max_batch_size\n+        max_batch_size = connection.features.max_batch_size\n+        # Respect the database's maximum batch size. If a batch_size is\n+        # provided, use the smaller of the supplied value and the DB's\n+        # limit. If none is provided, fall back to the DB's limit.\n+        batch_size = min(batch_size, max_batch_size) if batch_size else max_batch_size\n*** End of File ***",
   "error": null
 }

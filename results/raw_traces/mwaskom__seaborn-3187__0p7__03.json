@@ -3,10 +3,10 @@
   "run_id": 3,
   "temperature": 0.7,
   "seed": 45,
-  "prompt_tokens": 1192,
-  "completion_tokens": 180,
-  "latency_sec": 57.5295,
+  "prompt_tokens": 1215,
+  "completion_tokens": 1113,
+  "latency_sec": 17.0504,
   "patch_valid_syntax": true,
-  "patch_diff": "diff --git a/seaborn/_core/scales.py b/seaborn/_core/scales.py\n--- a/seaborn/_core/scales.py\n+++ b/seaborn/_core/scales.py\n@@ -374,6 +374,8 @@ def _get_legend_label(self):\n         if self._label is not None:\n             return self._label\n \n+        formatter = self._get_formatter()\n+        offset = formatter.get_offset()\n         label = self._get_label()\n \n         if not label:\n@@ -381,6 +383,11 @@ def _get_legend_label(self):\n             return label\n \n         if self._label is not None:\n+            if offset:\n+                return f\"{label} {offset}\"\n+            else:\n+                return label\n+\n         return label",
+  "patch_diff": "--- a/seaborn/_core/scales.py\n+++ b/seaborn/_core/scales.py\n@@\n-        if isinstance(formatter, mpl.ticker.ScalarFormatter):\n-            return [formatter.format_data_short(v) for v in values]\n-        else:\n-            return [formatter(v) for v in values]\n+        # Use the formatter to format legend values.\n+        # For ScalarFormatter we need to include the offset text (e.g. \"×10⁶\")\n+        # because Matplotlib applies the offset only to axis tick labels.\n+        if isinstance(formatter, mpl.ticker.ScalarFormatter):\n+            # Base formatted values without offset\n+            formatted = [formatter.format_data_short(v) for v in values]\n+            # Retrieve the offset string (e.g. \"×10⁶\") if any\n+            offset_text = formatter.format_offset()\n+            if offset_text:\n+                # Append the offset to each formatted value\n+                formatted = [f\"{s}{offset_text}\" for s in formatted]\n+            return formatted\n+        else:\n+            return [formatter(v) for v in values]",
   "error": null
 }

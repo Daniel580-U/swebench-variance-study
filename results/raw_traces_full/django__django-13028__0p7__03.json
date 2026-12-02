@@ -1,0 +1,12 @@
+{
+  "instance_id": "django__django-13028",
+  "run_id": 3,
+  "temperature": 0.7,
+  "seed": 45,
+  "prompt_tokens": 3143,
+  "completion_tokens": 258,
+  "latency_sec": 1.4762,
+  "patch_valid_syntax": true,
+  "patch_diff": "An issue with the `check_filterable` method in Django's query building causes it to raise a `NotSupportedError` when an arbitrary object (such as a model instance) passed as an RHS value has a `filterable` attribute set to `False` (or falsy values in general, like `False` on a BooleanField). We should ensure that `check_filterable` only applies this check to expressions (i.e. objects that have a `resolve_expression` method).\n\nHere is the unified diff patch to fix the issue:\n\n```diff\n--- a/django/db/models/sql/query.py\n+++ b/django/db/models/sql/query.py\n@@ -1124,7 +1124,7 @@\n     def check_filterable(self, expression):\n         \"\"\"Raise an error if expression cannot be used in a WHERE clause.\"\"\"\n-        if not getattr(expression, 'filterable', True):\n+        if hasattr(expression, 'resolve_expression') and not getattr(expression, 'filterable', True):\n             raise NotSupportedError(\n                 expression.__class__.__name__ + ' is disallowed in the filter '\n                 'clause.'\n```",
+  "error": null
+}

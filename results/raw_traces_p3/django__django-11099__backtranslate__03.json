@@ -1,0 +1,13 @@
+{
+  "instance_id": "django__django-11099",
+  "perturbation": "backtranslate",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 1865,
+  "completion_tokens": 197,
+  "latency_sec": 1.8261,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/django/contrib/auth/validators.py\n+++ b/django/contrib/auth/validators.py\n@@ -7,11 +7,11 @@\n class ASCIIUsernameValidator(RegexValidator):\n-    regex = r'^[\\w.@+-]+$'\n+    regex = r'\\A[\\w.@+-]+\\Z'\n     message = _(\n         'Enter a valid username. This value may contain only English letters, '\n         'numbers, and @/./+/-/_ characters.'\n     )\n     flags = re.ASCII\n\n\n class UnicodeUsernameValidator(RegexValidator):\n-    regex = r'^[\\w.@+-]+$'\n+    regex = r'\\A[\\w.@+-]+\\Z'\n     message = _(\n         'Enter a valid username. This value may contain only letters, '\n         'numbers, and @/./+/-/_ characters.'\n     )",
+  "error": null
+}

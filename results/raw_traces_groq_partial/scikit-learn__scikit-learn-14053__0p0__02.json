@@ -1,0 +1,12 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-14053",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 7631,
+  "completion_tokens": 1004,
+  "latency_sec": 3.2014,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sklearn/tree/_export.py\n+++ b/sklearn/tree/_export.py\n@@\n-    if feature_names is None:\n-        feature_names = [\"feature_{}\".format(i) for i in range(tree_.n_features)]\n-    else:\n-        feature_names = [feature_names[i] for i in tree_.feature]\n+    if feature_names is None:\n+        feature_names = [\"feature_{}\".format(i) for i in range(tree_.n_features)]\n+    else:\n+        # Map feature indices to names, handling leaf nodes where the feature index is -2\n+        feature_names = [\n+            feature_names[i] if i >= 0 else \"\" for i in tree_.feature\n+        ]",
+  "error": null
+}

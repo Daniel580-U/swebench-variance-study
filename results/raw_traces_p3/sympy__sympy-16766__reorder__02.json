@@ -1,0 +1,13 @@
+{
+  "instance_id": "sympy__sympy-16766",
+  "perturbation": "reorder",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 1603,
+  "completion_tokens": 179,
+  "latency_sec": 1.8789,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sympy/printing/pycode.py\n+++ b/sympy/printing/pycode.py\n@@ -342,6 +342,10 @@\n     def _print_ComplexInfinity(self, expr):\n         return str(None)\n \n+    def _print_Indexed(self, expr):\n+        base, *index = expr.args\n+        return \"{}[{}]\".format(str(base), \", \".join([self._print(ind) for ind in index]))\n+\n \n for k in ['Abs', 'ceiling', 'floor', 're', 'im', 'conjugate', 'sqrt', 'factorial',\n           'exp', 'log', 'sin', 'cos', 'tan', 'asin', 'acos', 'atan', 'atan2',",
+  "error": null
+}

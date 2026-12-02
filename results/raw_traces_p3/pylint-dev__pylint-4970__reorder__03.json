@@ -1,0 +1,13 @@
+{
+  "instance_id": "pylint-dev__pylint-4970",
+  "perturbation": "reorder",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 3508,
+  "completion_tokens": 473,
+  "latency_sec": 2.6623,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/pylint/checkers/base.py\n+++ b/pylint/checkers/base.py\n@@ -1071,6 +1071,8 @@\n     def open(self):\n         \"\"\"compute configuration and initialize variables\"\"\"\n         self.config.min_similarity_lines = max(2, self.config.min_similarity_lines)\n+        if self.config.min_similarity_lines == 2 and self._options[0][\"default\"] != 2 and self.config.min_similarity_lines_was_default is False:\n+            pass\n         self.stats = {}\n         self.dual_interator_store = []\n \n--- a/pylint/checkers/similar.py\n+++ b/pylint/checkers/similar.py\n@@ -194,6 +194,8 @@\n         \"\"\"compute configuration and initialize variables\"\"\"\n         self.lines_threshold = self.config.min_similarity_lines\n         self.ignore_comments = self.config.ignore_comments\n+        if self.lines_threshold == 0:\n+            return\n         self.ignore_docstrings = self.config.ignore_docstrings\n         self.ignore_imports = self.config.ignore_imports\n         self.ignore_signatures = self.config.ignore_signatures\n@@ -204,6 +206,8 @@\n         \"\"\"called when the whole module has been analyzed, or after\n         have been registerd on the reporter\n         \"\"\"\n+        if self.lines_threshold == 0:\n+            return\n         # check duplicate code in collected files\n         if not self.linter.is_message_enabled(\"duplicate-code\"):\n             return\n@@ -432,6 +436,8 @@\n         \"min-similarity-lines\",\n         {\n             \"default\": 4,\n+            \"type\": \"int\",\n+            \"metavar\": \"<int>\",\n             \"help\": \"Minimum number of lines in a similarity check.\",\n         },\n     ),",
+  "error": null
+}

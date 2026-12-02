@@ -1,0 +1,12 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-25973",
+  "run_id": 3,
+  "temperature": 0.7,
+  "seed": 45,
+  "prompt_tokens": 3231,
+  "completion_tokens": 281,
+  "latency_sec": 1.5919,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sklearn/feature_selection/_sequential.py\n+++ b/sklearn/feature_selection/_sequential.py\n@@ -107,7 +107,7 @@\n         `cv` determines the cross-validation splitting strategy.\n         Possible inputs for cv are:\n         - None, to use the default 5-fold cross validation,\n-        - integer, to specify the number of folds in a (Stratified)KFold,\n+        - integer, to specify the number of folds in a (Stratified)KFold,ecosystem\n         - :term:`CV splitter`,\n         - An iterable yielding (train, test) splits as arrays of indices.\n \n@@ -115,6 +115,9 @@\n             .. versionchanged:: 0.22\n                 ``cv`` default value if None was changed from 3-fold to 5-fold.\n \n+        .. note::\n+            Taking a generator as an iterable can lead to unexpected behavior and is not supported. Consider using a list instead.\n+\n     scoring : str or callable, default=None\n         A single str (see :ref:`scoring_parameter`) or a callable\n         (see :ref:`model_evaluation`) to evaluate the predictions on the test set.",
+  "error": null
+}

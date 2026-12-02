@@ -1,0 +1,13 @@
+{
+  "instance_id": "sphinx-doc__sphinx-10466",
+  "perturbation": "reorder",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2717,
+  "completion_tokens": 147,
+  "latency_sec": 1.6667,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sphinx/builders/gettext.py\n+++ b/sphinx/builders/gettext.py\n@@ -58,7 +58,7 @@\n     def __iter__(self) -> Generator[Message, None, None]:\n         for message in self.messages:\n-            positions = [(source, line) for source, line, uuid in self.metadata[message]]\n+            positions = list({(source, line) for source, line, uuid in self.metadata[message]})\n             uuids = [uuid for source, line, uuid in self.metadata[message]]\n             yield Message(message, positions, uuids)",
+  "error": null
+}

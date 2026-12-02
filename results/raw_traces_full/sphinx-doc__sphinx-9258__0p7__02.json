@@ -1,0 +1,12 @@
+{
+  "instance_id": "sphinx-doc__sphinx-9258",
+  "run_id": 2,
+  "temperature": 0.7,
+  "seed": 44,
+  "prompt_tokens": 2776,
+  "completion_tokens": 529,
+  "latency_sec": 2.4926,
+  "patch_valid_syntax": true,
+  "patch_diff": "diff --git a/sphinx/domains/python.py b/sphinx/domains/python.py\n--- a/sphinx/domains/python.py\n+++ b/sphinx/domains/python.py\n@@ -107,6 +107,8 @@\n         elif part == 'or':\n             if andlist:\n                 result.extend(andlist)\n+                result.append(nodes.inline('', ' | ', classes=['separator']))\n+                andlist = []\n             else:\n                 result.append(nodes.inline('', ' or ', classes=['separator']))\n         elif part == ',':\n@@ -120,6 +122,12 @@\n             andlist.append(node)\n         else:\n             andlist.append(nodes.Text(part))\n+    elif '|' in text:\n+        parts = [p.strip() for p in text.split('|')]\n+        for i, part in enumerate(parts):\n+            if i > 0:\n+                result.append(nodes.inline('', ' | ', classes=['separator']))\n+            result.extend(parse_annotation(part, env))\n     else:\n         result.extend(parse_annotation(text, env))\n \ndiff --git a/tests/test_domain_py.py b/tests/test_domain_py.py\n--- a/tests/test_domain_py.py\n+++ b/tests/test_domain_py.py\n@@ -348,6 +348,15 @@\n     assert nodes[0][1][2].astext() == ' int'\n \n \n+def test_info_field_list_piped_type(app):\n+    text = ('.. py:function:: foo(x)\\n\\n'\n+            '   :param x: foo\\n'\n+            '   :type x: int | str\\n')\n+    doctree = rst.parse(app, text)\n+    nodes = list(doctree.traverse(addnodes.desc_parameter_type))\n+    assert nodes[0].astext() == 'int | str'\n+\n+\n def test_canonical(app):\n     text = ('.. py:class:: Foo\\n'\n             '   :canonical: bar.Baz\\n')",
+  "error": null
+}

@@ -1,0 +1,12 @@
+{
+  "instance_id": "pydata__xarray-3677",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2131,
+  "completion_tokens": 1200,
+  "latency_sec": 3.0644,
+  "patch_valid_syntax": false,
+  "patch_diff": "",
+  "error": null
+}

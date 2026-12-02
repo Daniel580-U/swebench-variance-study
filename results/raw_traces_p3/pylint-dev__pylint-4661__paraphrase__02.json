@@ -1,0 +1,13 @@
+{
+  "instance_id": "pylint-dev__pylint-4661",
+  "perturbation": "paraphrase",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2862,
+  "completion_tokens": 611,
+  "latency_sec": 2.7151,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/pylint/__init__.py\n+++ b/pylint/__init__.py\n@@ -14,6 +14,8 @@\n import sys\n \n from pylint.__pkginfo__ import __version__\n+from pylint.utils import get_pylint_home\n+\n \n # pylint: disable=import-outside-toplevel\n \n--- a/pylint/utils/__init__.py\n+++ b/pylint/utils/__init__.py\n@@ -19,10 +19,25 @@\n import operator\n import re\n import sys\n+from pathlib import Path\n \n from pylint.utils.ast_walker import ASTWalker\n \n-PYLINTHOME = os.environ.get(\"PYLINTHOME\", os.path.join(os.path.expanduser(\"~\"), \".pylint.d\"))\n+\n+def get_pylint_home() -> str:\n+    if \"PYLINTHOME\" in os.environ:\n+        return os.environ[\"PYLINTHOME\"]\n+    try:\n+        import platformdirs\n+\n+        return platformdirs.user_data_dir(\"pylint\", appauthor=False)\n+    except ImportError:\n+        pass\n+    \n+    return os.path.join(os.path.expanduser(\"~\"), \".pylint.d\")\n+\n+\n+PYLINTHOME = get_pylint_home()\n \n \n def _unquote(value: str) -> bool:\n--- a/tests/lint/unittest_lint.py\n+++ b/tests/lint/unittest_lint.py\n@@ -29,6 +29,7 @@\n from pylint.testutils import test_utils\n from pylint.testutils.configuration import pytest_addoption\n from pylint.testutils.primer import RunResult, _Primer\n+from pylint.utils import get_pylint_home\n \n \n class TestLint(unittest.TestCase):\n@@ -87,7 +88,7 @@\n         os.environ[\"PYLINTHOME\"] = \"yadayada\"\n         self.assertEqual(lint.PYLINTHOME, \"yadayada\")\n         del os.environ[\"PYLINTHOME\"]\n-        self.assertEqual(lint.PYLINTHOME, os.path.join(os.path.expanduser(\"~\"), \".pylint.d\"))\n+        self.assertEqual(lint.PYLINTHOME, get_pylint_home())\n \n     def test_pylint_datadirectory(self):\n         # Test pylintdatadir is set correctly.",
+  "error": null
+}

@@ -1,0 +1,12 @@
+{
+  "instance_id": "pylint-dev__pylint-7277",
+  "run_id": 3,
+  "temperature": 0.7,
+  "seed": 45,
+  "prompt_tokens": 1790,
+  "completion_tokens": 135,
+  "latency_sec": 1.0736,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/pylint/__init__.py\n+++ b/pylint/__init__.py\n@@ -95,7 +95,8 @@\n     # runpy or standard __main__ execution, in which case the current\n     # directory is automatically inserted in sys.path.\n     import sys\n-    if len(sys.path) > 0 and sys.path[0] == \"\":\n+    import os\n+    if len(sys.path) > 0 and sys.path[0] in (\"\", \".\", os.getcwd()):\n         del sys.path[0]",
+  "error": null
+}

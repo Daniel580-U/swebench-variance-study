@@ -1,0 +1,13 @@
+{
+  "instance_id": "sympy__sympy-24661",
+  "perturbation": "paraphrase",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2826,
+  "completion_tokens": 529,
+  "latency_sec": 2.584,
+  "patch_valid_syntax": true,
+  "patch_diff": "An issue with relational expressions ignoring `evaluate=False` in `parse_expr` can be fixed by updating `EvaluateFalseTransformer` in `sympy/parsing/sympy_parser.py` to handle AST comparison nodes (`ast.Lt`, `ast.LtE`, `ast.Gt`, `ast.GtE`, `ast.Eq`, `ast.NotEq`) and map them to their corresponding SymPy relational classes (`Lt`, `Le`, `Gt`, `Ge`, `Eq`, `Ne`).\n\nHere is the unified diff patch:\n\n--- a/sympy/parsing/sympy_parser.py\n+++ b/sympy/parsing/sympy_parser.py\n@@ -1096,6 +1096,12 @@\n         ast.Pow: 'Pow',\n         ast.Sub: 'Mul',\n         ast.USub: 'Mul',\n+        ast.Lt: 'Lt',\n+        ast.LtE: 'Le',\n+        ast.Gt: 'Gt',\n+        ast.GtE: 'Ge',\n+        ast.Eq: 'Eq',\n+        ast.NotEq: 'Ne',\n     }\n \n     def visit_BinOp(self, node):\n@@ -1134,6 +1140,24 @@\n \n         return ast.Call(func, [node.operand], [])\n \n+    def visit_Compare(self, node):\n+        self.generic_visit(node)\n+        if len(node.ops) != 1 or len(node.comparators) != 1:\n+            raise NotImplementedError(\"Chained comparisons are not supported\")\n+        \n+        op_type = type(node.ops[0])\n+        if op_type in self.operators:\n+            sympy_op = self.operators[op_type]\n+            func = ast.Name(id=sympy_op, ctx=ast.Load())\n+            return ast.Call(\n+                func=func,\n+                args=[node.left, node.comparators[0]],\n+                keywords=[ast.keyword(arg='evaluate', value=ast.Constant(value=False))]\n+            )\n+        return node\n+\n     def visit_Constant(self, node):\n         if isinstance(node.value, (int, float)):\n             return ast.Call(",
+  "error": null
+}

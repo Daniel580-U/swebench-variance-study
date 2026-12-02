@@ -1,0 +1,13 @@
+{
+  "instance_id": "matplotlib__matplotlib-20859",
+  "perturbation": "paraphrase",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 3099,
+  "completion_tokens": 345,
+  "latency_sec": 2.2951,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/lib/matplotlib/figure.py\n+++ b/lib/matplotlib/figure.py\n@@ -1071,6 +1071,8 @@\n         artists = [self.patch]\n         for ax in self.axes:\n             artists.extend(ax.get_default_bbox_extra_artists())\n+        for subfig in self.subfigs:\n+            artists.extend(subfig.get_default_bbox_extra_artists())\n         if self._suptitle is not None:\n             artists.append(self._suptitle)\n         if self._supxlabel is not None:\n--- a/lib/matplotlib/legend.py\n+++ b/lib/matplotlib/legend.py\n@@ -438,8 +438,8 @@\n                 \"Handles do not exist for the legend\")\n\n         if isinstance(parent, Axes):\n-            self.isaxes = True\n             self.axes = parent\n+            self.isaxes = True\n             parent._legend = self\n         elif isinstance(parent, Figure):\n             self.isaxes = False\n@@ -447,6 +447,11 @@\n             self.axes = None\n             parent._legend = self\n         else:\n+            from matplotlib.figure import FigureBase\n+            if isinstance(parent, FigureBase):\n+                self.isaxes = False\n+                self.figure = parent\n+                parent._legend = self\n             raise TypeError(\"Legend needs either Axes or Figure as parent\")\n\n         # make the legend container",
+  "error": null
+}

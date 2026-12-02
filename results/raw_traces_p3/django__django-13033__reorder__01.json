@@ -1,0 +1,13 @@
+{
+  "instance_id": "django__django-13033",
+  "perturbation": "reorder",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 3779,
+  "completion_tokens": 210,
+  "latency_sec": 1.8029,
+  "patch_valid_syntax": true,
+  "patch_diff": "An issue where a self-referencing foreign key `_id` field causes incorrect ordering and extra joins has been resolved.\n\nHere is the unified diff patch:\n\n```diff\n--- a/django/db/models/sql/compiler.py\n+++ b/django/db/models/sql/compiler.py\n@@ -727,7 +727,7 @@ class SQLCompiler:\n             # If we get to this point and the field is a relation to another model,\n             # append the default ordering for that model unless it is the pk\n             # shortcut or the attribute name of the field that is specified.\n-            if field.is_relation and opts.ordering\n+            if field.is_relation and opts.ordering and not name.endswith('_id')\n                     and not (attname == name or pk_name == name)):\n                 # \"lk\" is a ref to a join, we need the actual model\n                 # fields here.\n```",
+  "error": null
+}

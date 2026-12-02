@@ -1,0 +1,12 @@
+{
+  "instance_id": "matplotlib__matplotlib-25332",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2196,
+  "completion_tokens": 296,
+  "latency_sec": 1.3771,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/lib/matplotlib/figure.py\n+++ b/lib/matplotlib/figure.py\n@@ -871,8 +871,8 @@\n                 ax.xaxis.set_label_coords(ax.xaxis.get_label().get_position()[0], label_pos)\n         # and save the callbacks!\n         self._gridspec_update_ids = [\n-            gs.callbacksSM.connect('matplotlib_gridspec_update', func)\n+            gs.callbacksSM.connect('matplotlib_gridspec_update', func, weak=False)\n             for gs, func in zip(gs_set, funcs)\n         ]\n \n     def align_ylabels(self, axs=None):\n@@ -936,7 +936,7 @@\n                 ax.yaxis.set_label_coords(label_pos, ax.yaxis.get_label().get_position()[1])\n         # and save the callbacks!\n         self._gridspec_update_ids = [\n-            gs.callbacksSM.connect('matplotlib_gridspec_update', func)\n+            gs.callbacksSM.connect('matplotlib_gridspec_update', func, weak=False)\n             for gs, func in zip(gs_set, funcs)\n         ]",
+  "error": null
+}

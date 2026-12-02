@@ -1,0 +1,13 @@
+{
+  "instance_id": "astropy__astropy-13579",
+  "perturbation": "reorder",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 4514,
+  "completion_tokens": 428,
+  "latency_sec": 2.6036,
+  "patch_valid_syntax": true,
+  "patch_diff": "An issue with `SlicedLowLevelWCS` causes `world_to_pixel_values` to provide an incorrect constant value (such as `1`) for missing world dimensions instead of the correct world coordinate value from the slice definition (e.g., `CRVAL` or similar evaluated world coordinate for the sliced-out dimensions).\n\nHere is the unified diff that fixes this issue in `astropy/wcs/wcsapi/wrappers/sliced_wcs.py`:\n\n```diff\n--- a/astropy/wcs/wcsapi/wrappers/sliced_wcs.py\n+++ b/astropy/wcs/wcsapi/wrappers/sliced_wcs.py\n@@ -246,11 +246,15 @@\n         world_arrays = []\n         world_ind = 0\n         slice_ind = 0\n+        # We need a dummy pixel array to evaluate the world coordinates of the sliced dimensions\n+        pixel_array_shape = np.broadcast_arrays(*world_arrays_in)[0].shape\n+        dummy_pixel_arrays = [np.zeros(pixel_array_shape)] * self._wcs.pixel_n_dim\n         for is_ellips in self._world_keep:\n             if is_ellips:\n                 world_arrays.append(world_arrays_in[world_ind])\n                 world_ind += 1\n             else:\n-                world_arrays.append(1)\n+                dummy_pixel_arrays[slice_ind] = self._slices[slice_ind]\n+                slice_ind += 1\n+        world_arrays = self._wcs.pixel_to_world_values(*dummy_pixel_arrays)\n         pixel_arrays = self._wcs.world_to_pixel_values(*world_arrays)\n         return tuple(pixel_arrays[i] for i in self._pixel_keep)\n```",
+  "error": null
+}

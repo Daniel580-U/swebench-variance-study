@@ -1,0 +1,13 @@
+{
+  "instance_id": "pydata__xarray-7233",
+  "perturbation": "reorder",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2603,
+  "completion_tokens": 113,
+  "latency_sec": 0.955,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/xarray/core/rolling.py\n+++ b/xarray/core/rolling.py\n@@ -983,7 +983,7 @@\n         from .dataset import Dataset\n \n         coords = {}\n-        for coord in self.obj.coords.values():\n+        for coord in self.obj._coords.values():\n             if all(d not in roll_dims for d in coord.dims):\n                 coords[coord.name] = coord\n             else:",
+  "error": null
+}

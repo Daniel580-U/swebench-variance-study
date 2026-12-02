@@ -1,0 +1,12 @@
+{
+  "instance_id": "pydata__xarray-7233",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 5677,
+  "completion_tokens": 1851,
+  "latency_sec": 50.7731,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/xarray/core/rolling.py\n+++ b/xarray/core/rolling.py\n@@\n-    def construct(self, **new_dims):\n-        ...\n+    def construct(self, **new_dims):\n+        \"\"\"\n+        Construct a new Dataset by reshaping the coarsened dimensions into new dimensions.\n+        Preserve original coordinates that are present in the result.\n+        \"\"\"\n+        # Call the parent implementation to perform the actual construction.\n+        result = super().construct(**new_dims)  # type: ignore[attr-defined]\n+\n+        # Identify original coordinate names that are still present as variables\n+        # in the newly constructed Dataset and promote them back to coordinates.\n+        coord_names = [name for name in self.obj.coords if name in result.variables]\n+        if coord_names:\n+            result = result.set_coords(coord_names)\n+\n+        return result",
+  "error": null
+}

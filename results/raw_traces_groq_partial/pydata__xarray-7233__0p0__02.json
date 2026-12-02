@@ -1,0 +1,12 @@
+{
+  "instance_id": "pydata__xarray-7233",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 5677,
+  "completion_tokens": 1547,
+  "latency_sec": 4.5313,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/xarray/core/rolling.py\n+++ b/xarray/core/rolling.py\n@@\n class Coarsen:\n@@\n-    def construct(self, **kwargs):\n-        \"\"\"Construct a new dataset by reshaping the coarsened dimensions.\"\"\"\n-        result = super().construct(**kwargs)  # existing behavior\n-        return result\n+    def construct(self, **kwargs):\n+        \"\"\"Construct a new dataset by reshaping the coarsened dimensions.\n+\n+        Preserve any original non‑dimensional coordinates that were demoted to\n+        data variables during the construction step. These coordinates are\n+        re‑registered as coordinates on the returned object.\n+        \"\"\"\n+        # Call the original implementation to perform the reshape.\n+        result = super().construct(**kwargs)  # type: ignore[misc]\n+\n+        # ``self.obj`` is the original Dataset on which ``coarsen`` was called.\n+        # Identify coordinates that existed on the original dataset.\n+        original_coords = set(self.obj.coords)\n+\n+        # Determine which of those coordinates are now present as data variables\n+        # in the constructed result.\n+        promoted_coords = [name for name in original_coords if name in result.data_vars]\n+\n+        # Re‑assign them as coordinates if any were promoted.\n+        if promoted_coords:\n+            result = result.set_coords(promoted_coords)\n+\n+        return result",
+  "error": null
+}

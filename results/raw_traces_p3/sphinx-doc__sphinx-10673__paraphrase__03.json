@@ -1,0 +1,13 @@
+{
+  "instance_id": "sphinx-doc__sphinx-10673",
+  "perturbation": "paraphrase",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2727,
+  "completion_tokens": 365,
+  "latency_sec": 2.3407,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sphinx/directives/other.py\n+++ b/sphinx/directives/other.py\n@@ -102,7 +102,7 @@\n                 else:\n                     ref = docname_join(self.env.docname, arg)\n                     if not self.env.project.docname(ref):\n-                        if url_re.match(arg):\n+                        if url_re.match(arg) or arg in ('genindex', 'modindex', 'search'):\n                             node['entries'].append((title, arg))\n                         else:\n                             logger.warning(__('toctree contains reference to nonexisting '\n--- a/sphinx/environment/adapters/toctree.py\n+++ b/sphinx/environment/adapters/toctree.py\n@@ -107,7 +107,7 @@\n             for entry in entries:\n                 reference = explicit_title_re.match(entry)\n                 if reference:\n-                    title, ref = reference.groups()\n+                    title, ref = reference.groups()  # type: ignore\n                 else:\n                     title, ref = None, entry\n                 ref = docname_join(docname, ref)\n@@ -118,6 +118,8 @@\n                     toc = self.env.tocs.get(ref)\n                     if toc is None:\n                         self.env.note_page(ref)\n+                        if ref in ('genindex', 'modindex', 'search'):\n+                            continue\n                         logger.warning(__('toctree contains reference to nonexisting '\n                                           'document %r'), ref, location=toctree)\n                         # create dummy node",
+  "error": null
+}

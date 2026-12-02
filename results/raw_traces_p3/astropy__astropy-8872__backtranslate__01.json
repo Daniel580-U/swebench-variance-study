@@ -1,0 +1,13 @@
+{
+  "instance_id": "astropy__astropy-8872",
+  "perturbation": "backtranslate",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2871,
+  "completion_tokens": 298,
+  "latency_sec": 2.0126,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/astropy/units/quantity.py\n+++ b/astropy/units/quantity.py\n@@ -296,7 +296,7 @@\n             value = np.array(value, copy=False)\n \n         # by default, convert python float and complex to float64 and complex128\n-        if not (np.can_cast(np.float32, value.dtype) or\n+        if not (np.can_cast(np.float16, value.dtype) or\n                 np.can_cast(np.complex64, value.dtype) or\n                 value.dtype.fields):\n             if value.dtype.kind == 'c':\n@@ -376,7 +376,7 @@\n             value = np.asanyarray(value)\n \n         # by default, convert python float and complex to float64 and complex128\n-        if not (np.can_cast(np.float32, value.dtype) or\n+        if not (np.can_cast(np.float16, value.dtype) or\n                 np.can_cast(np.complex64, value.dtype) or\n                 value.dtype.fields):\n             if value.dtype.kind == 'c':",
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "instance_id": "astropy__astropy-13236",
+  "perturbation": "backtranslate",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 3026,
+  "completion_tokens": 388,
+  "latency_sec": 2.4761,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/astropy/io/fits/connect.py\n+++ b/astropy/io/fits/connect.py\n@@ -142,7 +142,7 @@\n             # If the column is a standard column (Column or MaskedColumn) but\n             # the expected type is a mixin (e.g. NdarrayMixin or Time), then\n             # view the column data as the mixin class.\n-            if (isinstance(col, (Column, MaskedColumn))\n+            if (isinstance(col, (Column, MaskedColumn)) and not issubclass(mixin_class, np.ndarray)\n                     and not isinstance(col, mixin_class)):\n                 try:\n                     col = col.view(mixin_class)\n--- a/astropy/table/table.py\n+++ b/astropy/table/table.py\n@@ -1245,13 +1245,6 @@\n             data = data.__array__()\n             data_is_mixin = isinstance(data, MixinInfo)\n\n-        # Structured ndarray gets viewed as a mixin unless already a valid\n-        # mixin class\n-        if (not isinstance(data, Column) and not data_is_mixin\n-                and isinstance(data, np.ndarray) and len(data.dtype) > 1):\n-            data = data.view(NdarrayMixin)\n-            data_is_mixin = True\n-\n         if not data_is_mixin and not isinstance(data, (BaseColumn, np.ndarray)):\n             # 1D/scalar quantities are already converted to Quantity above.\n             # Here handle other sequence data like list, tuple, etc.",
+  "error": null
+}

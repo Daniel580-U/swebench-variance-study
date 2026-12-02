@@ -1,0 +1,13 @@
+{
+  "instance_id": "sympy__sympy-12481",
+  "perturbation": "paraphrase",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2364,
+  "completion_tokens": 197,
+  "latency_sec": 1.99,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sympy/combinatorics/permutations.py\n+++ b/sympy/combinatorics/permutations.py\n@@ -903,8 +903,9 @@ def __new__(cls, *args, **kwargs):\n             # it's not disjoint\n             temp = flatten(args)\n             if len(set(temp)) < len(temp):\n-                raise ValueError('the cycles must be disjoint.')\n-            size = max(size, max(temp) + 1)\n+                return _af_new(Permutation(args[0])._array_form).mul(\n+                       Permutation(args[1:]))\n+            size = max(size, max(temp) + 1) if temp else size\n             # convert cycles to array_form\n             arr = list(range(size))\n             for c in args:",
+  "error": null
+}

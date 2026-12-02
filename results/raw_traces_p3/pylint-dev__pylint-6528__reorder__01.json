@@ -1,0 +1,13 @@
+{
+  "instance_id": "pylint-dev__pylint-6528",
+  "perturbation": "reorder",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2179,
+  "completion_tokens": 205,
+  "latency_sec": 1.8988,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/pylint/lint/pylinter.py\n+++ b/pylint/lint/pylinter.py\n@@ -673,7 +673,11 @@\n             files_or_directories = []\n             for root, _, filenames in os.walk(arg):\n                 for filename in filenames:\n-                    if filename.endswith(\".py\"):\n+                    file_path = os.path.join(root, filename)\n+                    if filename.endswith(\".py\") and not self._is_blacklisted(\n+                        file_path\n+                    ):\n                         files_or_directories.append(os.path.join(root, filename))\n+            files_or_directories = [f for f in files_or_directories if not self._is_blacklisted(f)]\n         else:\n             files_or_directories = [arg]\n         return files_or_directories",
+  "error": null
+}

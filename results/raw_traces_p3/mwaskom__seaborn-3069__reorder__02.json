@@ -1,0 +1,13 @@
+{
+  "instance_id": "mwaskom__seaborn-3069",
+  "perturbation": "reorder",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2322,
+  "completion_tokens": 418,
+  "latency_sec": 2.552,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/seaborn/_core/plot.py\n+++ b/seaborn/_core/plot.py\n@@ -1654,6 +1654,34 @@\n                 axis.set_major_locator(locator)\n                 axis.set_major_formatter(formatter)\n \n+            # Apply categorical-like tweaks for nominal scales\n+            from seaborn._core.scales import Nominal\n+            scale = self._scales.get(axis_name)\n+            if isinstance(scale, Nominal):\n+                # 1. 0.5 margins and sticky edges\n+                if axis_name == \"x\":\n+                    ax.set_xlim(-0.5, len(axis.get_majorticklabels()) - 0.5, auto=None)\n+                    ax.xaxis.set_units(mpl.units.ConversionInterface())  # type: ignore[attr-defined]\n+                    # Alternatively, add invisible artist with sticky edges or use margins\n+                    ax.margins(x=0)\n+                else:\n+                    ax.set_ylim(-0.5, len(axis.get_majorticklabels()) - 0.5, auto=None)\n+                    ax.yaxis.set_units(mpl.units.ConversionInterface())  # type: ignore[attr-defined]\n+                    ax.margins(y=0)\n+                \n+                # 2. Hide grid on nominal axis\n+                axis.grid(False)\n+\n+                # 3. Invert y-axis for nominal y\n+                if axis_name == \"y\":\n+                    ax.set_ylim(ax.get_ylim()[::-1])\n+\n         for coord in [\"x\", \"y\"]:\n             if coord in labels:\n                 getattr(ax, f\"set_{coord}label\")(labels[coord])",
+  "error": null
+}

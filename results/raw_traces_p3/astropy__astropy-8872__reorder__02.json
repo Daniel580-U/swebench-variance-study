@@ -1,0 +1,13 @@
+{
+  "instance_id": "astropy__astropy-8872",
+  "perturbation": "reorder",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2914,
+  "completion_tokens": 250,
+  "latency_sec": 1.9569,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/astropy/units/quantity.py\n+++ b/astropy/units/quantity.py\n@@ -296,7 +296,7 @@\n         # like lists, etc., but also quantities (for which dtype is handled\n         # below).\n         if (not isinstance(value, np.ndarray) and\n-                not np.can_cast(np.float32, value.dtype)):\n+                not np.can_cast(np.float16, value.dtype)):\n             dtype = float\n \n         # Now, check unit\n@@ -376,7 +376,7 @@\n                 # If we are given something like a list of int, convert to\n                 # float if the unit is not dimensionless.\n                 if (not isinstance(value, np.ndarray) and\n-                        not np.can_cast(np.float32, value.dtype)):\n+                        not np.can_cast(np.float16, value.dtype)):\n                     dtype = float\n                 value = np.array(value, dtype=dtype)",
+  "error": null
+}

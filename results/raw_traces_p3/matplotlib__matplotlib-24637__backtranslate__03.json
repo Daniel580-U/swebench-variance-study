@@ -1,0 +1,13 @@
+{
+  "instance_id": "matplotlib__matplotlib-24637",
+  "perturbation": "backtranslate",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 3018,
+  "completion_tokens": 526,
+  "latency_sec": 3.0477,
+  "patch_valid_syntax": true,
+  "patch_diff": "diff --git a/lib/matplotlib/offsetbox.py b/lib/matplotlib/offsetbox.py\n--- a/lib/matplotlib/offsetbox.py\n+++ b/lib/matplotlib/offsetbox.py\n@@ -1451,7 +1451,12 @@\n         # draw frame and path, etc.\n         if self.get_visible():\n             validator = self._get_agg_filter()\n-            self.patch.draw(renderer)\n+            renderer.open_group(self.__class__.__name__, self.get_gid())\n+            try:\n+                self.patch.draw(renderer)\n+                super().draw(renderer)\n+            finally:\n+                renderer.close_group(self.__class__.__name__)\n \n     def get_window_extent(self, renderer=None):\n         # docstring inherited\ndiff --git a/lib/matplotlib/tests/test_backend_svg.py b/lib/matplotlib/tests/test_backend_svg.py\n--- a/lib/matplotlib/tests/test_backend_svg.py\n+++ b/lib/matplotlib/tests/test_backend_svg.py\n@@ -1,5 +1,8 @@\n from io import BytesIO\n+from xml.etree import ElementTree\n \n+import matplotlib.pyplot as plt\n+from matplotlib.offsetbox import AnnotationBbox, OffsetImage\n import matplotlib.backend_bases\n from matplotlib.testing.decorators import image_compare\n \n@@ -28,3 +31,16 @@\n     assert len(renderer._groupd) == 0\n     assert len(renderer._pathd) == 0\n     assert len(renderer._clippathd) == 0\n+\n+\n+def test_annotationbbox_gid():\n+    fig, ax = plt.subplots()\n+    ab = AnnotationBbox(OffsetImage([[0]]), (0, 0))\n+    ab.set_gid('my_gid')\n+    ax.add_artist(ab)\n+\n+    bio = BytesIO()\n+    fig.savefig(bio, format='svg')\n+    tree = ElementTree.fromstring(bio.getvalue())\n+    g = tree.find(\".//*[@id='my_gid']\")\n+    assert g is not None",
+  "error": null
+}

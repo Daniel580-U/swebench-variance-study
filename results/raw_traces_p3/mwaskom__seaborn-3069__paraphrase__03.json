@@ -1,0 +1,13 @@
+{
+  "instance_id": "mwaskom__seaborn-3069",
+  "perturbation": "paraphrase",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2270,
+  "completion_tokens": 445,
+  "latency_sec": 2.7453,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/seaborn/_core/plot.py\n+++ b/seaborn._core/plot.py\n@@ -1632,6 +1632,24 @@\n                 ax.xaxis.set_major_formatter(formatter)\n             if isinstance(formatter := scale._get_formatter(spec), mpl.ticker.Formatter):\n                 ax.yaxis.set_major_formatter(formatter)\n+\n+            # Apply categorical-like axis adjustments for Nominal scales\n+            from seaborn._core.scales import Nominal\n+            for axis_name, axis in [(\"x\", ax.xaxis), (\"y\", ax.yaxis)]:\n+                scale_obj = self._scales.get(axis_name)\n+                if scale_obj is not None and isinstance(scale_obj, Nominal):\n+                    # 1. Margins with +/- 0.5 offset using sticky edges / zero margin\n+                    axis.set_units(units := [])\n+                    units.extend([\n+                        mpl.transforms.TickHelper(vmin=-0.5, vmax=len(scale_obj._spec) - 0.5)\n+                    ])\n+                    # Actually, seaborn standard approach or matplotlib sticky edges:\n+                    # Better yet, let's use the standard seaborn categorical axis adjustment if available,\n+                    # or implement the sticky artist/margin approach:\n+                    ax.margins(**{axis_name: 0})\n+                    ax.viewLim.intervalx = (-0.5, len(scale_obj._spec) - 0.5) if axis_name == \"x\" else ax.viewLim.intervalx\n+                    ax.viewLim.intervaly = (-0.5, len(scale_obj._spec) - 0.5) if axis_name == \"y\" else ax.viewLim.intervaly\n+\n             \n             # TODO We should probably have a more general way of handling\n             # axes metadata/styling and allow users to hook into it",
+  "error": null
+}

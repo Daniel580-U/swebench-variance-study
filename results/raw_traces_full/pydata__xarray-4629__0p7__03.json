@@ -1,0 +1,12 @@
+{
+  "instance_id": "pydata__xarray-4629",
+  "run_id": 3,
+  "temperature": 0.7,
+  "seed": 45,
+  "prompt_tokens": 3122,
+  "completion_tokens": 281,
+  "latency_sec": 1.1294,
+  "patch_valid_syntax": true,
+  "patch_diff": "An issue with `merge(combine_attrs='override')` is that it returns a reference to the attributes of the first object rather than a copy. As a result, modifying the attributes of the merged dataset modifies the attributes of the source dataset.\n\nLet's locate where `combine_attrs == \"override\"` is handled in `xarray/core/merge.py` (around line 504) and ensure it returns a copy of the dictionary (e.g., `dict(variable_attrs[0])`).\n\nLet's inspect `xarray/core/merge.py` around line 470 to 520 to get the exact context. Let's make the patch.\n\n```diff\n--- a/xarray/core/merge.py\n+++ b/xarray/core/merge.py\n@@ -501,7 +501,7 @@\n     elif combine_attrs == \"no_conflicts\":\n         return _assert_no_conflicts(variable_attrs, compat=compat)\n     elif combine_attrs == \"override\":\n-        return variable_attrs[0]\n+        return dict(variable_attrs[0])\n     else:\n         raise ValueError(\n             f\"unrecognized combine_attrs: {combine_attrs}. \"\n```",
+  "error": null
+}

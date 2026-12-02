@@ -1,0 +1,13 @@
+{
+  "instance_id": "astropy__astropy-8872",
+  "perturbation": "reorder",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2914,
+  "completion_tokens": 280,
+  "latency_sec": 2.0894,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/astropy/units/quantity.py\n+++ b/astropy/units/quantity.py\n@@ -296,7 +296,7 @@\n         # downcast float64 to float32 if input is float32\n         # (or int to float if division)\n         if (not isinstance(value, np.ndarray) and\n-                np.can_cast(np.float32, value.dtype)):\n+                np.can_cast(np.float16, value.dtype)):\n             value = np.array(value)\n \n         # by default, we want to copy the input, unless it's a\n@@ -376,7 +376,7 @@\n         # downcast float64 to float32 if input is float32\n         # (or int to float if division)\n         if (not isinstance(value, np.ndarray) and\n-                np.can_cast(np.float32, value.dtype)):\n+                np.can_cast(np.float16, value.dtype)):\n             value = np.array(value)\n \n         # by default, we want to copy the input, unless it's a",
+  "error": null
+}

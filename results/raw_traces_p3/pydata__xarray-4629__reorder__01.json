@@ -1,0 +1,13 @@
+{
+  "instance_id": "pydata__xarray-4629",
+  "perturbation": "reorder",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 3122,
+  "completion_tokens": 172,
+  "latency_sec": 1.8913,
+  "patch_valid_syntax": true,
+  "patch_diff": "An issue was identified where `merge(combine_attrs='override')` returns attributes referencing the first object directly rather than copying them, leading to shared state and unintended mutations.\n\nHere is the unified diff patch resolving the issue:\n\n```diff\n--- a/xarray/core/merge.py\n+++ b/xarray/core/merge.py\n@@ -501,7 +501,7 @@\n     elif combine_attrs == \"drop\":\n         return {}\n     elif combine_attrs == \"override\":\n-        return variable_attrs[0]\n+        return dict(variable_attrs[0])\n     elif combine_attrs == \"no_conflicts\":\n         result = dict(variable_attrs[0])\n         for attrs in variable_attrs[1:]:\n```",
+  "error": null
+}

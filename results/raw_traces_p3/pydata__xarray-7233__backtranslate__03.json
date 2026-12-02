@@ -1,0 +1,13 @@
+{
+  "instance_id": "pydata__xarray-7233",
+  "perturbation": "backtranslate",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2573,
+  "completion_tokens": 107,
+  "latency_sec": 1.0172,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/xarray/core/dataset.py\n+++ b/xarray/core/dataset.py\n@@ -6280,6 +6280,7 @@\n             reshaped[key] = var.coarsen(window_kwargs, **window_reduction_kwargs)\n \n         result = self._replace(reshaped)\n+        result = result.set_coords(self._coord_names)\n         return result",
+  "error": null
+}

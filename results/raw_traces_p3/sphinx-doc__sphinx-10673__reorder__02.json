@@ -1,0 +1,13 @@
+{
+  "instance_id": "sphinx-doc__sphinx-10673",
+  "perturbation": "reorder",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2791,
+  "completion_tokens": 168,
+  "latency_sec": 1.0408,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sphinx/directives/other.py\n+++ b/sphinx/directives/other.py\n--- a/sphinx/environment/adapters/toctree.py\n+++ b/sphinx/environment/adapters/toctree.py\n@@ -35,6 +35,8 @@\n         includefiles = toctreenode['includefiles']\n         for includefile in includefiles:\n+            if includefile in ('genindex', 'modindex', 'search'):\n+                continue\n             # note that if the included file is rebuilt, this one must be\n             # too (since the TOC of the included file could have changed)\n             self.env.files_to_rebuild.setdefault(includefile, set()).add(docname)",
+  "error": null
+}

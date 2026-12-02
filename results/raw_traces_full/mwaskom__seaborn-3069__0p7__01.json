@@ -1,0 +1,12 @@
+{
+  "instance_id": "mwaskom__seaborn-3069",
+  "run_id": 1,
+  "temperature": 0.7,
+  "seed": 43,
+  "prompt_tokens": 2322,
+  "completion_tokens": 595,
+  "latency_sec": 2.437,
+  "patch_valid_syntax": true,
+  "patch_diff": "diff --git a/seaborn/_core/plot.py b/seaborn/_core/plot.py\n--- a/seaborn/_core/plot.py\n+++ b/seaborn/_core/plot.py\n@@ -1659,6 +1659,31 @@\n             if isinstance(scale, Nominal):\n                 axis.set_major_locator(mpl.ticker.FixedLocator(axis.get_majorticklocs()))\n \n+            # Apply categorical scale adjustments to nominal scales\n+            if isinstance(scale, Nominal):\n+                # 1. 0.5 margins via sticky edges\n+                # We can add an invisible artist with sticky edges or set sticky edges on limits\n+                # Actually, matplotlib categorical axis uses sticky edges on tick locations or artist.\n+                # Let's use the standard matplotlib approach: set margins to 0 and add sticky limits/artist,\n+                # or use axis methods if available. Wait, matplotlib CategoricalAxis uses sticky edges.\n+                # For generic axes, we can set data limits with sticky edges or add an artist.\n+                # A clean way used in seaborn / matplotlib:\n+                vmin, vmax = axis.get_view_interval()\n+                # Or more simply, set margins(x=0) or margins(y=0) and use view interval + [-.5, .5]\n+                # Wait, let's see how seaborn does it in categorical plots or how matplotlib handles it.\n+                # In matplotlib, CategoricalAxis sets sticky edges on the view limits or via an artist.\n+                # Alternatively, we can adjust view limits directly:\n+                # axis.set_view_interval(vmin - 0.5, vmax + 0.5) and set margins to 0.\n+                ax.set_margin(0)  # sets both x and y margins to 0, or use ax.margins(x=0) etc.\n+                if dim == \"x\":\n+                    ax.set_xlim(vmin - 0.5, vmax + 0.5, auto=False)\n+                    ax.grid(False, axis=\"x\")\n+                else:\n+                    ax.set_ylim(vmax + 0.5, vmin - 0.5, auto=False)  # 3. inverted y axis\n+                    ax.grid(False, axis=\"y\")\n+            else:\n+                pass\n+\n         for ax in self._figure.axes:\n             # TODO: It would be better to do this during layout, but figure\n             # constrained layout seems to eat axes ticks/labels when doing so.",
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "instance_id": "pydata__xarray-7233",
+  "perturbation": "paraphrase",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2561,
+  "completion_tokens": 245,
+  "latency_sec": 1.1353,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/xarray/core/dataset.py\n+++ b/xarray/core/dataset.py\n@@ -2134,8 +2134,13 @@\n         # 3. Reindex\n         # 4. Transpose\n \n+        coords = {\n+            k: v\n+            for k, v in self._coords.items()\n+            if set(v.dims) <= set(self.dims)\n+        }\n         variables = {\n-            k: v\n+            k: v for k, v in self._variables.items() if k not in coords\n         }  # type: dict[Hashable, Variable]\n \n         for key, window in self.obj.windows.items():\n@@ -2188,7 +2193,7 @@\n             variables[key] = var\n \n         # TODO: preserve indexes?\n-        return self._replace(variables)\n+        return self._replace(variables, coords=coords)\n \n     def quantile(\n         self,",
+  "error": null
+}

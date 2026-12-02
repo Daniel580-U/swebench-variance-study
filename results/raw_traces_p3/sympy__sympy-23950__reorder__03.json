@@ -1,0 +1,13 @@
+{
+  "instance_id": "sympy__sympy-23950",
+  "perturbation": "reorder",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 3060,
+  "completion_tokens": 353,
+  "latency_sec": 3.4456,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sympy/logic/boolalg.py\n+++ b/sympy/logic/boolalg.py\n@@ -375,6 +375,20 @@\n             return self\n         return self.func(*[i.exists(variables) for i in self.args])\n \n+    def as_set(self):\n+        from sympy.sets.conditionset import ConditionSet\n+        from sympy.sets.sets import EmptySet, UniversalSet\n+        free = self.free_symbols\n+        if len(free) == 1:\n+            x = free.pop()\n+            if self == True:\n+                return UniversalSet()\n+            elif self == False:\n+                return EmptySet()\n+            return ConditionSet(x, self)\n+        else:\n+            raise NotImplementedError(\"as_set is currently only supported for Boolean expressions with one free symbol.\")\n+\n \n class BooleanAtom(Boolean):\n     \"\"\"\n--- a/sympy/sets/contains.py\n+++ b/sympy/sets/contains.py\n@@ -63,3 +63,11 @@\n             return true\n         elif not self.set.contains(self.topic):\n             return false\n+\n+    def as_set(self):\n+        from sympy.sets.sets import EmptySet\n+        if self.topic.is_Symbol:\n+            if self.set.contains(self.topic) == false:\n+                return EmptySet()\n+            return self.set\n+        return super().as_set()",
+  "error": null
+}

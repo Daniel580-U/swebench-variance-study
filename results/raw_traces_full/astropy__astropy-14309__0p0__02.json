@@ -1,0 +1,12 @@
+{
+  "instance_id": "astropy__astropy-14309",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 3635,
+  "completion_tokens": 205,
+  "latency_sec": 1.2234,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/astropy/io/registry/base.py\n+++ b/astropy/io/registry/base.py\n@@ -313,8 +313,11 @@\n         for data_format, data_class in self._identifiers:\n             if self._is_best_match(data_class_required, data_class, self._identifiers):\n-                if self._identifiers[(data_format, data_class)](\n-                    origin, path, fileobj, *args, **kwargs\n-                ):\n-                    valid_formats.append(data_format)\n+                try:\n+                    if self._identifiers[(data_format, data_class)](\n+                        origin, path, fileobj, *args, **kwargs\n+                    ):\n+                        valid_formats.append(data_format)\n+                except IndexError:\n+                    continue\n \n         return valid_formats",
+  "error": null
+}

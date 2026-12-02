@@ -1,0 +1,12 @@
+{
+  "instance_id": "astropy__astropy-13579",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 4514,
+  "completion_tokens": 359,
+  "latency_sec": 1.5252,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/astropy/wcs/wcsapi/wrappers/sliced_wcs.py\n+++ b/astropy/wcs/wcsapi/wrappers/sliced_wcs.py\n@@ -248,7 +248,7 @@\n         world_full = []\n         i_world_slice = 0\n         for i_world_full in range(self._wcs.world_n_dim):\n-            if i_world_full in self._wcs_world_keep_ind:\n+            if i_world_full not in self._wcs_world_keep_ind:\n                 if isinstance(self._world_slice[i_world_full], slice):\n                     raise NotImplementedError('Slicing with step != 1 is not supported')\n                 elif self._world_slice[i_world_full] is None:\n@@ -259,7 +259,10 @@\n                     # pixel value in the slice so that the inverse transform\n                     # works as expected.\n                     # TODO: Find a more robust way to set this value.\n-                    world_full.append(1)\n+                    pixel_coord = [0] * self.pixel_n_dim\n+                    world_slice = self._wcs.pixel_to_world_values(*pixel_coord)\n+                    world_full.append(world_slice[i_world_full])\n+\n             else:\n                 world_full.append(world_slice[i_world_slice])\n                 i_world_slice += 1",
+  "error": null
+}

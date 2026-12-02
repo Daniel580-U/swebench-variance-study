@@ -1,0 +1,13 @@
+{
+  "instance_id": "pylint-dev__pylint-4661",
+  "perturbation": "paraphrase",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2862,
+  "completion_tokens": 502,
+  "latency_sec": 2.5328,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/pylint/__init__.py\n+++ b/pylint/__init__.py\n@@ -14,6 +14,8 @@\n import sys\n \n from pylint.__pkginfo__ import __version__\n+from pylint.utils import get_pylint_home\n+\n \n # pylint: disable=import-outside-toplevel\n \n--- a/pylint/utils/__init__.py\n+++ b/pylint/utils/__init__.py\n@@ -19,10 +19,25 @@\n import operator\n import re\n import sys\n+from pathlib import Path\n from typing import TYPE_CHECKING, Any, Callable, Iterable, Optional, Pattern\n \n from pylint.typing import OptionalGuards\n \n+\n+def get_pylint_home() -> str:\n+    if \"PYLINTHOME\" in os.environ:\n+        return os.environ[\"PYLINTHOME\"]\n+    try:\n+        import platformdirs\n+        return platformdirs.user_data_dir(\"pylint\", roaming=False)\n+    except ImportError:\n+        if \"HOME\" in os.environ:\n+            return os.path.join(os.environ[\"HOME\"], \".pylint.d\")\n+        if \"USERPROFILE\" in os.environ:\n+            return os.path.join(os.environ[\"USERPROFILE\"], \".pylint.d\")\n+        return \".pylint.d\"\n+\n if TYPE_CHECKING:\n     from pylint.reporters import BaseReporter\n \n@@ -60,11 +75,7 @@\n     return decorator\n \n \n-if \"PYLINTHOME\" in os.environ:\n-    PYLINTHOME = os.environ[\"PYLINTHOME\"]\n-elif \"HOME\" in os.environ:\n-    PYLINTHOME = os.path.join(os.environ[\"HOME\"], \".pylint.d\")\n-else:\n-    PYLINTHOME = \".pylint.d\"\n+PYLINTHOME = get_pylint_home()\n \n __all__ = [\"_\" \"init\"]",
+  "error": null
+}

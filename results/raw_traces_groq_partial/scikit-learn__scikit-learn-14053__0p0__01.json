@@ -1,0 +1,12 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-14053",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 3485,
+  "completion_tokens": 1035,
+  "latency_sec": 3.0138,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sklearn/tree/export.py\n+++ b/sklearn/tree/export.py\n@@\n-    if feature_names is not None:\n-        if len(feature_names) != tree.n_features_:\n-            raise ValueError(\n-                \"feature_names must have the same length as the number of \"\n-                \"features in X\"\n-            )\n+    # Validate feature_names length only when it is provided.\n+    if feature_names is not None:\n+        if len(feature_names) != tree.n_features_:\n+            raise ValueError(\n+                \"feature_names must have the same length as the number of \"\n+                \"features in X\"\n+            )\n@@\n-        if feature != _tree.TREE_UNDEFINED:\n-            name = feature_names[feature] if feature_names else f\"feature_{feature}\"\n-        else:\n-            name = \"leaf\"\n+        if feature != _tree.TREE_UNDEFINED:\n+            # Guard against out‑of‑range indexing when feature_names is provided.\n+            if feature_names:\n+                # feature should be within the range of feature_names; if not,\n+                # fall back to the generic name.\n+                name = (\n+                    feature_names[feature]\n+                    if 0 <= feature < len(feature_names)\n+                    else f\"feature_{feature}\"\n+                )\n+            else:\n+                name = f\"feature_{feature}\"\n+        else:\n+            name = \"leaf\"\n*** End of File ***",
+  "error": null
+}

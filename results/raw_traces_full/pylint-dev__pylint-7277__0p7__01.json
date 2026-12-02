@@ -1,0 +1,12 @@
+{
+  "instance_id": "pylint-dev__pylint-7277",
+  "run_id": 1,
+  "temperature": 0.7,
+  "seed": 43,
+  "prompt_tokens": 1790,
+  "completion_tokens": 159,
+  "latency_sec": 0.9743,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/pylint/__init__.py\n+++ b/pylint/__init__.py\n@@ -94,5 +94,6 @@\n     if len(sys.path) > 0 and sys.path[0] == \"\":\n         del sys.path[0]\n-    elif len(sys.path) > 1 and sys.path[0] != \"\":\n+    elif len(sys.path) > 0 and sys.path[0] in (\"\", \".\", os.getcwd()):\n         # when run with python -m pylint, sys.path[0] is the directory of\n         # pylint, which we do not want in sys.path\n         del sys.path[0]",
+  "error": null
+}

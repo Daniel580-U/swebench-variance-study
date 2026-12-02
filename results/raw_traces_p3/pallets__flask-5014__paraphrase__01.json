@@ -1,0 +1,13 @@
+{
+  "instance_id": "pallets__flask-5014",
+  "perturbation": "paraphrase",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2249,
+  "completion_tokens": 212,
+  "latency_sec": 2.2132,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/src/flask/blueprints.py\n+++ b/src/flask/blueprints.py\n@@ -79,6 +79,8 @@\n         import_name: str,\n         static_folder: t.Optional[t.Union[str, os.PathLike]] = None,\n         static_url_path: t.Optional[str] = None,\n         template_folder: t.Optional[t.Union[str, os.PathLike]] = None,\n         url_prefix: t.Optional[str] = None,\n         subdomain: t.Optional[str] = None,\n         url_defaults: t.Optional[dict] = None,\n         root_path: t.Optional[str] = None,\n     ) -> None:\n+        if not name:\n+            raise ValueError(\"Blueprint name cannot be empty.\")\n+\n         super().__init__(\n             name,\n             import_name,",
+  "error": null
+}

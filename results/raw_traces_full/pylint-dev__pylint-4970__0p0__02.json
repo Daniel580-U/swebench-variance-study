@@ -1,0 +1,12 @@
+{
+  "instance_id": "pylint-dev__pylint-4970",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 3508,
+  "completion_tokens": 229,
+  "latency_sec": 1.6109,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/pylint/checkers/similar.py\n+++ b/pylint/checkers/similar.py\n@@ -608,6 +608,8 @@\n     def _cb_start_analysis(self) -> None:\n         \"\"\"the analysis is starting\"\"\"\n         self.stats = self.linter.stats\n+        if self.config.min_similarity_lines == 0:\n+            return\n         self.lines_to_node = {}\n         self.file_streams = {}\n         self._load_ast_nodes()\n@@ -632,6 +634,8 @@\n     def _cb_end_analysis(self) -> None:\n         \"\"\"the analysis is ended.\n         compare lines and report duplicated code if any\"\"\"\n+        if self.config.min_similarity_lines == 0:\n+            return\n         try:\n             similarities = compute_sims(\n                 self.config.min_similarity_lines,",
+  "error": null
+}

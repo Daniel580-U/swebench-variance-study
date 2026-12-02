@@ -1,0 +1,12 @@
+{
+  "instance_id": "sphinx-doc__sphinx-9258",
+  "run_id": 1,
+  "temperature": 0.7,
+  "seed": 43,
+  "prompt_tokens": 2776,
+  "completion_tokens": 186,
+  "latency_sec": 1.2089,
+  "patch_valid_syntax": true,
+  "patch_diff": "diff --git a/sphinx/domains/python.py b/sphinx/domains/python.py\n--- a/sphinx/domains/python.py\n+++ b/sphinx/domains/python.py\n@@ -107,6 +107,8 @@\n def parse_type(node: addnodes.desc_type, env: BuildEnvironment = None) -> None:\n     # 'or' is used instead of '|' because '|' is used for bitwise or\n     text = node.astext()\n+    if '|' in text:\n+        text = re.sub(r'\\s*\\|\\s*', ' or ', text)\n     elements = re.split(r'\\s+(?:or|and)\\s+', text)\n     node.clear()\n     for i, element in enumerate(elements):",
+  "error": null
+}

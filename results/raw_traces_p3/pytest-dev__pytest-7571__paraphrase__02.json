@@ -1,0 +1,13 @@
+{
+  "instance_id": "pytest-dev__pytest-7571",
+  "perturbation": "paraphrase",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2268,
+  "completion_tokens": 156,
+  "latency_sec": 2.1866,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/src/_pytest/logging.py\n+++ b/src/_pytest/logging.py\n@@ -345,6 +345,8 @@ class LogCaptureFixture:\n         if self._saved_handler_level is None:\n             self._saved_handler_level = self.handler.level\n         self.handler.setLevel(level)\n+        if self._initial_handler_level is None:\n+            self._initial_handler_level = self.handler.level\n \n     @contextmanager\n     def at_level(self, level: Union[int, str], logger: Optional[str] = None) -> Generator[None, None, None]:",
+  "error": null
+}

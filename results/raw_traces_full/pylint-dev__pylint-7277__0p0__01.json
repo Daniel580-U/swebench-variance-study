@@ -1,0 +1,12 @@
+{
+  "instance_id": "pylint-dev__pylint-7277",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 1790,
+  "completion_tokens": 160,
+  "latency_sec": 1.04,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/pylint/__init__.py\n+++ b/pylint/__init__.py\n@@ -96,5 +96,6 @@\n     if len(sys.path) > 0 and sys.path[0] == \"\":\n         del sys.path[0]\n-    elif len(sys.path) > 0:\n-        # pylint seems to add its current directory to sys.path\n-        sys.path.pop(0)\n+    elif len(sys.path) > 0 and (\n+        sys.path[0] in (\"\", \".\") or sys.path[0] == os.getcwd()\n+    ):\n+        sys.path.pop(0)",
+  "error": null
+}

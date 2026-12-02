@@ -1,0 +1,13 @@
+{
+  "instance_id": "psf__requests-2317",
+  "perturbation": "backtranslate",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2466,
+  "completion_tokens": 18,
+  "latency_sec": 1.4676,
+  "patch_valid_syntax": false,
+  "patch_diff": "--- a/requests/sessions.py\n+++ b/requests/sessions.py",
+  "error": null
+}

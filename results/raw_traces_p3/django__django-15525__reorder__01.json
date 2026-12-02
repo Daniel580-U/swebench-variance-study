@@ -1,0 +1,13 @@
+{
+  "instance_id": "django__django-15525",
+  "perturbation": "reorder",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 3771,
+  "completion_tokens": 26,
+  "latency_sec": 1.5906,
+  "patch_valid_syntax": false,
+  "patch_diff": "--- a/django/core/serializers/base.py\n+++ b/django/core/serializers/base.py",
+  "error": null
+}

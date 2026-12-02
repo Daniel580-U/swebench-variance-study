@@ -1,0 +1,12 @@
+{
+  "instance_id": "mwaskom__seaborn-3187",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2020,
+  "completion_tokens": 167,
+  "latency_sec": 0.9632,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/seaborn/utils.py\n+++ b/seaborn/utils.py\n@@ -640,6 +640,16 @@\n     formatter.set_locs(locs)\n     labels = [formatter(x) for x in locs]\n \n+    if hasattr(formatter, \"get_offset\"):\n+        offset = formatter.get_offset()\n+        if offset:\n+            if isinstance(label, str) and label:\n+                label = f\"{label} ({offset})\"\n+            elif label is None:\n+                label = offset\n+            else:\n+                label = f\"{offset}\"\n+\n     return locs, labels, label",
+  "error": null
+}

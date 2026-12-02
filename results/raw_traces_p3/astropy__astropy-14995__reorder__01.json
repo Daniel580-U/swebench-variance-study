@@ -1,0 +1,13 @@
+{
+  "instance_id": "astropy__astropy-14995",
+  "perturbation": "reorder",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 3570,
+  "completion_tokens": 251,
+  "latency_sec": 1.8412,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/astropy/nddata/mixins/ndarithmetic.py\n+++ b/astropy/nddata/mixins/ndarithmetic.py\n@@ -512,9 +512,13 @@\n         elif operand_mask is None:\n             return self.mask.copy()\n         elif self.mask is None:\n-            return operand_mask.copy()\n+            # If self.mask is None, but handle_mask is a function (like np.bitwise_or),\n+            # operating on None and operand_mask would fail. We should return a copy\n+            # of operand_mask (or None if operand_mask is also None/empty).\n+            return deepcopy(operand_mask)\n         else:\n-            return handle_mask(self.mask, operand_mask, **kwds)\n+            # Both masks are present\n+            return handle_mask(self.mask, operand_mask, **kwds)\n \n     def _arithmetic_uncertainty(self, operation, operand, ptol=1e-5, **kwds):\n         \"\"\"",
+  "error": null
+}

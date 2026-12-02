@@ -1,0 +1,12 @@
+{
+  "instance_id": "pydata__xarray-3677",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2374,
+  "completion_tokens": 169,
+  "latency_sec": 1.2019,
+  "patch_valid_syntax": true,
+  "patch_diff": "An issue where `ds.merge(da)` fails with a `DataArray` object has been resolved by converting any `DataArray` object passed to `dataset_merge_method` into a `Dataset` first, matching the behavior of the top-level `merge()` function.\n\nHere is the patch:\n\n```diff\n--- a/xarray/core/dataset.py\n+++ b/xarray/core/dataset.py\n@@ -3584,6 +3584,8 @@\n         \"\"\"\n         from .merge import dataset_merge_method\n \n+        if isinstance(other, xr.DataArray):\n+            other = other._to_temp_dataset()\n         return dataset_merge_method(\n             self,\n             other,\n```",
+  "error": null
+}

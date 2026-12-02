@@ -1,0 +1,12 @@
+{
+  "instance_id": "astropy__astropy-13236",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 3068,
+  "completion_tokens": 378,
+  "latency_sec": 1.4763,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/astropy/io/fits/connect.py\n+++ b/astropy/io/fits/connect.py\n@@ -370,12 +370,6 @@\n                 # Multi-dimensional columns\n                 col = MaskedColumn(data=col, name=col.name, unit=col.unit)\n \n-            # Structured ndarray gets viewed as an NdarrayMixin\n-            if (isinstance(col, np.ndarray) and not isinstance(col, Column)\n-                    and col.dtype.names is not None):\n-                # Structured ndarray column\n-                col = col.view(NdarrayMixin)\n-\n             # If column is multidimensional or structured, check if it was\n             # actually a time column (or other mixin) serialized as a sub-col.\n             if col.ndim > 1 or col.dtype.names is not None:\n--- a/astropy/table/table.py\n+++ b/astropy/table/table.py\n@@ -1245,12 +1245,6 @@\n                 data = data._base_column\n                 data_is_mixin = True\n \n-        # Structured ndarray gets viewed as a mixin unless already a valid\n-        # mixin class\n-        if (not isinstance(data, Column) and not data_is_mixin\n-                and isinstance(data, np.ndarray) and len(data.dtype) > 1):\n-            data = data.view(NdarrayMixin)\n-            data_is_mixin = True\n \n         if not data_is_mixin:\n             # Convert to Column or MaskedColumn as appropriate",
+  "error": null
+}

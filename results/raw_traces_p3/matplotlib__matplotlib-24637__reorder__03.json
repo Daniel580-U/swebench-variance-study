@@ -1,0 +1,13 @@
+{
+  "instance_id": "matplotlib__matplotlib-24637",
+  "perturbation": "reorder",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 3085,
+  "completion_tokens": 680,
+  "latency_sec": 2.6291,
+  "patch_valid_syntax": true,
+  "patch_diff": "diff --git a/lib/matplotlib/offsetbox.py b/lib/matplotlib/offsetbox.py\nindex cf699c8907..8f06071efc 100644\n--- a/lib/matplotlib/offsetbox.py\n+++ b/lib/matplotlib/offsetbox.py\n@@ -1455,10 +1455,12 @@ class AnnotationBbox(Artist, TextProperties):\n         self.arrowprops = arrowprops\n         self.set_figure(axes.figure)\n\n-        # TODO: handle gid\n-\n     @allow_rasterization\n     def draw(self, renderer):\n+        if not self.get_visible():\n+            return\n+        renderer.open_group(self.__class__.__name__, self.get_gid())\n+\n         # bbox update\n         self.update_positions(renderer)\n\n@@ -1469,6 +1471,8 @@ class AnnotationBbox(Artist, TextProperties):\n             self.patch.draw(renderer)\n\n         self.offsetbox.draw(renderer)\n+\n+        renderer.close_group(self.__class__.__name__)\n     draw.__doc__ = Artist.draw.__doc__\n\n     def get_children(self):\ndiff --git a/lib/matplotlib/tests/test_backend_svg.py b/lib/matplotlib/tests/test_backend_svg.py\nindex a535f2998f..2158525b64 100644\n--- a/lib/matplotlib/tests/test_backend_svg.py\n+++ b/lib/matplotlib/tests/test_backend_svg.py\n@@ -1,6 +1,8 @@\n from io import BytesIO\n import xml.etree.ElementTree as ET\n\n+import matplotlib.pyplot as plt\n+from matplotlib.offsetbox import AnnotationBbox, OffsetImage\n from matplotlib.testing.decorators import image_compare\n import matplotlib.backend_bases\n import matplotlib.backends.backend_svg\n@@ -183,3 +185,15 @@ def test_path_effects_svg():\n     # assert that path effects create a group with id 'path_effect_%d'\n     svg = buf.getvalue().decode('utf-8')\n     assert 'id=\"path_effect_1\"' in svg\n+\n+\n+def test_annotationbbox_gid():\n+    fig, ax = plt.subplots()\n+    imagebox = OffsetImage([[1]], zoom=1)\n+    ab = AnnotationBbox(imagebox, [0.3, 0.55])\n+    ab.set_gid('My_label')\n+    ax.add_artist(ab)\n+    buf = BytesIO()\n+    fig.savefig(buf, format=\"svg\")\n+    svg = buf.getvalue().decode('utf-8')\n+    assert 'id=\"My_label\"' in svg",
+  "error": null
+}

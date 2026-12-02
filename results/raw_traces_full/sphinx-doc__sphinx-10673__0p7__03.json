@@ -1,0 +1,12 @@
+{
+  "instance_id": "sphinx-doc__sphinx-10673",
+  "run_id": 3,
+  "temperature": 0.7,
+  "seed": 45,
+  "prompt_tokens": 2628,
+  "completion_tokens": 223,
+  "latency_sec": 1.5118,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sphinx/environment/collectors/toctree.py\n+++ b/sphinx/environment/collectors/toctree.py\n@@ -21,6 +21,8 @@\n from sphinx.util import logging\n from sphinx.util.nodes import clean_astext\n \n+# list of special documents that are not real source files\n+SPECIAL_DOCUMENTS = ('genindex', 'modindex', 'search')\n \n logger = logging.getLogger(__name__)\n \n@@ -218,6 +220,8 @@\n                 docname = docname[1:]\n             else:\n                 docname = posixpath.join(posixpath.dirname(node.docname), docname)\n+            if docname in SPECIAL_DOCUMENTS:\n+                continue\n             if docname not in app.env.all_docs:\n                 logger.warning(__('toctree contains reference to nonexisting '\n                                   'document %r'), docname, location=node)",
+  "error": null
+}

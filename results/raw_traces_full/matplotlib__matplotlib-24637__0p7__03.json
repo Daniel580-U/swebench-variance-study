@@ -1,0 +1,12 @@
+{
+  "instance_id": "matplotlib__matplotlib-24637",
+  "run_id": 3,
+  "temperature": 0.7,
+  "seed": 45,
+  "prompt_tokens": 3085,
+  "completion_tokens": 428,
+  "latency_sec": 1.768,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/lib/matplotlib/offsetbox.py\n+++ b/lib/matplotlib/offsetbox.py\n@@ -1455,7 +1455,9 @@\n         renderer : `RendererBase` instance\n         \"\"\"\n         self._update_offset(renderer)\n-        self.container.draw(renderer)\n+        with renderer.open_group(\"AnnotationBbox\", gid=self.get_gid()):\n+            self.container.draw(renderer)\n+        self.stale = False\n \n \n class DraggableAnnotation(DraggableBase):\n--- a/lib/matplotlib/tests/test_backend_svg.py\n+++ b/lib/matplotlib/tests/test_backend_svg.py\n@@ -2,6 +2,8 @@\n from io import BytesIO\n import xml.etree.ElementTree as ET\n \n+from matplotlib.offsetbox import OffsetImage, AnnotationBbox\n+import matplotlib.pyplot as plt\n import matplotlib.testing.backend_based as tbb\n \n \n@@ -37,3 +39,17 @@\n     # ensure group is opened and closed\n     assert svg.startswith('<svg')\n     assert svg.strip().endswith('</svg>')\n+\n+\n+def test_annotationbbox_gid():\n+    fig, ax = plt.subplots()\n+    imagebox = OffsetImage([[1]], zoom=1)\n+    ab = AnnotationBbox(imagebox, [0.3, 0.55])\n+    ab.set_gid('My_label')\n+    ax.add_artist(ab)\n+\n+    bio = BytesIO()\n+    fig.savefig(bio, format=\"svg\")\n+    tree = ET.fromstring(bio.getvalue())\n+    g = tree.find(\".//*[@id='My_label']\")\n+    assert g is not None",
+  "error": null
+}

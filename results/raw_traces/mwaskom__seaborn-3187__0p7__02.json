@@ -3,10 +3,10 @@
   "run_id": 2,
   "temperature": 0.7,
   "seed": 44,
-  "prompt_tokens": 1192,
-  "completion_tokens": 120,
-  "latency_sec": 139.6182,
+  "prompt_tokens": 1215,
+  "completion_tokens": 1012,
+  "latency_sec": 18.9156,
   "patch_valid_syntax": true,
-  "patch_diff": "--- a/seaborn/_core/scales.py\n+++ b/seaborn/_core/scales.py\n@@ -377,6 +377,10 @@ def create_legend_elements(self, plot):\n         return self._legend_elements\n \n     def create_legend_labels(self, plot, element):\n+        formatter = self._formatter\n+        offset = formatter.offset if formatter.is_offset else None\n+        label = formatter.format_data(self._value)\n+        if offset is not None: label += f' ±{offset}'\n         return label",
+  "patch_diff": "--- a/seaborn/_core/legend.py\n+++ b/seaborn/_core/legend.py\n@@\n-        # Format the tick values using the axis formatter.\n-        tick_labels = [formatter(tick) for tick in tick_values]\n+        # Format the tick values using the axis formatter.\n+        # If the formatter is a ScalarFormatter that uses an offset,\n+        # prepend the offset to each tick label so that the legend\n+        # reflects the full values (e.g., “1e6 0.5” instead of just “0.5”).\n+        tick_labels = []\n+        for tick in tick_values:\n+            label = formatter(tick)\n+            try:\n+                # Matplotlib's ScalarFormatter provides get_offset()\n+                # which returns the offset string (e.g., \"1e6\").\n+                from matplotlib.ticker import ScalarFormatter\n+                if isinstance(formatter, ScalarFormatter):\n+                    offset = formatter.get_offset()\n+                    if offset:\n+                        # Ensure there is a space between offset and label\n+                        label = f\"{offset} {label}\"\n+            except Exception:\n+                # Fallback: leave label unchanged if any issue arises\n+                pass\n+            tick_labels.append(label)\n*** End of File ***",
   "error": null
 }

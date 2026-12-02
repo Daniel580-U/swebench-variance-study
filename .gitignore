@@ -1,3 +1,5 @@
 .env
 
 .venv/
+
+data/repos_cache/

@@ -1,0 +1,12 @@
+{
+  "instance_id": "pydata__xarray-3677",
+  "run_id": 1,
+  "temperature": 0.7,
+  "seed": 43,
+  "prompt_tokens": 2374,
+  "completion_tokens": 106,
+  "latency_sec": 1.0234,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/xarray/core/merge.py\n+++ b/xarray/core/merge.py\n@@ -539,6 +539,8 @@\n     from .dataarray import DataArray\n     from .dataset import Dataset\n \n+    other = other.to_dataset() if isinstance(other, DataArray) else other\n+\n     if isinstance(other, Dataset):\n         return other\n     elif isinstance(other, Mapping):",
+  "error": null
+}

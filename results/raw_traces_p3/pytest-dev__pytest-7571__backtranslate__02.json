@@ -1,0 +1,13 @@
+{
+  "instance_id": "pytest-dev__pytest-7571",
+  "perturbation": "backtranslate",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2263,
+  "completion_tokens": 234,
+  "latency_sec": 1.6339,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/src/_pytest/logging.py\n+++ b/src/_pytest/logging.py\n@@ -370,12 +370,14 @@\n         self.handler.setFormatter(formatter)\n \n     def set_level(self, level: Union[int, str], logger: Optional[str] = None) -> None:\n-        \"\"\"Set the threshold level of a logger or internal handler.\"\"\"\n+        \"\"\"Set the threshold level of a logger or internal handler.\n+\n+        The log levels set are restored automatically at the end of the test.\n+        \"\"\"\n         if logger is None:\n-            self.handler.setLevel(level)\n+            self._initial_handler_level = self.handler.level\n+            super().set_level(level, logger=None)\n         else:\n-            # Local import because of circular dependency.\n-            from _pytest.logging import catching_logs\n \n             logger_obj = logging.getLogger(logger)\n             # save original level for restoration after the test",
+  "error": null
+}

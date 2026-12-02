@@ -1,0 +1,12 @@
+{
+  "instance_id": "sphinx-doc__sphinx-9281",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2625,
+  "completion_tokens": 212,
+  "latency_sec": 1.4841,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sphinx/util/inspect.py\n+++ b/sphinx/util/inspect.py\n@@ -10,6 +10,7 @@\n import builtins\n import enum\n import inspect\n+import sys\n import re\n import types\n import typing\n@@ -402,6 +403,9 @@\n     if isinstance(obj, enum.Enum):\n         if obj.__class__.__qualname__:\n             return f'{obj.__class__.__qualname__}.{obj.name}'\n+        elif obj.__class__.__module__ and obj.__class__.__module__ != 'builtins':\n+            module = sys.modules.get(obj.__class__.__module__)\n+            return f'{module.__name__}.{obj.__class__.__name__}.{obj.name}'\n         else:\n             return f'{obj.__class__.__name__}.{obj.name}'\n     elif isinstance(obj, typing.TypeVar):",
+  "error": null
+}

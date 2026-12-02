@@ -1,0 +1,12 @@
+{
+  "instance_id": "sympy__sympy-16766",
+  "run_id": 2,
+  "temperature": 0.7,
+  "seed": 44,
+  "prompt_tokens": 1603,
+  "completion_tokens": 24,
+  "latency_sec": 0.854,
+  "patch_valid_syntax": false,
+  "patch_diff": "--- a/sympy/printing/pycode.py\n+++ b/sympy/printing/pycode.py",
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "instance_id": "sympy__sympy-23950",
+  "perturbation": "backtranslate",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 3040,
+  "completion_tokens": 245,
+  "latency_sec": 2.0226,
+  "patch_valid_syntax": true,
+  "patch_diff": "diff --git a/sympy/logic/boolalg.py b/sympy/logic/boolalg.py\n--- a/sympy/logic/boolalg.py\n+++ b/sympy/logic/boolalg.py\n@@ -375,6 +375,17 @@\n         from sympy.sets.sets import Set\n         return isinstance(self, Set)\n \n+    def as_set(self):\n+        from sympy.sets.conditions(import ConditionSet)\n+        from sympy.sets.sets import EmptySet\n+        from sympy.sets.sets import UniversalSet\n+        free = self.free_symbols\n+        if len(free) == 1:\n+            x = free.pop()\n+            return ConditionSet(x, self, UniversalSet())\n+        elif not free:\n+            return UniversalSet() if self else EmptySet()\n+        raise NotImplementedError(\"as_set is not implemented for conditions with more than one free symbol\")\n \n class BooleanAtom(Boolean, AtomicExpr):\n     \"\"\"Base class for Boolean atoms.\"\"\"",
+  "error": null
+}

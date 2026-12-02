@@ -1,0 +1,12 @@
+{
+  "instance_id": "pylint-dev__pylint-4970",
+  "run_id": 2,
+  "temperature": 0.7,
+  "seed": 44,
+  "prompt_tokens": 3508,
+  "completion_tokens": 249,
+  "latency_sec": 1.14,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/pylint/checkers/similar.py\n+++ b/pylint/checkers/similar.py\n@@ -628,6 +628,8 @@\n     def _cb_start(self) -> None:\n         \"\"\"the whole analysis are about to start\"\"\"\n         min_lines = self.config.min_similarity_lines\n+        if min_lines == 0:\n+            return\n         ignore_comments = self.config.ignore_comments\n         ignore_docstrings = self.config.ignore_docstrings\n         ignore_imports = self.config.ignore_imports\n@@ -668,6 +670,8 @@\n     def _cb_end(self) -> None:\n         \"\"\"the whole analysis has finished,\n         print results and/or send messages\"\"\"\n+        if self.config.min_similarity_lines == 0:\n+            return\n         stats = self.stats\n         # pylint: disable=no-member\n         total_lines = stats[\"statements\"] + stats.get(\"docstring\", 0)",
+  "error": null
+}

@@ -1,0 +1,12 @@
+{
+  "instance_id": "sympy__sympy-23950",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 3060,
+  "completion_tokens": 533,
+  "latency_sec": 1.9019,
+  "patch_valid_syntax": true,
+  "patch_diff": "An issue with `Contains.as_set()` returning a `Contains` object instead of a proper set (like a `ConditionSet` or the set itself) causes attribute errors when methods like `as_relational` are called on it.\n\nHere is the unified diff patch to fix `Contains.as_set()` and ensure `Boolean.as_set()` works generally:\n\n```diff\ndiff --git a/sympy/logic/boolalg.py b/sympy/logic/boolalg.py\n--- a/sympy/logic/boolalg.py\n+++ b/sympy/logic/boolalg.py\n@@ -359,6 +359,19 @@\n             return self\n         return self.func(*[i.as_set() for i in self.args])\n \n+    def as_set(self):\n+        \"\"\"\n+        Return an equivalent set for this boolean expression.\n+        \"\"\"\n+        from sympy.sets.conditionset import ConditionSet\n+        free = self.free_symbols\n+        if len(free) == 1:\n+            x = free.pop()\n+            return ConditionSet(x, self, S.UniversalSet)\n+        elif not free:\n+            return S.UniversalSet if self else S.EmptySet\n+        raise NotImplementedError(\"as_set is not implemented for booleans with more than one free symbol\")\n+\n     def _eval_as_set(self):\n         return None\n \ndiff --git a/sympy/sets/contains.py b/sympy/sets/contains.py\n--- a/sympy/sets/contains.py\n+++ b/sympy/sets/contains.py\n@@ -1,5 +1,6 @@\n from sympy.core.function import Function\n from sympy.core.relational import Eq\n+from sympy.core import S\n from sympy.logic.boolalg import Boolean\n \n \n@@ -53,6 +54,12 @@\n     def binary_symbols(self):\n         return set()\n \n+    def as_set(self):\n+        expr, set = self.args\n+        if len(self.free_symbols) == 1:\n+            return set\n+        return super().as_set()\n+\n     def _eval_evalf(self, prec):\n         #TODO: Evaluate Contains.\n         return self\n```",
+  "error": null
+}

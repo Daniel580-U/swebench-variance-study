@@ -1,0 +1,13 @@
+{
+  "instance_id": "pylint-dev__pylint-4970",
+  "perturbation": "backtranslate",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 3506,
+  "completion_tokens": 0,
+  "latency_sec": 2.3803,
+  "patch_valid_syntax": false,
+  "patch_diff": "An issue with the duplicate code checker prevents it from being disabled when `min-similarity-lines` is set to `0`. We can fix this by returning early in `SimilarChecker.close()` if `min-similarity-lines` is less than or equal to `0`.\n\nLet's locate where `SimilarChecker` is defined and modify its `close` method. Let's find the file containing `SimilarChecker` (typically `pylint/checkers/similar.py`). Let's search or check repository structure if needed, or check `pylint/checkers/similar.py`. Let's view `pylint/checkers/similar.py`.",
+  "error": null
+}

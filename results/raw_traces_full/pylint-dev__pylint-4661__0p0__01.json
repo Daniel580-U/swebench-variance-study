@@ -1,0 +1,12 @@
+{
+  "instance_id": "pylint-dev__pylint-4661",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2887,
+  "completion_tokens": 371,
+  "latency_sec": 1.2658,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/pylint/__init__.py\n+++ b/pylint/__init__.py\n@@ -14,6 +14,8 @@\n import os\n import sys\n \n+from pathlib import Path\n+\n from pylint.__pkginfo__ import __version__\n \n # pylint: disable=import-outside-toplevel\n@@ -82,9 +84,18 @@\n     if sys.platform == \"win32\":\n         # XXX:MS Windows doesn't have an easy home directory concept,\n         # what should we use ? application data ?\n-        return \"~/.pylint.d\"\n+        appdata = os.environ.get(\"APPDATA\")\n+        if appdata:\n+            return str(Path(appdata) / \"pylint\")\n+        return str(Path(\"~/.pylint.d\").expanduser())\n+\n+    xdg_data_home = os.environ.get(\"XDG_DATA_HOME\")\n+    if xdg_data_home:\n+        return str(Path(xdg_data_home) / \"pylint\")\n+    if Path(\"~/.pylint.d\").expanduser().exists():\n+        return str(Path(\"~/.pylint.d\").expanduser())\n     # TODO: check if we need to check if user has write access to home dir\n-    return \"~/.pylint.d\"\n+    return str(Path(\"~/.local/share/pylint\").expanduser())\n \n \n def get_pylint_home() -> str:",
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "instance_id": "matplotlib__matplotlib-20859",
+  "perturbation": "backtranslate",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 3338,
+  "completion_tokens": 258,
+  "latency_sec": 2.2275,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/lib/matplotlib/figure.py\n+++ b/lib/matplotlib/figure.py\n@@ -1077,6 +1077,9 @@\n     def get_default_bbox_extra_artists(self):\n         artists = [\n             artist for ax in self.axes for artist in ax.get_children()\n+        ] + [\n+            artist for subfig in self.subfigs\n+            for artist in subfig.get_default_bbox_extra_artists()\n         ] + self.legends + self.texts\n         return [artist for artist in artists if artist.get_visible()]\n \n--- a/lib/matplotlib/legend.py\n+++ b/lib/matplotlib/legend.py\n@@ -438,7 +438,7 @@\n         # setup the artists\n         from matplotlib.axes import Axes\n         from matplotlib.figure import Figure\n-        if isinstance(parent, Axes):\n+        if isinstance(parent, (Axes, FigureBase)):\n             self.parent = parent  # axes or figure\n             self.set_figure(parent.figure)\n         else:",
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "instance_id": "sphinx-doc__sphinx-9281",
+  "perturbation": "paraphrase",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2582,
+  "completion_tokens": 188,
+  "latency_sec": 1.1153,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sphinx/util/inspect.py\n+++ b/sphinx/util/inspect.py\n@@ -10,6 +10,7 @@\n import dataclasses\n import enum\n import inspect\n+import re\n import sys\n import types\n import warnings\n@@ -432,6 +433,8 @@\n         return \"frozenset({%s})\" % \", \".join(object_description(x) for x in sorted(obj))\n     if isinstance(obj, set):\n         return \"{%s}\" % \", \".join(object_description(x) for x in sorted(obj))\n+    if isinstance(obj, enum.Enum):\n+        return \"%s.%s\" % (obj.__class__.__name__, obj.name)\n \n     try:\n         s = repr(obj)",
+  "error": null
+}

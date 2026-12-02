@@ -1,0 +1,13 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-14053",
+  "perturbation": "reorder",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 3891,
+  "completion_tokens": 142,
+  "latency_sec": 1.0224,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sklearn/tree/_export.py\n+++ b/sklearn/tree/_export.py\n@@ -699,7 +699,7 @@\n         # feature_names can be a list, a numpy array or a tuple\n         if isinstance(feature_names, (list, np.ndarray, tuple)):\n             feature_names = list(feature_names)\n-        elif feature_names is not None:\n+        elif feature_names is not None and not isinstance(feature_names, str):\n             feature_names = list(feature_names)\n         else:\n             feature_names = [",
+  "error": null
+}

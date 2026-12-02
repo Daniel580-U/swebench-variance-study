@@ -1,0 +1,13 @@
+{
+  "instance_id": "sympy__sympy-23950",
+  "perturbation": "paraphrase",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 3062,
+  "completion_tokens": 319,
+  "latency_sec": 2.284,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sympy/logic/boolalg.py\n+++ b/sympy/logic/boolalg.py\n@@ -348,6 +348,15 @@ def _eval_as_set(self):\n         from sympy.sets.sets import EmptySet, UniverseSet\n         return UniverseSet() if self else EmptySet()\n \n+    def as_set(self):\n+        from sympy.sets.conditionset import ConditionSet\n+        free = self.free_symbols\n+        if len(free) == 1:\n+            x = free.pop()\n+            return ConditionSet(x, self)\n+        else:\n+            return self._eval_as_set()\n+\n \n class BooleanTrue(Boolean, Atom):\n     \"\"\"\n--- a/sympy/sets/contains.py\n+++ b/sympy/sets/contains.py\n@@ -48,6 +48,11 @@ def binary_symbols(self):\n     def fargs(self):\n         return self.args\n \n+    def as_set(self):\n+        from sympy.sets.sets import EmptySet\n+        if self.arg0.is_Symbol:\n+            return self.arg1\n+        return EmptySet()\n \n     def _eval_evalf(self, prec):\n         return self.as_relational().evalf(prec)",
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "instance_id": "sympy__sympy-12481",
+  "perturbation": "reorder",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2373,
+  "completion_tokens": 215,
+  "latency_sec": 2.0743,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sympy/combinatorics/permutations.py\n+++ b/sympy/combinatorics/permutations.py\n@@ -930,8 +930,11 @@ def __new__(cls, *args, **kwargs):\n                     temp = flatten(args)\n                 if has_dups(temp):\n                     if is_cycles:\n-                        raise ValueError('there are duplicates in the cycles')\n-                    raise ValueError('there are duplicates in the permutation')\n+                        # non-disjoint cycles: apply them from left to right\n+                        from sympy.combinatorics.perm_groups import PermutationGroup\n+                        return _af_new(Permutation._from_itol(args))\n+                    else:\n+                        raise ValueError('there are duplicates in the permutation')\n                 if any(i < 0 for i in temp):\n                     raise ValueError('negative integers are not '\n                                      'allowed in permutations: %s' % temp)",
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "instance_id": "matplotlib__matplotlib-22871",
+  "perturbation": "reorder",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2933,
+  "completion_tokens": 122,
+  "latency_sec": 1.8543,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/lib/matplotlib/dates.py\n+++ b/lib/matplotlib/dates.py\n@@ -877,6 +877,8 @@\n             # just years\n             zero_formats = ['', '', '', '', '', '']\n             offset_formats = ['', '', '', '', '', '']\n+        elif len(np.unique([d.year for d in tickdats])) == 1:\n+            offset_formats[4] = '%Y'\n \n         # determine format strings\n         fmt = ''",
+  "error": null
+}

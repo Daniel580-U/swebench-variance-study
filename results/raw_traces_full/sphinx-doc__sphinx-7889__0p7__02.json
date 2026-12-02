@@ -1,0 +1,12 @@
+{
+  "instance_id": "sphinx-doc__sphinx-7889",
+  "run_id": 2,
+  "temperature": 0.7,
+  "seed": 44,
+  "prompt_tokens": 2424,
+  "completion_tokens": 261,
+  "latency_sec": 1.1773,
+  "patch_valid_syntax": true,
+  "patch_diff": "An issue where Autodoc's mock object throws a `TypeError` when a generic-typed class is indexed with `__getitem__` (e.g., passing a `TypeVar` instead of a `str`) can be resolved by handling non-string keys gracefully in `_MockObject.__getitem__`.\n\nHere is the patch:\n\n--- a/sphinx/ext/autodoc/mock.py\n+++ b/sphinx/ext/autodoc/mock.py\n@@ -55,7 +55,8 @@\n         return (self.__class__,)\n \n     def __getitem__(self, key: str) -> \"_MockObject\":\n-        return _make_subclass(key, self.__display_name__, self.__class__)()\n+        display_name = '%s[%s]' % (self.__display_name__, key)\n+        return _make_subclass(str(key), self.__display_name__, self.__class__, attributes={'__display_name__': display_name})()\n \n     def __getattr__(self, key: str) -> \"_MockObject\":\n         return _make_subclass(key, self.__display_name__, self.__class__)()",
+  "error": null
+}

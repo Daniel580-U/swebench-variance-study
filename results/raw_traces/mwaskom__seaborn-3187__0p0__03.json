@@ -3,10 +3,10 @@
   "run_id": 3,
   "temperature": 0.0,
   "seed": 45,
-  "prompt_tokens": -1,
-  "completion_tokens": -1,
-  "latency_sec": -1.0,
-  "patch_valid_syntax": false,
-  "patch_diff": "",
-  "error": "Traceback (most recent call last):\n  File \"D:\\UNSA\\2026-II\\CS\\Articulo\\Repo\\.venv\\lib\\site-packages\\tenacity\\__init__.py\", line 553, in __call__\n    result = fn(*args, **kwargs)\n  File \"D:\\UNSA\\2026-II\\CS\\Articulo\\Repo\\src\\2_run_agent_pilot.py\", line 188, in call\n    resp.raise_for_status()\n  File \"D:\\UNSA\\2026-II\\CS\\Articulo\\Repo\\.venv\\lib\\site-packages\\httpx\\_models.py\", line 829, in raise_for_status\n    raise HTTPStatusError(message, request=request, response=self)\nhttpx.HTTPStatusError: Client error '404 Not Found' for url 'http://localhost:11434/api/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"D:\\UNSA\\2026-II\\CS\\Articulo\\Repo\\src\\2_run_agent_pilot.py\", line 275, in run_experiment\n    api_result = client.call(messages, temperature=temp, seed=seed)\n  File \"D:\\UNSA\\2026-II\\CS\\Articulo\\Repo\\.venv\\lib\\site-packages\\tenacity\\__init__.py\", line 404, in wrapped_f\n    return copy(f, *args, **kw)\n  File \"D:\\UNSA\\2026-II\\CS\\Articulo\\Repo\\.venv\\lib\\site-packages\\tenacity\\__init__.py\", line 550, in __call__\n    do = self.iter(retry_state=retry_state)\n  File \"D:\\UNSA\\2026-II\\CS\\Articulo\\Repo\\.venv\\lib\\site-packages\\tenacity\\__init__.py\", line 440, in iter\n    result = action(retry_state)\n  File \"D:\\UNSA\\2026-II\\CS\\Articulo\\Repo\\.venv\\lib\\site-packages\\tenacity\\__init__.py\", line 483, in exc_check\n    raise retry_exc from fut.exception()\ntenacity.RetryError: RetryError[<Future at 0x1fc2dcf3a60 state=finished raised HTTPStatusError>]\n"
+  "prompt_tokens": 1215,
+  "completion_tokens": 2048,
+  "latency_sec": 20.0724,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/seaborn/_core/legend.py\n+++ b/seaborn/_core/legend.py\n@@\n-    labels = [scale.formatter(v) for v in values]\n+    # Preserve any multiplicative offset that the formatter may",
+  "error": null
 }

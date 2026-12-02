@@ -1,0 +1,12 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-14629",
+  "run_id": 1,
+  "temperature": 0.7,
+  "seed": 43,
+  "prompt_tokens": 3027,
+  "completion_tokens": 460,
+  "latency_sec": 1.8358,
+  "patch_valid_syntax": true,
+  "patch_diff": "To fix the `AttributeError: 'MultiOutputClassifier' object has no attribute 'classes_'` when using `cross_val_predict(method='predict_proba')` with a `MultiOutputClassifier`, we need to add a `classes_` property or attribute to `MultiOutputClassifier` that aggregates the `classes_` of its underlying estimators (similar to `ClassifierChain`).\n\nLet's check `sklearn/multioutput.py` and implement the `classes_` property.\n\nHere is the unified diff patch:\n\n```diff\n--- a/sklearn/multioutput.py\n+++ b/sklearn/multioutput.py\n@@ -107,6 +107,25 @@ class _MultiOutputEstimator(BaseEstimator, metaclass=ABCMeta):\n         return self\n \n \n+class _ClassifierMixin(ClassifierMixin):\n+    @property\n+    def classes_(self):\n+        \"\"\"\n+        Returns a list of the unique classes of each estimator.\n+\n+        Returns\n+        -------\n+        classes_ : list of ndarray of shape (n_classes,)\n+            The classes for each output of the multi-output classifier.\n+        \"\"\"\n+        check_is_fitted(self)\n+        return [estimator.classes_ for estimator in self.estimators_]\n+\n+    def _more_tags(self):\n+        # Delegate tags to the first estimator\n+        return self.estimators_[0]._more_tags()\n+\n+\n class MultiOutputRegressor(_MultiOutputEstimator, RegressorMixin):\n     \"\"\"Multi target regression\n \n@@ -370,7 +389,7 @@ class MultiOutputRegressor(_MultiOutputEstimator, RegressorMixin):\n         return super().partial_fit(X, y, sample_weight=sample_weight)\n \n \n-class MultiOutputClassifier(_MultiOutputEstimator, ClassifierMixin):\n+class MultiOutputClassifier(_ClassifierMixin, _MultiOutputEstimator):\n     \"\"\"Multi target classification\n \n     This strategy consists of fitting one classifier per target.\n```",
+  "error": null
+}

@@ -1,0 +1,12 @@
+{
+  "instance_id": "mwaskom__seaborn-3069",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2322,
+  "completion_tokens": 521,
+  "latency_sec": 1.8896,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/seaborn/_core/plot.py\n+++ b/seaborn/_core/plot.py\n@@ -1629,6 +1629,32 @@\n                 if axis_key in self._scales and isinstance(self._scales[axis_key], Nominal):\n                     axis.set_major_locator(mpl.ticker.FixedLocator(axis.get_majorticklocs()))\n \n+            # Apply categorical-like tweaks for Nominal axes\n+            for axis_name in [\"x\", \"y\"]:\n+                axis_key = subplots._find_target(subplots._semantic_categorical, axis_name)\n+                if axis_key in self._scales and isinstance(self._scales[axis_key], Nominal):\n+                    ax = subplots._subplot_list[i]\n+                    axis = getattr(ax, f\"{axis_name}axis\")\n+                    \n+                    # 1. Set margins to 0 and add sticky edges via an invisible artist\n+                    ax.set(**{f\"margins{axis_name}\": 0})\n+                    # Check if limits are already set by categorical data or ticks\n+                    locs = axis.get_majorticklocs()\n+                    if len(locs) > 0:\n+                        vmin, vmax = locs[0] - 0.5, locs[-1] + 0.5\n+                        artist = ax.axvline(vmin, visible=False) if axis_name == \"x\" else ax.axhline(vmin, visible=False)\n+                        artist.sticky_edges[axis_name].extend([vmin, vmax])\n+                        ax.autoscale_view()\n+\n+                    # 2. Turn off grid for nominal axis\n+                    axis.grid(False)\n+\n+                    # 3. Invert y-axis if nominal\n+                    if axis_name == \"y\":\n+                        # Only invert if not already inverted or if we want seaborn behavior\n+                        if not ax.yaxis_inverted():\n+                            ax.invert_yaxis()\n+\n             for axis_name in [\"x\", \"y\"]:\n                 axis_key = subplots._find_target(subplots._semantic_categorical, axis_name)\n                 if axis_key in self._scales:",
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "instance_id": "sphinx-doc__sphinx-10673",
+  "perturbation": "paraphrase",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2727,
+  "completion_tokens": 1331,
+  "latency_sec": 6.0742,
+  "patch_valid_syntax": false,
+  "patch_diff": "An issue with `toctree` not recognizing global indices like `genindex`, `modindex`, and `search` as valid documents/entries can be fixed by ignoring them in `includefiles` and `toctree_includes` during the environment note phase, or filtering them appropriately.\n\nLet's check how `TocTree.parse_content` or `note` handles entries. Let's look further into `sphinx/directives/other.py` and `sphinx/environment/adapters/toctree.py`. Wait, let's view more lines of `sphinx/directives/other.py` where `parse_content` is defined.",
+  "error": null
+}

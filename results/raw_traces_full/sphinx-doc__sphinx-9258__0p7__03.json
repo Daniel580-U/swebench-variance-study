@@ -1,0 +1,12 @@
+{
+  "instance_id": "sphinx-doc__sphinx-9258",
+  "run_id": 3,
+  "temperature": 0.7,
+  "seed": 45,
+  "prompt_tokens": 2776,
+  "completion_tokens": 653,
+  "latency_sec": 2.4027,
+  "patch_valid_syntax": true,
+  "patch_diff": "diff --git a/sphinx/domains/python.py b/sphinx/domains/python.py\n--- a/sphinx/domains/python.py\n+++ b/sphinx/domains/python.py\n@@ -128,7 +128,7 @@\n def _parse_annotation(annotation: str) -> List[Node]:\n     def parse_inner(node: ast.AST) -> List[Node]:\n         if isinstance(node, ast.Attribute):\n-            return [addnodes.pending_xref(node.attr, nodes.Text(node.attr),\n+            return [addnodes.pending_xref(node.attr, nodes.Text(node.attr),  # type: ignore\n                                            refdomain='py', reftype='obj',\n                                            reftarget=unparse(node))]\n         elif isinstance(node, ast.BinOp):\n@@ -151,8 +151,12 @@\n             return [nodes.Text(node.id)]\n \n     try:\n-        tree = ast.parse(annotation, mode='eval')\n-        return parse_inner(tree.body)\n+        if '|' in annotation:\n+            # As a fallback for Python < 3.10 where PEP 604 pipe syntax is a SyntaxError\n+            annotation = ' or '.join(a.strip() for a in annotation.split('|'))\n+\n+        tree = ast.parse(annotation, mode='eval')  # type: ignore\n+        return parse_inner(tree.body)  # type: ignore\n     except SyntaxError:\n         return [nodes.Text(annotation)]\n \n@@ -628,7 +632,7 @@\n         for field in self.fields:\n             fieldname = field.name[0].astext()\n             if fieldname in ('param', 'parameter', 'arg', 'argument',\n-                             'var', 'member', 'attribute'):\n+                             'var', 'member', 'attribute') and len(field.name) > 1:\n                 typearg = field.name[1].astext()\n                 if typearg in arguments:\n                     field.name[1] = nodes.Text(typearg)\n@@ -638,6 +642,8 @@\n                 if fieldname in ('type', 'returntype'):\n                     if len(field.body) == 1 and isinstance(field.body[0], nodes.paragraph):\n                         text = field.body[0].astext()\n+                        if '|' in text:\n+                            text = ' or '.join(t.strip() for t in text.split('|'))\n                         field.body[0] = nodes.paragraph('', '', *_parse_annotation(text))\n \n     def get_index_text(self, modname: str, name: Tuple[str, str]) -> str:",
+  "error": null
+}

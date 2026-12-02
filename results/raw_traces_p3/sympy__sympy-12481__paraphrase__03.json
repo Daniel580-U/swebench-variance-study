@@ -1,0 +1,13 @@
+{
+  "instance_id": "sympy__sympy-12481",
+  "perturbation": "paraphrase",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2364,
+  "completion_tokens": 219,
+  "latency_sec": 1.9241,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sympy/combinatorics/permutations.py\n+++ b/sympy/combinatorics/permutations.py\n@@ -936,8 +936,11 @@ def __new__(cls, *args, **kwargs):\n                     # it's not disjoint\n                     if not temp.isdisjoint(j):\n                         temp = intersect(cls, args)\n-                        raise ValueError('The cycles must be disjoint. ' +\n-                                         'Index %s repeated' % temp)\n+                        # non-disjoint cycles: evaluate left to right\n+                        from sympy.combinatorics.util import _check_cycles\n+                        # Flatten/convert args to a Permutation via multiplication\n+                        perm = _af_new(list(range(size)))\n+                        return _muls(list(map(cls, args)))\n                     temp.update(j)\n                 if max(temp) >= size:\n                     size = max(temp) + 1",
+  "error": null
+}

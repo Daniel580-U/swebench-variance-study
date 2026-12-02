@@ -1,0 +1,13 @@
+{
+  "instance_id": "astropy__astropy-8872",
+  "perturbation": "paraphrase",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2875,
+  "completion_tokens": 301,
+  "latency_sec": 1.5556,
+  "patch_valid_syntax": false,
+  "patch_diff": "--- a/astropy/units/quantity.py\n--- b/astropy/units/quantity.py\n@@ -296,7 +296,7 @@\n         # If the unit is not dimensionless, check that the value is an inexact\n         # type (float, complex). If not, cast to float.\n         if (unit is not None and unit != UDIM and\n-                not np.can_cast(np.float32, value.dtype)):\n+                not np.can_cast(np.float16, value.dtype)):\n             # In case of integer or boolean arrays, cast to float\n             # TODO: should timedelta be supported?\n             if np.issubdtype(value.dtype, np.signedinteger):\n@@ -376,7 +376,7 @@\n         # If the unit is not dimensionless, check that the value is an inexact\n         # type (float, complex). If not, cast to float.\n         if (unit is not None and unit != UDIM and\n-                not np.can_cast(np.float32, value.dtype)):\n+                not np.can_cast(np.float16, value.dtype)):\n             if np.issubdtype(value.dtype, np.signedinteger):\n                 kind = 'f'\n             else:",
+  "error": null
+}

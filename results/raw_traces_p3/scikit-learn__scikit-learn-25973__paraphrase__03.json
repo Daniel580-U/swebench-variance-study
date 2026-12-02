@@ -1,0 +1,13 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-25973",
+  "perturbation": "paraphrase",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 3178,
+  "completion_tokens": 323,
+  "latency_sec": 2.424,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sklearn/feature_selection/_sequential.py\n+++ b/sklearn/feature_selection/_sequential.py\n@@ -107,8 +107,8 @@\n         cv : int, cross-validation generator or an iterable, default=None\n             Determines the cross-validation splitting strategy.\n             Possible inputs for cv are:\n-            - None, to use the default 5-fold cross validation,\n-            - integer, to specify the number of folds in `(Stratified)KFold`,\n+            - None, to use the default 5-fold cross-validation,\n+            - integer, to specify the number of folds in `KFold`,\n               - :term:`CV splitter`,\n             - An iterable yielding (train, test) splits as arrays of indices.\n\n@@ -118,6 +118,10 @@\n             ``cv`` default value will change from None to 5 in 1.3 and\n             will remain 5-fold cross-validation thereafter.\n\n+            When cv is an iterable, it is expected that it can be consumed\n+            multiple times. If it is a generator, it will only be consumed\n+            once and can raise an error.\n+\n         n_jobs : int, default=None\n             Number of jobs to run in parallel. ``None`` means 1 unless\n             in a :obj:`joblib.parallel_backend` context. ``-1`` means n_jobs",
+  "error": null
+}

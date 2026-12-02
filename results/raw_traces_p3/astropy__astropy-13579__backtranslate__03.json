@@ -1,0 +1,13 @@
+{
+  "instance_id": "astropy__astropy-13579",
+  "perturbation": "backtranslate",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 4074,
+  "completion_tokens": 141,
+  "latency_sec": 1.5284,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/astropy/wcs/wcsapi/wrappers/sliced_wcs.py\n+++ b/astropy/wcs/wcsapi/wrappers/sliced_wcs.py\n@@ -250,7 +250,7 @@\n         pixel = []\n         i_world = 0\n         for s in self._wcs_slice:\n-            if isinstance(s, int):\n+            if isinstance(s, (int, np.integer)):\n                 pixel.append(s)\n             else:\n                 pixel.append(world_arrays[i_world])",
+  "error": null
+}

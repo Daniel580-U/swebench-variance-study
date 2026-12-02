@@ -1,0 +1,12 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-14629",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 3027,
+  "completion_tokens": 353,
+  "latency_sec": 1.6756,
+  "patch_valid_syntax": true,
+  "patch_diff": "An issue with `cross_val_predict(method='predict_proba')` and `MultiOutputClassifier` occurs because `MultiOutputClassifier` lacks a `classes_` attribute, which `cross_val_predict` expects on classifiers.\n\nHere is the unified diff patch that adds the `classes_` property to `MultiOutputClassifier`:\n\n```diff\n--- a/sklearn/multioutput.py\n+++ b/sklearn/multioutput.py\n@@ -107,6 +107,17 @@ class _MultiOutputEstimator(BaseEstimator, metaclass=ABCMeta):\n         return self\n \n \n+class _ClassifierMixin(ClassifierMixin):\n+    @property\n+    def classes_(self):\n+        try:\n+            return [estimator.classes_ for estimator in self.estimators_]\n+        except AttributeError:\n+            raise AttributeError(\n+                \"This {} instance is not fitted yet\".format(\n+                    self.__class__.__name__))\n+\n+\n class MultiOutputRegressor(_MultiOutputEstimator, RegressorMixin):\n     \"\"\"Multi target regression\n \n@@ -250,7 +261,7 @@ class MultiOutputRegressor(_MultiOutputEstimator, RegressorMixin):\n         return super().partial_fit(X, y, sample_weight=sample_weight)\n \n \n-class MultiOutputClassifier(_MultiOutputEstimator, ClassifierMixin):\n+class MultiOutputClassifier(_MultiOutputEstimator, _ClassifierMixin):\n     \"\"\"Multi target classification\n \n     This strategy consists of fitting one classifier per target. This is a\n```",
+  "error": null
+}

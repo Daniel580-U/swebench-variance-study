@@ -1,0 +1,12 @@
+{
+  "instance_id": "sympy__sympy-12481",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2373,
+  "completion_tokens": 416,
+  "latency_sec": 1.8336,
+  "patch_valid_syntax": true,
+  "patch_diff": "diff --git a/sympy/combinatorics/permutations.py b/sympy/combinatorics/permutations.py\n--- a/sympy/combinatorics/permutations.py\n+++ b/sympy/combinatorics/permutations.py\n@@ -904,9 +904,9 @@ def __new__(cls, *args, **kwargs):\n             # it's not flat so it's a list of lists or tuples\n             temp = flatten(args)\n             if has_dups(temp):\n-                raise ValueError('there are duplicate elements.')\n-            if any(isinstance(i, (list, tuple)) for i in args):\n-                # e.g. Permutation([[1, 2], [4, 5]])\n+                # non-disjoint cycles are allowed; they are applied left-to-right\n+                ok = False\n+            else:\n                 ands = flatten(args)\n                 if max(ands) >= len(ands):\n                     size = max(ands) + 1\n@@ -915,6 +915,13 @@ def __new__(cls, *args, **kwargs):\n                 temp = list(range(size))\n                 for perm in args:\n                     temp = _af_mul(temp, _print_cycles_to_array(perm, size))\n+                return _af_new(temp)\n+\n+            if any(isinstance(i, (list, tuple)) for i in args):\n+                # e.g. Permutation([[1, 2], [4, 5]]) or non-disjoint cycles\n+                ands = flatten(args)\n+                size = max(ands) + 1\n+                temp = list(range(size))\n                 return _af_new(temp)\n \n         if not temp:",
+  "error": null
+}

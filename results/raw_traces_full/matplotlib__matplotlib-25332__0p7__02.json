@@ -1,0 +1,12 @@
+{
+  "instance_id": "matplotlib__matplotlib-25332",
+  "run_id": 2,
+  "temperature": 0.7,
+  "seed": 44,
+  "prompt_tokens": 2196,
+  "completion_tokens": 4,
+  "latency_sec": 0.5605,
+  "patch_valid_syntax": false,
+  "patch_diff": "```fuel\n```",
+  "error": null
+}

@@ -1,0 +1,12 @@
+{
+  "instance_id": "matplotlib__matplotlib-20859",
+  "run_id": 1,
+  "temperature": 0.7,
+  "seed": 43,
+  "prompt_tokens": 3416,
+  "completion_tokens": 247,
+  "latency_sec": 1.3056,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/lib/matplotlib/figure.py\n+++ b/lib/matplotlib/figure.py\n@@ -829,8 +829,8 @@\n         artists = [self]\n         for ax in self.axes:\n             artists.extend(ax.get_default_bbox_extra_artists())\n-        # TODO handle subfigures?\n-        # (and legends, colorbars, etc)\n+        for subfig in self.subfigs:\n+            artists.extend(subfig.get_default_bbox_extra_artists())\n         return artists\n\n   def contains(self, mouseevent):\n--- a/lib/matplotlib/legend.py\n+++ b/lib/matplotlib/legend.py\n@@ -433,8 +433,8 @@\n         #        parameters.\n\n         if not isinstance(parent, (Axes, Figure)):\n-            raise TypeError(\"Legend needs either Axes or Figure as parent\")\n+            raise TypeError(\"Legend needs either Axes, Figure or SubFigure as parent\")\n         self.parent = parent\n         self.isaxes = isinstance(parent, Axes)",
+  "error": null
+}

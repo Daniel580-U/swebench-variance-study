@@ -1,0 +1,13 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-14053",
+  "perturbation": "paraphrase",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 3631,
+  "completion_tokens": 187,
+  "latency_sec": 2.8063,
+  "patch_valid_syntax": true,
+  "patch_diff": "```decision tree\n--- a/sklearn/tree/export.py\n+++ b/sklearn/tree/export.py\n@@ -876,7 +876,7 @@ def export_text(decision_tree, feature_names=None, max_depth=10,\n     value_fmt = \"{}{} value: {}\\n\"\n     if max_depth < 0:\n         raise ValueError(\"max_depth must be greater or equal to 0.\")\n-    if feature_names and len(feature_names) != decision_tree.n_features_:\n+    if feature_names is not None and len(feature_names) != decision_tree.n_features_:\n         raise ValueError(\"feature_names must contain \"\n                          \"n_features (= %d) elements\"\n                          % decision_tree.n_features_)\n```",
+  "error": null
+}

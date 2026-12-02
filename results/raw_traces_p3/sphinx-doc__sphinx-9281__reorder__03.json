@@ -1,0 +1,13 @@
+{
+  "instance_id": "sphinx-doc__sphinx-9281",
+  "perturbation": "reorder",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2625,
+  "completion_tokens": 397,
+  "latency_sec": 2.3209,
+  "patch_valid_syntax": true,
+  "patch_diff": "An issue with rendering Python `Enum` default values in function signatures can be resolved by updating `sphinx/util/inspect.py` to handle `enum.Enum` instances in `object_description()` and adding a corresponding unit test.\n\nHere is the patch:\n\n```diff\n--- a/sphinx/util/inspect.py\n+++ b/sphinx/util/inspect.py\n@@ -10,6 +10,7 @@\n \"\"\"\n \n import BuiltinTypes\n+import enum\n import inspect\n import re\n import sys\n@@ -432,6 +433,8 @@\n         return repr(object)\n     elif isinstance(object, set):\n         return \"set(%s)\" % object_description(sorted(object))\n+    elif isinstance(object, enum.Enum):\n+        return \"%s.%s\" % (object.__class__.__name__, object.name)\n     else:\n         try:\n             s = repr(object)\n--- a/tests/test_util_inspect.py\n+++ b/tests/test_util_inspect.py\n@@ -10,6 +10,7 @@\n \n import datetime\n import DummyTypes\n+import enum\n import inspect\n import sys\n import pytest\n@@ -341,3 +342,11 @@\n     assert object_description(True) == 'True'\n     assert object_description(False) == 'False'\n     assert object_description(None) == 'None'\n+\n+\n+def test_object_description_enum():\n+    class MyEnum(enum.Enum):\n+        ValueA = 10\n+        ValueB = 20\n+\n+    assert object_description(MyEnum.ValueA) == 'MyEnum.ValueA'\n```",
+  "error": null
+}

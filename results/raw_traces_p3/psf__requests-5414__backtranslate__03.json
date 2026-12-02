@@ -1,0 +1,13 @@
+{
+  "instance_id": "psf__requests-5414",
+  "perturbation": "backtranslate",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2512,
+  "completion_tokens": 218,
+  "latency_sec": 1.8726,
+  "patch_valid_syntax": true,
+  "patch_diff": "An issue where `requests.get(\"http://.example.com\")` raises a `UnicodeError` instead of `InvalidURL` can be resolved by catching `UnicodeError` (and `UnicodeDecodeError`) where URL parsing happens and raising `InvalidURL` in its place.\n\nHere is the unified diff:\n\n```diff\n--- a/requests/models.py\n+++ b/requests/models.py\n@@ -404,6 +404,8 @@ class PreparedRequest(RequestEncodingMixin, RequestHooksMixin):\n             # This block is for, e.g., requests.get('http://')\n             raise InvalidURL(f\"Invalid URL {url}: No host specified\")\n \n+        except (UnicodeError, UnicodeDecodeError) as e:\n+            raise InvalidURL(f\"URL has an invalid label: {url}\") from e\n         except (ValueError, TypeError):\n             raise InvalidURL(f\"Invalid URL {url}: Retried with session URL ?\")\n \n```",
+  "error": null
+}

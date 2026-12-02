@@ -25,12 +25,12 @@ temperatures:
 # ---- LLM Backend ----
 # Set backend to "openai_compatible" or "ollama"
 llm:
-  backend: "ollama"   # options: openai_compatible | ollama
+  backend: "openai_compatible"   # options: openai_compatible | ollama
 
   # OpenAI-compatible endpoint (OpenAI, Together, Groq, vLLM, LM Studio, etc.)
   openai_compatible:
-    base_url: "https://api.openai.com/v1"   # override for local vLLM/LM Studio
-    model: "gpt-4o-mini"
+    base_url: "https://generativelanguage.googleapis.com/v1beta/openai/"
+    model: "gemini-3.5-flash-lite"
     api_key_env: "OPENAI_API_KEY"           # name of the env var holding the key
     max_tokens: 2048
     timeout_sec: 120
@@ -59,5 +59,5 @@ evaluation:
 # ---- Analysis ----
 analysis:
   figure_dpi: 300
-  figure_format: "pdf"       # pdf | png
+  figure_format: "png"       # pdf | png
   similarity_metric: "sequence_matcher"   # difflib.SequenceMatcher ratio

@@ -1,0 +1,13 @@
+{
+  "instance_id": "matplotlib__matplotlib-20859",
+  "perturbation": "reorder",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 3416,
+  "completion_tokens": 284,
+  "latency_sec": 2.1592,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/lib/matplotlib/figure.py\n+++ b/lib/matplotlib/figure.py\n@@ -879,6 +879,9 @@\n         \"\"\"\n         Return a list of artists to be considered when autoscaling.\n         \"\"\"\n+        if self.subfigs:\n+            return [artist for subfig in self.subfigs\n+                    for artist in subfig.get_default_bbox_extra_artists()]\n         return [\n             artist for ax in self.axes for artist in ax.get_children()\n             if isinstance(ax, Axes)  # filter out colorbars\n--- a/lib/matplotlib/legend.py\n+++ b/lib/matplotlib/legend.py\n@@ -435,9 +435,9 @@\n         # to handle all of the above\n         if isinstance(parent, Axes):\n             self.ax = parent\n-            self.parent = parent.figure  # todo: make it a property?\n+            self.parent = parent.figure\n             self.set_figure(parent.figure)\n-        elif isinstance(parent, Figure):\n+        elif isinstance(parent, FigureBase):\n             self.ax = None\n             self.parent = parent\n             self.set_figure(parent)",
+  "error": null
+}

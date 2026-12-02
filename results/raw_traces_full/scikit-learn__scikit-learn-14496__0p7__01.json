@@ -1,0 +1,12 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-14496",
+  "run_id": 1,
+  "temperature": 0.7,
+  "seed": 43,
+  "prompt_tokens": 2907,
+  "completion_tokens": 255,
+  "latency_sec": 1.6036,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sklearn/cluster/optics_.py\n+++ b/sklearn/cluster/optics_.py\n@@ -437,7 +437,7 @@\n     n_samples = n_features_X[0]\n\n     if min_samples <= 1:\n-        min_samples = max(2, min_samples * n_samples)\n+        min_samples = int(max(2, min_samples * n_samples))\n\n     if min_samples > n_samples or min_samples < 2:\n         raise ValueError(\"min_samples must be between 2 and len(X), \"\n@@ -639,7 +639,7 @@\n     n_samples = reachability.shape[0]\n\n     if min_samples <= 1:\n-        min_samples = max(2, min_samples * n_samples)\n+        min_samples = int(max(2, min_samples * n_samples))\n\n     if min_samples > n_samples or min_samples < 2:\n         raise ValueError(\"min_samples must be between 2 and len(X), \"",
+  "error": null
+}

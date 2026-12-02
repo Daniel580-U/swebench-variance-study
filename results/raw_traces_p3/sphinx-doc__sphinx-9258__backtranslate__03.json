@@ -1,0 +1,13 @@
+{
+  "instance_id": "sphinx-doc__sphinx-9258",
+  "perturbation": "backtranslate",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2775,
+  "completion_tokens": 701,
+  "latency_sec": 3.0194,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sphinx/domains/python.py\n+++ b/sphinx/domains/python.py\n@@ -107,7 +107,7 @@ def parse_type(node: addnodes.desc_annotation, env: BuildEnvironment, typ: str)\n     # type: (addnodes.desc_annotation, BuildEnvironment, str) -> None\n     # support for multiple types\n     # e.g. int, or string -> int, string\n-    for i, part in enumerate(re.split(r'\\s+or\\s+|\\s*\\|\\s*', typ)):\n+    for i, part in enumerate(re.split(r'\\s+or\\s+', typ)):\n         if i > 0:\n             node += addnodes.desc_sig_keyword('', ' or ')\n         part = part.strip()\n@@ -124,6 +124,20 @@ def parse_type(node: addnodes.desc_annotation, env: BuildEnvironment, typ: str)\n                 node += nodes.Text(part)\n \n \n+def parse_annotation(annotation: str) -> List[str]:\n+    \"\"\"Parse type annotation.\"\"\"\n+    result = []\n+    for i, part in enumerate(re.split(r'\\s*\\|\\s*', annotation)):\n+        if i > 0:\n+            result.append(' | ')\n+        result.append(part)\n+    return result\n+\n+\n+def _parse_type(node: addnodes.desc_annotation, env: BuildEnvironment, typ: str) -> None:\n+    for part in parse_annotation(typ):\n+        parse_type(node, env, part)\n+\n def typeroles(role: str, rawtext: str, text: str, lineno: int, inliner: Inliner,\n               options: Dict = {}, content: List[str] = []) -> Tuple[List[nodes.Node], List[nodes.Node]]:\n     env = inliner.document.settings.env\n@@ -131,7 +145,7 @@ def typeroles(role: str, rawtext: str, text: str, lineno: int, inliner: Inliner,\n     node = addnodes.desc_annotation()\n     node['align'] = False\n     try:\n-        parse_type(node, env, text)\n+        _parse_type(node, env, text)\n     except SyntaxError as exc:\n         logger.warning(__('Invalid type: %s'), exc, location=node)\n         node += nodes.Text(text)\n@@ -628,7 +642,7 @@ class PyTypedField(PyField):\n             if not parts:\n                 return\n             node = addnodes.desc_annotation()\n-            parse_type(node, env, ''.join(parts))\n+            _parse_type(node, env, ''.join(parts))\n             fieldarg = item.get('fieldarg')\n             if fieldarg:\n                 fieldname = FIELD_NAME_RE.sub('', item['names'][0])",
+  "error": null
+}

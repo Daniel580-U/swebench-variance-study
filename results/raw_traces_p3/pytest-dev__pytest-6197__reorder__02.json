@@ -1,0 +1,13 @@
+{
+  "instance_id": "pytest-dev__pytest-6197",
+  "perturbation": "reorder",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 1432,
+  "completion_tokens": 22,
+  "latency_sec": 1.3811,
+  "patch_valid_syntax": false,
+  "patch_diff": "--- a/src/_pytest/python.py\n+++ b/src/_pytest/python.py",
+  "error": null
+}

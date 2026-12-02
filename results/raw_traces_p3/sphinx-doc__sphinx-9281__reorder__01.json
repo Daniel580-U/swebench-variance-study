@@ -1,0 +1,13 @@
+{
+  "instance_id": "sphinx-doc__sphinx-9281",
+  "perturbation": "reorder",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2625,
+  "completion_tokens": 250,
+  "latency_sec": 2.1662,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sphinx/util/inspect.py\n+++ b/sphinx/util/inspect.py\n@@ -10,6 +10,7 @@\n import builtins\n import enum\n import inspect\n+import sys\n import types\n import typing\n from inspect import *  # type: ignore\n@@ -352,6 +353,10 @@ def object_description(object: Any) -> str:\n     \"\"\"\n     if isinstance(object, enum.Enum):\n         return f\"{object.__class__.__name__}.{object.name}\"\n+    elif isinstance(object, type) and issubclass(object, enum.Enum):\n+        return f\"{object.__name__}\"\n+    elif sys.version_info >= (3, 8) and isinstance(object, types.DynamicClassAttribute):\n+        return object_description(object.fget)  # type: ignore\n     elif isinstance(object, set):\n         return \"{%s}\" % \", \".join(sorted(object_description(x) for x in object))\n     elif isinstance(object, frozenset):",
+  "error": null
+}

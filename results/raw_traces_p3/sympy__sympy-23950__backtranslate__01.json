@@ -1,0 +1,13 @@
+{
+  "instance_id": "sympy__sympy-23950",
+  "perturbation": "backtranslate",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 3040,
+  "completion_tokens": 156,
+  "latency_sec": 1.9407,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sympy/functions/elementary/piecewise.py\n+++ b/sympy/functions/elementary/piecewise.py\n@@ -182,7 +182,8 @@ def eval(cls, *newargs):\n             # c might have been a bool\n             if isinstance(c, bool):\n                 continue\n-            c = c.as_set().as_relational(x)\n+            set_c = c.as_set()\n+            c = set_c.as_relational(x) if hasattr(set_c, 'as_relational') else c\n             if c == false:\n                 continue\n             if c == true:",
+  "error": null
+}

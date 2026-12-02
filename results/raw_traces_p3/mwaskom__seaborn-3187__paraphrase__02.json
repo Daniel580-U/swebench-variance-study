@@ -1,0 +1,13 @@
+{
+  "instance_id": "mwaskom__seaborn-3187",
+  "perturbation": "paraphrase",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2003,
+  "completion_tokens": 376,
+  "latency_sec": 2.4815,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/seaborn/_core/scales.py\n+++ b/seaborn/_core/scales.py\n@@ -377,7 +377,11 @@\n         formatter = locator.nonsingular(vmin, vmax) if formatter is None else formatter\n         if isinstance(formatter, mpl.ticker.Formatter):\n             formatter.set_locs(locator.tick_values(vmin, vmax))\n-            labels = [formatter(x) for x in ticks]\n+            if isinstance(formatter, mpl.ticker.ScalarFormatter) and formatter.get_offset():\n+                offset = formatter.get_offset()\n+                labels = [f\"{formatter(x)} {offset}\".strip() for x in ticks]\n+            else:\n+                labels = [formatter(x) for x in ticks]\n         else:\n             labels = [formatter(x) for x in ticks]\n \n--- a/seaborn/utils.py\n+++ b/seaborn/utils.py\n@@ -582,6 +582,11 @@\n     # Get the legend handler/label information from the axes\n     handles, labels = ax.get_legend_handles_labels()\n \n+    if isinstance(formatter, mpl.ticker.ScalarFormatter) and formatter.get_offset():\n+        offset = formatter.get_offset()\n+        if offset:\n+            labels = [f\"{l} {offset}\".strip() for l in labels]\n+\n     if legend_type == \"numeric\":\n         # TODO We could perhaps use matplotlib's HandlerTuple to combine\n         # multiple handles for a single legend entry, but it seems a bit fragile.",
+  "error": null
+}

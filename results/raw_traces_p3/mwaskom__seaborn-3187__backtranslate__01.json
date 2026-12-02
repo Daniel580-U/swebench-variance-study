@@ -1,0 +1,13 @@
+{
+  "instance_id": "mwaskom__seaborn-3187",
+  "perturbation": "backtranslate",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 1995,
+  "completion_tokens": 450,
+  "latency_sec": 2.5585,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/seaborn/_core/scales.py\n+++ b/seaborn/_core/scales.py\n@@ -377,6 +377,8 @@\n                 formatter.locs = locs\n             labels = [formatter(x) for x in locs]\n \n+        offset = getattr(formatter, \"offset\", 0)\n+        if offset != 0:\n             # TODO We need a mechanism to get the offset text\n             # (and maybe scientific notation math text) from matplotlib\n             # so we can use it in the legend label/title.\n--- a/seaborn/_old_relational.py\n+++ b/seaborn/_old_relational.py\n@@ -871,6 +871,10 @@\n                 if isinstance(formatter, mpl.ticker.LogFormatter):\n                     labels = [formatter(x, pos=i) for i, x in enumerate(locs)]\n                 else:\n+                    if hasattr(formatter, \"locs\"):\n+                        formatter.locs = locs\n+                    offset = getattr(formatter, \"offset\", 0)\n+                    if offset != 0:\n                     labels = [formatter(x) for x in locs]\n \n             handles, _ = ax.get_legend_handles_labels()\n--- a/seaborn/relational.py\n+++ b/seaborn/relational.py\n@@ -875,6 +875,10 @@\n                 if isinstance(formatter, mpl.ticker.LogFormatter):\n                     labels = [formatter(x, pos=i) for i, x in enumerate(locs)]\n                 else:\n+                    if hasattr(formatter, \"locs\"):\n+                        formatter.locs = locs\n+                    offset = getattr(formatter, \"offset\", 0)\n+                    if offset != 0:\n                     labels = [formatter(x) for x in locs]\n \n             handles, _ = ax.get_legend_handles_labels()",
+  "error": null
+}

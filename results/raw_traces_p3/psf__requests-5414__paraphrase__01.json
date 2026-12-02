@@ -1,0 +1,13 @@
+{
+  "instance_id": "psf__requests-5414",
+  "perturbation": "paraphrase",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2497,
+  "completion_tokens": 110,
+  "latency_sec": 1.2001,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/requests/models.py\n+++ b/requests/models.py\n@@ -400,7 +400,7 @@\n         except UnicodeError as e:\n             raise InvalidURL(u'URL has an invalid label: %s' % e)\n \n-        except SyntaxError:\n+        except (SyntaxError, ValueError):\n             raise InvalidURL(u'Invalid URL %s: %s' % (url, e))\n \n         if not url:",
+  "error": null
+}

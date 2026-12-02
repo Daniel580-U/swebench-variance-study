@@ -1,0 +1,13 @@
+{
+  "instance_id": "mwaskom__seaborn-3187",
+  "perturbation": "backtranslate",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 1995,
+  "completion_tokens": 207,
+  "latency_sec": 1.9429,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/seaborn/utils.py\n+++ b/seaborn/utils.py\n@@ -533,7 +533,12 @@\n     formatter.set_locs(locs)\n     if isinstance(formatter, mpl.ticker.ScalarFormatter):\n         formatter.set_useOffset(use_offset)\n-    return [formatter(val) for val in locs]\n+    labels = [formatter(val) for val in locs]\n+    offset = getattr(formatter, \"offset\", 0)\n+    if offset != 0:\n+        offset_text = formatter.get_offset()\n+        labels = [f\"{lbl} (+{offset_text})\" if offset_text else lbl for lbl in labels]\n+    return labels\n \n \n def _locator_to_legend_entries(locator, vmin, vmax, use_offset=True):",
+  "error": null
+}

@@ -1,0 +1,12 @@
+{
+  "instance_id": "pylint-dev__pylint-6528",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 3096,
+  "completion_tokens": 148,
+  "latency_sec": 0.9944,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/pylint/lint/pylinter.py\n+++ b/pylint/lint/pylinter.py\n@@ -671,6 +671,8 @@\n                         subpath = subpath / filename\n                         if subpath.is_dir():\n                             files_or_directories.append(str(subpath))\n+                        elif not self._ignore_file(str(subpath)):\n+                            files_or_directories.append(str(subpath))\n                 elif not self._ignore_file(basename):\n                     files_or_directories.append(gpath)\n         return files_or_directories",
+  "error": null
+}

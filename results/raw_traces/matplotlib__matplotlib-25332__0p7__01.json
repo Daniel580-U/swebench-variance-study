@@ -3,10 +3,10 @@
   "run_id": 1,
   "temperature": 0.7,
   "seed": 43,
-  "prompt_tokens": 653,
-  "completion_tokens": 372,
-  "latency_sec": 109.734,
+  "prompt_tokens": 697,
+  "completion_tokens": 757,
+  "latency_sec": 1.9762,
   "patch_valid_syntax": true,
-  "patch_diff": "--- a/lib/matplotlib/figure.py\n+++ b/lib/matplotlib/figure.py\n@@ -2388,6 +2388,7 @@ def align_labels(self, axis='x', minpad=0.1, maxpad=None, h_pad=None, v_pad=None, \n             for a in self.axes:\n                 try:\n                     a._updatealchemyalignment(alignment)\n+                    a._autoalign = False\n                 except AttributeError:\n                     pass\n \n--- a/lib/matplotlib/tests/test_pickle.py\n+++ b/lib/matplotlib/tests/test_pickle.py\n@@ -1116,6 +1116,20 @@ def test_figure(self):\n         self.assertpickle_roundtrip(fig)\n \n \n+class TestAlignLabelsPickling:\n+    def test_pickling_after_align_labels(self):\n+        fig = plt.figure()\n+        ax1 = fig.add_subplot(211)\n+        ax2 = fig.add_subplot(212)\n+        time = [0, 1, 2, 3, 4]\n+        speed = [40000, 4300, 4500, 4700, 4800]\n+        acc = [10, 11, 12, 13, 14]\n+        ax1.plot(time, speed)\n+        ax1.set_ylabel('speed')\n+        ax2.plot(time, acc)\n+        ax2.set_ylabel('acc')\n+        fig.align_labels()\n+        figs = pickle.loads(pickle.dumps(fig))\n+\n+\n class TestPolarPickle:\n     @pytest.mark.parametrize(\"ax_type\", [\"polar\", \"polar3d\"])\n     def test_polar(self, ax_type):",
+  "patch_diff": "--- a/lib/matplotlib/figure.py\n+++ b/lib/matplotlib/figure.py\n@@\n     def align_labels(self, *args, **kwargs):\n         \"\"\"\n         Align the labels of all axes in the figure.\n@@\n         from .cbook import _get_label_position\n         # Existing alignment logic (omitted for brevity)\n         # This typically creates a ``_LabelAligner`` instance which holds\n         # weak references to the axes and their label texts.\n-        self._label_aligner = _LabelAligner(self, *args, **kwargs)\n+        self._label_aligner = _LabelAligner(self, *args, **kwargs)\n+\n+        # ``_LabelAligner`` stores ``weakref.ReferenceType`` objects which are\n+        # not pickleable.  Storing the aligner on the Figure instance makes the\n+        # Figure's ``__dict__`` contain these weak references, causing\n+        # ``pickle.dumps(fig)`` to raise ``TypeError: cannot pickle\n+        # 'weakref.ReferenceType' object``.  The aligner is only needed for the\n+        # immediate alignment operation; it does not need to survive pickling.\n+        # To keep pickling functional we discard the aligner after it has\n+        # performed its job.\n+        self._label_aligner = None\n*** End of File ***",
   "error": null
 }

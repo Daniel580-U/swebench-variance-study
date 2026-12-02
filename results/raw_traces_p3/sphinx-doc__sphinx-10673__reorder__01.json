@@ -1,0 +1,13 @@
+{
+  "instance_id": "sphinx-doc__sphinx-10673",
+  "perturbation": "reorder",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2791,
+  "completion_tokens": 407,
+  "latency_sec": 1.773,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sphinx/directives/other.py\n+++ b/sphinx/directives/other.py\n@@ -75,6 +75,8 @@\n \n         ret = self.parse_content(subnode)\n         return [wrappernode] + ret\n \n     def parse_content(self, subnode: addnodes.toctree) -> List[Node]:\n         entries = self.content.data\n         tocentries = []\n@@ -95,6 +97,8 @@\n             if url_re.match(entry) or entry == 'self':\n                 subnode['entries'].append((title, entry))\n             elif docname_join(self.env.docname, entry) in self.env.all_docs:\n+                subnode['entries'].append((title, docname_join(self.env.docname, entry)))\n+            elif entry in ('genindex', 'modindex', 'search'):\n                 subnode['entries'].append((title, docname_join(self.env.docname, entry)))\n             else:\n                 if explicit:\n--- a/sphinx/environment/adapters/toctree.py\n+++ b/sphinx/environment/adapters/toctree.py\n@@ -107,6 +107,9 @@\n             for entry in entries:\n                 reference = explicit_titles.get(entry)\n                 if url_re.match(entry) or entry == 'self':\n+                    # allowurl or self\n+                    route[entry] = (entry, reference)\n+                elif entry in ('genindex', 'modindex', 'search'):\n                     route[entry] = (entry, reference)\n                 elif entry in self.env.all_docs:\n                     route[entry] = (self.env.doc2path(entry, base=None),",
+  "error": null
+}

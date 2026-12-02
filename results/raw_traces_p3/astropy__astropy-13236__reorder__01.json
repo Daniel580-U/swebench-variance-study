@@ -1,0 +1,13 @@
+{
+  "instance_id": "astropy__astropy-13236",
+  "perturbation": "reorder",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 3068,
+  "completion_tokens": 223,
+  "latency_sec": 2.1094,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/astropy/io/fits/connect.py\n+++ b/astropy/io/fits/connect.py\n--- a/astropy/table/table.py\n+++ b/astropy/table/table.py\n@@ -1071,13 +1071,6 @@\n                 data = data[cols]\n                 data_is_mixin = True\n \n-        # Structured ndarray gets viewed as a mixin unless already a valid\n-        # mixin class\n-        if (not isinstance(data, Column) and not data_is_mixin\n-                and isinstance(data, np.ndarray) and len(data.dtype) > 1):\n-            data = data.view(NdarrayMixin)\n-            data_is_mixin = True\n-\n         if not data_is_mixin and isinstance(data, np.ndarray):\n             if data.ndim == 0:\n                 raise ValueError('Data dazzling ndim=0 is not supported')",
+  "error": null
+}

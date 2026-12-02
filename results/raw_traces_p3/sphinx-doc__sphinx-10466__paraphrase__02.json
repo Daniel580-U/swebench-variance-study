@@ -1,0 +1,13 @@
+{
+  "instance_id": "sphinx-doc__sphinx-10466",
+  "perturbation": "paraphrase",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2532,
+  "completion_tokens": 116,
+  "latency_sec": 1.7038,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sphinx/builders/gettext.py\n+++ b/sphinx/builders/gettext.py\n@@ -33,7 +33,7 @@\n     \"\"\"An entry of translatable message.\"\"\"\n     def __init__(self, text: str, locations: List[Tuple[str, int]], uuids: List[str]):\n         self.text = text\n-        self.locations = locations\n+        self.locations = list(set(locations))\n         self.uuids = uuids",
+  "error": null
+}

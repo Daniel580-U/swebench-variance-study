@@ -1,0 +1,12 @@
+{
+  "instance_id": "pytest-dev__pytest-7571",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2274,
+  "completion_tokens": 340,
+  "latency_sec": 1.5932,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/src/_pytest/logging.py\n+++ b/_pytest/logging.py\n@@ -370,6 +370,7 @@\n     def __init__(self, item: nodes.Item) -> None:\n         super().__init__(item)\n         self._saved_log_handlers = {}  # type: Dict[int, Tuple[int, bool]]\n+        self._saved_handler_level = None  # type: Optional[int]\n         self.handler = LogCaptureHandler()\n         self.handler.setFormatter(\n             logging.Formatter(get_log_format(item), get_log_date_format(item))\n@@ -395,6 +396,8 @@\n     def _finalize(self) -> None:\n         \"\"\"Restore log levels and handlers.\"\"\"\n         if self._session_logs_handler:\n+            if self._saved_handler_level is not None:\n+                self.handler.setLevel(self._saved_handler_level)\n             for logger_obj, (\n                 level,\n                 propagate,\n@@ -432,6 +435,8 @@\n         \"\"\"\n         if self._session_logs_handler:\n             self._create_formatter()\n+            if self._saved_handler_level is None:\n+                self._saved_handler_level = self.handler.level\n             self.handler.setLevel(level)\n         else:\n             self._global_handler.setLevel(level)",
+  "error": null
+}

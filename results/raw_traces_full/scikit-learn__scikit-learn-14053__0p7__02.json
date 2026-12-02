@@ -1,0 +1,12 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-14053",
+  "run_id": 2,
+  "temperature": 0.7,
+  "seed": 44,
+  "prompt_tokens": 3891,
+  "completion_tokens": 22,
+  "latency_sec": 0.9805,
+  "patch_valid_syntax": false,
+  "patch_diff": "--- a/sklearn/tree/export.py\n+++ b/sklearn/tree/export.py",
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "instance_id": "mwaskom__seaborn-3069",
+  "perturbation": "paraphrase",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2270,
+  "completion_tokens": 331,
+  "latency_sec": 2.5423,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/seaborn/_core/plot.py\n+++ b/seaborn/_core/plot.py\n@@ -1650,6 +1650,25 @@\n                 else:\n                     ax.tick_params(**{f\"label{axis}1\": False})\n \n+            # Apply categorical-axis adjustments for Nominal scales\n+            scale = self._scales.get(axis)\n+            if isinstance(scale, Nominal):\n+                if axis == \"y\":\n+                    ax.set_ylim(ax.get_ylim()[::-1])\n+                ax.grid(False, which=\"both\", axis=axis)\n+                \n+                # Set +/- 0.5 margins via sticky edges\n+                line_kw = {f\"{axis}data\": [-0.5], \"visible\": False}\n+                if axis == \"x\":\n+                    line_kw[\"ydata\"] = [0]\n+                else:\n+                    line_kw[\"xdata\"] = [0]\n+                \n+                artist = ax.plot(**line_kw)[0]\n+                sticky_key = f\"sticky_edges{axis}\"\n+                if not hasattr(artist, sticky_key):\n+                    setattr(artist, sticky_key, [])\n+                getattr(artist, sticky_key).extend([-0.5, len(scale.levels) - 0.5])\n \n class Plotter:\n     \"\"\"",
+  "error": null
+}

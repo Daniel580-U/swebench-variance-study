@@ -1,0 +1,13 @@
+{
+  "instance_id": "sphinx-doc__sphinx-9258",
+  "perturbation": "reorder",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2774,
+  "completion_tokens": 284,
+  "latency_sec": 2.2093,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sphinx/domains/python.py\n+++ b/sphinx/domains/python.py\n@@ -107,6 +107,8 @@ def parse_type(node: addnodes.desc_annotation, env: BuildEnvironment, typ: str)\n         for part in REST_OR_RE.split(typ):\n             if not part:\n                 continue\n+            elif part == '|':\n+                node += addnodes.desc_sig_operator('', ' | ')\n             elif REST_OR_RE.match(part):\n                 node += addnodes.desc_sig_space()\n                 node += addnodes.desc_sig_keyword('or', 'or')\n@@ -118,7 +120,7 @@ def parse_type(node: addnodes.desc_annotation, env: BuildEnvironment, typ: str)\n                 add_xref(node, env, part, addnodes.desc_type)\n     else:\n         # simple case: just one type\n-        for part in REST_OR_RE.split(typ):\n+        for part in re.split(r'\\s*\\|\\s*', typ):\n             if not part:\n                 continue\n             elif REST_OR_RE.match(part):",
+  "error": null
+}

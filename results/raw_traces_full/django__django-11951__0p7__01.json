@@ -1,0 +1,12 @@
+{
+  "instance_id": "django__django-11951",
+  "run_id": 1,
+  "temperature": 0.7,
+  "seed": 43,
+  "prompt_tokens": 2597,
+  "completion_tokens": 183,
+  "latency_sec": 1.4445,
+  "patch_valid_syntax": true,
+  "patch_diff": "An issue with the `bulk_create` `batch_size` parameter overriding the database-compatible maximum batch size has been identified. Here is the patch:\n\n--- a/django/db/models/query.py\n+++ b/django/db/models/query.py\n@@ -1195,7 +1195,7 @@\n         # the maximum number of query parameters.\n         max_batch_size = connections[self.db].ops.bulk_batch_size(fields, objs)\n         if batch_size:\n-            batch_size = max(batch_size, max_batch_size)\n+            batch_size = min(batch_size, max_batch_size) if batch_size else max_batch_size\n         else:\n             batch_size = max_batch_size",
+  "error": null
+}

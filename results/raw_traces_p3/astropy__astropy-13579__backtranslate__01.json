@@ -1,0 +1,13 @@
+{
+  "instance_id": "astropy__astropy-13579",
+  "perturbation": "backtranslate",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 4074,
+  "completion_tokens": 262,
+  "latency_sec": 2.1453,
+  "patch_valid_syntax": true,
+  "patch_diff": "An issue with `SlicedLowLevelWCS` causes `world_to_pixel` to produce incorrect results when coupled dimensions are present because the sliced-out dimensions default to pixel index `1` instead of the appropriate world coordinate value or pixel coordinate corresponding to the slice.\n\nHere is the unified diff fixing the issue:\n\n```diff\n--- a/astropy/wcs/wcsapi/wrappers/sliced_wcs.py\n+++ b/astropy/wcs/wcsapi/wrappers/sliced_wcs.py\n@@ -250,7 +250,7 @@ class SlicedLowLevelWCS(BaseLowLevelWCS):\n             pixel_arrays[self._naxis - i - 1] = slice_\n \n         for i in self._world_keep:\n-            pixel_arrays[self._wcs.pixel_n_dim - i - 1] = 1\n+            pixel_arrays[self._wcs.pixel_n_dim - i - 1] = self._pixel_keep_indices[i]\n \n         world_arrays = self._wcs.pixel_to_world_values(*pixel_arrays)\n```",
+  "error": null
+}

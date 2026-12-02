@@ -1,0 +1,12 @@
+{
+  "instance_id": "sphinx-doc__sphinx-10673",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2628,
+  "completion_tokens": 132,
+  "latency_sec": 0.9004,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sphinx/environment/collectors/toctree.py\n+++ b/sphinx/environment/collectors/toctree.py\n@@ -230,7 +230,7 @@\n         all_files = env.found_docs\n \n         for docname, toctrees in env.tocs.items():\n-            subfiles = set()\n+            subfiles = {'genindex', 'modindex', 'search'}\n             for toctree in toctrees:\n                 # get all entries in the toctree\n                 for entry in toctree.entries:",
+  "error": null
+}

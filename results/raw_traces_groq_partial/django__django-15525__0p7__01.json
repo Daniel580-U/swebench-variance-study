@@ -1,0 +1,12 @@
+{
+  "instance_id": "django__django-15525",
+  "run_id": 1,
+  "temperature": 0.7,
+  "seed": 43,
+  "prompt_tokens": 3263,
+  "completion_tokens": 1184,
+  "latency_sec": 33.6489,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/django/core/serializers/base.py\n+++ b/django/core/serializers/base.py\n@@\n-    if (\n-        default_manager\n-        and hasattr(default_manager, \"get_by_natural_key\")\n-        and hasattr(Model, \"natural_key\")\n-    ):\n-        natural_key = Model(**data).natural_key()\n-        obj = Model(**data)\n-        obj._state.db = db\n-        natural_key = obj.natural_key()\n-        try:\n-            data[Model._meta.pk.attname] = Model._meta.pk.to_python(\n-                default_manager.db_manager(db).get_by_natural_key(*natural_key).pk\n-            )\n-        except ObjectDoesNotExist as exc:\n-            raise DeserializationError.WithData(exc, Model, pk, data)\n+    if (\n+        default_manager\n+        and hasattr(default_manager, \"get_by_natural_key\")\n+        and hasattr(Model, \"natural_key\")\n+    ):\n+        # Instantiate the object without a primary key, bind it to the correct\n+        # database, and then obtain its natural key. This ensures that any\n+        # foreign-key lookups performed while computing the natural key use the\n+        # database specified by ``db`` (the ``using`` argument of ``build_instance``).\n+        obj = Model(**data)\n+        obj._state.db = db\n+        natural_key = obj.natural_key()\n+        try:\n+            data[Model._meta.pk.attname] = Model._meta.pk.to_python(\n+                default_manager.db_manager(db).get_by_natural_key(*natural_key).pk\n+            )\n+        except ObjectDoesNotExist as exc:\n+            raise DeserializationError.WithData(exc, Model, pk, data)",
+  "error": null
+}

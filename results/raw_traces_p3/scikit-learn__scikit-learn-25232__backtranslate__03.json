@@ -1,0 +1,13 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-25232",
+  "perturbation": "backtranslate",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 3045,
+  "completion_tokens": 596,
+  "latency_sec": 2.7098,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sklearn/impute/_iterative.py\n+++ b/sklearn/impute/_iterative.py\n@@ -124,6 +124,11 @@\n         Which strategy to use to initialize the missing values.\n         Same as the `strategy` parameter in :class:`SimpleImputer`.\n\n+    fill_value : str or numerical value, default=None\n+        When strategy == \"constant\", fill_value is used to replace all\n+        occurrences of missing_values.\n+        If left to the default, fill_value will be 0 when imputing numerical\n+\n     imputation_order : {'ascending', 'descending', 'roman', 'arabic', \\\n             'random'}, default='ascending'\n         The order in which the features will be imputed. Possible values\n@@ -192,6 +197,7 @@\n         \"imputation_order\": [\n             \"ascending\",\n             \"descending\",\n             \"roman\",\n             \"arabic\",\n             \"random\",\n@@ -216,6 +222,7 @@\n         max_iter=10,\n         tol=1e-3,\n         initial_strategy=\"mean\",\n+        fill_value=None,\n         imputation_order=\"ascending\",\n         skip_complete=False,\n         min_value=-np.inf,\n@@ -236,6 +243,7 @@\n         self.max_iter = max_iter\n         self.tol = tol\n         self.initial_strategy = initial_strategy\n+        self.fill_value = fill_value\n         self.imputation_order = imputation_order\n         self.skip_complete = skip_complete\n         self.min_value = min_value\n@@ -279,7 +287,10 @@\n         allowed_strategies = [\"mean\", \"median\", \"most_frequent\", \"constant\"]\n         if self.initial_strategy not in allowed_strategies:\n             raise ValueError(\n-                f\"Can only use these strategies: {allowed_strategies} \"\n+                f\"Can only use these strategies: {allowed_strategies} \"\n                 f\" got strategy={self.initial_strategy}\"\n             )\n\n@@ -298,7 +309,10 @@\n         self._initial_imputer = SimpleImputer(\n             missing_values=self.missing_values,\n             strategy=self.initial_strategy,\n+            fill_value=self.fill_value,\n             verbose=self.verbose,\n         )\n         X_filled = self._initial_imputer.fit_transform(X)",
+  "error": null
+}

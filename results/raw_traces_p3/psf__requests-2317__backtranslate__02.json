@@ -1,0 +1,13 @@
+{
+  "instance_id": "psf__requests-2317",
+  "perturbation": "backtranslate",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2466,
+  "completion_tokens": 82,
+  "latency_sec": 1.489,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/requests/sessions.py\n+++ b/requests/sessions.py\n@@ -375,7 +375,7 @@\n         \"\"\"\n \n         # Default generator\n-        method = builtin_str(method)\n+        method = to_native_string(method)\n \n         # Create the Request.\n         req = Request(",
+  "error": null
+}

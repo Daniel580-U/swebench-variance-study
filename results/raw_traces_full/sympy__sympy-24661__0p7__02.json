@@ -1,0 +1,12 @@
+{
+  "instance_id": "sympy__sympy-24661",
+  "run_id": 2,
+  "temperature": 0.7,
+  "seed": 44,
+  "prompt_tokens": 2838,
+  "completion_tokens": 363,
+  "latency_sec": 1.5677,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sympy/parsing/sympy_parser.py\n+++ b/sympy/parsing/sympy_parser.py\n@@ -1093,6 +1093,12 @@\n         ast.Sub: 'Sub',\n         ast.Mult: 'Mul',\n         ast.Div: 'Div',\n+        ast.Eq: 'Eq',\n+        ast.NotEq: 'Ne',\n+        ast.Lt: 'Lt',\n+        ast.Lte: 'Le',\n+        ast.Gt: 'Gt',\n+        ast.Gte: 'Ge',\n         ast.Pow: 'Pow',\n         ast.USub: 'NegativeOne',\n         ast.UAdd: 'Symbol',\n@@ -1122,6 +1128,14 @@\n             new_node = ast.Call(\n                 func=ast.Name(id=sympy_class, ctx=ast.Load()),\n                 args=[self.visit(node.left), self.visit(node.right)],\n+                keywords=[],\n+                ctx=ast.Load()\n+            )\n+            return ast.copy_location(new_node, node)\n+        elif isinstance(node, ast.Compare):\n+            new_node = ast.Call(\n+                func=ast.Name(id=self.operators[type(node.ops[0])], ctx=ast.Load()),\n+                args=[self.visit(node.left), self.visit(node.comparators[0])],\n                 keywords=[],\n                 ctx=ast.Load()\n             )",
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "instance_id": "astropy__astropy-14309",
+  "perturbation": "reorder",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 3635,
+  "completion_tokens": 107,
+  "latency_sec": 1.6099,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/astropy/io/registry/base.py\n+++ b/astropy/io/registry/base.py\n@@ -313,7 +313,7 @@\n         if self._identifiers[(data_format, data_class)](\n-            origin, path, fileobj, *args, **kwargs\n+            origin, path, fileobj, *tuple(args), **kwargs\n         ):\n             valid_formats.append(data_format)",
+  "error": null
+}

@@ -3,10 +3,10 @@
   "run_id": 2,
   "temperature": 0.7,
   "seed": 44,
-  "prompt_tokens": 653,
-  "completion_tokens": 104,
-  "latency_sec": 30.9442,
+  "prompt_tokens": 697,
+  "completion_tokens": 757,
+  "latency_sec": 11.3644,
   "patch_valid_syntax": true,
-  "patch_diff": "--- a/lib/matplotlib/figure.py\n+++ b/lib/matplotlib/figure.py\n@@ -1854,6 +1854,7 @@ def align_labels(self, *args, **kwargs):\n         self._cached_figure.align_labels(*args, **kwargs)\n         for ax in self.axes:\n             ax.callbacks.process(\"pick_event\")\n+        self.callbacks.process(\"pick_event\")\n \n     def get_label_alignment(self, axis):\n         return self._cached_figure.get_label_alignment(axis)",
+  "patch_diff": "--- a/lib/matplotlib/figure.py\n+++ b/lib/matplotlib/figure.py\n@@\n import matplotlib\n import numpy as np\n+import weakref\n@@\n     def __getstate__(self):\n         \"\"\"\n         Return state information for pickling.\n         \"\"\"\n         state = self.__dict__.copy()\n-        # Remove the cached renderer, which cannot be pickled.\n-        state.pop('_cachedRenderer', None)\n+        # Remove the cached renderer, which cannot be pickled.\n+        state.pop('_cachedRenderer', None)\n+\n+        # Remove any weakref.ReferenceType objects that may have been added\n+        # by helper methods such as ``align_labels``.  Weak references are\n+        # not pickleable and should not be part of the persisted state.\n+        for key, value in list(state.items()):\n+            if isinstance(value, weakref.ReferenceType):\n+                state.pop(key)\n \n         return state\n*** End of File ***",
   "error": null
 }

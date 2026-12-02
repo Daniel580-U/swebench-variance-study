@@ -1,0 +1,12 @@
+{
+  "instance_id": "pydata__xarray-3677",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2374,
+  "completion_tokens": 0,
+  "latency_sec": 3.7797,
+  "patch_valid_syntax": false,
+  "patch_diff": "An issue where `ds.merge(da)` fails when passing a `DataArray` can be resolved by allowing `DataArray` objects to be converted or handled appropriately in `dataset_merge_method` (or supporting `DataArray` in coercion/merge input checks similarly to top-level `merge`).\n\nLet's check `dataset_merge_method` in `xarray/core/merge.py` or where `ds.merge()` processes its arguments. Let's inspect `xarray/core/merge.py` around line 835.",
+  "error": null
+}

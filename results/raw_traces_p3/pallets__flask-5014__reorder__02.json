@@ -1,0 +1,13 @@
+{
+  "instance_id": "pallets__flask-5014",
+  "perturbation": "reorder",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2260,
+  "completion_tokens": 24,
+  "latency_sec": 1.9728,
+  "patch_valid_syntax": false,
+  "patch_diff": "--- a/src/flask/blueprints.py\n+++ b/src/flask/blueprints.py",
+  "error": null
+}

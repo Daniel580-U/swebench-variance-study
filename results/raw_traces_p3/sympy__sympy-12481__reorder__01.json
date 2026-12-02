@@ -1,0 +1,13 @@
+{
+  "instance_id": "sympy__sympy-12481",
+  "perturbation": "reorder",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2373,
+  "completion_tokens": 0,
+  "latency_sec": 4.1443,
+  "patch_valid_syntax": true,
+  "patch_diff": "An issue with `Permutation` constructors raising a `ValueError` for non-disjoint cycles can be fixed by applying cycles in left-to-right order rather than checking for disjointness and raising an error.\n\nLet's locate where `Permutation` processes cycles. Typically this is in `sympy/combinatorics/permutations.py`. Let's inspect the repository or patch `sympy/combinatorics/permutations.py`.\n\nLet's write out the unified diff.\n\n```diff\n--- a/sympy/combinatorics/permutations.py\n+++ b/sympy/combinatorics/permutations.py\n@@ -915,8 +915,9 @@\n                     temp = flatten(args)\n                     if has_dups(temp):\n                         if not isinstance(args[0], tuple):\n-                            raise ValueError('there were duplicate elements.')\n-                        raise ValueError('cycles must be disjoint.')\n+                            raise ValueError('there were duplicate elements.')                        \n+                        # non-disjoint cycles are allowed; they are applied left-to-right\n+                        return _af_new(Permutation._new_from_cycles(size, args))\n                     if size is None:\n                         size = max(temp) + 1\n                     else:\n```\nWait, let's look at how `_new_from_cycles` or similar methods work in `sympy/combinatorics/permutations.py`. Let's check `sympy/combinatorics/permutations.py` to see the exact lines around the `ValueError('cycles must be disjoint.')`.\n\nLet's check the implementation of `Permutation.__new__` in `sympy/combinatorics/permutations.py`.",
+  "error": null
+}

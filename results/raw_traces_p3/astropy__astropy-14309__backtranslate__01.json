@@ -1,0 +1,13 @@
+{
+  "instance_id": "astropy__astropy-14309",
+  "perturbation": "backtranslate",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 3342,
+  "completion_tokens": 1195,
+  "latency_sec": 4.2062,
+  "patch_valid_syntax": false,
+  "patch_diff": "An issue was reported where calling `identify_format` (for instance, via `Table.read` or explicitly) without passing positional arguments (`args` being empty) causes an `IndexError: tuple index out of range` inside FITS and potentially other identifier functions because they try to access `args[0]`.\n\nLet's look at `astropy/io/registry/base.py` around line 313 (in `identify_format`). We should check how `args` is passed to the identifier function.\n\nLet's check `astropy/io/registry/base.py` where `identify_format` is defined. Let's view the relevant part of `astropy/io/registry/base.py`.",
+  "error": null
+}

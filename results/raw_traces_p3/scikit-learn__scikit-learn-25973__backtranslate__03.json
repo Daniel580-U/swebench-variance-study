@@ -1,0 +1,13 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-25973",
+  "perturbation": "backtranslate",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 3171,
+  "completion_tokens": 257,
+  "latency_sec": 1.9283,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sklearn/feature_selection/_sequential.py\n+++ b/sklearn/feature_selection/_sequential.py\n@@ -191,7 +191,7 @@\n         - `str` : a string sklearn scoring metric (e.g. \"accuracy\", \"roc_auc\")\n         - callable : a sklearn scoring metric (see :ref:`scoring_parameter`)\n \n-    cv : int, cross-validation generator or an iterable, default=None\n+    cv : int, cross-validator instance or an iterable, default=None\n         Determines the cross-validation splitting strategy.\n         Possible inputs for cv are:\n \n@@ -204,6 +204,9 @@\n           - An iterable yielding (train, test) splits as arrays of indices.\n \n         With None, defaults to 5-fold cross validation.\n+\n+        Note that when using an iterable, it can be consumed only once.\n+        It is recommended to use a cross-validator instance instead.\n \n         Refer to the :ref:`User Guide <cross_validation>` for the various\n         cross-validation strategies that can be used here.",
+  "error": null
+}

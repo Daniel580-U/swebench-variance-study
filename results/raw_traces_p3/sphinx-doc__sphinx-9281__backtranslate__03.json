@@ -1,0 +1,13 @@
+{
+  "instance_id": "sphinx-doc__sphinx-9281",
+  "perturbation": "backtranslate",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2582,
+  "completion_tokens": 167,
+  "latency_sec": 2.2572,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sphinx/util/inspect.py\n+++ b/sphinx/util/inspect.py\n@@ -10,6 +10,7 @@\n import functools\n import inspect\n import re\n+from enum import Enum\n import sys\n import types\n import warnings\n@@ -330,6 +331,8 @@\n         res = repr(object)\n     elif isinstance(object, set):\n         res = \"{%s}\" % \", \".join(object_description(o) for o in sorted(object))\n+    elif isinstance(object, Enum):\n+        res = f\"{object.__class__.__name__}.{object.name}\"\n     else:\n         try:\n             res = repr(object)",
+  "error": null
+}

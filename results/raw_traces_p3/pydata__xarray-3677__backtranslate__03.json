@@ -1,0 +1,13 @@
+{
+  "instance_id": "pydata__xarray-3677",
+  "perturbation": "backtranslate",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2332,
+  "completion_tokens": 0,
+  "latency_sec": 4.2903,
+  "patch_valid_syntax": false,
+  "patch_diff": "An issue with merging a `DataArray` using `Dataset.merge()` occurs because the method expects its argument to be a `Dataset` or a mapping, or converted via `dataset_merge_method`. We can inspect how `Dataset.merge` is implemented and update it to properly handle `DataArray` objects (e.g. by converting them or treating them appropriately, similar to how the top-level `merge()` function does).\n\nLet's look at `xarray/core/dataset.py` where `.merge()` is defined.",
+  "error": null
+}

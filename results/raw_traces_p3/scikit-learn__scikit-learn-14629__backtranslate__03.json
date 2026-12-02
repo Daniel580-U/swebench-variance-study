@@ -1,0 +1,13 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-14629",
+  "perturbation": "backtranslate",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2940,
+  "completion_tokens": 335,
+  "latency_sec": 3.5179,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sklearn/model_selection/_validation.py\n+++ b/sklearn/model_selection/_validation.py\n--- a/sklearn/multioutput.py\n+++ b/sklearn/multioutput.py\n@@ -107,6 +107,18 @@\n         return self\n \n     @property\n+    def classes_(self):\n+        \"\"\"The classes-labels for every output.\"\"\"\n+        check_is_fitted(self)\n+        try:\n+            return [estimator.classes_ for estimator in self.estimators_]\n+        except AttributeError:\n+            raise AttributeError(\n+                \"The base estimator {} does not have a classes_ attribute.\"\n+                .format(type(self.estimator).__name__)\n+            )\n+\n+    @property\n     def n_outputs_(self):\n         return len(self.estimators_)\n \n--- a/sklearn/model_selection/_validation.py\n+++ b/sklearn/model_selection/_validation.py\n@@ -856,7 +856,7 @@\n     # and we need to reconstruct the `classes_` attribute of the\n     # `MultiOutputClassifier`\n     if (hasattr(estimator, \"estimators_\") and\n-            all(hasattr(est, \"classes_\") for est in estimator.estimators_)):\n+            hasattr(estimator, \"classes_\")):\n         classes = estimator.classes_\n     else:\n         classes = getattr(estimator, \"classes_\", None)",
+  "error": null
+}

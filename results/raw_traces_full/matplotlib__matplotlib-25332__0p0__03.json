@@ -1,0 +1,12 @@
+{
+  "instance_id": "matplotlib__matplotlib-25332",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2196,
+  "completion_tokens": 152,
+  "latency_sec": 0.9729,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/lib/matplotlib/figure.py\n+++ b/lib/matplotlib/figure.py\n@@ -877,7 +877,7 @@\n         # this is used for align_xlabels and align_ylabels\n         self._figbox_cache = {}\n         def _stale_figbox_cache(ax):\n-            self._figbox_cache.pop(ax, None)\n+            self._figbox_cache.pop(ax(), None)\n         for ax in axs:\n             ax.callbacks.connect('geometry_changed', _stale_figbox_cache)\n             # to make sure the cache is initially populated",
+  "error": null
+}

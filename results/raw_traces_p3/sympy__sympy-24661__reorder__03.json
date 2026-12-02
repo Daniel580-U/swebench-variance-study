@@ -1,0 +1,13 @@
+{
+  "instance_id": "sympy__sympy-24661",
+  "perturbation": "reorder",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2838,
+  "completion_tokens": 426,
+  "latency_sec": 2.3253,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sympy/parsing/sympy_parser.py\n+++ b/sympy/parsing/sympy_parser.py\n@@ -1089,6 +1089,12 @@\n         ast.Sub: 'Sub',\n         ast.Mult: 'Mul',\n         ast.Div: 'Div',\n+        ast.Eq: 'Eq',\n+        ast.NotEq: 'Ne',\n+        ast.Lt: 'Lt',\n+        ast.Lte: 'Le',\n+        ast.Gt: 'Gt',\n+        ast.Gte: 'Ge',\n         ast.Pow: 'Pow',\n         ast.USub: 'NegativeOne',\n         ast.UAdd: 'None',\n@@ -1113,6 +1119,16 @@\n             new_node = ast.Call(\n                 func=ast.Name(id=sympy_class, ctx=ast.Load()),\n                 args=[self.visit(node.left), self.visit(node.right)],\n+                keywords=[ast.keyword(arg='evaluate', value=ast.Constant(value=False))],\n+                ctx=ast.Load()\n+            )\n+            return new_node\n+        elif isinstance(node, (ast.Eq, ast.NotEq, ast.Lt, ast.Lte, ast.Gt, ast.Gte)):\n+            sympy_class = self.operators[type(node)]\n+            left, right = node.left, node.right\n+            new_node = ast.Call(\n+                func=ast.Name(id=sympy_class, ctx=ast.Load()),\n+                args=[self.visit(left), self.visit(right)],\n                 keywords=[ast.keyword(arg='evaluate', value=ast.Constant(value=False))],\n                 ctx=ast.Load()\n             )",
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "instance_id": "pydata__xarray-3677",
+  "perturbation": "reorder",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2374,
+  "completion_tokens": 0,
+  "latency_sec": 2.4474,
+  "patch_valid_syntax": false,
+  "patch_diff": "An issue with merging a `DataArray` into a `Dataset` via `ds.merge()` arises because `Dataset.merge()` expects either a `Dataset` or something that can be coerced via `coerce_pandas_values` (which checks `obj.items()`, failing for `DataArray` objects). \n\nLooking at `Dataset.merge` in `xarray/core/dataset.py`, we can convert a `DataArray` into a `Dataset` or treat it accordingly before passing it to `dataset_merge_method`, similar to what `xr.merge()` does.\n\nLet's check `dataset.py` around line 3591 to see how `Dataset.merge` is implemented. Let's view the relevant section of `xarray/core/dataset.py`.",
+  "error": null
+}

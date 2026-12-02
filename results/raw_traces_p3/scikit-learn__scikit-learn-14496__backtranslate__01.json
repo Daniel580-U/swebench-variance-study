@@ -1,0 +1,13 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-14496",
+  "perturbation": "backtranslate",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2855,
+  "completion_tokens": 354,
+  "latency_sec": 1.5818,
+  "patch_valid_syntax": true,
+  "patch_diff": "acides\ndiff --git a/sklearn/cluster/optics_.py b/sklearn/cluster/optics_.py\n--- a/sklearn/cluster/optics_.py\n+++ b/sklearn/cluster/optics_.py\n@@ -437,8 +437,8 @@ def compute_optics_graph(X, min_samples, max_eps, metric, p, metric_params,\n     n_samples = X.shape[0]\n \n     if min_samples <= 1:\n-        min_samples = max(2, min_samples * n_samples)\n-    if min_samples > n_samples:\n+        min_samples = int(round(max(2, min_samples * n_samples)))\n+    if min_samples > n_samples or not isinstance(min_samples, int):\n         raise ValueError(\"min_samples must be between 1 and \"\n                          \"number of samples % %d\" % n_samples)\n \n@@ -624,6 +624,8 @@ def cluster_optics_xi(reachability, core_distances, ordering, min_samples,\n     n_samples = len(ordering)\n     if min_samples <= 1:\n         min_samples = max(2, min_samples * n_samples)\n+    min_samples = int(round(min_samples))\n+\n     if min_samples > n_samples:\n         raise ValueError(\"min_samples must be between 1 and \"\n                          \"number of samples % %d\" % n_samples)",
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "instance_id": "sphinx-doc__sphinx-10466",
+  "perturbation": "backtranslate",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2536,
+  "completion_tokens": 280,
+  "latency_sec": 2.07,
+  "patch_valid_syntax": true,
+  "patch_diff": "An issue with duplicate locations in Sphinx's gettext builder has been resolved by ensuring that `Message` locations are unique (preserving insertion order or using a set/list deduplication).\n\nHere is the unified diff patch:\n\n--- a/sphinx/builders/gettext.py\n+++ b/sphinx/builders/gettext.py\n@@ -33,7 +33,7 @@\n     def __init__(self, text: str, locations: List[Tuple[str, int]], uuids: List[str]):\n         self.text = text\n-        self.locations = locations\n+        self.locations = list(dict.fromkeys(locations))\n         self.uuids = uuids\n \n \n@@ -60,7 +60,7 @@\n     def __iter__(self) -> Generator[Message, None, None]:\n         for message in self.messages:\n             positions = [(source, line) for source, line, uuid in self.metadata[message]]\n-            uuids = [uuid for source, line, uuid in self.metadata[message]]\n+            uuids = list(dict.fromkeys(uuid for source, line, uuid in self.metadata[message]))\n             yield Message(message, positions, uuids)",
+  "error": null
+}

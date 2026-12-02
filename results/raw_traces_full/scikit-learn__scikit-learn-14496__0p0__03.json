@@ -1,0 +1,12 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-14496",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2907,
+  "completion_tokens": 568,
+  "latency_sec": 1.8032,
+  "patch_valid_syntax": true,
+  "patch_diff": "An issue with float `min_samples` in `OPTICS` was caused by not converting the fraction multiplied by `n_samples` into an integer, which leads to a `TypeError` when instantiating `NearestNeighbors` (whose `n_neighbors` expects an integer). Similarly, `min_samples` should be an integer for `cluster_optics_xi` as well.\n\nHere is the unified diff resolving the issue:\n\n--- a/sklearn/cluster/optics_.py\n+++ b/sklearn/cluster/optics_.py\n@@ -437,7 +437,7 @@ def compute_optics_graph(X, min_samples, max_eps, metric, p, metric_params,\n     n_samples = X.shape[0]\n \n     if min_samples <= 1:\n-        min_samples = max(2, min_samples * n_samples)\n+        min_samples = int(max(2, min_samples * n_samples))\n \n     if min_samples > n_samples or min_samples < 1:\n         raise ValueError(\"min_samples must be between 1 and \"\n@@ -628,7 +628,7 @@ def cluster_optics_xi(reachability, core_distances, ordering,\n     n_samples = len(ordering)\n \n     if min_samples <= 1:\n-        min_samples = max(2, min_samples * n_samples)\n+        min_samples = int(max(2, min_samples * n_samples))\n \n     if min_samples > n_samples or min_samples < 1:\n         raise ValueError(\"min_samples must be between 1 and \"\n--- a/sklearn/cluster/tests/test_optics.py\n+++ b/sklearn/cluster/tests/test_optics.py\n@@ -370,6 +370,12 @@ def test_optics_precomputed():\n     assert_array_equal(res1, res2)\n \n \n+def test_optics_float_min_samples():\n+    # Test that float min_samples works correctly\n+    clust = OPTICS(min_samples=0.1)\n+    clust.fit(X)\n+\n+\n def test_cluster_optics_xi_precomputed():\n     # Check xi clustering on precomputed distance matrix\n     X, _ = make_blobs(n_samples=10, centers=2, random_state=0)",
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "instance_id": "pylint-dev__pylint-6528",
+  "perturbation": "paraphrase",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2071,
+  "completion_tokens": 173,
+  "latency_sec": 1.8191,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/pylint/lint/pylinter.py\n+++ b/pylint/lint/pylinter.py\n@@ -671,7 +671,11 @@\n         if not files_or_dirs:\n             return\n         if recursive:\n-            files_or_dirs = _get_files(files_or_dirs)\n+            files_or_dirs = [\n+                f\n+                for f in _get_files(files_or_dirs)\n+                if not self._should_ignore_file(f)\n+            ]\n         self._discover_files(files_or_dirs)\n \n     def _discover_files(self, files_or_dirs: Sequence[str]) -> None:",
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "instance_id": "sphinx-doc__sphinx-10673",
+  "perturbation": "backtranslate",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2738,
+  "completion_tokens": 10,
+  "latency_sec": 2.2731,
+  "patch_valid_syntax": false,
+  "patch_diff": "An error occurred when trying to process the request.",
+  "error": null
+}

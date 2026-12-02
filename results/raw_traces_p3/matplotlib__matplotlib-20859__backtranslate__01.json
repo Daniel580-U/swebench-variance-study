@@ -1,0 +1,13 @@
+{
+  "instance_id": "matplotlib__matplotlib-20859",
+  "perturbation": "backtranslate",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 3338,
+  "completion_tokens": 280,
+  "latency_sec": 2.063,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/lib/matplotlib/figure.py\n+++ b/lib/matplotlib/figure.py\n@@ -1077,6 +1077,8 @@\n         artists = [*self.patches, *self.lines, *self.texts,\n                    *self.artists, *self.images,\n                    *axes]\n+        for subfig in self.subfigs:\n+            artists.extend(subfig.get_default_bbox_extra_artists())\n         if self.legend_() is not None:\n             artists.append(self.legend_())\n         return artists\n--- a/lib/matplotlib/legend.py\n+++ b/lib/matplotlib/legend.py\n@@ -434,10 +434,10 @@\n         \"\"\"\n         if isinstance(parent, Axes):\n             self.parent = parent\n-        elif isinstance(parent, Figure):\n+        elif isinstance(parent, FigureBase):\n             self.parent = parent\n         else:\n-            raise TypeError(\"Legend needs either Axes or Figure as parent\")\n+            raise TypeError(\"Legend needs either Axes, Figure or SubFigure as parent\")\n \n         # local import to avoid circular references\n         from matplotlib.axes import Axes",
+  "error": null
+}

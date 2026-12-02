@@ -1,0 +1,13 @@
+{
+  "instance_id": "mwaskom__seaborn-3069",
+  "perturbation": "reorder",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2322,
+  "completion_tokens": 0,
+  "latency_sec": 3.4648,
+  "patch_valid_syntax": false,
+  "patch_diff": "An issue with `so.Nominal` scales not being drawn the same way as categorical scales in seaborn has been reported, with three key aspects:\n1. Margins/limits set to +/- 0.5 from the first and last tick.\n2. Grid not shown.\n3. If on the y-axis, the axis is inverted.\n\nLet's inspect `seaborn/_core/plot.py` around figure finalization and scale processing to implement these tweaks for nominal scales.\n\nLet's check where `Plotter._finalize_figure` or scale ticks/limits are handled in `seaborn/_core/plot.py`.",
+  "error": null
+}

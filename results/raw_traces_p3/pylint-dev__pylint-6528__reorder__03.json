@@ -1,0 +1,13 @@
+{
+  "instance_id": "pylint-dev__pylint-6528",
+  "perturbation": "reorder",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2179,
+  "completion_tokens": 240,
+  "latency_sec": 1.8564,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/pylint/lint/pylinter.py\n+++ b/pylint/lint/pylinter.py\n@@ -671,9 +671,11 @@ class PyLinter(\n         \"\"\"\n         get_files = []\n         for as_path in files_or_modules:\n             if os.path.isdir(as_path) and recursive:\n                 for root, _, filenames in os.walk(as_path):\n-                    for filename in filenames:\n-                        if filename.endswith(\".py\"):\n-                            get_files.append(os.path.join(root, filename))\n+                    root_path = Path(root)\n+                    if not self._should_ignore(root_path):\n+                        for filename in filenames:\n+                            if filename.endswith(\".py\") and not self._should_ignore(root_path / filename):\n+                                get_files.append(os.path.join(root, filename))\n             else:\n                 get_files.append(as_path)",
+  "error": null
+}

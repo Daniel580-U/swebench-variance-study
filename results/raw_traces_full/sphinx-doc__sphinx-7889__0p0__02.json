@@ -1,0 +1,12 @@
+{
+  "instance_id": "sphinx-doc__sphinx-7889",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2424,
+  "completion_tokens": 172,
+  "latency_sec": 0.9474,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sphinx/ext/autodoc/mock.py\n+++ b/sphinx/ext/autodoc/mock.py\n@@ -31,8 +31,10 @@\n         if len(args) == 3 and isinstance(args[1], tuple):\n             superclass = args[1][-1].__class__\n             if superclass is cls:\n+                display_name = getattr(superclass, '__display_name__', '_MockObject')\n                 # subclassing MockObject\n-                return _make_subclass(args[0], superclass.__display_name__,\n+                return _make_subclass(args[0], display_name,\n                                       superclass=superclass, attributes=args[2])\n \n         return super().__new__(cls)",
+  "error": null
+}

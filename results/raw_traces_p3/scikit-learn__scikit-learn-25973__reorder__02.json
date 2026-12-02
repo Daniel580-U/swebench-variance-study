@@ -1,0 +1,13 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-25973",
+  "perturbation": "reorder",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 3231,
+  "completion_tokens": 158,
+  "latency_sec": 2.0795,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sklearn/feature_selection/_sequential.py\n+++ b/sklearn/feature_selection/_sequential.py\n@@ -107,7 +107,7 @@\n         If an int, it specifies the number of folds in (Stratified)KFold,\n         if an estimator, the object to use to generate the splits,\n         an iterable yielding (train, test) splits as arrays of indices.\n-        See :ref:`cross_validation` for the various cross-validation strategies\n+        Note that if it is an iterable, it is expected to be non-consumable (e.g. a list).\n         that can be passed here.\n \n         .. versionchanged:: 0.24",
+  "error": null
+}

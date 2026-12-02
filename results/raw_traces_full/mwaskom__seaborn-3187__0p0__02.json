@@ -1,0 +1,12 @@
+{
+  "instance_id": "mwaskom__seaborn-3187",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2020,
+  "completion_tokens": 291,
+  "latency_sec": 1.4585,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/seaborn/utils.py\n+++ b/seaborn/utils.py\n@@ -647,2 +647,15 @@\n \n+def _get_lable_number_offset(formatter):\n+    \"\"\"Extract offset text from a matplotlib formatter.\"\"\"\n+    if hasattr(formatter, \"get_offset\"):\n+        offset = formatter.get_offset()\n+    else:\n+        offset = \"\"\n+    if offset and offset != \"1\":\n+        scientific_notation = re.search(r\"1[eE][+-]?[0-9]+\", offset)\n+        if scientific_notation:\n+            offset = f\"e{int(scientific_notation.group(0).split('e')[1])}\"\n+    return offset\n+\n+\n def locator_to_legend_entries(locator, formatter, limits):\n@@ -653,3 +666,7 @@\n     labels = formatter.format_ticks(locs)\n-    return locs, labels\n+\n+    offset = _get_lable_number_offset(formatter)\n+    if offset:\n+        labels = [f\"{lbl} ({offset})\" if lbl else \"\" for lbl in labels]\n+    return locs, labels",
+  "error": null
+}

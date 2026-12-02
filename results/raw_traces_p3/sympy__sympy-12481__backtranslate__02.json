@@ -1,0 +1,13 @@
+{
+  "instance_id": "sympy__sympy-12481",
+  "perturbation": "backtranslate",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2359,
+  "completion_tokens": 196,
+  "latency_sec": 1.707,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sympy/combinatorics/permutations.py\n+++ b/sympy/combinatorics/permutations.py\n@@ -930,8 +930,11 @@ def __new__(cls, *args, **kwargs):\n             # it's not disjoint\n             if not has_dups(temp):\n                 size = max(size, max(temp) + 1)\n             else:\n-                raise ValueError('The cycles must be disjoint.')\n+                from sympy.combinatorics.permutations import Permutation\n+                return _af_new(Permutation(args[0]).array_form) * \\\n+                       _af_new(Permutation(args[1:]).array_form)\n+            \n             if not is_Identity:\n                 # support `size` if given\n                 if size and size > len(temp):",
+  "error": null
+}

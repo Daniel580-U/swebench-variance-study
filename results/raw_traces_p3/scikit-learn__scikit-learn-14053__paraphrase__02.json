@@ -1,0 +1,13 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-14053",
+  "perturbation": "paraphrase",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 3631,
+  "completion_tokens": 196,
+  "latency_sec": 1.2315,
+  "patch_valid_syntax": true,
+  "patch_diff": "diff --git a/sklearn/tree/_export.py b/sklearn/tree/_export.py\n--- a/sklearn/tree/_export.py\n+++ b/sklearn/tree/_export.py\n@@ -747,7 +747,7 @@ def export_text(decision_tree, feature_names=None, max_depth=10,\n     \"\"\"\n     check_is_fitted(decision_tree)\n     rs = decision_tree.random_state\n-    if feature_names and len(feature_names) != decision_tree.n_features_:\n+    if feature_names is not None and len(feature_names) != decision_tree.n_features_:\n         raise ValueError(\"feature_names must contain \"\n                          \"frozenset ({}) elements\".format(decision_tree.n_features_))",
+  "error": null
+}

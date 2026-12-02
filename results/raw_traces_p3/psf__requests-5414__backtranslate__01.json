@@ -1,0 +1,13 @@
+{
+  "instance_id": "psf__requests-5414",
+  "perturbation": "backtranslate",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2512,
+  "completion_tokens": 163,
+  "latency_sec": 1.7159,
+  "patch_valid_syntax": true,
+  "patch_diff": "An issue where fetching `http://.example.com` raises a `UnicodeError` instead of an `InvalidURL` exception can be resolved by catching `UnicodeError` and raising `InvalidURL` in `requests/models.py`.\n\nHere is the unified diff patch:\n\n```diff\n--- a/requests/models.py\n+++ b/requests/models.py\n@@ -398,7 +398,7 @@\n         except SocketError as e:\n             raise ConnectionError(e, request=self)\n \n-        except (InvalidURL, ValueError):\n+        except (InvalidURL, ValueError, UnicodeError):\n             raise InvalidURL(f\"URL has an invalid label.\")\n \n         self.url = url\n```",
+  "error": null
+}

@@ -1,0 +1,12 @@
+{
+  "instance_id": "matplotlib__matplotlib-22871",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 2934,
+  "completion_tokens": 341,
+  "latency_sec": 1.9017,
+  "patch_valid_syntax": true,
+  "patch_diff": "An expert software engineer would generate the following patch to fix the `ConciseDateFormatter` year-showing issue when plotting <12 months without January:\n\n```diff\n--- a/lib/matplotlib/dates.py\n+++ b/lib/matplotlib/dates.py\n@@ -1071,7 +1071,7 @@ class ConciseDateFormatter(Formatter):\n         # level 0: years, 1: months, 2: days, 3: hours, 4: minutes, 5: seconds\n         # default formats:\n         ['%Y', '%b', '%d', '%H:%M', '%H:%M:%S', '%S.%f']\n-    zeroimeFmt : str, default: '%Y'\n+    zeroimeFmt : str, default: '%Y'\n         The format string used for axis offset (and sometimes the primary\n         label) if the date is zero (or the epoch).\n     show_offset : bool, default: True\n@@ -1141,6 +1141,8 @@ class ConciseDateFormatter(Formatter):\n             # only years:\n             # we only want the year shown in the offset or top left:\n             pass\n+        elif len(ticker.unique_dats) > 1 and np.ptp(ticker.unique_dats) < 365:\n+            shows[0] = True\n         elif not shows[0]:\n             # allow year in offset if years aren't shown:\n             if show_offset:\n```",
+  "error": null
+}

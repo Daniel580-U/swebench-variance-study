@@ -1,0 +1,13 @@
+{
+  "instance_id": "pytest-dev__pytest-7571",
+  "perturbation": "reorder",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2274,
+  "completion_tokens": 153,
+  "latency_sec": 2.0986,
+  "patch_valid_syntax": true,
+  "patch_diff": "An issue where the `caplog` fixture fails to restore the log level after a test has been reported. Here is the minimal, correct patch to resolve the issue:\n\n```diff\n--- a/src/_pytest/logging.py\n+++ b/src/_pytest/logging.py\n@@ -348,7 +348,7 @@\n         try:\n             yield\n         finally:\n-            self.set_level(orig_level, logger)\n+            self.handler.setLevel(orig_level)\n \n     @contextmanager\n     def at_level(self, level: Union[int, str], logger: Optional[str] = None) -> Iterator[None]:\n```",
+  "error": null
+}

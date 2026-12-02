@@ -1,0 +1,12 @@
+{
+  "instance_id": "pydata__xarray-6461",
+  "run_id": 1,
+  "temperature": 0.7,
+  "seed": 43,
+  "prompt_tokens": 5849,
+  "completion_tokens": 755,
+  "latency_sec": 7.3296,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/xarray/core/ops.py\n+++ b/xarray/core/ops.py\n@@\n-    if keep_attrs is True:\n-        # keep the attributes of x, the second parameter, by default to\n-        # be consistent with the `where` method of `DataArray` and `Dataset`\n-        keep_attrs = lambda attrs, context: attrs[1]\n+    if keep_attrs is True:\n+        # keep the attributes of x, the second parameter, by default to\n+        # be consistent with the `where` method of `DataArray` and `Dataset`\n+        # When the second argument is a scalar, `attrs` may contain only one\n+        # entry (the attributes of the first argument). In that case we fall\n+        # back to using the first entry to avoid an IndexError.\n+        keep_attrs = lambda attrs, context: attrs[1] if len(attrs) > 1 else attrs[0]",
+  "error": null
+}

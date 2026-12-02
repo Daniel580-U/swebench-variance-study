@@ -1,0 +1,12 @@
+{
+  "instance_id": "sympy__sympy-12481",
+  "run_id": 2,
+  "temperature": 0.7,
+  "seed": 44,
+  "prompt_tokens": 2373,
+  "completion_tokens": 191,
+  "latency_sec": 1.5064,
+  "patch_valid_syntax": false,
+  "patch_diff": "--- a/sympy/combinatorics/permutations.py\n--- b/sympy/combinatorics/permutations.py\n@@ -910,9 +910,12 @@ def __new__(cls, *args, **kwargs):\n                     temp.extend(list(c))\n             if len(temp) != len(set(temp)):\n                 if has_dups(temp):\n-                    raise ValueError('there were repeated elements.')\n+                    # non-disjoint cycles are allowed; compose them left-to-right\n+                    obj = _af_new(range(size))\n+                    return obj * cls(*args, size=size, rank=None)\n                 else:\n                     raise ValueError('elements must be 0-based.')\n+\n         if not size:\n             if temp:\n                 size = max(temp) + 1",
+  "error": null
+}

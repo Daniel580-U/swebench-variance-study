@@ -1,0 +1,13 @@
+{
+  "instance_id": "astropy__astropy-8872",
+  "perturbation": "reorder",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2914,
+  "completion_tokens": 299,
+  "latency_sec": 2.1562,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/astropy/units/quantity.py\n+++ b/astropy/units/quantity.py\n@@ -296,7 +296,7 @@\n         # if we are given a Python float, or something that can be cast to\n         # float32 without loss of precision, keep it; else convert to float64.\n         # (Not using np.can_cast as numpy < 1.6 doesn't have it)\n-        if (dtype is None and not np.can_cast(np.float32, value.dtype) and\n+        if (dtype is None and not np.can_cast(np.float16, value.dtype) and\n                 np.can_cast(value.dtype, float)):\n             value = value.astype(float)\n \n@@ -376,7 +376,7 @@\n             # If no dtype was given, check if float type should be upgraded\n             # to float64.\n             if (dtype is None and\n-                    not np.can_cast(np.float32, value.dtype) and\n+                    not np.can_cast(np.float16, value.dtype) and\n                     np.can_cast(value.dtype, float)):\n                 value = value.astype(float)",
+  "error": null
+}

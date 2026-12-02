@@ -3,10 +3,10 @@
   "run_id": 1,
   "temperature": 0.0,
   "seed": 43,
-  "prompt_tokens": -1,
-  "completion_tokens": -1,
-  "latency_sec": -1.0,
-  "patch_valid_syntax": false,
-  "patch_diff": "",
-  "error": "Traceback (most recent call last):\n  File \"D:\\UNSA\\2026-II\\CS\\Articulo\\Repo\\.venv\\lib\\site-packages\\tenacity\\__init__.py\", line 553, in __call__\n    result = fn(*args, **kwargs)\n  File \"D:\\UNSA\\2026-II\\CS\\Articulo\\Repo\\src\\2_run_agent_pilot.py\", line 188, in call\n    resp.raise_for_status()\n  File \"D:\\UNSA\\2026-II\\CS\\Articulo\\Repo\\.venv\\lib\\site-packages\\httpx\\_models.py\", line 829, in raise_for_status\n    raise HTTPStatusError(message, request=request, response=self)\nhttpx.HTTPStatusError: Client error '404 Not Found' for url 'http://localhost:11434/api/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"D:\\UNSA\\2026-II\\CS\\Articulo\\Repo\\src\\2_run_agent_pilot.py\", line 275, in run_experiment\n    api_result = client.call(messages, temperature=temp, seed=seed)\n  File \"D:\\UNSA\\2026-II\\CS\\Articulo\\Repo\\.venv\\lib\\site-packages\\tenacity\\__init__.py\", line 404, in wrapped_f\n    return copy(f, *args, **kw)\n  File \"D:\\UNSA\\2026-II\\CS\\Articulo\\Repo\\.venv\\lib\\site-packages\\tenacity\\__init__.py\", line 550, in __call__\n    do = self.iter(retry_state=retry_state)\n  File \"D:\\UNSA\\2026-II\\CS\\Articulo\\Repo\\.venv\\lib\\site-packages\\tenacity\\__init__.py\", line 440, in iter\n    result = action(retry_state)\n  File \"D:\\UNSA\\2026-II\\CS\\Articulo\\Repo\\.venv\\lib\\site-packages\\tenacity\\__init__.py\", line 483, in exc_check\n    raise retry_exc from fut.exception()\ntenacity.RetryError: RetryError[<Future at 0x24706587370 state=finished raised HTTPStatusError>]\n"
+  "prompt_tokens": 461,
+  "completion_tokens": 666,
+  "latency_sec": 1.9536,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/src/flask/blueprints.py\n+++ b/src/flask/blueprints.py\n@@\n-    def __init__(self, name, import_name, static_folder=None, static_url_path=None,\n-                 template_folder=None, url_prefix=None, subdomain=None,\n-                 url_defaults=None, root_path=None):\n-        self.name = name\n+    def __init__(self, name, import_name, static_folder=None, static_url_path=None,\n+                 template_folder=None, url_prefix=None, subdomain=None,\n+                 url_defaults=None, root_path=None):\n+        # Blueprint names must be non‑empty strings; an empty name breaks routing\n+        if not isinstance(name, str) or not name:\n+            raise ValueError(\"Blueprint name must be a non‑empty string.\")\n+        self.name = name\n*** End of File ***",
+  "error": null
 }

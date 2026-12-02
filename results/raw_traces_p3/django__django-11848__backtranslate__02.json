@@ -1,0 +1,13 @@
+{
+  "instance_id": "django__django-11848",
+  "perturbation": "backtranslate",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2389,
+  "completion_tokens": 315,
+  "latency_sec": 2.1485,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/django/utils/http.py\n+++ b/django/utils/http.py\n@@ -1,3 +1,4 @@\n+import datetime\n import re\n import calendar\n from email.utils import parsedate_tz\n@@ -167,8 +168,11 @@\n         try:\n             year = int(m.group('year'))\n             if year < 100:\n-                if year < 70:\n-                    year += 2000\n-                else:\n-                    year += 1900\n+                current_year = datetime.datetime.utcnow().year\n+                current_century = current_year - (current_year % 100)\n+                # RFC 7231 Section 7.1.1.1:\n+                # \"Recipients of a timestamp value in rfc850-date format... MUST\n+                # interpret a timestamp that appears to be more than 50 years in\n+                # the future as representing the most recent year in the past\"\n+                year += current_century\n+                if year > current_year + 50:\n+                    year -= 100\n             month = MONTHS.index(m.group('mon').lower()) + 1\n             day = int(m.group('day'))\n             hour = int(m.group('hour'))",
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "instance_id": "django__django-13033",
+  "perturbation": "paraphrase",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 45,
+  "prompt_tokens": 3772,
+  "completion_tokens": 12,
+  "latency_sec": 1.4748,
+  "patch_valid_syntax": false,
+  "patch_diff": "An unexpected error occurred during processing. Please try again later.",
+  "error": null
+}

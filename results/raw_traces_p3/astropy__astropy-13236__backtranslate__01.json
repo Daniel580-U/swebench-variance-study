@@ -1,0 +1,13 @@
+{
+  "instance_id": "astropy__astropy-13236",
+  "perturbation": "backtranslate",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 3026,
+  "completion_tokens": 410,
+  "latency_sec": 2.5519,
+  "patch_valid_syntax": true,
+  "patch_diff": "```diff\ndiff --git a/astropy/io/fits/connect.py b/astropy/io/fits/connect.py\n--- a/astropy/io/fits/connect.py\n+++ b/astropy/io/fits/connect.py\n@@ -14,7 +14,7 @@\n from astropy.time import Time\n from astropy.utils.data_info import serialize_context_as\n from astropy.utils.exceptions import (AstropyUserWarning,\n-                                      AstropyDeprecationWarning)\n+                                      )\n from astropy.utils.misc import NOT_OVERWRITING_MSG\n from . import HDUList, TableHDU, BinTableHDU, GroupsHDU, append as fits_append\n from .column import KEYWORD_NAMES, _fortran_to_python_format\ndiff --git a/astropy/table/table.py b/astropy/table/table.py\n--- a/astropy/table/table.py\n+++ b/astropy/table/table.py\n@@ -1124,13 +1124,6 @@\n             data = data_is_mixin\n             data_is_mixin = True\n\n-        # Structured ndarray gets viewed as a mixin unless already a valid\n-        # mixin class\n-        if (not isinstance(data, Column) and not data_is_mixin\n-                and isinstance(data, np.ndarray) and len(data.dtype) > 1):\n-            data = data.view(NdarrayMixin)\n-            data_is_mixin = True\n-\n         if not data_is_mixin:\n             if isinstance(data, (list, tuple)) and len(data) > 0:\n                 # If data is a list or tuple, check if elements are quantities or",
+  "error": null
+}

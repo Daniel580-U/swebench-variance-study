@@ -1,0 +1,12 @@
+{
+  "instance_id": "psf__requests-1766",
+  "run_id": 3,
+  "temperature": 0.7,
+  "seed": 45,
+  "prompt_tokens": 2535,
+  "completion_tokens": 72,
+  "latency_sec": 0.9068,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/requests/auth.py\n+++ b/requests/auth.py\n@@ -172,3 +172,3 @@\n         if qop:\n-            base['qop'] = qop\n+            base['qop'] = '\"%s\"' % qop",
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "instance_id": "pydata__xarray-4629",
+  "perturbation": "paraphrase",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 3022,
+  "completion_tokens": 125,
+  "latency_sec": 2.0901,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/xarray/core/merge.py\n+++ b/xarray/core/merge.py\n@@ -501,7 +501,7 @@\n         elif combine_attrs == \"drop\":\n             return {}\n         elif combine_attrs == \"override\":\n-            return variable_attrs[0]\n+            return dict(variable_attrs[0])\n         elif combine_attrs == \"no_conflicts\":\n             result = dict(variable_attrs[0])\n             for attrs in variable_attrs[1:]:",
+  "error": null
+}

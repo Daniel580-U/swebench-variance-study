@@ -1,0 +1,13 @@
+{
+  "instance_id": "matplotlib__matplotlib-22871",
+  "perturbation": "reorder",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 2933,
+  "completion_tokens": 528,
+  "latency_sec": 2.7407,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/lib/matplotlib/dates.py\n+++ b/lib/matplotlib/dates.py\n@@ -887,7 +887,7 @@ class ConciseDateFormatter(Formatter):\n         # level of zero is years, 1 is months, 2 is days,\n         # 3 is hours, 4 is minutes, 5 is seconds, 6 is microseconds\n         # defaults:\n-        # 0: 4 digit year\n+        # 0: year (shown if range < 1 year and no year shown in labels)\n         # 1: month name + 4 digit year if year changes\n         # 2: day + month name if month changes\n         # 3: hour + day if day changes\n@@ -910,6 +910,9 @@ class ConciseDateFormatter(Formatter):\n         # check if the years change across the ticks\n         years = locator_bins.year\n         years_unique = np.unique(years)\n+        # also check if the years change across the axis view limits\n+        vmin, vmax = self.axis.get_view_interval()\n+        view_years = num2date(np.array([vmin, vmax])).year\n \n         # now check what ranges are in the view:\n         # defaults:\n@@ -957,8 +960,11 @@ class ConciseDateFormatter(Formatter):\n                 zero_formats[3] = '%H:%M'\n                 zero_formats[4] = '%H:%M:%S'\n \n-        # if scale is sub-year, but years are not all the same,\n-        # or the tick interval is > 1 year, then show the year:\n+        # if scale is sub-year, but years are not all the same (either across\n+        # ticks or across the view limits), or the tick interval is > 1 year,\n+        # then show the year:\n+        if len(np.unique(view_years)) > 1:\n+            zero_formats[0] = '%Y'\n         if len(years_unique) > 1 or (years_unique[-1] - years_unique[0] > 1):\n             zero_formats[0] = '%Y'\n             # if we are showing years, we can drop the year from month",
+  "error": null
+}

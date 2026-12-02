@@ -1,0 +1,13 @@
+{
+  "instance_id": "pydata__xarray-6721",
+  "perturbation": "paraphrase",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 3243,
+  "completion_tokens": 661,
+  "latency_sec": 2.0308,
+  "patch_valid_syntax": true,
+  "patch_diff": "An issue where querying the `chunks` property on a Zarr-backed xarray dataset unexpectedly triggers loading the full array into RAM can be fixed by implementing `chunks` or `chunksizes` attribute/property on `ZarrArrayWrapper` (or ensuring the backend array exposes chunks). Let's check `ZarrArrayWrapper` in `xarray/backends/zarr.py`.\n\nLooking at `ZarrArrayWrapper`:\n```python\nclass ZarrArrayWrapper(BackendArray):\n    __slots__ = (\"datastore\", \"dtype\", \"shape\", \"variable_name\")\n\n    def __init__(self, variable_name, datastore):\n        self.datastore = datastore\n        self.variable_name = variable_name\n\n        array = self.get_array()\n        self.shape = array.shape\n\n        dtype = array.dtype\n        self.dtype = dtype\n\n    def get_array(self):\n        return self.datastore.zarr_group[self.variable_name]\n```\n`BackendArrays` can define a `chunks` property to support chunk sizes inspection (used by `get_chunksizes`), preventing coercion via `np.asarray(...)` when checking `hasattr(v.data, \"chunks\")`.\n\nLet's check `xarray/backends/zarr.py` to see what `array.chunks` provides for a zarr array. A zarr array has `.chunks`.\n\nLet's add a `chunks` property to `ZarrArrayWrapper`.\n\n```python\n    @property\n    def chunks(self):\n        return self.get_array().chunks\n```\n\nLet's verify via unified diff for `xarray/backends/zarr.py`:\n\n```diff\n--- a/xarray/backends/zarr.py\n+++ b/xarray/backends/zarr.py\n@@ -70,6 +70,10 @@ class ZarrArrayWrapper(BackendArray):\n     def get_array(self):\n         return self.datastore.zarr_group[self.variable_name]\n \n+    @property\n+    def chunks(self):\n+        return self.get_array().chunks\n+\n     def __getitem__(self, key):\n         array = self.get_array()\n         if isinstance(key, indexing.BasicIndexer):\n```\n\nLet's output only the unified diff patch.--- a/xarray/backends/zarr.py\n+++ b/xarray/backends/zarr.py\n@@ -70,6 +70,10 @@ class ZarrArrayWrapper(BackendArray):\n     def get_array(self):\n         return self.datastore.zarr_group[self.variable_name]\n \n+    @property\n+    def chunks(self):\n+        return self.get_array().chunks\n+\n     def __getitem__(self, key):\n         array = self.get_array()\n         if isinstance(key, indexing.BasicIndexer):",
+  "error": null
+}

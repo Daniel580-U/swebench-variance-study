@@ -1,0 +1,13 @@
+{
+  "instance_id": "sympy__sympy-23950",
+  "perturbation": "paraphrase",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 3062,
+  "completion_tokens": 263,
+  "latency_sec": 1.4911,
+  "patch_valid_syntax": false,
+  "patch_diff": "--- a/sympy/logic/boolalg.py\n--- b/sympy/logic/boolalg.py\n@@ -512,6 +512,12 @@\n             return self\n         return fuzzy_not(self._eval_is_positive())\n \n+    def as_set(self):\n+        from sympy.sets.conditionset import ConditionSet\n+        free = self.free_symbols\n+        if len(free) == 1:\n+            return ConditionSet(free.pop(), self, S.UniversalSet)\n+        raise NotImplementedError\n \n class BooleanAtom(Boolean):\n     def _eval_subs(self, old, new/sympy/sets/contains.py\n--- b/sympy/sets/contains.py\n@@ -69,3 +69,9 @@\n     def _eval_as_relational(self, target):\n         return self\n+\n+    def as_set(self):\n+        from sympy.sets.sets import EmptySet\n+        if len(self.free_symbols) == 1:\n+            return self.args[1]\n+        return super().as_set()",
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-14629",
+  "perturbation": "paraphrase",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2975,
+  "completion_tokens": 512,
+  "latency_sec": 2.2259,
+  "patch_valid_syntax": true,
+  "patch_diff": "```diff\n--- a/sklearn/multioutput.py\n+++ b/sklearn/multioutput.py\n@@ -19,6 +19,7 @@ from .base import BaseEstimator, ClassifierMixin, MetaEstimatorMixin\n from .base import clone\n from .base import is_classifier\n from .utils import check_X_y, check_array\n+from .utils.metaestimators import available_if\n from .utils.multilabel import check_classification_targets\n from .utils.validation import check_is_fitted, axis0_safe_cast\n from .externals import joblib\n@@ -34,6 +35,11 @@ def _fit_estimator(estimator, X, y, sample_weight=None, **fit_params):\n     return estimator\n \n \n+def _estimator_has(attr):\n+    return (lambda self: hasattr(self.estimator, attr) or\n+            hasattr(self.estimators_[0], attr))\n+\n+\n class _MultiOutputEstimator(BaseEstimator, MetaEstimatorMixin,\n                              metaclass=ABCMeta):\n     @abstractmethod\n@@ -99,6 +105,15 @@ class _MultiOutputEstimator(BaseEstimator, MetaEstimatorMixin,\n         return self\n \n     @property\n+    def classes_(self):\n+        check_is_fitted(self)\n+        if hasattr(self.estimator, \"classes_\"):\n+            return [estimator.classes_ for estimator in self.estimators_]\n+        else:\n+            raise AttributeError(\n+                f\"Base estimator {self.estimator.__class__.__name__} has no 'classes_' attribute.\")\n+\n+    @property\n     def n_outputs_(self):\n         check_is_fitted(self)\n         return len(self.estimators_)\n@@ -166,6 +181,7 @@ class MultiOutputClassifier(ClassifierMixin, _MultiOutputEstimator):\n         super().fit(X, y, sample_weight=sample_weight)\n         return self\n \n+    @available_if(_estimator_has(\"predict_proba\"))\n     def predict_proba(self, X):\n         \"\"\"Probability estimates.\n         Returns batch probability estimates for each class output.",
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "instance_id": "matplotlib__matplotlib-20859",
+  "perturbation": "paraphrase",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 3099,
+  "completion_tokens": 293,
+  "latency_sec": 2.511,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/lib/matplotlib/figure.py\n+++ b/lib/matplotlib/figure.py\n@@ -1071,6 +1071,8 @@\n         artists = [self.patch, *self._axstack.as_list(), *self.texts,\n                    *self.artists, *self.legends, *self.colorbars,\n                    *self.tables]\n+        if self.subfigs:\n+            artists.extend(self.subfigs)\n         for ax in self._axstack.as_list():\n             artists.extend(ax.get_default_bbox_extra_artists())\n         return artists\n--- a/lib/matplotlib/legend.py\n+++ b/lib/matplotlib/legend.py\n@@ -1,5 +1,6 @@\n import logging\n from numbers import Number\n+from matplotlib.artist import Artist\n \n import numpy as np\n \n@@ -438,7 +439,7 @@\n         # canvas.\n         if isinstance(parent, Axes):\n             self.set_figure(parent.figure)\n-        elif isinstance(parent, Figure):\n+        elif isinstance(parent, FigureBase):\n             self.set_figure(parent)\n         else:\n             raise TypeError(\"Legend needs either Axes or Figure as parent\")",
+  "error": null
+}

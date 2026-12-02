@@ -1,0 +1,12 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-25973",
+  "run_id": 1,
+  "temperature": 0.7,
+  "seed": 43,
+  "prompt_tokens": 3231,
+  "completion_tokens": 188,
+  "latency_sec": 1.1884,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sklearn/feature_selection/_sequential.py\n+++ b/sklearn/feature_selection/_sequential.py\n@@ -107,7 +107,8 @@\n         If an integer, it specifies the number of folds in `KFold`,\n         if an CV estimator, the-cv split is unspecified.\n         - None, to use the default 5-fold cross validation,\n-        - integer, to specify the number of folds in `(Stratified)KFold`,\n+        - integer, to specify the number of folds in `(Stratified)KFold`.\n+        - An iterable yielding (train, test) splits as arrays of indices.\n \n         For int/None inputs, if the estimator is a classifier and ``y`` is\n         either binary or multiclass, :class:`StratifiedKFold` is used.",
+  "error": null
+}

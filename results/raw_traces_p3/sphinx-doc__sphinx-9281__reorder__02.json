@@ -1,0 +1,13 @@
+{
+  "instance_id": "sphinx-doc__sphinx-9281",
+  "perturbation": "reorder",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2625,
+  "completion_tokens": 468,
+  "latency_sec": 2.6428,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sphinx/util/inspect.py\n+++ b/sphinx/util/inspect.py\n@@ -10,6 +10,7 @@\n import builtins\n import enum\n import inspect\n+import sys\n import types\n import typing\n from inspect import *  # type: ignore\n@@ -342,6 +343,8 @@\n         return repr(object)\n     elif isinstance(object, enum.Enum):\n         return f\"{object.__class__.__name__}.{object.name}\"\n+    elif isinstance(object, enum.EnumMeta):\n+        return f\"{object.__name__}\"\n     elif isinstance(object, set):\n         return \"{%s}\" % \", \".join(object_description(x) for x in sorted(object))\n     elif isinstance(object, frozenset):\n--- a/tests/test_util_inspect.py\n+++ b/tests/test_util_inspect.py\n@@ -3,6 +3,7 @@\n \n import dataclasses\n import datetime\n+import enum\n import inspect\n import re\n import sys\n@@ -415,6 +416,14 @@\n     assert object_description(uuid.UUID('12345678123456781234567812345678')) == \\\n         \"UUID('12345678-1234-5678-1234-567812345678')\"\n \n+def test_object_description_enum():\n+    class MyEnum(enum.Enum):\n+        ValueA = 10\n+        ValueB = 20\n+\n+    assert object_description(MyEnum.ValueA) == 'MyEnum.ValueA'\n+    assert object_description(MyEnum) == 'MyEnum'\n+\n \n def test_signature():\n     def fn(x: int, y: int = 1, *args, **kwargs) -> None:",
+  "error": null
+}

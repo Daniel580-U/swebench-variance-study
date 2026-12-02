@@ -1,0 +1,12 @@
+{
+  "instance_id": "matplotlib__matplotlib-20859",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 43,
+  "prompt_tokens": 3416,
+  "completion_tokens": 284,
+  "latency_sec": 1.3676,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/lib/matplotlib/figure.py\n+++ b/lib/matplotlib/figure.py\n@@ -829,8 +829,9 @@\n         \"\"\"\n         Return a list of artists to be added to the bbox calculation\n         \"\"\"\n-        artists = [*self.get_axes()]\n-        for c in self.patches:\n+        artists = [*self.get_axes(), *self.subfigs]\n+        for subfig in self.subfigs:\n             artists.extend(subfig.get_default_bbox_extra_artists())\n+        for c in self.patches:\n             artists.append(c)\n         return artists\n--- a/lib/matplotlib/legend.py\n+++ b/lib/matplotlib/legend.py\n@@ -438,8 +438,8 @@\n         self.set_alignment(alignment)\n \n         if not isinstance(self.parent, (Axes, FigureBase)):\n-            raise TypeError(\"Legend needs either Axes or Figure as parent\")\n-        \n+            raise TypeError(\"Legend needs either Axes or FigureBase as parent\")\n+\n         # parent is now either a Figure or an Axes\n         if isinstance(self.parent, Axes):\n             self.parent.legend_ = self",
+  "error": null
+}

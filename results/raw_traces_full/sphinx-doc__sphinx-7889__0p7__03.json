@@ -1,0 +1,12 @@
+{
+  "instance_id": "sphinx-doc__sphinx-7889",
+  "run_id": 3,
+  "temperature": 0.7,
+  "seed": 45,
+  "prompt_tokens": 2424,
+  "completion_tokens": 227,
+  "latency_sec": 1.2213,
+  "patch_valid_syntax": true,
+  "patch_diff": "An issue where generic-typed classes (subclassing generic types or using TypeVars) cause a `TypeError` when autodoc's mock makes a subclass due to attribute concatenation (`module + '.' + name`) has been resolved.\n\nHere is the patch:\n\n```diff\n--- a/sphinx/ext/autodoc/mock.py\n+++ b/sphinx/ext/autodoc/mock.py\n@@ -73,7 +73,10 @@\n def _make_subclass(name: str, module: str, superclass: Any = _MockObject,\n                    attributes: Any = None) -> Any:\n-    attrs = {'__module__': module, '__display_name__': module + '.' + name}\n+    display_name = module\n+    if isinstance(name, str):\n+        display_name += '.' + name\n+    attrs = {'__module__': module, '__display_name__': display_name}\n     attrs.update(attributes or {})\n     return type(name, (superclass,), attrs)\n```",
+  "error": null
+}

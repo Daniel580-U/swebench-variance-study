@@ -1,0 +1,12 @@
+{
+  "instance_id": "sphinx-doc__sphinx-10673",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2628,
+  "completion_tokens": 193,
+  "latency_sec": 1.4736,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/sphinx/environment/collectors/toctree.py\n+++ b/sphinx/environment/collectors/toctree.py\n@@ -21,6 +21,8 @@\n from sphinx.util.nodes import process_only_nodes\n \n \n+BURST_DOCNAMES = {'genindex', 'modindex', 'search'}\n+\n class TocTreeCollector(BuildEnvironmentCollector):\n     \"\"\"Build environment collector for toctree nodes.\"\"\"\n \n@@ -220,6 +222,8 @@\n             for entry in toctree['entries']:\n                 # entry is (title, href)\n                 ref = entry[1]\n+                if ref in BURST_DOCNAMES:\n+                    continue\n                 if ref == 'self':\n                     ref = node.docname\n                 elif ref not in env.all_docs:",
+  "error": null
+}

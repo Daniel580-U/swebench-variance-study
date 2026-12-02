@@ -1,0 +1,12 @@
+{
+  "instance_id": "django__django-11848",
+  "run_id": 2,
+  "temperature": 0.7,
+  "seed": 44,
+  "prompt_tokens": 2387,
+  "completion_tokens": 254,
+  "latency_sec": 1.3403,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/django/utils/http.py\n+++ b/django/utils/http.py\n@@ -1,3 +1,4 @@\n+import datetime\n import calendar\n import re\n import urllib.parse\n@@ -176,9 +177,10 @@\n         year = int(m.group('year'))\n         month = MONTHS.index(m.group('mon').lower()) + 1\n         day = int(m.group('day'))\n+        current_year = datetime.datetime.utcnow().year\n         if year < 100:\n-            if year < 70:\n-                year += 2000\n-            else:\n-                year += 1900\n+            current_century = current_year - (current_year % 100)\n+            year += current_century\n+            if year > current_year + 50:\n+                year -= 100\n         hour = int(m.group('hour'))\n         minute = int(m.group('min'))\n         second = int(m.group('sec'))",
+  "error": null
+}

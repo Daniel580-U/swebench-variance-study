@@ -1,0 +1,13 @@
+{
+  "instance_id": "psf__requests-1142",
+  "perturbation": "reorder",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 44,
+  "prompt_tokens": 2613,
+  "completion_tokens": 111,
+  "latency_sec": 1.7245,
+  "patch_valid_syntax": true,
+  "patch_diff": "--- a/requests/models.py\n+++ b/requests/models.py\n@@ -348,7 +348,7 @@\n         body = None\n         content_type = None\n \n-        if not data and isinstance(data, (str, unicode, list, tuple, dict)):\n+        if not data and isinstance(data, (str, unicode, list, tuple, dict)) and self.method != 'GET':\n             body = ''\n \n         elif data:",
+  "error": null
+}
