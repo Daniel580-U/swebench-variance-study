@@ -1,0 +1,17 @@
+{
+  "instance_id": "pylint-dev__pylint-6528",
+  "backend": "ollama",
+  "model": "qwen2.5:latest",
+  "run_id": 2,
+  "temperature": 0.7,
+  "seed": 44,
+  "prompt_tokens": 1819,
+  "completion_tokens": 171,
+  "latency_sec": 64.1567,
+  "finish_reason": "STOP",
+  "truncated": false,
+  "raw_response": "```json\n{\"file\": \"pylint/checkers/base/name_checker/checker.py\", \"search\": \"C0104: Disallowed name \\\"bar\\\" \\(disallowed-name\\)\\nbar\\.py:1:0: C0114: Missing module docstring \\(missing-module-docstring\\)\\nbar\\.py:1:0: W0611: Unused import re \\(unused-import\\)\\nC0104: Disallowed name \\\"foo\\\" \\(disallowed-name\\)\\n\\.a\\/foo\\.py:1:0: C0114: Missing module docstring \\(missing-module-docstring\\)\\n\\.a\\/foo\\.py:1:0: W0611: Unused import re \\(unused-import\\)\\n\", \"replace\": \"\"}\n```",
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": ""
+}

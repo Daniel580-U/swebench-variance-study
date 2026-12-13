@@ -1,0 +1,17 @@
+{
+  "instance_id": "pydata__xarray-6721",
+  "backend": "ollama",
+  "model": "qwen2.5:latest",
+  "run_id": 1,
+  "temperature": 0.7,
+  "seed": 43,
+  "prompt_tokens": 2055,
+  "completion_tokens": 376,
+  "latency_sec": 135.1185,
+  "finish_reason": "STOP",
+  "truncated": false,
+  "raw_response": "```json\n{\"file\": \"xarray/backends/zarr.py\", \"search\": \"    if var_chunks and not enc_chunks:\\n        if any(len(set(chunks[:-1])) > 1 for chunks in var_chunks):\\n            raise ValueError(\\n                \\\"Zarr requires uniform chunk sizes except for final chunk. \\\"\\n                f\\\"Variable named {name!r} has incompatible dask chunks: {var_chunks!r}. \\\"\\n                \\\"Consider rechunking using `chunk()`.\\\",\\n            )\\n        if any((chunks[0] < chunks[-1]) for chunks in var_chunks):\\n            raise ValueError(\\n                \\\"Final chunk of Zarr array must be the same size or smaller \\\"\\n                f\\\"than the first. Variable named {name!r} has incompatible Dask chunks {var_chunks!r}.\\\"\\n                \\\"Consider either rechunking using `chunk()` or instead deleting \\\"\\n                \\\"or modifying `encoding['chunks']`.\\\",\\n            )\\n        # return the first chunk for each dimension\\n        return tuple(chunk[0] for chunk in var_chunks)\", \"replace\": \"    if var_chunks and not enc_chunks:\\n        # Zarr requires uniform chunk sizes except for the final chunk, and the final chunk should not be smaller than the first.\\n        if any(len(set(chunks[:-1])) > 1 for chunks in var_chunks):\\n            return tuple(chunk[0] for chunk in var_chunks)\\n        if any((chunks[0] < chunks[-1]) for chunks in var_chunks):\\n            return tuple(chunk[0] for chunk in var_chunks)\\n        # return the first chunk for each dimension\\n        return tuple(chunk[0] for chunk in var_chunks)\"}\n```",
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": ""
+}

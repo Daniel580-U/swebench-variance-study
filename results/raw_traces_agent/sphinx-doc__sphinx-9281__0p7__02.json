@@ -1,0 +1,42 @@
+{
+  "instance_id": "sphinx-doc__sphinx-9281",
+  "backend": "gemini_native",
+  "run_id": 2,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.7,
+  "seed": 44,
+  "turns_used": 2,
+  "prompt_tokens": 14288,
+  "completion_tokens": 99,
+  "thoughts_tokens": 0,
+  "latency_sec": 1.8731,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/sphinx/util/inspect.py b/sphinx/util/inspect.py\n--- a/sphinx/util/inspect.py\n+++ b/sphinx/util/inspect.py\n@@ -442,7 +442,9 @@\n                      (object_description(key), object_description(object[key]))\n                      for key in sorted_keys)\n             return \"{%s}\" % \", \".join(items)\n-    if isinstance(object, set):\n+    if isinstance(object, Enum):\n+        return \"%s.%s\" % (object.__class__.__name__, object.name)\n+    elif isinstance(object, set):\n         try:\n             sorted_values = sorted(object)\n         except TypeError:\n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "object_description"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"object_description\"}, \"id\": \"call_6018296403304573336\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3vXbuf7QrycouhBHOzoUnGwlMYuyLBLPsDi99Qjsd76LSR/rqde+YsLS3OlmNe/DdyjdYUrqUQZqqtaIGQ7HukDH4WPSthsqVEpS4Qx36Y6igJlZdOMFjDYiNlbUO2znpdxyod0M4Bh8A0rTn0zcT9BmYro+MGcd4QdudELNmzZsYo9tiCpEEDaUsSNRFWriaIvqpkohsaps233Og==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"sphinx/util/inspect.py\", \"search\": \"    if isinstance(object, set):\", \"replace\": \"    if isinstance(object, Enum):\\n        return \\\"%s.%s\\\" % (object.__class__.__name__, object.name)\\n    elif isinstance(object, set):\"}]}, \"id\": \"call_16098825545552843199\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3t7UVaXNZgBIa/rXQXhtzj3vjkVzow2j/skdV/GEdoljY0InJ6b2eMjUQ1GsS8pLtF0HBw/MlK8tpq6wibgL/7yjfkOeQG6SSIbOuwZr/lWlwNV4hPb5hlN9cBbi/JaGmIM/csXP8u9I1L/CgbvI6ueoinUw00DsyaOjTLAGmnqU8HnAy/FdjjPVcqsqy1YspICVdZqn6m459FhIA==\"}]"
+  ],
+  "error": null
+}

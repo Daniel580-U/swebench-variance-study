@@ -1,0 +1,17 @@
+diff --git a/seaborn/_core/plot.py b/seaborn/_core/plot.py
+--- a/seaborn/_core/plot.py
++++ b/seaborn/_core/plot.py
+@@ -833,6 +833,13 @@
+         # Process the scale spec for coordinate variables and transform their data
+         coord_vars = [v for v in self._variables if re.match(r"^x|y", v)]
+         plotter._setup_scales(self, common, layers, coord_vars)
++
++        for axis in ["x", "y"]:
++            if axis in plotter._scales and isinstance(plotter._scales[axis], Nominal):
++                for ax in plotter._subplots:
++                    getattr(ax, f"set_{axis}lim")(-0.5, len(plotter._scales[axis].converter.level_units) - 0.5, autoscale=False)
++                    ax.invert_yaxis() if axis == "y" else None
++                    ax.grid(False, which="both", axis=axis)
+ 
+         # Apply statistical transform(s)
+         plotter._compute_stats(self, layers)

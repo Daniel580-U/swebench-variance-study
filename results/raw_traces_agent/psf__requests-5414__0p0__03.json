@@ -1,0 +1,51 @@
+{
+  "instance_id": "psf__requests-5414",
+  "backend": "gemini_native",
+  "run_id": 3,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 14219,
+  "completion_tokens": 363,
+  "thoughts_tokens": 0,
+  "latency_sec": 2.76,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "_get_idna_encoded_host"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"_get_idna_encoded_host\"}, \"id\": \"call_2606724301987697020\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3vJV42W0NaOSjMmIRHvHfIfYIo8ABIJnZ8fjXP55GFdAtVEAVttGEuTyn1FNNnX5aJ1FG/aEj2U5q120tWI/CwBuigCH3cQd/ZWGabvxL2lPxCPY82YhwtjuWBsNaYpHbz+hXzjg6Xg24hg9cUqjfYJitiiZau5uoIyE+3m+nN6ekR47k9ltCA9HXtWctpF7zeu9XnLb6LPrqWXlg==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"    def _get_idna_encoded_host(host):\\n        import idna\\n        try:\\n            return idna.encode(host, uts46=True).decode('utf-8')\\n        except idna.IDNAError:\\n            raise InvalidURL('URL has an invalid label.')\", \"replace\": \"    def _get_idna_encoded_host(host):\\n        import idna\\n        try:\\n            return idna.encode(host, uts46=True).decode('utf-8')\\n        except (UnicodeError, idna.IDNAError):\\n            raise InvalidURL('URL has an invalid label.')\", \"file\": \"requests/models.py\"}]}, \"id\": \"call_9160436970040435106\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3uj0YxWneW/LZdu4dBO+EKRzrPVWySVYXZZhxSoT5flm/mf1trWcBLdjlCR5a39cyERne0ExruWZnmKSEtrOPIGKKq9m3KHzLgv7F+b25zaUKqzNNWnONFRUgDZ7ER/7T7BO8zTXmhaPQeH2BSCbOIVqLIaflEGrtPISktG6E++zSP4job/rCS4ftPZhQpSuSu4SZ5A95g/MpGUtg==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"requests/models.py\", \"replace\": \"    def _get_idna_encoded_host(host):\\n        import idna\\n        try:\\n            return idna.encode(host, uts46=True).decode('utf-8')\\n        except (UnicodeError, idna.IDNAError):\\n            raise InvalidURL('URL has an invalid label.')\", \"search\": \"    def _get_idna_encoded_host(host):\\n        import idna\\n        try:\\n            return idna.encode(host, uts46=True).decode('utf-8')\\n        except idna.IDNAError:\\n            raise UnicodeError\"}]}, \"id\": \"call_7804195625636472505\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3vtLF3LQu85iVl6JO/wKKnNo6AedYss1VWW3qSmbZPYXtXrXFWezpHQ/hfHMPK5m6dHLZ4eML3WAto4m2V9VTsgLIM6OWjHEFtRSECs+D/Qwnpj0/ZZ0ao3fmtqhC0Pb8wmhAZwWBXrzF/M4mTXVyIp4wD7R2ZxBrOTGOzaRx7D24txAOQIZY35bvkv57XP6noM3KI+ZecPkEq6nQ==\"}]"
+  ],
+  "error": null
+}

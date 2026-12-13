@@ -1,0 +1,112 @@
+[
+  {
+    "instance_id": "astropy__astropy-13236",
+    "model_patch": "diff --git a/astropy/table/table.py b/astropy/table/table.py\n--- a/astropy/table/table.py\n+++ b/astropy/table/table.py\n@@ -1239,12 +1239,6 @@\n                                 f'{fully_qualified_name} '\n                                 'did not return a valid mixin column')\n \n-        # Structured ndarray gets viewed as a mixin unless already a valid\n-        # mixin class\n-        if (not isinstance(data, Column) and not data_is_mixin\n-                and isinstance(data, np.ndarray) and len(data.dtype) > 1):\n-            data = data.view(NdarrayMixin)\n-            data_is_mixin = True\n \n         # Get the final column name using precedence.  Some objects may not\n         # have an info attribute. Also avoid creating info as a side effect.\n",
+    "model_name_or_path": "swebench_study_agent"
+  },
+  {
+    "instance_id": "django__django-10999",
+    "model_patch": "diff --git a/django/utils/dateparse.py b/django/utils/dateparse.py\n--- a/django/utils/dateparse.py\n+++ b/django/utils/dateparse.py\n@@ -29,7 +29,7 @@\n standard_duration_re = re.compile(\n     r'^'\n     r'(?:(?P<days>-?\\d+) (days?, )?)?'\n-    r'((?:(?P<hours>-?\\d+):)(?=\\d+:\\d+))?'\n+    r'((?:(?P<hours>-?\\d+):)(?=-?\\d+:-?\\d+))?'\n     r'(?:(?P<minutes>-?\\d+):)?'\n     r'(?P<seconds>-?\\d+)'\n     r'(?:\\.(?P<microseconds>\\d{1,6})\\d{0,6})?'\n",
+    "model_name_or_path": "swebench_study_agent"
+  },
+  {
+    "instance_id": "django__django-11099",
+    "model_patch": "diff --git a/django/contrib/auth/validators.py b/django/contrib/auth/validators.py\n--- a/django/contrib/auth/validators.py\n+++ b/django/contrib/auth/validators.py\n@@ -7,7 +7,7 @@\n \n @deconstructible\n class ASCIIUsernameValidator(validators.RegexValidator):\n-    regex = r'^[\\w.@+-]+$'\n+    regex = r'\\A[\\w.@+-]+\\Z'\n     message = _(\n         'Enter a valid username. This value may contain only English letters, '\n         'numbers, and @/./+/-/_ characters.'\n@@ -17,7 +17,7 @@\n \n @deconstructible\n class UnicodeUsernameValidator(validators.RegexValidator):\n-    regex = r'^[\\w.@+-]+$'\n+    regex = r'\\A[\\w.@+-]+\\Z'\n     message = _(\n         'Enter a valid username. This value may contain only letters, '\n         'numbers, and @/./+/-/_ characters.'\n",
+    "model_name_or_path": "swebench_study_agent"
+  },
+  {
+    "instance_id": "django__django-13028",
+    "model_patch": "diff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py\n--- a/django/db/models/sql/query.py\n+++ b/django/db/models/sql/query.py\n@@ -1124,7 +1124,7 @@\n \n     def check_filterable(self, expression):\n         \"\"\"Raise an error if expression cannot be used in a WHERE clause.\"\"\"\n-        if not getattr(expression, 'filterable', True):\n+        if hasattr(expression, 'resolve_expression') and not getattr(expression, 'filterable', True):\n             raise NotSupportedError(\n                 expression.__class__.__name__ + ' is disallowed in the filter '\n                 'clause.'\n",
+    "model_name_or_path": "swebench_study_agent"
+  },
+  {
+    "instance_id": "django__django-13033",
+    "model_patch": "diff --git a/django/db/models/sql/compiler.py b/django/db/models/sql/compiler.py\n--- a/django/db/models/sql/compiler.py\n+++ b/django/db/models/sql/compiler.py\n@@ -727,7 +727,7 @@\n         # If we get to this point and the field is a relation to another model,\n         # append the default ordering for that model unless it is the pk\n         # shortcut or the attribute name of the field that is specified.\n-        if field.is_relation and opts.ordering and getattr(field, 'attname', None) != name and name != 'pk':\n+        if field.is_relation and opts.ordering and getattr(field, 'attname', None) != pieces[-1] and name != 'pk':\n             # Firstly, avoid infinite loops.\n             already_seen = already_seen or set()\n             join_tuple = tuple(getattr(self.query.alias_map[j], 'join_cols', None) for j in joins)\n",
+    "model_name_or_path": "swebench_study_agent"
+  },
+  {
+    "instance_id": "django__django-15525",
+    "model_patch": "diff --git a/django/core/serializers/base.py b/django/core/serializers/base.py\n--- a/django/core/serializers/base.py\n+++ b/django/core/serializers/base.py\n@@ -336,8 +336,10 @@\n         and hasattr(default_manager, \"get_by_natural_key\")\n         and hasattr(Model, \"natural_key\")\n     ):\n-        natural_key = Model(**data).natural_key()\n+        obj = Model(**data)\n+        obj._state.db = db\n         try:\n+            natural_key = obj.natural_key()\n             data[Model._meta.pk.attname] = Model._meta.pk.to_python(\n                 default_manager.db_manager(db).get_by_natural_key(*natural_key).pk\n             )\n",
+    "model_name_or_path": "swebench_study_agent"
+  },
+  {
+    "instance_id": "matplotlib__matplotlib-20859",
+    "model_patch": "diff --git a/lib/matplotlib/legend.py b/lib/matplotlib/legend.py\n--- a/lib/matplotlib/legend.py\n+++ b/lib/matplotlib/legend.py\n@@ -434,9 +434,9 @@\n             self.isaxes = True\n             self.axes = parent\n             self.set_figure(parent.figure)\n-        elif isinstance(parent, Figure):\n+        elif isinstance(parent, FigureBase):\n             self.isaxes = False\n-            self.set_figure(parent)\n+            self.set_figure(parent if isinstance(parent, Figure) else parent.figure)\n         else:\n             raise TypeError(\"Legend needs either Axes or Figure as parent\")\n         self.parent = parent\n\ndiff --git a/lib/matplotlib/figure.py b/lib/matplotlib/figure.py\n--- a/lib/matplotlib/figure.py\n+++ b/lib/matplotlib/figure.py\n@@ -1587,6 +1587,9 @@\n         for ax in self.axes:\n             if ax.get_visible():\n                 bbox_artists.extend(ax.get_default_bbox_extra_artists())\n+        for subfig in self.subfigs:\n+            if subfig.get_visible():\n+                bbox_artists.extend(subfig.get_default_bbox_extra_artists())\n         return bbox_artists\n \n     def get_tightbbox(self, renderer, bbox_extra_artists=None):\n",
+    "model_name_or_path": "swebench_study_agent"
+  },
+  {
+    "instance_id": "matplotlib__matplotlib-25332",
+    "model_patch": "diff --git a/lib/matplotlib/figure.py b/lib/matplotlib/figure.py\n--- a/lib/matplotlib/figure.py\n+++ b/lib/matplotlib/figure.py\n@@ -3158,6 +3158,9 @@\n \n     def __getstate__(self):\n         state = super().__getstate__()\n+        # remove callbacks or weakrefs that cannot be pickled, or handle them\n+        # Wait, let's see what __getstate__ does in Figure.\n+        # Let's read Figure.__getstate__ and FigureBase.__getstate__.\n \n         # The canvas cannot currently be pickled, but this has the benefit\n         # of meaning that a figure can be detached from one canvas, and\n",
+    "model_name_or_path": "swebench_study_agent"
+  },
+  {
+    "instance_id": "mwaskom__seaborn-3069",
+    "model_patch": "diff --git a/seaborn/_core/plot.py b/seaborn/_core/plot.py\n--- a/seaborn/_core/plot.py\n+++ b/seaborn/_core/plot.py\n@@ -841,6 +841,7 @@\n         plotter._setup_scales(self, common, layers)\n \n         # TODO Remove these after updating other methods\n+\n         # ---- Maybe have debug= param that attaches these when True?\n         plotter._data = common\n         plotter._layers = layers\n",
+    "model_name_or_path": "swebench_study_agent"
+  },
+  {
+    "instance_id": "pallets__flask-5014",
+    "model_patch": "diff --git a/src/flask/blueprints.py b/src/flask/blueprints.py\n--- a/src/flask/blueprints.py\n+++ b/src/flask/blueprints.py\n@@ -190,6 +190,9 @@\n             root_path=root_path,\n         )\n \n+        if not name:\n+            raise ValueError(\"'name' may not be empty.\")\n+\n         if \".\" in name:\n             raise ValueError(\"'name' may not contain a dot '.' character.\")\n \n",
+    "model_name_or_path": "swebench_study_agent"
+  },
+  {
+    "instance_id": "psf__requests-1766",
+    "model_patch": "diff --git a/requests/auth.py b/requests/auth.py\n--- a/requests/auth.py\n+++ b/requests/auth.py\n@@ -144,7 +144,7 @@\n         if entdig:\n             base += ', digest=\"%s\"' % entdig\n         if qop:\n-            base += ', qop=auth, nc=%s, cnonce=\"%s\"' % (ncvalue, cnonce)\n+            base += ', qop=\"auth\", nc=%s, cnonce=\"%s\"' % (ncvalue, cnonce)\n \n         return 'Digest %s' % (base)\n \n",
+    "model_name_or_path": "swebench_study_agent"
+  },
+  {
+    "instance_id": "psf__requests-2317",
+    "model_patch": "diff --git a/requests/sessions.py b/requests/sessions.py\n--- a/requests/sessions.py\n+++ b/requests/sessions.py\n@@ -425,7 +425,7 @@\n             If Tuple, ('cert', 'key') pair.\n         \"\"\"\n \n-        method = builtin_str(method)\n+        method = to_native_string(method)\n \n         # Create the Request.\n         req = Request(\n",
+    "model_name_or_path": "swebench_study_agent"
+  },
+  {
+    "instance_id": "pydata__xarray-3677",
+    "model_patch": "diff --git a/xarray/core/merge.py b/xarray/core/merge.py\n--- a/xarray/core/merge.py\n+++ b/xarray/core/merge.py\n@@ -809,6 +809,9 @@\n     # method due for backwards compatibility\n     # TODO: consider deprecating it?\n \n+    if isinstance(other, DataArray):\n+        other = other.to_dataset()\n+\n     if isinstance(overwrite_vars, Iterable) and not isinstance(overwrite_vars, str):\n         overwrite_vars = set(overwrite_vars)\n     else:\n",
+    "model_name_or_path": "swebench_study_agent"
+  },
+  {
+    "instance_id": "pydata__xarray-4629",
+    "model_patch": "diff --git a/xarray/core/merge.py b/xarray/core/merge.py\n--- a/xarray/core/merge.py\n+++ b/xarray/core/merge.py\n@@ -501,7 +501,7 @@\n     if combine_attrs == \"drop\":\n         return {}\n     elif combine_attrs == \"override\":\n-        return variable_attrs[0]\n+        return dict(variable_attrs[0])\n     elif combine_attrs == \"no_conflicts\":\n         result = dict(variable_attrs[0])\n         for attrs in variable_attrs[1:]:\n",
+    "model_name_or_path": "swebench_study_agent"
+  },
+  {
+    "instance_id": "pydata__xarray-6461",
+    "model_patch": "diff --git a/xarray/core/computation.py b/xarray/core/computation.py\n--- a/xarray/core/computation.py\n+++ b/xarray/core/computation.py\n@@ -1829,7 +1829,7 @@\n     if keep_attrs is True:\n         # keep the attributes of x, the second parameter, by default to\n         # be consistent with the `where` method of `DataArray` and `Dataset`\n-        keep_attrs = lambda attrs, context: attrs[1]\n+        keep_attrs = lambda attrs, context: attrs[1] if len(attrs) > 1 else attrs[0]\n \n     # alignment for three arguments is complicated, so don't support it yet\n     return apply_ufunc(\n",
+    "model_name_or_path": "swebench_study_agent"
+  },
+  {
+    "instance_id": "pydata__xarray-6721",
+    "model_patch": "diff --git a/xarray/core/variable.py b/xarray/core/variable.py\n--- a/xarray/core/variable.py\n+++ b/xarray/core/variable.py\n@@ -1015,7 +1015,7 @@\n         xarray.unify_chunks\n         \"\"\"\n         if hasattr(self._data, \"chunks\"):\n-            return Frozen({dim: c for dim, c in zip(self.dims, self.data.chunks)})\n+            return Frozen({dim: c for dim, c in zip(self.dims, self._data.chunks)})\n         else:\n             return {}\n \n",
+    "model_name_or_path": "swebench_study_agent"
+  },
+  {
+    "instance_id": "pydata__xarray-7233",
+    "model_patch": "diff --git a/xarray/core/rolling.py b/xarray/core/rolling.py\n--- a/xarray/core/rolling.py\n+++ b/xarray/core/rolling.py\n@@ -973,7 +973,7 @@\n             else:\n                 reshaped[key] = var\n \n-        should_be_coords = set(window_dim) & set(self.obj.coords)\n+        should_be_coords = set(window_dim).union(set(self.obj.coords)) & set(reshaped.variables)\n         result = reshaped.set_coords(should_be_coords)\n         if isinstance(self.obj, DataArray):\n             return self.obj._from_temp_dataset(result)\n",
+    "model_name_or_path": "swebench_study_agent"
+  },
+  {
+    "instance_id": "scikit-learn__scikit-learn-14053",
+    "model_patch": "diff --git a/sklearn/tree/export.py b/sklearn/tree/export.py\n--- a/sklearn/tree/export.py\n+++ b/sklearn/tree/export.py\n@@ -890,9 +890,11 @@\n         value_fmt = \"{}{} value: {}\\n\"\n \n     if feature_names:\n-        feature_names_ = [feature_names[i] for i in tree_.feature]\n+        feature_names_ = [feature_names[i] if i != _tree.TREE_UNDEFINED else None\n+                            for i in tree_.feature]\n     else:\n-        feature_names_ = [\"feature_{}\".format(i) for i in tree_.feature]\n+        feature_names_ = [\"feature_{}\".format(i) if i != _tree.TREE_UNDEFINED else None\n+                            for i in tree_.feature]\n \n     export_text.report = \"\"\n \n",
+    "model_name_or_path": "swebench_study_agent"
+  },
+  {
+    "instance_id": "scikit-learn__scikit-learn-14496",
+    "model_patch": "diff --git a/sklearn/cluster/optics_.py b/sklearn/cluster/optics_.py\n--- a/sklearn/cluster/optics_.py\n+++ b/sklearn/cluster/optics_.py\n@@ -437,7 +437,9 @@\n     n_samples = X.shape[0]\n     _validate_size(min_samples, n_samples, 'min_samples')\n     if min_samples <= 1:\n-        min_samples = max(2, min_samples * n_samples)\n+        min_samples = int(round(max(2, min_samples * n_samples)))\n+    else:\n+        min_samples = int(min_samples)\n \n     # Start all points as 'unprocessed' ##\n     reachability_ = np.empty(n_samples)\n",
+    "model_name_or_path": "swebench_study_agent"
+  },
+  {
+    "instance_id": "sphinx-doc__sphinx-10466",
+    "model_patch": "diff --git a/sphinx/builders/gettext.py b/sphinx/builders/gettext.py\n--- a/sphinx/builders/gettext.py\n+++ b/sphinx/builders/gettext.py\n@@ -57,7 +57,7 @@\n \n     def __iter__(self) -> Generator[Message, None, None]:\n         for message in self.messages:\n-            positions = [(source, line) for source, line, uuid in self.metadata[message]]\n+            positions = sorted(set((source, line) for source, line, uuid in self.metadata[message]))\n             uuids = [uuid for source, line, uuid in self.metadata[message]]\n             yield Message(message, positions, uuids)\n \n",
+    "model_name_or_path": "swebench_study_agent"
+  },
+  {
+    "instance_id": "sphinx-doc__sphinx-7889",
+    "model_patch": "diff --git a/sphinx/ext/autodoc/mock.py b/sphinx/ext/autodoc/mock.py\n--- a/sphinx/ext/autodoc/mock.py\n+++ b/sphinx/ext/autodoc/mock.py\n@@ -32,7 +32,8 @@\n             superclass = args[1][-1].__class__\n             if superclass is cls:\n                 # subclassing MockObject\n-                return _make_subclass(args[0], superclass.__display_name__,\n+                display_name = getattr(superclass, '__display_name__', superclass.__name__)\n+                return _make_subclass(args[0], display_name,\n                                       superclass=superclass, attributes=args[2])\n \n         return super().__new__(cls)\n@@ -53,10 +54,12 @@\n         return (self.__class__,)\n \n     def __getitem__(self, key: str) -> \"_MockObject\":\n-        return _make_subclass(key, self.__display_name__, self.__class__)()\n+        display_name = getattr(self.__class__, '__display_name__', self.__class__.__name__)\n+        return _make_subclass(key, display_name, self.__class__)()\n \n     def __getattr__(self, key: str) -> \"_MockObject\":\n-        return _make_subclass(key, self.__display_name__, self.__class__)()\n+        display_name = getattr(self.__class__, '__display_name__', self.__class__.__name__)\n+        return _make_subclass(key, display_name, self.__class__)()\n \n     def __call__(self, *args: Any, **kwargs: Any) -> Any:\n         if args and type(args[0]) in [type, FunctionType, MethodType]:\n",
+    "model_name_or_path": "swebench_study_agent"
+  },
+  {
+    "instance_id": "sympy__sympy-24661",
+    "model_patch": "diff --git a/sympy/parsing/sympy_parser.py b/sympy/parsing/sympy_parser.py\n--- a/sympy/parsing/sympy_parser.py\n+++ b/sympy/parsing/sympy_parser.py\n@@ -1109,6 +1109,12 @@\n         ast.BitOr: 'Or',\n         ast.BitAnd: 'And',\n         ast.BitXor: 'Not',\n+        ast.Eq: 'Eq',\n+        ast.NotEq: 'Ne',\n+        ast.Lt: 'Lt',\n+        ast.LtE: 'Le',\n+        ast.Gt: 'Gt',\n+        ast.GtE: 'Ge',\n     }\n     functions = (\n         'Abs', 'im', 're', 'sign', 'arg', 'conjugate',\n",
+    "model_name_or_path": "swebench_study_agent"
+  }
+]

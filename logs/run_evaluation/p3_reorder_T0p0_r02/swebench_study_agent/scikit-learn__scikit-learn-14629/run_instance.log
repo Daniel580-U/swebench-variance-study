@@ -1,0 +1,50 @@
+2026-12-13 02:07:13,676 - INFO - Creating container for scikit-learn__scikit-learn-14629...
+2026-12-13 02:07:15,269 - INFO - Container for scikit-learn__scikit-learn-14629 created: b0f8dd5cddc360604b01fe6eb9ae265a21b6beeda42a89950048950404a2199b
+2026-12-13 02:07:16,858 - INFO - Container for scikit-learn__scikit-learn-14629 started: b0f8dd5cddc360604b01fe6eb9ae265a21b6beeda42a89950048950404a2199b
+2026-12-13 02:07:16,861 - INFO - Intermediate patch for scikit-learn__scikit-learn-14629 written to logs\run_evaluation\p3_reorder_T0p0_r02\swebench_study_agent\scikit-learn__scikit-learn-14629\patch.diff, now applying to container...
+2026-12-13 02:07:17,228 - INFO - >>>>> Applied Patch:
+Checking patch sklearn/multioutput.py...
+Applied patch sklearn/multioutput.py cleanly.
+
+2026-12-13 02:07:19,070 - INFO - Git diff before:
+diff --git a/sklearn/multioutput.py b/sklearn/multioutput.py
+index 463b72d40..80fd99a62 100644
+--- a/sklearn/multioutput.py
++++ b/sklearn/multioutput.py
+@@ -121,6 +121,10 @@ class MultiOutputEstimator(BaseEstimator, MetaEstimatorMixin,
+                 sample_weight, first_time) for i in range(y.shape[1]))
+         return self
+ 
++    @property
++    def classes_(self):
++        return [estimator.classes_ for estimator in self.estimators_]
++
+     def fit(self, X, y, sample_weight=None):
+         """ Fit the model to data.
+         Fit a separate model for each output variable.
+2026-12-13 02:07:19,071 - INFO - Eval script for scikit-learn__scikit-learn-14629 written to logs\run_evaluation\p3_reorder_T0p0_r02\swebench_study_agent\scikit-learn__scikit-learn-14629\eval.sh; copying to container...
+2026-12-13 02:07:32,314 - INFO - Test runtime: 13.13 seconds
+2026-12-13 02:07:32,316 - INFO - Test output for scikit-learn__scikit-learn-14629 written to logs\run_evaluation\p3_reorder_T0p0_r02\swebench_study_agent\scikit-learn__scikit-learn-14629\test_output.txt
+2026-12-13 02:07:32,394 - INFO - Git diff after:
+diff --git a/sklearn/multioutput.py b/sklearn/multioutput.py
+index 463b72d40..80fd99a62 100644
+--- a/sklearn/multioutput.py
++++ b/sklearn/multioutput.py
+@@ -121,6 +121,10 @@ class MultiOutputEstimator(BaseEstimator, MetaEstimatorMixin,
+                 sample_weight, first_time) for i in range(y.shape[1]))
+         return self
+ 
++    @property
++    def classes_(self):
++        return [estimator.classes_ for estimator in self.estimators_]
++
+     def fit(self, X, y, sample_weight=None):
+         """ Fit the model to data.
+         Fit a separate model for each output variable.
+2026-12-13 02:07:32,394 - INFO - Grading answer for scikit-learn__scikit-learn-14629...
+2026-12-13 02:07:32,404 - INFO - report: {'scikit-learn__scikit-learn-14629': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': ['sklearn/tests/test_multioutput.py::test_multi_output_classes_[estimator1]'], 'failure': []}, 'PASS_TO_PASS': {'success': ['sklearn/tests/test_multioutput.py::test_multi_target_regression', 'sklearn/tests/test_multioutput.py::test_multi_target_regression_partial_fit', 'sklearn/tests/test_multioutput.py::test_multi_target_regression_one_target', 'sklearn/tests/test_multioutput.py::test_multi_target_sparse_regression', 'sklearn/tests/test_multioutput.py::test_multi_target_sample_weights_api', 'sklearn/tests/test_multioutput.py::test_multi_target_sample_weight_partial_fit', 'sklearn/tests/test_multioutput.py::test_multi_target_sample_weights', 'sklearn/tests/test_multioutput.py::test_multi_output_classification_partial_fit_parallelism', 'sklearn/tests/test_multioutput.py::test_multi_output_predict_proba', 'sklearn/tests/test_multioutput.py::test_multi_output_classification_partial_fit', 'sklearn/tests/test_multioutput.py::test_multi_output_classification_partial_fit_no_first_classes_exception', 'sklearn/tests/test_multioutput.py::test_multi_output_classification', 'sklearn/tests/test_multioutput.py::test_multiclass_multioutput_estimator', 'sklearn/tests/test_multioutput.py::test_multiclass_multioutput_estimator_predict_proba', 'sklearn/tests/test_multioutput.py::test_multi_output_classification_sample_weights', 'sklearn/tests/test_multioutput.py::test_multi_output_classification_partial_fit_sample_weights', 'sklearn/tests/test_multioutput.py::test_multi_output_exceptions', 'sklearn/tests/test_multioutput.py::test_classifier_chain_fit_and_predict_with_linear_svc', 'sklearn/tests/test_multioutput.py::test_classifier_chain_fit_and_predict_with_sparse_data', 'sklearn/tests/test_multioutput.py::test_classifier_chain_vs_independent_models', 'sklearn/tests/test_multioutput.py::test_base_chain_fit_and_predict', 'sklearn/tests/test_multioutput.py::test_base_chain_fit_and_predict_with_sparse_data_and_cv', 'sklearn/tests/test_multioutput.py::test_base_chain_random_order', 'sklearn/tests/test_multioutput.py::test_base_chain_crossval_fit_and_predict', 'sklearn/tests/test_multioutput.py::test_multi_output_classes_[estimator0]', 'sklearn/tests/test_multioutput.py::test_multi_output_classes_[estimator2]'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for scikit-learn__scikit-learn-14629: resolved: True
+2026-12-13 02:07:32,406 - INFO - Attempting to stop container sweb.eval.scikit-learn__scikit-learn-14629.p3_reorder_T0p0_r02...
+2026-12-13 02:07:49,182 - INFO - Container sweb.eval.scikit-learn__scikit-learn-14629.p3_reorder_T0p0_r02 stopped successfully.
+2026-12-13 02:07:49,183 - INFO - Attempting to remove container sweb.eval.scikit-learn__scikit-learn-14629.p3_reorder_T0p0_r02...
+2026-12-13 02:07:50,336 - INFO - Container sweb.eval.scikit-learn__scikit-learn-14629.p3_reorder_T0p0_r02 removed successfully.

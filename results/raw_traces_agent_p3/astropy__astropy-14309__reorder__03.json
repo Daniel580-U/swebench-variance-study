@@ -1,0 +1,43 @@
+{
+  "instance_id": "astropy__astropy-14309",
+  "perturbation": "reorder",
+  "backend": "gemini_native",
+  "run_id": 3,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 2,
+  "prompt_tokens": 16527,
+  "completion_tokens": 245,
+  "thoughts_tokens": 0,
+  "latency_sec": 2.5254,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/astropy/io/registry/base.py b/astropy/io/registry/base.py\n--- a/astropy/io/registry/base.py\n+++ b/astropy/io/registry/base.py\n@@ -310,10 +310,13 @@\n         valid_formats = []\n         for data_format, data_class in self._identifiers:\n             if self._is_best_match(data_class_required, data_class, self._identifiers):\n-                if self._identifiers[(data_format, data_class)](\n-                    origin, path, fileobj, *args, **kwargs\n-                ):\n-                    valid_formats.append(data_format)\n+                try:\n+                    if self._identifiers[(data_format, data_class)](\n+                        origin, path, fileobj, *args, **kwargs\n+                    ):\n+                        valid_formats.append(data_format)\n+                except IndexError:\n+                    pass\n \n         return valid_formats\n \n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "identify_format"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"identify_format\"}, \"id\": \"call_14032968472963240673\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3spVseik1ANRijxKGFsWsg7/F5qQJh/XtQjhwpiG4cibVVryTuWVTbAsTZFYKakbmGzPBqqMjLiAIW7z9fM05h+F9HHacRLetPZpOSKBiVQxYLgT8FNKbWZtCBCFLv4CtyXt2a13kkCEtltHzHWCkPRJp/hvKp5oUMXd2yDf6xZ9rC4fxORsvuBQFr8S+4C65UkGteJ2s7bA+RJ/A==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"        for data_format, data_class in self._identifiers:\\n            if self._is_best_match(data_class_required, data_class, self._identifiers):\\n                try:\\n                    if self._identifiers[(data_format, data_class)](\\n                        origin, path, fileobj, *args, **kwargs\\n                    ):\\n                        valid_formats.append(data_format)\\n                except IndexError:\\n                    pass\\n\\n        return valid_formats\", \"file\": \"astropy/io/registry/base.py\", \"search\": \"        for data_format, data_class in self._identifiers:\\n            if self._is_best_match(data_class_required, data_class, self._identifiers):\\n                if self._identifiers[(data_format, data_class)](\\n                    origin, path, fileobj, *args, **kwargs\\n                ):\\n                    valid_formats.append(data_format)\\n\\n        return valid_formats\"}]}, \"id\": \"call_509968147689627970\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3uszhp0Xn6aZjoDZ9ubkMjHc5grRYpjsId1qMwen2QLsexSgDI3hJClonQXzqVl3khmitz9T/Lc57Pvhyf56O4GKWqZhdjWe6dirEezbHBWXUmhygxejS4qUt5QpiAZ31dRR2k37QmtOLy3bFZg95gf6yAKq2/ul4K4lJA8FVy18tEQvtG3V4mOKQJuy70i14t4rUlmq7YaDEZTkQ==\"}]"
+  ],
+  "error": null
+}

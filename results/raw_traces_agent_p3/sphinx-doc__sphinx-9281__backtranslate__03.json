@@ -1,0 +1,43 @@
+{
+  "instance_id": "sphinx-doc__sphinx-9281",
+  "perturbation": "backtranslate",
+  "backend": "gemini_native",
+  "run_id": 3,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 2,
+  "prompt_tokens": 14202,
+  "completion_tokens": 138,
+  "thoughts_tokens": 0,
+  "latency_sec": 1.7632,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/sphinx/util/inspect.py b/sphinx/util/inspect.py\n--- a/sphinx/util/inspect.py\n+++ b/sphinx/util/inspect.py\n@@ -19,6 +19,7 @@\n import warnings\n from functools import partial, partialmethod\n from importlib import import_module\n+import enum\n from inspect import Parameter, isclass, ismethod, ismethoddescriptor, ismodule  # NOQA\n from io import StringIO\n from types import ModuleType\n@@ -442,7 +443,9 @@\n                      (object_description(key), object_description(object[key]))\n                      for key in sorted_keys)\n             return \"{%s}\" % \", \".join(items)\n-    if isinstance(object, set):\n+    if isinstance(object, enum.Enum):\n+        return \"%s.%s\" %IVATE if False else f\"{object.__class__.__name__}.{object.name}\"  # type: ignore\n+\n         try:\n             sorted_values = sorted(object)\n         except TypeError:\n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "object_description"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 2,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"object_description\"}, \"id\": \"call_6638052328481823598\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vaPfEnYCMlDlaGjdSgxtzt7IhXTiQt95YQV6vnj4H/R4DSt5uwTsEAHoRI+sxsSywFGSqsh4nZayQrEvfTuA7YA6WRhWYuykGZBZrQbfBFx63iHCpRGOnyqCMihG3oV6gID97IgRPkLfLFQ/DCKG9dsFbUnz3g8WUMcjmpfl8yDrt+seB6zXI/eh80vSGkg+HjmclEN2+vRXI8xlk=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"from inspect import Parameter\", \"file\": \"sphinx/util/inspect.py\", \"replace\": \"import enum\\nfrom inspect import Parameter\"}, {\"file\": \"sphinx/util/inspect.py\", \"search\": \"    if isinstance(object, set):\", \"replace\": \"    if isinstance(object, enum.Enum):\\n        return \\\"%s.%s\\\" %IVATE if False else f\\\"{object.__class__.__name__}.{object.name}\\\"  # type: ignore\\n\"}]}, \"id\": \"call_18067793162537508909\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vEqZSLpaC5gmS6MeoBvSwcuHLppWlLFFi/D6rWkvSz9tG1E7JX/AQfxOyioz1G6epHocgd1Szib3ob+S2oQQcBSw2KXqvzbqhv9TlZL77BLRxCIqshvuc/mKO9u1zCAOdLERHxkQ7Grc9ge3/aKF2stp/KYJw5NkwMQtqlW+Hw07kNp8/V/OEn8cFP9rfcNC60zEiY9rnvaaNrYrA=\"}]"
+  ],
+  "error": null
+}

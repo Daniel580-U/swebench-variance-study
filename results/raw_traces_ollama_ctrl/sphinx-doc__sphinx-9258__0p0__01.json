@@ -1,0 +1,17 @@
+{
+  "instance_id": "sphinx-doc__sphinx-9258",
+  "backend": "ollama",
+  "model": "qwen2.5:latest",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 42,
+  "prompt_tokens": 1524,
+  "completion_tokens": 25,
+  "latency_sec": 136.9844,
+  "finish_reason": "STOP",
+  "truncated": false,
+  "raw_response": "```json\n{\"file\": \"doc/conf.py\", \"search\": \".*\", \"replace\": \".*\"}\n```",
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": ""
+}

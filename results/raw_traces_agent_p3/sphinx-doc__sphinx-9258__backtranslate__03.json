@@ -1,0 +1,52 @@
+{
+  "instance_id": "sphinx-doc__sphinx-9258",
+  "perturbation": "backtranslate",
+  "backend": "gemini_native",
+  "run_id": 3,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 24068,
+  "completion_tokens": 526,
+  "thoughts_tokens": 0,
+  "latency_sec": 4.1677,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "test_info_field_list"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"test_info_field_list\"}, \"id\": \"call_1236412521920138347\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3u83M2g+b8sliyZA80VIrBQWCzakNdqHXKbocTD4vOMmwkDy2jgTmCiioMgklfM5/bzdYQAa+igUREF2aHXv7TqHnp2hTjpBzNYSVR4W4809NVlBQ5aK/KT0JLCEhPxuP85I7gp5OkV0/RYCxMYBgDs709GUJIRkYRQJBAGBK1d5aYUVZtNNP2yjhpItaqno0T5yz0BSqkssZ7xFWo=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"sphinx/domains/python.py\", \"replace\": \"        elif ' | ' in fieldarg:\\n            # PEP 604 / PyCharm union type syntax: int | str\\n            for t in fieldarg.split('|'):\\n                node += addnodes.pending_xref(\\n                    '', nodes.Text(t.strip()),\\n                    refdomain='py', reftype='obj',\\n                    reftarget=t.strip())\\n                node += nodes.Text(' or ')\\n            # remove the trailing ' or ' node\\n            node.pop()\\n            return node\", \"search\": \"        elif ' or ' in fieldarg:\\n            # multiple types\\n            for t in fieldarg.split(' or '):\\n                node += addnodes.pending_xref(\\n                    '', nodes.Text(t),\\n                    refdomain='py', reftype='obj',\\n                    reftarget=t)\\n                node += nodes.Text(' or ')\\n            node.pop()\\n            return node\"}]}, \"id\": \"call_1734455884854657867\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3s3qXnqqJp19tvcnCEZoumqNY+f/QpHhYxI1VuYE0WKQUs3IkTZsW/RAhdlr4wMYSDJ3qaLZtlF9PwUTLpbLbSraGuTCTWfeKUkDpKJ5ejvwH38VO2JMZetcRcswBRxcb9x4SlUYFNZ+QUbgZuOwlPjcqiVCCY7jJKptdmknarWu906ABoO5PZn96T7JeqSnHE4+hAz5yOBUbACbtI=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"        elif ' | ' in fieldarg or ' or ' in fieldarg:\\n            # multiple types\\n            if ' | ' in fieldarg:\\n                types = [t.strip() for t in fieldarg.split('|')]\\n            else:\\n                types = [t.strip() for t in fieldarg.split(' or ')]\\n            for t in types:\\n                node += addnodes.pending_xref(\\n                    '', nodes.Text(t),\\n                    refdomain='py', reftype='obj',\\n                    reftarget=t)\\n                node += nodes.Text(' or ')\\n            node.pop()\\n            return node\", \"file\": \"sphinx/domains/python.py\", \"search\": \"        elif ' or ' in fieldarg:\\n            # multiple types\\n            for t in fieldarg.split(' or '):\\n                node += addnodes.pending_xref(\\n                    '', nodes.Text(t),\\n                    refdomain='py', reftype='obj',\\n                    reftarget=t)\\n                node += nodes.Text(' or ')\\n            node.pop()\\n            return node\"}]}, \"id\": \"call_1205858673264455620\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vzzLmzBdwaLoHB+ccT7OT7o7NSJHFY7sy6qjRTdxqAye5fRnTzM4jQWsKn2G7Gmapckx9YZnM81PNcxT0LBgqhhNxjCooyM5SiLM4RYP/9Js1Dy5WbBRwf+aCHIegusLcQMYPEGtkq41SZQbjjxGH05Y00PH4Gu2MxZk2fKiTd8sPmZrx+p/f4hbSKAv4vEUwyNS9c6ttw4u8/2R8=\"}]"
+  ],
+  "error": null
+}

@@ -1,0 +1,52 @@
+{
+  "instance_id": "pylint-dev__pylint-7277",
+  "perturbation": "reorder",
+  "backend": "gemini_native",
+  "run_id": 2,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 13692,
+  "completion_tokens": 485,
+  "thoughts_tokens": 0,
+  "latency_sec": 4.06,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "sys.path"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"sys.path\"}, \"id\": \"call_7372931250147175733\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tyLz6+j3UdUBcJ5yVe4xcO+kvpth0IXpTKFVYRfXm3+XNcTtecXIn5+qQUiCWj5odfbb0MQpA3roJTAKr+EWoe71ieYaMQ/3po9Obk4SoNdgRmk1kcXtbfo7aivEnCc1r1w1J1ih2uDhBY7n1C6r1aQVlqW+n1A6extBhfHdSR7yAAy3/1AYLuQebmrRqZz41v//xmCqdkW5K1o3Y=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"    if sys.path[0] in (\\\"\\\", \\\".\\\", os.getcwd()):\\n        sys.path.pop(0)\", \"file\": \"pylint/__init__.py\", \"search\": \"    sys.path.pop(0)\"}]}, \"id\": \"call_7503318943883478996\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vE1SEKSAq985rxvJoioi8Wk7kW2iv6EJ/m2S1/+t5TurSZFcV2p+9Ak1F8YmPHIzOZN+iieGmLDfdQ+PzqIKQHF+88ryP5/x77NhJI3QganIJRkzfNJv0gYkW9AiOzhYX+pA2r979vIjY86z1SycQdjOe+VIAxK6rv7vxuWkDPbMRI98Ppnp60dYN7W0cQSrwBblYtSmXWfyA1Iek=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"pylint/__init__.py\", \"replace\": \"    if sys.path and sys.path[0] in (\\\"\\\", \\\".\\\", os.getcwd()):\\n        sys.path.pop(0)\", \"search\": \"def _run_pylint():\\n    \\\"\\\"\\\"Run pylint, catch KeyboardInterrupt and set the return code\\n    appropriately.\\n\\n    Strip out the current working directory from sys.path.\\n    Having the working directory in `sys.path` means that `pylint` might\\n    import local files instead of the installed library.\\n    \\\"\\\"\\\"\\n    if os.environ.get(\\\"PYLINT_HOME\\\") is None:\\n        os.environ[\\\"PYLINT_HOME\\\"] = os.path.expanduser(\\\"~/.pylint.d\\\")\\n\\n    # The first item of sys.path is usually either the directory in which\\n    # the script was invoked, or '' (representing the current directory).\\n    # But if pylint is invoked as a module (e.g. `python -m pylint` or via\\n    # `runpy`), the first item of sys.path may be the directory containing\\n    # the pylint package itself rather than the current working directory.\\n    # We only want to strip the current working directory / empty string / '.'\\n    # from sys.path.\\n    if sys.path[0] in (\\\"\\\", \\\".\\\", os.getcwd()):\\n        sys.path.pop(0)\\n    elif len(sys.path) > 1 and sys.path[1] in (\\\"\\\", \\\".\\\", os.getcwd()):\\n        sys.path.pop(1)\\n    else:\\n        # Check if the second item is pylint itself? Wait, let's look at the original code carefully.\"}]}, \"id\": \"call_4904375820163844505\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tuRYP7WvCXVF4FRuNNkO9Z4wYZrmavOd7EJa1LrvMprVwrS9ku/swMHK6EK7l71LSJ47vx5FOFLiRSC9CcyJNUlJiIRUZ5lsxQ9X3CEWqC7owc4qUbHPc4IsD1P1PtWpUDe0cYN0ZArdociXpnPLfq/vwmDliHsXArOknKpDjYkAeNJLKBjU+IbjpcPLIjYq6+hRJn+DPo0TUTkyM=\"}]"
+  ],
+  "error": null
+}

@@ -1,0 +1,43 @@
+{
+  "instance_id": "sphinx-doc__sphinx-7889",
+  "perturbation": "reorder",
+  "backend": "gemini_native",
+  "run_id": 2,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 2,
+  "prompt_tokens": 14090,
+  "completion_tokens": 228,
+  "thoughts_tokens": 0,
+  "latency_sec": 1.603,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/sphinx/ext/autodoc/mock.py b/sphinx/ext/autodoc/mock.py\n--- a/sphinx/ext/autodoc/mock.py\n+++ b/sphinx/ext/autodoc/mock.py\n@@ -70,7 +70,8 @@\n \n def _make_subclass(name: str, module: str, superclass: Any = _MockObject,\n                    attributes: Any = None) -> Any:\n-    attrs = {'__module__': module, '__display_name__': module + '.' + name}\n+    display_name = \"%s.%s\" % (module, name)\n+    attrs = {'__module__': module, '__display_name__': display_name}\n     attrs.update(attributes or {})\n \n     return type(name, (superclass,), attrs)\n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "__display_name__"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"__display_name__\"}, \"id\": \"call_18159737296734172161\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tzViHJm/AXGmMvoNzqF5VeFSVs4eSxBFMvrYo12uX5OBVCsmHsfZDV+xD1gyVnIFWi2j1gR2Cb9MWeb0RFYPYRybXe903YWELj213JByDpnMa/ynMm8fhyj/YWzdPREV3tjBu9+8GqhXThmKTyNl26KPnEN+fDXDd3fOtnUAIMdEomAALtxkKnEX5RCewG09zkRNlgEQ/7rhL9FrU=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"def _make_subclass(name: str, module: str, superclass: Any = _MockObject,\\n                   attributes: Any = None) -> Any:\\n    display_name = \\\"%s.%s\\\" % (module, name)\\n    attrs = {'__module__': module, '__display_name__': display_name}\\n    attrs.update(attributes or {})\\n\\n    return type(name, (superclass,), attrs)\", \"search\": \"def _make_subclass(name: str, module: str, superclass: Any = _MockObject,\\n                   attributes: Any = None) -> Any:\\n    attrs = {'__module__': module, '__display_name__': module + '.' + name}\\n    attrs.update(attributes or {})\\n\\n    return type(name, (superclass,), attrs)\", \"file\": \"sphinx/ext/autodoc/mock.py\"}]}, \"id\": \"call_6816909629408510936\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tAh/dtRXBPC7hY00NrvWMI5VVgoa1fSAEWgkGIMqeNQARYULWhFuoOLdegysgZpuT/hTLUJLQ67I33F0TOd8QzIScfRE/qyq+6bvj1S+f+thWXyYwIj5/kEfAp65rfnfIhx9gNY5li4LVCVKGfKXUtrqNbZ3/0PcuBBL46ZdwR2tqW20ks1WdmEHBNzZkj95OTUrP407xn65n13AA=\"}]"
+  ],
+  "error": null
+}

@@ -1,0 +1,52 @@
+{
+  "instance_id": "astropy__astropy-14309",
+  "perturbation": "paraphrase",
+  "backend": "gemini_native",
+  "run_id": 2,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 23365,
+  "completion_tokens": 716,
+  "thoughts_tokens": 0,
+  "latency_sec": 5.0714,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "is_fits"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"is_fits\"}, \"id\": \"call_18416171068347554869\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3uxJO35jR4E5YUp/mEfJJe2NcZN/v6yvBJY4vH++K6MsIMW8Kradp5tBvMmGGSJhj5N5evSo1K+njuVxD3vCB7HJ/eve8J85Rqg+PmWTMLqI9gJrUtQiYATZpCRpzh6ugRgrZwLkEemcHrYCWIr0Tcs/zaof6Q5iqktv8dxpc/dK+jt4f0LOUfBM5/Dy6DQWP9dqW3wK8rMPIOR2U0=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"astropy/io/fits/connect.py\", \"replace\": \"def is_fits(origin, filepath, fileobj, *args, **kwargs):\\n    if origin == \\\"read\\\":\\n        if filepath is not None and isinstance(filepath, (str, bytes)):\\n            if filepath.lower().endswith(\\n                (\\\".fits\\\", \\\".fits.gz\\\", \\\".fit\\\", \\\".fit.gz\\\", \\\".fts\\\", \\\".fts.gz\\\")\\n            ):\\n                return True\\n        elif fileobj is not None and hasattr(fileobj, \\\"read\\\"):\\n            # TODO: check the file header if possible\\n            pass\\n\\n    return len(args) > 0 and isinstance(args[0], (HDUList, TableHDU, BinTableHDU, GroupsHDU))\", \"search\": \"def is_fits(origin, filepath, fileobj, *args, **kwargs):\\n    if origin == \\\"read\\\":\\n        if filepath is not None and isinstance(filepath, (str, bytes)):\\n            if filepath.lower().endswith(\\n                (\\\".fits\\\", \\\".fits.gz\\\", \\\".fit\\\", \\\".fit.gz\\\", \\\".fts\\\", \\\".fts.gz\\\")\\n            ):\\n                return True\\n        elif fileobj is not None and hasattr(fileobj, \\\"read\\\"):\\n            # TODO: check the file header if possible\\n            pass\\n\\n    return isinstance(args[0], (HDUList, TableHDU, BinTableHDU, GroupsHDU))\"}]}, \"id\": \"call_14006277020997433418\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3t6ozFb+dHNy9nKHSSXmmZzdNkLc53EfpURjkWOy+RBnRyBW+ct1QssYBSB8fMcCCANg51+G4u+fST6lz8Q/DCMfbIO1TkpZw4oSYv7u51SWbMZsc4kPV67EfL8Tj8yimZr/Zcr4MuJKXRBi5uRs7gVmKcP0ZL4DU7orJibYAsB/ThqaCG+lzdP92nzRq1CtiexXY0a+1MIU/8LArg=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"def is_fits(origin, filepath, fileobj, *args, **kwargs):\\n    if origin == \\\"read\\\":\\n        if filepath is not None and isinstance(filepath, (str, bytes)):\\n            if filepath.lower().endswith(\\n                (\\\".fits\\\", \\\".fits.gz\\\", \\\".fit\\\", \\\".fit.gz\\\", \\\".fts\\\", \\\".fts.gz\\\")\\n            ):\\n                return True\\n        elif fileobj is not None and hasattr(fileobj, \\\"read\\\"):\\n            # TODO: check the file header if possible\\n            pass\\n\\n    return isinstance(args[0], (HDUList, TableHDU, BinTableHDU, GroupsHDU))\", \"replace\": \"def is_fits(origin, filepath, fileobj, *args, **kwargs):\\n    if origin == \\\"read\\\":\\n        if filepath is not None and isinstance(filepath, (str, bytes)):\\n            if filepath.lower().endswith(\\n                (\\\".fits\\\", \\\".fits.gz\\\", \\\".fit\\\", \\\".fit.gz\\\", \\\".fts\\\", \\\".fts.gz\\\")\\n            ):\\n                return True\\n        elif fileobj is not None and hasattr(fileobj, \\\"read\\\"):\\n            # TODO: check the file header if possible\\n            pass\\n    elif origin == \\\"write\\\":\\n        if len(args) > 0:\\n            return isinstance(args[0], (HDUList, TableHDU, BinTableHDU, GroupsHDU))\\n        return False\\n\\n    return isinstance(args[0], (HDUList, TableHDU, BinTableHDU, GroupsHDU))\", \"file\": \"astropy/io/fits/connect.py\"}]}, \"id\": \"call_16684854974698403124\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3v0nWt3PJCCo26ZhXw/bmTPtfRniPYF99HosIUTSuuVmEFjgaSEcgXBR+4dYjaWpER5/94UNk/lvfRRiYHfOWARDdBsaAgikNLwOJ5sim/BQ4cJEJfvin5R2c2Td1ey0PEVuckutllA9dFPuxPQZHK2SGMzyox5XFSYsjNgzVK5Ox231Mi3+QSXdsX56/uGJsMJduNpcKmslQdu9po=\"}]"
+  ],
+  "error": null
+}

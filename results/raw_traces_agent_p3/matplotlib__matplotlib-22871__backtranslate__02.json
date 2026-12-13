@@ -1,0 +1,52 @@
+{
+  "instance_id": "matplotlib__matplotlib-22871",
+  "perturbation": "backtranslate",
+  "backend": "gemini_native",
+  "run_id": 2,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 18288,
+  "completion_tokens": 334,
+  "thoughts_tokens": 0,
+  "latency_sec": 3.9021,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "ConciseDateFormatter"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"ConciseDateFormatter\"}, \"id\": \"call_4744954293320582266\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3slXf5RXN7CU/hCjopP8+VYucGrlm9f3IIlkn98So3WZv3msMccGZHzIQ+fCmAoruRNEOFRt6lsLTbhujR8S2PSSHcd3NV5UHgG9EIcx+aEgLQhz7WfZ5fmaIRKrHYyWjwPi5VO8TiqN2B0EY1OJ5p/VmF2og8Vff1/VmZzw2I+jYbIj6x+hIL844QleDbgBQBLjGphdvsRdo795g==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"        # check if axis has years in tick labels:\\n        # if not, add year to offset\\n\", \"file\": \"lib/matplotlib/dates.py\", \"replace\": \"        # check if axis has years in tick labels:\\n        # if not, add year to offset\\n        if len(set(d.year for d in datenums)) > 1:\\n            show_offset = True\\n        elif len(set(d.year for d in datenums)) == 1:\\n            # check if year is already in any tick label (not zero_format)\\n            # or if the lowest level shown includes year/months/etc.\\n            # Actually, let's check what ConciseDateFormatter currently does for offset.\\n\"}]}, \"id\": \"call_17799558510223907104\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3u+G3tZtkyUB7yzWDXcVGEhvXH8+Ocf1x5yLSO2yJA6ejZTF8Acpqw8Ojna5akPcCJkwiUv+mk/dWMbPjCUMstQW0zE36qliUrovAA1qKqqBdG9S8rgxhsIj6AM0JBazVrbP/lQqEwcDGGu+V+chUUiUz4/xEXwFSjdhvW6OlDyp4x4vNR3U5klcdd8XtxCANPzEVMvZiGyxtMPCQ==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"        # check if axis has years in tick labels:\\n        # if not, add year to offset\\n        show_offset = False\\n        # check if any label shows the year.\\n\", \"file\": \"lib/matplotlib/dates.py\", \"search\": \"        # check if axis has years in tick labels:\\n        # if not, add year to offset\\n        show_offset = True\\n        for dt in datenums:\\n            if show_offset:\\n                break\\n            # check what format is used for this tick\\n\"}]}, \"id\": \"call_9567982481415704255\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3tQUR0NTNhbLzEXWt/4wK9zIVqg3qy6W13rSJZALhKyH/E2pQxzV1Mjg5Op1l4sO7t7U/jfIpmxG2YB6RkJY6xa6K9tSEqD7/CB2bVWhMWwh4D2PpN7Zy+z/88zLvMu0g7whsNvX7a4T+AbVtsMLvl5Gm073MjptacNoRNCTaoLyQkP1z5YVd+rB8iB0d3DXEmusaTzz9oVi0nlrg==\"}]"
+  ],
+  "error": null
+}

@@ -1,0 +1,43 @@
+{
+  "instance_id": "psf__requests-1766",
+  "perturbation": "reorder",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 2,
+  "prompt_tokens": 7874,
+  "completion_tokens": 127,
+  "thoughts_tokens": 0,
+  "latency_sec": 2.6604,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/requests/auth.py b/requests/auth.py\n--- a/requests/auth.py\n+++ b/requests/auth.py\n@@ -144,7 +144,7 @@\n         if entdig:\n             base += ', digest=\"%s\"' % entdig\n         if qop:\n-            base += ', qop=auth, nc=%s, cnonce=\"%s\"' % (ncvalue, cnonce)\n+            base += ', qop=\"auth\", nc=%s, cnonce=\"%s\"' % (ncvalue, cnonce)\n \n         return 'Digest %s' % (base)\n \n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "qop"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"path_prefix\": \"requests/auth.py\", \"query\": \"qop\"}, \"id\": \"call_16472858276186006315\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vXf3Y8RyR2sfEgrHW+moAriGT43OM0oJ4QClPcu+Xo7Op0rfIlUJJBmD3WPhr6dWAC+r9rAsLOSzKKSoj0oMw1c3eEpFD67HweKyFhTbdK2XfU9gcG4zEUa91qZxff/PtqCPzUrx83zvg66CnyARXAWYje48cnoJAWAPxLH/yu7GRdIS3Aq4qHn1HNMnhzXPdsGjRq2jHh0ooM1t0=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"requests/auth.py\", \"replace\": \"        if qop:\\n            base += ', qop=\\\"auth\\\", nc=%s, cnonce=\\\"%s\\\"' % (ncvalue, cnonce)\", \"search\": \"        if qop:\\n            base += ', qop=auth, nc=%s, cnonce=\\\"%s\\\"' % (ncvalue, cnonce)\"}]}, \"id\": \"call_1625240988299560132\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3twPGFUu8GMvYZmSs8vpo1NLD6egSILd4KSakvrGnn10nkCbetOgiFyo9SdqrDuyO74Ma3zXJIen+kxIJuOv0Bas8fInSVDk29x9aIPQ9yudFqCB2TLM3SrfqWgPBtqNHz4JpQnij25pDTjwrRSjsdu5QWr/7nfq0b0VpCaOZmA6G9rZL2wem4OexkR7o2NAipW9Ao6XTgPKTPxSNQ=\"}]"
+  ],
+  "error": null
+}

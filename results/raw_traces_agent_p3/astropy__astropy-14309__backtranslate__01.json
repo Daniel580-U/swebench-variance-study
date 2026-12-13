@@ -1,0 +1,52 @@
+{
+  "instance_id": "astropy__astropy-14309",
+  "perturbation": "backtranslate",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 23245,
+  "completion_tokens": 386,
+  "thoughts_tokens": 0,
+  "latency_sec": 3.509,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "is_fits"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"path_prefix\": \"astropy/io/fits\", \"query\": \"is_fits\"}, \"id\": \"call_7182244475508482064\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3tIJHY7An1PVkvUmp0riPUWY/i1Z/+bWgCtrFofU1ZsYWt0Ln7cXlKpgLcNPssUVCxspIDE93zwgwG+ieuCS1qiRPnh4QYzEyuGn9UdI7NVTF5Pl5zdDhL81rrJZz290dULwiUYTPut5SOuJp8YLZVygmP5rEjSModiX9dISMVcJ08hKHYFc6tGpCs9rU0DTkpFfF+n6W5cuO4EtQ==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"def is_fits(origin, filepath, fileobj, *args, **kwargs):\\n    if len(args) > 0:\\n        return isinstance(args[0], (HDUList, TableHDU, BinTableHDU, GroupsHDU))\\n\\n    if fileobj is not None:\\n        return _is_file_like(fileobj)\\n\\n    if filepath is not None:\\n        return _is_fits_file(filepath)\\n\\n    return False\", \"search\": \"def is_fits(origin, filepath, fileobj, *args, **kwargs):\\n    return isinstance(args[0], (HDUList, TableHDU, BinTableHDU, GroupsHDU))\", \"file\": \"astropy/io/fits/connect.py\"}]}, \"id\": \"call_4586688850149555928\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3svfM8z5FhLyJsRZDiMG9IqiJuoJA9+knOvbQP/s4XIbeK/mFh66tGlZCtnp3Hoc2BdTFw+b2oZC2+LBz+dpLWA+0AiU44UodG/UYU45WrDHQ/w8QM3PHGigsy8pPxyNrM68UZ2+gKNGgg4FXnYrGF79YLly76FMecsKtG+5fKEQykq+NzweIPESuZEgAvkLLdKGY27+5MeJetEMQ==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"def is_fits(origin, filepath, fileobj, *args, **kwargs):\\n    return isinstance(args[0], (HDUList, TableHDU, BinTableHDU, GroupsHDU))\", \"replace\": \"def is_fits(origin, filepath, fileobj, *args, **kwargs):\\n    if len(args) > 0 and isinstance(\\n        args[0], (HDUList, TableHDU, BinTableHDU, GroupsHDU)\\n    ):\\n        return True\\n    return isinstance(args[0], (HDUList, TableHDU, BinTableHDU, GroupsHDU))\", \"file\": \"astropy/io/fits/connect.py\"}]}, \"id\": \"call_674168939332381244\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3vhUn0AdkQVScFJ5aGRMBaT4lmpbX5O1GcCo05fCw4Adswo+DLYYJsv/wR2P7BHI5XAghSBipW4WzU/w9yKrsVNrX4Grl/FwzCQ3X6yljKSVGJGkq2kDgmAvnxxluXLD3FyDqfiPpwIUpyOSWec9FcLiOGnB35gS5pD0vaJvSGu5KJpHTXN70Hylk7g10gCE09Yrdx2o3XTPU1gLg==\"}]"
+  ],
+  "error": null
+}

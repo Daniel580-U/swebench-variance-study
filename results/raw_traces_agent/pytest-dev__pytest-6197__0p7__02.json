@@ -1,0 +1,51 @@
+{
+  "instance_id": "pytest-dev__pytest-6197",
+  "backend": "gemini_native",
+  "run_id": 2,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.7,
+  "seed": 44,
+  "turns_used": 3,
+  "prompt_tokens": 8387,
+  "completion_tokens": 301,
+  "thoughts_tokens": 0,
+  "latency_sec": 2.7767,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "__init__.py"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"__init__.py\"}, \"id\": \"call_13617840534423791495\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tZPqHJt3qNIRtzb5JpfbOOVwsIG04DqCi4ZZoiMrR4BKx7oAlZnx+Udue4weXyBCKCZibdOYCs0W019RrlH0pJ82PMRuul3hpdtQcfnA9hVjL5jHYXtmSihWbLIBygm0HH3nNZdOZrxssqfyvBsVBEORh7NzpQZiqLlD6IbOKYMeGZJQdyuLShq7H9w36UXSdWeHwQCNUVm4G/Yoc=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"src/_pytest/python.py\", \"replace\": \"    @classmethod\\n    def collect_file(cls, path, parent):\\n        if path.basename == \\\"__init__.py\\\":\\n            return None\\n        return super(Module, cls).collect_file(path, parent)\", \"search\": \"    @classmethod\\n    def collect_file(cls, path, parent):\\n        path, parent.config.getini(\\\"python_files\\\") + [\\\"__init__.py\\\"]\\n        return super(Module, cls).collect_file(path, parent)\"}]}, \"id\": \"call_18265463075833410990\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3v7d3s395G+oDp2pdiOHhOqJ9V5V7ghNNrE1/9nV2eWzqT760tZiG8I5nTaADVFUTCYM9peNyDhC4fQyGaPwO4uSqtbBzD1/8k0K1wsAJiZLO6Fuf2zv3RKJfDHTs5T1tuV/LTB5wLyRFHpTuAYZ5Sbc4QIB8rIfOCN4kkIM3XxMobtY3AvKD7iGbl+B7P1rLyXGBWpTL+Aj6CF8Xo=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"    @classmethod\\n    def collect_file(cls, path, parent):\\n        if path.basename == \\\"__init__.py\\\":\\n            return None\\n        return super(Module, cls).collect_file(path, parent)\", \"file\": \"src/_pytest/python.py\", \"search\": \"    @classmethod\\n    def collect_file(cls, path, parent):\\n        path, parent.config.getini(\\\"python_files\\\") + [\\\"__init__.py\\\"]\\n        return super(Module, cls).collect_file(path, parent)\"}]}, \"id\": \"call_7868803789420056962\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3ur8LdUGkgxq9zDFe64W3XhyBm40T0tKqIy3JfwhNUXs8QRvYCEEnTewQAT+OEyroS2rL1+2UEI42o81qPhTxlA9lFUWXjfPlQ1fo1ag2VEVbI+e9eXYbzIHjfevZRIQFzjkq381M1O57ILJqdZl32AqYgCFc60NmUXzIpmc4GPtJ7wxAM6xntg7y893R6LHKGMN7xIBZT0Yhu3yQM=\"}]"
+  ],
+  "error": null
+}

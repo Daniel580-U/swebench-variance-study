@@ -1,0 +1,52 @@
+{
+  "instance_id": "pytest-dev__pytest-7571",
+  "perturbation": "paraphrase",
+  "backend": "gemini_native",
+  "run_id": 2,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 19774,
+  "completion_tokens": 291,
+  "thoughts_tokens": 0,
+  "latency_sec": 2.7389,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "set_level"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"set_level\"}, \"id\": \"call_14711657402950439644\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3uDVAdgWWNZM+faSeHb5xFHWeAZg4u8fyXr2CUYQaVN7FD4aRe2NRnJ3JmWI9eVNfhleYcO5iAtj3keKyybCw+dE5G8X1zrK9OCn8NjUOExwNKTiD4U1iAUTwo6hLpeFmeS95Aiyf18DJPN//zvZf59WiItDotdx4Omk+ItAkUorTK+nQF/ll42+jrgxi54sO6fETBdfbJ6oDwDRaI=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"        # restore levels\\n        for logger_name, level in self._original_log_levels.items():\\n            logger = logging.getLogger(logger_name)\\n            logger.setLevel(level)\\n        self.handler.setLevel(self._original_handler_level)\", \"file\": \"src/_pytest/logging.py\", \"search\": \"        # restore levels\\n        for logger_name, level in self._original_log_levels.items():\\n            logger = logging.getLogger(logger_name)\\n            logger.setLevel(level)\"}]}, \"id\": \"call_4399969202069063890\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3sYAdTN2w2zyZ+qT1w1W1bOyBNGQXxfebE9Bktss6RdQgXD8sBa7zcth5Hp7B2VdUC5/g3NNBf8uqZYEou4ELa/x9/ozxj/7y1mBoooxM4qSGQScKke6+k1OprbLS8jOGDKMLLPcoLneiGvdBF889/a7NKYq0St9lI2mbFIXdIdb/Ie5Z7Hf+pVFx6pGRfGHpYwLOti3xSNXmz7FBU=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"        # restore levels\\n        for logger_name, level in self._original_log_levels.items():\\n            logger = logging.getLogger(logger_name)\\n            logger.setLevel(level)\\n        self.handler.setLevel(self._original_handler_level)\", \"file\": \"src/_pytest/logging.py\", \"search\": \"        for logger_name, level in self._original_log_levels.items():\\n            logger = logging.getLogger(logger_name)\\n            logger.setLevel(level)\"}]}, \"id\": \"call_7711276557833525080\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vo8HH1f80gF0wh4Ug38XFiOunE6lDHm29CqvvdQktYNMuz332L8V9nHOHzmwYRogaJdKUtRyF3bqVF9w6QlD6nPHhwsTV2WdW3uLzXtYfpzqNHPv99EJ8OgVHCzK4ZKF86gsxiM3utReLf7dDojF6vkbRMuYnATsMJEWD+GVAhVc/OCcVdaf5HfYHF0UqD/Vhy040uNlm+Gw6f/DM=\"}]"
+  ],
+  "error": null
+}

@@ -1,0 +1,28 @@
+diff --git a/sphinx/ext/autodoc/mock.py b/sphinx/ext/autodoc/mock.py
+--- a/sphinx/ext/autodoc/mock.py
++++ b/sphinx/ext/autodoc/mock.py
+@@ -32,7 +32,8 @@
+             superclass = args[1][-1].__class__
+             if superclass is cls:
+                 # subclassing MockObject
+-                return _make_subclass(args[0], superclass.__display_name__,
++                display_name = getattr(superclass, '__display_name__', superclass.__name__)
++                return _make_subclass(args[0], display_name,
+                                       superclass=superclass, attributes=args[2])
+ 
+         return super().__new__(cls)
+@@ -53,10 +54,12 @@
+         return (self.__class__,)
+ 
+     def __getitem__(self, key: str) -> "_MockObject":
+-        return _make_subclass(key, self.__display_name__, self.__class__)()
++        display_name = getattr(self.__class__, '__display_name__', self.__class__.__name__)
++        return _make_subclass(key, display_name, self.__class__)()
+ 
+     def __getattr__(self, key: str) -> "_MockObject":
+-        return _make_subclass(key, self.__display_name__, self.__class__)()
++        display_name = getattr(self.__class__, '__display_name__', self.__class__.__name__)
++        return _make_subclass(key, display_name, self.__class__)()
+ 
+     def __call__(self, *args: Any, **kwargs: Any) -> Any:
+         if args and type(args[0]) in [type, FunctionType, MethodType]:

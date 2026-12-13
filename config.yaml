@@ -1,63 +1,68 @@
 # ============================================================
-# Empirical Study Configuration
+# Empirical Study Configuration (Revised Multi-Turn Agent)
 # "How Reliable Are Code Benchmarks? Variance & Non-Determinism
 #  in LLM Agents Using SWE-bench"
 # ============================================================
 
 experiment:
-  name: "swebench_variance_study"
-  seed_base: 42          # base seed; individual runs use seed_base + run_id
-  k_repetitions: 3       # number of runs per instance per temperature
+  name: "swebench_variance_study_v2"
+  seed_base: 42          # FIXED seed for T=0.0; seed_base + run_id for T=0.7
+  k_repetitions: 3       # runs per instance per temperature
+  max_turns: 3           # 1 locate/read turn + 1 propose_edits turn + 1 retry turn
 
 dataset:
   hf_repo_primary:   "princeton-nlp/SWE-bench_Verified"
   hf_repo_fallback:  "princeton-nlp/SWE-bench_Lite"
   split: "test"
-  pilot_n: 5             # instances for pilot phase
-  final_n: 50            # instances for full study
-  stratify_by: "repo"    # column used for stratified sampling
+  pilot_n: 5
+  final_n: 50
+  stratify_by: "repo"
   sample_file: "data/sample_instances.json"
 
 temperatures:
-  - 0.0    # deterministic
+  - 0.0    # nominal deterministic
   - 0.7    # stochastic
 
 # ---- LLM Backend ----
-# Set backend to "openai_compatible" or "ollama"
 llm:
-  backend: "openai_compatible"   # options: openai_compatible | ollama
+  backend: "gemini_native"   # options: gemini_native | ollama
 
-  # OpenAI-compatible endpoint (OpenAI, Together, Groq, vLLM, LM Studio, etc.)
   openai_compatible:
     base_url: "https://generativelanguage.googleapis.com/v1beta/openai/"
     model: "gemini-3.5-flash-lite"
-    api_key_env: "OPENAI_API_KEY"           # name of the env var holding the key
-    max_tokens: 2048
+    api_key_env: "OPENAI_API_KEY"
+    max_tokens: 4096
     timeout_sec: 120
     request_timeout: 180
+    pace_sec: 0.25
 
-  # Ollama local backend
+  # Local Ollama deterministic control
   ollama:
-    base_url: "http://localhost:11434"
+    base_url: "http://127.0.0.1:11434"
     model: "qwen2.5:latest"
-    max_tokens: 2048
-    timeout_sec: 180
+    max_tokens: 4096
+    timeout_sec: 240
 
 # ---- Paths ----
 paths:
-  raw_traces:    "results/raw_traces"
-  summary_pilot: "results/summary_pilot.csv"
-  summary_final: "results/summary_final.csv"
-  figures:       "results/figures"
+  raw_traces:         "results/raw_traces_agent"
+  raw_traces_p3:      "results/raw_traces_agent_p3"
+  raw_traces_ollama:  "results/raw_traces_ollama_ctrl"
+  summary_pilot:      "results/summary_pilot.csv"
+  summary_final:      "results/summary_agent_final.csv"
+  summary_p3:         "results/summary_agent_p3.csv"
+  summary_ollama:     "results/summary_ollama_ctrl.csv"
+  figures:            "results/figures"
 
 # ---- Evaluation ----
 evaluation:
-  use_docker: false          # true → invoke swebench.harness.run_evaluation
-  docker_timeout_sec: 300
-  patch_apply_method: "git_apply"   # git_apply | python_patch
+  use_docker: true          # invoke swebench.harness.run_evaluation with Docker
+  docker_timeout_sec: 600
+  docker_max_workers: 2
+  patch_apply_method: "git_apply"
 
 # ---- Analysis ----
 analysis:
   figure_dpi: 300
-  figure_format: "png"       # pdf | png
-  similarity_metric: "sequence_matcher"   # difflib.SequenceMatcher ratio
+  figure_format: "png"
+  similarity_metric: "sequence_matcher"

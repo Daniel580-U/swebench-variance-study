@@ -1,0 +1,52 @@
+{
+  "instance_id": "pytest-dev__pytest-7490",
+  "perturbation": "reorder",
+  "backend": "gemini_native",
+  "run_id": 3,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 7464,
+  "completion_tokens": 1224,
+  "thoughts_tokens": 0,
+  "latency_sec": 4.1592,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "add_marker"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"add_marker\"}, \"id\": \"call_11845329957763814250\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3saoBpXWstf0d373b2JUGclY2ZmnJnLgfYMXvt1MHbIwieqq+miZjRlgYfKxwhXMbyYAwyuoy1Qp7WGgGbAxq0MJgkr6Lt/iHpguO9QBWYHFDLK68PZYqrxQYmc2nyXn44pdqafamz5zuQWNFnJ0f4Z+vGGCgPRD3jmxpCLNY9uyKY8g6w7zAmC8ptZs+FPVnIqb6NUt553zSnirBQ=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"    def add_marker(\\n        self, marker: Union[str, MarkDecorator], append: bool = True\\n    ) -> None:\\n        \\\"\\\"\\\"Add a marker to node.\\n\\n        :signal: when a marker is added, the ``pytest_runtest_setup`` hook\\n            is called with the node and the marker.\\n        \\\"\\\"\\\"\\n        from .warnings import PytestWarning\\n        import warnings\\n\\n        if isinstance(marker, str):\\n            marker = MarkDecorator(Mark(marker, (), {}))\\n        elif isinstance(marker, Mark):\\n            marker = MarkDecorator(marker)\\n\\n        if not isinstance(marker, MarkDecorator):\\n            raise ValueError(\\\"isinstance(marker, MarkDecorator) expected\\\")\\n\\n        self.keywords[marker.name] = True\\n        if append:\\n            self.own_markers.append(marker.mark)\\n        else:\\n            self.own_markers.insert(0, marker.mark)\\n\\n        # evaluate xfail/skip markers added dynamically during test execution\\n        if marker.name in (\\\"xfail\\\", \\\"skip\\\"):\\n            eval_marker(self)\\n\\n        warnings.warn(\\n            \\\"Calling node.add_marker() during test execution is deprecated \\\"\\n            \\\"and will be discovered evaluated markers added this way \\\"\\n            \\\"including xfail/skip.\\\",\\n            PytestWarning,\\n        )\", \"search\": \"    def add_marker(\\n        self, marker: Union[str, MarkDecorator], append: bool = True\\n    ) -> None:\\n        \\\"\\\"\\\"Add a marker to node.\\n\\n        :signal: when a marker is added, the ``pytest_runtest_setup`` hook\\n            is called with the node and the marker.\\n        \\\"\\\"\\\"\\n        from .warnings import PytestWarning\\n        import warnings\\n\\n        if isinstance(marker, str):\\n            marker = MarkDecorator(Mark(marker, (), {}))\\n        elif isinstance(marker, Mark):\\n            marker = MarkDecorator(marker)\\n\\n        if not isinstance(marker, MarkDecorator):\\n            raise ValueError(\\\"isinstance(marker, MarkDecorator) expected\\\")\\n\\n        self.keywords[marker.name] = True\\n        if append:\\n            self.own_markers.append(marker.mark)\\n        else:\\n            self.own_markers.insert(0, marker.mark)\\n\\n        warnings.warn(\\n            \\\"Calling node.add_marker() during test execution is deprecated \\\"\\n            \\\"and will be discovered evaluated markers added this way \\\"\\n            \\\"including xfail/skip.\\\",\\n            PytestWarning,\\n        )\", \"file\": \"src/_pytest/nodes.py\"}]}, \"id\": \"call_14649082972816907101\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3s11e34hJ5pq62SVw9qrCVJD77yovQaDpn6W1/xpYZQfD/UNykbHoAiBFxMRmpkxNoqDvQ+xrj8TgZNwc/e+yPseri7NXKfyg++pmAJ2IFZ+iCgh8eXRGetGoKOKcpVrBLrdfneaRfQ0hPVFjKxKxLV44XwcTQYga+WbT65v4oIdfqsU9D8lpqzjHdPU//VkITKgd9iKnl79Dgpc4w=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"    def add_marker(\\n        self, marker: Union[str, MarkDecorator], append: bool = True\\n    ) -> None:\\n        \\\"\\\"\\\"Add a marker to node.\\n\\n        :signal: when a marker is added, the ``pytest_runtest_setup`` hook\\n            is called with the node and the marker.\\n        \\\"\\\"\\\"\\n        from .warnings import PytestWarning\\n        import warnings\\n\\n        if isinstance(marker, str):\\n            marker = MarkDecorator(Mark(marker, (), {}))\\n        elif isinstance(marker, Mark):\\n            marker = MarkDecorator(marker)\\n\\n        if not isinstance(marker, MarkDecorator):\\n            raise ValueError(\\\"isinstance(marker, MarkDecorator) expected\\\")\\n\\n        self.keywords[marker.name] = True\\n        if append:\\n            self.own_markers.append(marker.mark)\\n        else:\\n            self.own_markers.insert(0, marker.mark)\\n\\n        if marker.name in (\\\"xfail\\\", \\\"skip\\\"):\\n            from .skipping import eval_marker\\n\\n            eval_marker(self)\\n\\n        warnings.warn(\\n            \\\"Calling node.add_marker() during test execution is deprecated \\\"\\n            \\\"and will be removed in a future release. \\\"\\n            \\\"n.b. you should try to declare markers using decorator/config \\\"\\n            \\\"rather than dynamically.\\\",\\n            PytestWarning,\\n        )\", \"search\": \"    def add_marker(\\n        self, marker: Union[str, MarkDecorator], append: bool = True\\n    ) -> None:\\n        \\\"\\\"\\\"Add a marker to node.\\n\\n        :signal: when a marker is added, the ``pytest_runtest_setup`` hook\\n            is called with the node and the marker.\\n        \\\"\\\"\\\"\\n        from .warnings import PytestWarning\\n        import warnings\\n\\n        if isinstance(marker, str):\\n            marker = MarkDecorator(Mark(marker, (), {}))\\n        elif isinstance(marker, Mark):\\n            marker = MarkDecorator(marker)\\n\\n        if not isinstance(marker, MarkDecorator):\\n            raise ValueError(\\\"isinstance(marker, MarkDecorator) expected\\\")\\n\\n        self.keywords[marker.name] = True\\n        if append:\\n            self.own_markers.append(marker.mark)\\n        else:\\n            self.own_markers.insert(0, marker.mark)\\n\\n        warnings.warn(\\n            \\\"Calling node.add_marker() during test execution is deprecated \\\"\\n            \\\"and will be removed in a future release. \\\"\\n            \\\"n.b. you should try to declare markers using decorator/config \\\"\\n            \\\"rather than dynamically.\\\",\\n            PytestWarning,\\n        )\", \"file\": \"src/_pytest/nodes.py\"}]}, \"id\": \"call_16549544814412526440\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vN8ANtXZr5hLhxlua5zMbXzEqB5MDgK/Vu9YR7W/M+xBmv4QzrrhcLQalrmwndY+WlcOpm1T1Rft2D/uZQ6zvdOV1fMg7avWoEy71h2ExFeZHgrF3XAJvkNhW10O9wxEOnsWqzG4AbU/GcncBiNStDVD1Wwt4Yt3fut1c5PMHQ1i0q+Az64d28TltBkmbP/VfUaleBLE1SjSkGT+k=\"}]"
+  ],
+  "error": null
+}

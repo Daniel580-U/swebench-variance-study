@@ -1,0 +1,52 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-25232",
+  "perturbation": "paraphrase",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 25034,
+  "completion_tokens": 1829,
+  "thoughts_tokens": 0,
+  "latency_sec": 6.1445,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "IterativeImputer"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 2,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 2,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"IterativeImputer\"}, \"id\": \"call_16606575384279621737\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3uh+fS1awsKws1cKZwsNq2ydJatZbL6NVYMtHdLkLbR8EP1IDVbIWAIWmqMCbo74xyvcL894Ky3HTaoUZabBfyOtLsw4jxbhm60ENYpNnDyQ9BcNxIEU5soYRndF1PCNtGUepE11Y1X5SPSKCSfw6IxWmEswAoKXw8ADhWsjuayWNYJelw+lnsLqG5aSMNoKgFpW7LXzYbZt5IMew==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"    def __init__(\\n        self,\\n        estimator=None,\\n        *,\\n        missing_values=np.nan,\\n        sample_posterior=False,\\n        max_iter=10,\\n        tol=1e-3,\\n        n_nearest_features=None,\\n        initial_strategy=\\\"mean\\\",\\n        fill_value=None,\\n        imputation_order=\\\"ascending\\\",\\n        skip_complete=False,\\n        min_value=-np.inf,\\n        max_value=np.inf,\\n        verbose=0,\\n        random_state=None,\\n        add_indicator=False,\\n    ):\\n        self.estimator = estimator\\n        self.missing_values = missing_values\\n        self.sample_posterior = sample_posterior\\n        self.max_iter = max_iter\\n        self.tol = tol\\n        self.n_nearest_features = n_nearest_features\\n        self.initial_strategy = initial_strategy\\n        self.fill_value = fill_value\\n        self.imputation_order = imputation_order\\n        self.skip_complete = skip_complete\\n        self.min_value = min_value\\n        self.max_value = max_value\\n        self.verbose = verbose\\n        self.random_state = random_state\\n        self.add_indicator = add_indicator\", \"file\": \"sklearn/impute/_iterative.py\", \"search\": \"    def __init__(\\n        self,\\n        estimator=None,\\n        *,\\n        missing_values=np.nan,\\n        sample_posterior=False,\\n        max_iter=10,\\n        tol=1e-3,\\n        n_nearest_features=None,\\n        initial_strategy=\\\"mean\\\",\\n        imputation_order=\\\"ascending\\\",\\n        skip_complete=False,\\n        min_value=-np.inf,\\n        max_value=np.inf,\\n        verbose=0,\\n        random_state=None,\\n        add_indicator=False,\\n    ):\\n        self.estimator = estimator\\n        self.missing_values = missing_values\\n        self.sample_posterior = sample_posterior\\n        self.max_iter = max_iter\\n        self.tol = tol\\n        self.n_nearest_features = n_nearest_features\\n        self.initial_strategy = initial_strategy\\n        self.imputation_order = imputation_order\\n        self.skip_complete = skip_complete\\n        self.min_value = min_value\\n        self.max_value = max_value\\n        self.verbose = verbose\\n        self.random_state = random_state\\n        self.add_indicator = add_indicator\"}, {\"replace\": \"        allowed_strategies = [\\\"mean\\\", \\\"median\\\", \\\"most_frequent\\\", \\\"constant\\\"]\\n        if self.initial_strategy not in allowed_strategies:\\n            raise ValueError(\\n                \\\"Can only use these strategies: {0} got strategy={1}\\\".format(\\n                    allowed_strategies, self.initial_strategy\\n                )\\n            )\\n\\n        self._initial_imputer = SimpleImputer(\\n            missing_values=self.missing_values,\\n            strategy=self.initial_strategy,\\n            fill_value=self.fill_value,\\n            verbose=self.verbose,\\n        )\", \"search\": \"        allowed_strategies = [\\\"mean\\\", \\\"median\\\", \\\"most_frequent\\\", \\\"constant\\\"]\\n        if self.initial_strategy not in allowed_strategies:\\n            raise ValueError(\\n                \\\"Can only use these strategies: {0} got strategy={1}\\\".format(\\n                    allowed_strategies, self.initial_strategy\\n                )\\n            )\\n\\n        self._initial_imputer = SimpleImputer(\\n            missing_values=self.missing_values,\\n            strategy=self.initial_strategy,\\n            verbose=self.verbose,\\n        )\", \"file\": \"sklearn/impute/_iterative.py\"}]}, \"id\": \"call_2327072244885441289\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3tAA+f79KWi/0Knm/l05g/g1Uf5KElLxMXpBWf6fSQIRf6iiPWnUH6F5X1BaWOKx4Kc+xJp6ax0o1ao2GgsxyUys5H6DiXrE0hurG/r5ghhI+Pu8r6bQOQsWF6OAvs/n1UOz8OM+IVZOk/b4VGqZgAF568jygzrTWu4r/yOW9keIRVkJNEPCy+vHyubQ42wAsY5+p/Un8VPOY5ZbQ==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"    def __init__(\\n        self,\\n        estimator=None,\\n        *,\\n        missing_values=np.nan,\\n        sample_posterior=False,\\n        max_iter=10,\\n        tol=1e-3,\\n        n_nearest_features=None,\\n        initial_strategy=\\\"mean\\\",\\n        imputation_order=\\\"ascending\\\",\\n        skip_complete=False,\\n        min_value=-np.inf,\\n        max_value=np.inf,\\n        verbose=0,\\n        random_state=None,\\n        add_indicator=False,\\n    ):\\n        super().__init__(\\n            missing_values=missing_values,\\n            add_indicator=add_indicator,\\n        )\\n\\n        self.estimator = estimator\\n        self.sample_posterior = sample_posterior\\n        self.max_iter = max_iter\\n        self.tol = tol\\n        self.n_nearest_features = n_nearest_features\\n        self.initial_strategy = initial_strategy\\n        self.imputation_order = imputation_order\\n        self.skip_complete = skip_complete\\n        self.min_value = min_value\\n        self.max_value = max_value\\n        self.verbose = verbose\\n        self.random_state = random_state\", \"file\": \"sklearn/impute/_iterative.py\", \"replace\": \"    def __init__(\\n        self,\\n        estimator=None,\\n        *,\\n        missing_values=np.nan,\\n        sample_posterior=False,\\n        max_iter=10,\\n        tol=1e-3,\\n        n_nearest_features=None,\\n        initial_strategy=\\\"mean\\\",\\n        fill_value=None,\\n        imputation_order=\\\"ascending\\\",\\n        skip_complete=False,\\n        min_value=-np.inf,\\n        max_value=np.inf,\\n        verbose=0,\\n        random_state=None,\\n        add_indicator=False,\\n    ):\\n        super().__init__(\\n            missing_values=missing_values,\\n            add_indicator=add_indicator,\\n        )\\n\\n        self.estimator = estimator\\n        self.sample_posterior = sample_posterior\\n        self.max_iter = max_iter\\n        self.tol = tol\\n        self.n_nearest_features = n_nearest_features\\n        self.initial_strategy = initial_strategy\\n        self.fill_value = fill_value\\n        self.imputation_order = imputation_order\\n        self.skip_complete = skip_complete\\n        self.min_value = min_value\\n        self.max_value = max_value\\n        self.verbose = verbose\\n        self.random_state = random_state\"}, {\"replace\": \"        allowed_strategies = [\\\"mean\\\", \\\"median\\\", \\\"most_frequent\\\", \\\"constant\\\"]\\n        if self.initial_strategy not in allowed_strategies:\\n            raise ValueError(\\n                \\\"Can only use these strategies: {0} got strategy={1}\\\".format(\\n                    allowed_strategies, self.initial_strategy\\n                )\\n            )\\n\\n        self._initial_imputer = SimpleImputer(\\n            missing_values=self.missing_values,\\n            strategy=self.initial_strategy,\\n            fill_value=self.fill_value,\\n            verbose=self.verbose,\\n        )\", \"search\": \"        allowed_strategies = [\\\"mean\\\", \\\"median\\\", \\\"most_frequent\\\", \\\"constant\\\"]\\n        if self.initial_strategy not in allowed_strategies:\\n            raise ValueError(\\n                \\\"Can only use these strategies: {0} got strategy={1}\\\".format(\\n                    allowed_strategies, self.initial_strategy\\n                )\\n            )\\n\\n        self._initial_imputer = SimpleImputer(\\n            missing_values=self.missing_values,\\n            strategy=self.initial_strategy,\\n            verbose=self.verbose,\\n        )\", \"file\": \"sklearn/impute/_iterative.py\"}]}, \"id\": \"call_13269890322269963991\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3v/KxtzjuQGFAH9rbXSu+mZjl5QF9Fo7+6Lqbcc5muIhPbfDqDz6bzM5OQCQGm6+TmQuQjoGLdx7fLPaI7In1y2Mm5tOW+LLGdX2nvyPZaFALWTNot5InHkVAEMx6mfdZiWcA+DbyNDan16bRbJFnAPrqR0X9wwC3xIdvTRUqRbkpgVybGutL0L6dKUBFPPJvg2R+dMgq7Oedu8nA==\"}]"
+  ],
+  "error": null
+}

@@ -1,0 +1,52 @@
+{
+  "instance_id": "matplotlib__matplotlib-20859",
+  "perturbation": "reorder",
+  "backend": "gemini_native",
+  "run_id": 2,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 22924,
+  "completion_tokens": 636,
+  "thoughts_tokens": 0,
+  "latency_sec": 3.3728,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/lib/matplotlib/figure.py b/lib/matplotlib/figure.py\n--- a/lib/matplotlib/figure.py\n+++ b/lib/matplotlib/figure.py\n@@ -1587,6 +1587,9 @@\n         for ax in self.axes:\n             if ax.get_visible():\n                 bbox_artists.extend(ax.get_default_bbox_extra_artists())\n+        for subfig in self.subfigs:\n+            if subfig.get_visible():\n+                bbox_artists.extend(subfig.get_default_bbox_extra_artists())\n         return bbox_artists\n \n     def get_tightbbox(self, renderer, bbox_extra_artists=None):\n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "Legend needs either Axes or Figure as parent"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 2,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"Legend needs either Axes or Figure as parent\"}, \"id\": \"call_10859180137553062547\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tvNAx8c5fO1e3bNx2YYIbvmbwAKuyxxfKNYQWNCHKBdwsRCM3l5oB6TLrvhp1oqANYUcghZH/INosdtGSfV5YX7nu671ysEl8pegNsckPoonSiZ+3Xzo9oO0zWcjbzRsKnLThzIFaTSmk1Y48Z0YzAcgZzISP6ulzAygCKxM0VmfwvwIRYRlL9yvPr2lgCFbwDdMbwlCQrzqFqVYQ=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"        elif not isinstance(parent, (Axes, Figure)):\\n            raise TypeError(\\\"Legend needs either Axes or Figure as parent\\\")\", \"file\": \"lib/matplotlib/legend.py\", \"replace\": \"        elif not isinstance(parent, (Axes, FigureBase)):\\n            raise TypeError(\\\"Legend needs either Axes or Figure as parent\\\")\"}, {\"file\": \"lib/matplotlib/figure.py\", \"search\": \"    def get_default_bbox_extra_artists(self):\\n        bbox_artists = [artist for artist in self.get_children()\\n                        if (artist.get_visible() and artist.get_in_layout())]\\n        for ax in self.axes:\\n            if ax.get_visible():\\n                bbox_artists.extend(ax.get_default_bbox_extra_artists())\\n        return bbox_artists\", \"replace\": \"    def get_default_bbox_extra_artists(self):\\n        bbox_artists = [artist for artist in self.get_children()\\n                        if (artist.get_visible() and artist.get_in_layout())]\\n        for ax in self.axes:\\n            if ax.get_visible():\\n                bbox_artists.extend(ax.get_default_bbox_extra_artists())\\n        for subfig in self.subfigs:\\n            if subfig.get_visible():\\n                bbox_artists.extend(subfig.get_default_bbox_extra_artists())\\n        return bbox_artists\"}]}, \"id\": \"call_12385698917370114451\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3sF8tuxGwHswyTfrB8/6uvDAQAlE9+6Nsk3v//6oEMJ5jCwI2F4EAvQWk/cewNQxHWMUxpRVPIJYrDpp6/LKh7xNvMB+fPjyjrERxjlhtwhyycuYAtR8YGan54KNy5m8pN2/QCeeAwKbcBSsDgxdJAVSe0hzA2S//AcyAUTmdHuATUGR7ua65ZgXlq+dXLdF22WZPgMC2VJFRArQCw=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"lib/matplotlib/figure.py\", \"search\": \"    def get_default_bbox_extra_artists(self):\\n        bbox_artists = [artist for artist in self.get_children()\\n                        if (artist.get_visible() and artist.get_in_layout())]\\n        for ax in self.axes:\\n            if ax.get_visible():\\n                bbox_artists.extend(ax.get_default_bbox_extra_artists())\\n        return bbox_artists\", \"replace\": \"    def get_default_bbox_extra_artists(self):\\n        bbox_artists = [artist for artist in self.get_children()\\n                        if (artist.get_visible() and artist.get_in_layout())]\\n        for ax in self.axes:\\n            if ax.get_visible():\\n                bbox_artists.extend(ax.get_default_bbox_extra_artists())\\n        for subfig in self.subfigs:\\n            if subfig.get_visible():\\n                bbox_artists.extend(subfig.get_default_bbox_extra_artists())\\n        return bbox_artists\"}]}, \"id\": \"call_13582933246246250995\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vxxjg/13mjswdibO1oR6aDLYdm8dHxGfoJF6yGptgx104TgaskrekCj520N1AW0HfD2O5WBpLkd8n75aerCjSMvB/JSu8g/BdC7AJr3AOZU7dHjGK+RwSHiahQxr9m8ozA0lE8BSvP/yBAK2dxuboFpll5kZ4Gx5o5BpahgjgAqpNO6vXo81Sf3bsKlsfzoAEg17Mw9aS93r7gaI8=\"}]"
+  ],
+  "error": null
+}

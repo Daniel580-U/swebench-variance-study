@@ -1,0 +1,43 @@
+{
+  "instance_id": "pydata__xarray-3677",
+  "perturbation": "reorder",
+  "backend": "gemini_native",
+  "run_id": 3,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 2,
+  "prompt_tokens": 14619,
+  "completion_tokens": 117,
+  "thoughts_tokens": 0,
+  "latency_sec": 2.3791,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/xarray/core/merge.py b/xarray/core/merge.py\n--- a/xarray/core/merge.py\n+++ b/xarray/core/merge.py\n@@ -809,6 +809,9 @@\n     # method due for backwards compatibility\n     # TODO: consider deprecating it?\n \n+    if isinstance(other, DataArray):\n+        other = other.to_dataset()\n+\n     if isinstance(overwrite_vars, Iterable) and not isinstance(overwrite_vars, str):\n         overwrite_vars = set(overwrite_vars)\n     else:\n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "dataset_merge_method"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"dataset_merge_method\"}, \"id\": \"call_14392296319953718298\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3sHlfPz2DI1gZst1Kg+JfagRKJ2QFcTPSUPlNiicCs4YVgCpi9JwiaWq5VkaxC6CUgNJgb6wvx8ZgAMdnszN9B9zbRS8rTdfN657/PDsxyr2iuxBuBD8q/mkfWW3UWDmdxHL0pZqhg5Zznyv52NG2JDE0PHDc4SN51xppU8aNVzh6oYEWZwApNzqGQmsIl3lc+3Wp/sA0S5RTdDsXQ=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"xarray/core/merge.py\", \"replace\": \"    if isinstance(other, DataArray):\\n        other = other.to_dataset()\\n\\n    if isinstance(overwrite_vars, Iterable) and not isinstance(overwrite_vars, str):\", \"search\": \"    if isinstance(overwrite_vars, Iterable) and not isinstance(overwrite_vars, str):\"}]}, \"id\": \"call_8294937143980053129\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vqof4GzFqzvjnmGIC2idAglyoilCeD8gISTlItUIC8V5GmOiKCYFVw5mbJQOx2sOWvOtSWZ1FqoMV9I7U9xEvkI7+cLiGpzutUaYm3eiSIaAwShxwuh4E/UfU+VSJh8efsqPNFQgImPZYbMfWdb84tlVHIOMJpGcz535/MgYg8u1U4j/sKe0SK/19dR8FfM6JiobVmbUKzhzrHVnQ=\"}]"
+  ],
+  "error": null
+}

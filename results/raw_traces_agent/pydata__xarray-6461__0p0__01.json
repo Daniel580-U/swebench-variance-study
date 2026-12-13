@@ -1,0 +1,96 @@
+{
+  "instance_id": "pydata__xarray-6461",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 8,
+  "prompt_tokens": 42384,
+  "completion_tokens": 385,
+  "thoughts_tokens": 0,
+  "latency_sec": 16.4938,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/xarray/core/computation.py b/xarray/core/computation.py\n--- a/xarray/core/computation.py\n+++ b/xarray/core/computation.py\n@@ -1829,7 +1829,7 @@\n     if keep_attrs is True:\n         # keep the attributes of x, the second parameter, by default to\n         # be consistent with the `where` method of `DataArray` and `Dataset`\n-        keep_attrs = lambda attrs, context: attrs[1]\n+        keep_attrs = lambda attrs, context: attrs[1] if len(attrs) > 1 else attrs[0]\n \n     # alignment for three arguments is complicated, so don't support it yet\n     return apply_ufunc(\n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "keep_attrs = lambda attrs, context: attrs[1]"
+    },
+    {
+      "turn": 2,
+      "action": "read_file",
+      "finish_reason": "STOP",
+      "path": "xarray/core/computation.py",
+      "start_line": 1780,
+      "end_line": 1850
+    },
+    {
+      "turn": 3,
+      "action": "read_file",
+      "finish_reason": "STOP",
+      "path": "xarray/core/computation.py",
+      "start_line": 1680,
+      "end_line": 1780
+    },
+    {
+      "turn": 4,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "apply_ufunc"
+    },
+    {
+      "turn": 5,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "test_where"
+    },
+    {
+      "turn": 6,
+      "action": "read_file",
+      "finish_reason": "STOP",
+      "path": "xarray/tests/test_computation.py",
+      "start_line": 1910,
+      "end_line": 1950
+    },
+    {
+      "turn": 7,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "def _get_keep_attrs"
+    },
+    {
+      "turn": 8,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"keep_attrs = lambda attrs, context: attrs[1]\"}, \"id\": \"call_2977214410794649242\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3sJxDjJYqkYKOaZOLXcc6rgSuVtCZGjmxHgovWtZLXykyfjSjo1zJ/gXpNEFupKU5wsamWNDD5TiU6IuXkOWqiv4dwIO5nA7AIRdRAG4FF2fIFBYfyC1DXferqOMtarRnoTR23WVLv3RptqWVGkR1nssQzavmlbEITTdn8H8DA5kA8UQC895NR/3D46sbgAczC/rX7MkRZmEGLVp8s=\"}]",
+    "[{\"functionCall\": {\"name\": \"read_file\", \"args\": {\"path\": \"xarray/core/computation.py\", \"start_line\": 1780, \"end_line\": 1850}, \"id\": \"call_3384100189038971739\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vf4DfqIXEE25c/kSpRPLFlBapfjolLWHZSaDlfbLxNJvMnUdRMfQmkcf1PmWQTvijeP+wulssbtx9brwTIURuCcV66/6hhATYmqzFcaKuqRRWUo8P84WpsxlqWSCaZeYtkLr8y0LcJ11Bsfp5bf6igqWx46eTI7Ab30VPlR7FLzQAoK3d4RWqISRKkynn6tbqSYpmfuoNIGkCMwEU=\"}]",
+    "[{\"functionCall\": {\"name\": \"read_file\", \"args\": {\"path\": \"xarray/core/computation.py\", \"start_line\": 1680, \"end_line\": 1780}, \"id\": \"call_16791591725163683613\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3uO9K+yeWUagBRMAjMnxWiSCyIi6TL1g8zfuDdziBTG/i8vjepeSt8aHBcuc4NWSOnhN+3qqr8DhzR+HuQVjqAatPGDkMqTs7urASopuutf9mNx3gdxiMUn6c+6k6mUqpVVUkzPMk2tU/pZ6+eaGBs2hrh+2lcED9oJladOWGFrpeML/tMYuuVTz8xFNgx6yjkBrdfFegbl2mTnlVM=\"}]",
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"apply_ufunc\"}, \"id\": \"call_12878193808647013262\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3sCBHSForm6eWuVoLqcZ3NbC+WYMDjqfpCpI5bcHoRix9yPfLQD32I9qpYFKdSubvf1MJThH2gfrA0Qp9p4y/NIatVASbo1FrDglnBHLwa7ces2CdiJ1EIMRESxxrzqKz0gEAT5LF0b8dj6EYuZTKUArUrBn2po/gT0dsBABMyYqRS6p3eTj10HLrjujO3XcYrkV1n2eRwwNaLCvoY=\"}]",
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"path_prefix\": \"xarray/tests\", \"query\": \"test_where\"}, \"id\": \"call_12908090704342053270\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3sMBJ1f2c42pQyUg6R28TMt0JH0IBM4jn3I2yTjbEHQwl5pL2VqaJt4AvcCyeprWjViQ38+bFpnubTWqtIq8WvBVfSL2fOyF6r3zoh36RzhbWcCI/yPun80fgIcxJ0s3j+TFsOILqzKvevBjB7tEecYej5/eO0CkYfJ2KUZ+8VGnSWEUf4mGgLqVDKc+aDD32WgNPwWuMhFSr2cEZM=\"}]",
+    "[{\"functionCall\": {\"name\": \"read_file\", \"args\": {\"end_line\": 1950, \"start_line\": 1910, \"path\": \"xarray/tests/test_computation.py\"}, \"id\": \"call_16020521772991317409\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3v4ydDPJROhh5Ki1YopVf2wPV9WskVzhhK7r6kmnNNGvir7+l3b0Qhm2ZZdzSo/zXOcQG7HhwDxKR7/mGjBfTwz+EJfIopALyL6to6maNw9x96nrew2BlEyZZEzJuAzaEwx2WnCp38ug6Gy3J9akuZ7H2bJ18abgAAaucGpDNxwS8qwGc5IJveYYdVmGAyoIF5DSYRg6DK/fIzUZD0=\"}]",
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"def _get_keep_attrs\"}, \"id\": \"call_11928290895917444317\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3uk/uZtdUGwKkP9gVr9TRj/vad+aHc+SC+0Tom+qcM6xvoBbEumDOVshqAmQL1ES8YSdm8CcXxVi7STsVOhR4i7FkGtqvuziym9l5/Yc9UbwwqJnJtoI3C4gHnwOyKhfo7spoBfXrAR9S0HWMZnKlodkE99cfQP0fFY62tBz7VNRuhC7Homwt5g7LyIzxzKItZ9tm4DtouFb4NGArQ=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"    if keep_attrs is True:\\n        # keep the attributes of x, the second parameter, by default to\\n        # be consistent with the `where` method of `DataArray` and `Dataset`\\n        keep_attrs = lambda attrs, context: attrs[1]\", \"replace\": \"    if keep_attrs is True:\\n        # keep the attributes of x, the second parameter, by default to\\n        # be consistent with the `where` method of `DataArray` and `Dataset`\\n        keep_attrs = lambda attrs, context: attrs[1] if len(attrs) > 1 else attrs[0]\", \"file\": \"xarray/core/computation.py\"}]}, \"id\": \"call_17841009778265993112\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vjcFMGD9wIwytf9GMvTfm3KuPdPy5d+rApnakmjHCPTpyu56ArDcg+ji0Vn2ldDfkp5X2PxnsngbV6gXqVtrgZnToXrCTSn6QdRaf8CvfnGiLQFup4MHqwn7oCVJGIJPnBl5ntip11Ol3o8ZlDFBmWv7m+iqCtSEYM7igqExHfAirdK0ZLbkjHXtkvHktYW9b5DNpDW/ogSjLcNrY=\"}]"
+  ],
+  "error": null
+}

@@ -1,0 +1,14 @@
+diff --git a/sphinx/domains/python.py b/sphinx/domains/python.py
+--- a/sphinx/domains/python.py
++++ b/sphinx/domains/python.py
+@@ -176,6 +176,10 @@
+         for i, node in enumerate(result):
+             if isinstance(node, nodes.Text) and node.strip():
+                 result[i] = type_to_xref(str(node), env)
++            elif isinstance(node, list):
++                for j, subnode in enumerate(node):
++                    if isinstance(subnode, nodes.Text) and subnode.strip():
++                        node[j] = type_to_xref(str(subnode), env)
+         return result
+     except SyntaxError:
+         return [type_to_xref(annotation, env)]

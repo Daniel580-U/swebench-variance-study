@@ -1,0 +1,43 @@
+{
+  "instance_id": "pylint-dev__pylint-4661",
+  "perturbation": "reorder",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 2,
+  "prompt_tokens": 14276,
+  "completion_tokens": 155,
+  "thoughts_tokens": 0,
+  "latency_sec": 2.6341,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/pylint/config/__init__.py b/pylint/config/__init__.py\n--- a/pylint/config/__init__.py\n+++ b/pylint/config/__init__.py\n@@ -63,7 +63,12 @@\n elif USER_HOME == \"~\":\n     PYLINT_HOME = \".pylint.d\"\n else:\n-    PYLINT_HOME = os.path.join(USER_HOME, \".pylint.d\")\n+    if \"appdirs\" in sys.modules or True:\n+        try:\n+            import appdirs\n+            PYLINT_HOME = appdirs.user_data_dir(\"pylint\")\n+        except ImportError:\n+            PYLINT_HOME = os.path.join(USER_HOME, \".pylint.d\")\n \n \n def _get_pdata_path(base_name, recurs):\n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "pylint.d"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"pylint.d\"}, \"id\": \"call_7026419650729515772\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3uMjAeCe9OZRJHbUKQ1IV7mOgkL8ly9Hw7ps4ymazAoqOHF1pW3aEJfcurSPoZ78eCLPYPbChoDbX4gwyMh+RYbg3COCyENAIhP6W4992e+7Jl6aIfs5Rga1793475uIQL6GxT56anPa0WuXGEpmxx/PYSv9e8c2NeJRvzc9rAxo3RiVJoU2UNyoEJUlnRKF4wajiDa2G8yTp8s3A==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"    PYLINT_HOME = os.path.join(USER_HOME, \\\".pylint.d\\\")\", \"replace\": \"    if \\\"appdirs\\\" in sys.modules or True:\\n        try:\\n            import appdirs\\n            PYLINT_HOME = appdirs.user_data_dir(\\\"pylint\\\")\\n        except ImportError:\\n            PYLINT_HOME = os.path.join(USER_HOME, \\\".pylint.d\\\")\", \"file\": \"pylint/config/__init__.py\"}]}, \"id\": \"call_4984501824335306878\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3u+ZhJgYh+vWBPfyl+VOJGUpvUfUijabAa194cZaxcJ4dVoZCLFQ0jIPhe9NAv79/rO3c9F4IYNoDOKz+3RMHLwp9ZZEqPwRuSHR0eetGhtK2DeaCz5HNUZJ3y5fvLdIs2xfXejPhGcf04p8QxwjFpEOpl86v2WQ/ImNTrIOQNDdeW1oqtEezmEw2ZrE5YydkN7BiXogkxIUHf/kQ==\"}]"
+  ],
+  "error": null
+}

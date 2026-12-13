@@ -1,0 +1,44 @@
+2026-12-13 00:28:43,172 - INFO - Creating container for sphinx-doc__sphinx-10466...
+2026-12-13 00:28:45,236 - INFO - Container for sphinx-doc__sphinx-10466 created: 7c8d16fd267fb32cb979e102a9771b5b2e00b83ebd7a4ae0ce91b2f6c5bd24e9
+2026-12-13 00:28:47,061 - INFO - Container for sphinx-doc__sphinx-10466 started: 7c8d16fd267fb32cb979e102a9771b5b2e00b83ebd7a4ae0ce91b2f6c5bd24e9
+2026-12-13 00:28:47,062 - INFO - Intermediate patch for sphinx-doc__sphinx-10466 written to logs\run_evaluation\agent_original_T0p7_r02\swebench_study_agent\sphinx-doc__sphinx-10466\patch.diff, now applying to container...
+2026-12-13 00:28:47,494 - INFO - >>>>> Applied Patch:
+Checking patch sphinx/builders/gettext.py...
+Applied patch sphinx/builders/gettext.py cleanly.
+
+2026-12-13 00:28:48,709 - INFO - Git diff before:
+diff --git a/sphinx/builders/gettext.py b/sphinx/builders/gettext.py
+index e8bc547b7..3f7812047 100644
+--- a/sphinx/builders/gettext.py
++++ b/sphinx/builders/gettext.py
+@@ -57,7 +57,7 @@ class Catalog:
+ 
+     def __iter__(self) -> Generator[Message, None, None]:
+         for message in self.messages:
+-            positions = [(source, line) for source, line, uuid in self.metadata[message]]
++            positions = sorted(set((source, line) for source, line, uuid in self.metadata[message]))
+             uuids = [uuid for source, line, uuid in self.metadata[message]]
+             yield Message(message, positions, uuids)
+2026-12-13 00:28:48,710 - INFO - Eval script for sphinx-doc__sphinx-10466 written to logs\run_evaluation\agent_original_T0p7_r02\swebench_study_agent\sphinx-doc__sphinx-10466\eval.sh; copying to container...
+2026-12-13 00:29:02,372 - INFO - Test runtime: 13.56 seconds
+2026-12-13 00:29:02,373 - INFO - Test output for sphinx-doc__sphinx-10466 written to logs\run_evaluation\agent_original_T0p7_r02\swebench_study_agent\sphinx-doc__sphinx-10466\test_output.txt
+2026-12-13 00:29:02,447 - INFO - Git diff after:
+diff --git a/sphinx/builders/gettext.py b/sphinx/builders/gettext.py
+index e8bc547b7..3f7812047 100644
+--- a/sphinx/builders/gettext.py
++++ b/sphinx/builders/gettext.py
+@@ -57,7 +57,7 @@ class Catalog:
+ 
+     def __iter__(self) -> Generator[Message, None, None]:
+         for message in self.messages:
+-            positions = [(source, line) for source, line, uuid in self.metadata[message]]
++            positions = sorted(set((source, line) for source, line, uuid in self.metadata[message]))
+             uuids = [uuid for source, line, uuid in self.metadata[message]]
+             yield Message(message, positions, uuids)
+2026-12-13 00:29:02,448 - INFO - Grading answer for sphinx-doc__sphinx-10466...
+2026-12-13 00:29:02,469 - INFO - report: {'sphinx-doc__sphinx-10466': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': ['tests/test_build_gettext.py::test_Catalog_duplicated_message'], 'failure': []}, 'PASS_TO_PASS': {'success': ['tests/test_build_gettext.py::test_build_gettext', 'tests/test_build_gettext.py::test_gettext_index_entries', 'tests/test_build_gettext.py::test_gettext_disable_index_entries', 'tests/test_build_gettext.py::test_gettext_template', 'tests/test_build_gettext.py::test_gettext_template_msgid_order_in_sphinxpot', 'tests/test_build_gettext.py::test_build_single_pot'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sphinx-doc__sphinx-10466: resolved: True
+2026-12-13 00:29:02,471 - INFO - Attempting to stop container sweb.eval.sphinx-doc__sphinx-10466.agent_original_T0p7_r02...
+2026-12-13 00:29:19,600 - INFO - Container sweb.eval.sphinx-doc__sphinx-10466.agent_original_T0p7_r02 stopped successfully.
+2026-12-13 00:29:19,600 - INFO - Attempting to remove container sweb.eval.sphinx-doc__sphinx-10466.agent_original_T0p7_r02...
+2026-12-13 00:29:21,202 - INFO - Container sweb.eval.sphinx-doc__sphinx-10466.agent_original_T0p7_r02 removed successfully.

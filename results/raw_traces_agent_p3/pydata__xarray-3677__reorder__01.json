@@ -1,0 +1,43 @@
+{
+  "instance_id": "pydata__xarray-3677",
+  "perturbation": "reorder",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 2,
+  "prompt_tokens": 14619,
+  "completion_tokens": 117,
+  "thoughts_tokens": 0,
+  "latency_sec": 1.8887,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/xarray/core/merge.py b/xarray/core/merge.py\n--- a/xarray/core/merge.py\n+++ b/xarray/core/merge.py\n@@ -809,6 +809,9 @@\n     # method due for backwards compatibility\n     # TODO: consider deprecating it?\n \n+    if isinstance(other, DataArray):\n+        other = other.to_dataset()\n+\n     if isinstance(overwrite_vars, Iterable) and not isinstance(overwrite_vars, str):\n         overwrite_vars = set(overwrite_vars)\n     else:\n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "dataset_merge_method"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"dataset_merge_method\"}, \"id\": \"call_12455091022817292722\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3ta4oNao8Lo4Jer4eiumE3QuXrxOdF/NjJGE19yFvgcCn2vInNnqU1xum/jO5x2gaLtCdA/Rv1Bi6BctDqogZlSxSYzPAC7WmJtDHOkzvFQRLoCdT0QkgtRQAGWEoxYuaDMtI+wSvAoN3laXpQJivGmHbt0zoBk9qQrQorzoLZPfx/MZoma/W8Fi1Yu+TQOEydp7TZlR6wMeIGJRn8=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"    if isinstance(overwrite_vars, Iterable) and not isinstance(overwrite_vars, str):\", \"replace\": \"    if isinstance(other, DataArray):\\n        other = other.to_dataset()\\n\\n    if isinstance(overwrite_vars, Iterable) and not isinstance(overwrite_vars, str):\", \"file\": \"xarray/core/merge.py\"}]}, \"id\": \"call_13863056771969414558\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3t8CIuhMKYaJIE5TbuC87z3E5Bs1ksCTKoXFedoD2ZAkjkhV0BDDcLh1AjB7TuCkNVexq6JfreNekRCFaLZoW2wwrnSk67vD2tfq4N6PeZQvdQMctpz6b8eV4AtCrKnxkL3VeILFRKmryXGK+B+ib8hbG0JZL84SVYuhWbGOOFvAL8trfBNANBKqAVZEjToHOT9N0yVyac/61zkin4=\"}]"
+  ],
+  "error": null
+}

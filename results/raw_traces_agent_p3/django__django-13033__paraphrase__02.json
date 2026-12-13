@@ -1,0 +1,45 @@
+{
+  "instance_id": "django__django-13033",
+  "perturbation": "paraphrase",
+  "backend": "gemini_native",
+  "run_id": 2,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 2,
+  "prompt_tokens": 19553,
+  "completion_tokens": 263,
+  "thoughts_tokens": 0,
+  "latency_sec": 2.5714,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/django/db/models/sql/compiler.py b/django/db/models/sql/compiler.py\n--- a/django/db/models/sql/compiler.py\n+++ b/django/db/models/sql/compiler.py\n@@ -727,7 +727,7 @@\n         # If we get to this point and the field is a relation to another model,\n         # append the default ordering for that model unless it is the pk\n         # shortcut or the attribute name of the field that is specified.\n-        if field.is_relation and opts.ordering and getattr(field, 'attname', None) != name and name != 'pk':\n+        if field.is_relation and opts.ordering and getattr(field, 'attname', None) != pieces[-1] and name != 'pk':\n             # Firstly, avoid infinite loops.\n             already_seen = already_seen or set()\n             join_tuple = tuple(getattr(self.query.alias_map[j], 'join_cols', None) for j in joins)\n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "read_file",
+      "finish_reason": "STOP",
+      "path": "django/db/models/sql/compiler.py",
+      "start_line": 710,
+      "end_line": 755
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"read_file\", \"args\": {\"end_line\": 755, \"start_line\": 710, \"path\": \"django/db/models/sql/compiler.py\"}, \"id\": \"call_5988581017115352058\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3smntiggHmeY68ZxtHsmamtHG1uUQbnzstWKelVYMqk2AkMpCAeiZpngj7QtGDqb4p1RUH9loCH5Too02Cs5izaZOJBAR9FrwkScUZ/nWlFCID5CdrbuKbSXSezyPT0KyHDHd6l3pPVL3END2CMrxuRJCkGo6m1gvyxNWivELlXgrAa5OgRoAsPcQWHyARZBDLsatdgeVzHsaIdMMM=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"django/db/models/sql/compiler.py\", \"search\": \"        # If we get to this point and the field is a relation to another model,\\n        # append the default ordering for that model unless it is the pk\\n        # shortcut or the attribute name of the field that is specified.\\n        if field.is_relation and opts.ordering and getattr(field, 'attname', None) != name and name != 'pk':\\n            # Firstly, avoid infinite loops.\", \"replace\": \"        # If we get to this point and the field is a relation to another model,\\n        # append the default ordering for that model unless it is the pk\\n        # shortcut or the attribute name of the field that is specified.\\n        if field.is_relation and opts.ordering and getattr(field, 'attname', None) != pieces[-1] and name != 'pk':\\n            # Firstly, avoid infinite loops.\"}]}, \"id\": \"call_2800623323831854164\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3u7g76a9BZtvUdVREUeKI8oFoTD0ptg64UmIVjgCgI+ith/06hcS3bMce/TpbEG1Tot2N5JruXYSVoJEqGHqxI02z7CM2BTrpKqT15NuA1YmtxqlWREqIoPpW14pfaUZeePwBe9sLyNGJarG7gyivDPpS4YlzTYS/l3Ej1n4enfVQbjmitX0eN8iBMDMR7Mlnj6sq6oEBd0UOn+dHI=\"}]"
+  ],
+  "error": null
+}

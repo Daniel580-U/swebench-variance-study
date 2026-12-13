@@ -1,0 +1,37 @@
+diff --git a/sphinx/directives/other.py b/sphinx/directives/other.py
+--- a/sphinx/directives/other.py
++++ b/sphinx/directives/other.py
+@@ -118,6 +118,8 @@
+                 docname = docname_join(self.env.docname, docname)
+                 if url_re.match(ref) or ref == 'self':
+                     toctree['entries'].append((title, ref))
++                elif docname in ('genindex', 'modindex', 'search'):
++                    toctree['entries'].append((title, docname))
+                 elif docname not in self.env.found_docs:
+                     if excluded(self.env.doc2path(docname, False)):
+                         message = __('toctree contains reference to excluded document %r')
+
+diff --git a/sphinx/environment/adapters/toctree.py b/sphinx/environment/adapters/toctree.py
+--- a/sphinx/environment/adapters/toctree.py
++++ b/sphinx/environment/adapters/toctree.py
+@@ -138,6 +138,20 @@
+                         para = addnodes.compact_paragraph('', '', reference)
+                         item = nodes.list_item('', para)
+                         # don't show subitems
++                        toc = nodes.bullet_list('', item)
++                    elif ref in ('genindex', 'modindex', 'search'):
++                        if title is None:
++                            if ref == 'genindex':
++                                title = _('Index')
++                            elif ref == 'modindex':
++                                title = _('Module Index')
++                            elif ref == 'search':
++                                title = _('Search Page')
++                        reference = nodes.reference('', '', internal=True,
++                                                    refuri=ref, anchorname='',
++                                                    *[nodes.Text(title)])
++                        para = addnodes.compact_paragraph('', '', reference)
++                        item = nodes.list_item('', para)
+                         toc = nodes.bullet_list('', item)
+                     else:
+                         if ref in parents:

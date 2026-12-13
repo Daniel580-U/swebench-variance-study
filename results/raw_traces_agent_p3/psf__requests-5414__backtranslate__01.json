@@ -1,0 +1,52 @@
+{
+  "instance_id": "psf__requests-5414",
+  "perturbation": "backtranslate",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 12539,
+  "completion_tokens": 251,
+  "thoughts_tokens": 0,
+  "latency_sec": 2.7082,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "InvalidURL"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"InvalidURL\"}, \"id\": \"call_1503143288617501342\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3sOjVWRXU54dawmuMZsl9bt1fM7ySXHrtuTCSWaSC24MGxwnzqkAJLywR9bulnEJt0D7lvuflOcJxhsDCx07r2T/whpdtY/YImlLLaa13Ju7bIOm0uF/hUosDb1x7LY0b7DxFC/x/n9tmPvoSrSs9d7dZ0BThydYOmvRjeS8VZ9wAyMpRtEN0mpPLpsEOzWbZcF/SRbxSxXko/x/Qc=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"            except idna.IDNAError:\\n                raise InvalidURL('URL has an invalid label.')\\n        except UnicodeError:\\n            raise InvalidURL('URL has an invalid label.')\", \"file\": \"requests/models.py\", \"replace\": \"            except (UnicodeError, idna.IDNAError):\\n                raise InvalidURL('URL has an invalid label.')\\n        except UnicodeError:\\n            raise InvalidURL('URL has an invalid label.')\"}]}, \"id\": \"call_11310225341723661769\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tb+m1EAeRUx+MVD81s2bZh4wZ9Ek59NnmaF4KYj30G7fWOJgy8mGSJi7UPKXEcTFIIv40Ax74eS74jYZNGJahMryI/G3MhoYkABUO9yLU5vGQZOBxfKs5H8TQXx98cCHfm/lUol4e+fs4eAdQT9E6WAlyHjJBbLyq1W59sYrX7OU7CDne9qeoWwVKRhWY4xDvxJbpI7vVsOismNBk=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"            except (UnicodeError, idna.IDNAError):\\n                raise InvalidURL('URL has an invalid label.')\\n        except UnicodeError:\\n            raise InvalidURL('URL has an invalid label.')\", \"search\": \"            except idna.IDNAError:\\n                raise InvalidURL('URL has an invalid label.')\\n        except UnicodeError:\\n            raise InvalidURL('URL has an invalid label.')\", \"file\": \"requests/models.py\"}]}, \"id\": \"call_8128965257728101500\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tctWeyoK5mNRIDxFstUqtSdu4VXqAx/1mGo8LN9wSipoF/Zzs67BDkA2rl7zycbbotRHsu+pBdv4Nxd5I0M+DTjtzSej7PnQGymBWVEq+J7cDg+X8hUXNlphUUINQ7XJPinWk20261xOWzaU0MpaOJXy5tg1K+zPOxgw5K2fFZbRg6wU6lDZ/wsYxr9xIPnuONWqEe3rqj6C+NDCM=\"}]"
+  ],
+  "error": null
+}

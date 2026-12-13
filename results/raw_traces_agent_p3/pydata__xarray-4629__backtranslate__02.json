@@ -1,0 +1,35 @@
+{
+  "instance_id": "pydata__xarray-4629",
+  "perturbation": "backtranslate",
+  "backend": "gemini_native",
+  "run_id": 2,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 1,
+  "prompt_tokens": 4240,
+  "completion_tokens": 77,
+  "thoughts_tokens": 0,
+  "latency_sec": 0.8549,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/xarray/core/merge.py b/xarray/core/merge.py\n--- a/xarray/core/merge.py\n+++ b/xarray/core/merge.py\n@@ -501,7 +501,7 @@\n     if combine_attrs == \"drop\":\n         return {}\n     elif combine_attrs == \"override\":\n-        return variable_attrs[0]\n+        return dict(variable_attrs[0])\n     elif combine_attrs == \"no_conflicts\":\n         result = dict(variable_attrs[0])\n         for attrs in variable_attrs[1:]:\n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"xarray/core/merge.py\", \"search\": \"    elif combine_attrs == \\\"override\\\":\\n        return variable_attrs[0]\", \"replace\": \"    elif combine_attrs == \\\"override\\\":\\n        return dict(variable_attrs[0])\"}]}, \"id\": \"call_1105155596846909212\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3sgFcUeLWNklgO+mj0XfJG6JPWobRfUJeBuAF/iPWCu6W98Wpe23SwgiQN+SgFoITCroiWv2Nr3CD/dq+8yzpgRkTsoMRso8SUCex155keznwt/L6GMMk+bTB0v3sPUChuYhWjL4KyxRM7S44KN+2ampcdCox5BxuaT8kNPKNt8o3WInQPZpaBDhCmyYLFwsF0OGfKeq8P6orVcAIs=\"}]"
+  ],
+  "error": null
+}

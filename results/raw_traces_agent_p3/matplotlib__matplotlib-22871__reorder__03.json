@@ -1,0 +1,52 @@
+{
+  "instance_id": "matplotlib__matplotlib-22871",
+  "perturbation": "reorder",
+  "backend": "gemini_native",
+  "run_id": 3,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 18427,
+  "completion_tokens": 424,
+  "thoughts_tokens": 0,
+  "latency_sec": 5.1491,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "ConciseDateFormatter"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"ConciseDateFormatter\"}, \"id\": \"call_17990677304145656382\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vRWwSDijL9B2sdfrZzINxCFGZq1NQxYK/t8kr6Sk90HdJFSVuK/EpbmvMkoNYbf0+tazFl9DFpFAV0NoeABrwYEk00bxScljRVFxZpq2cWsVjc/rg7HDNpTlcjGhlzPjXY+8RGmEJzqxaRJ1nz2T/efaCcfa3F+TBAyOyK1zh3ZrcQyQZO5K79/sYGmG2CdnfBS+xRo+YIdwzMUOQ=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"lib/matplotlib/dates.py\", \"replace\": \"        # if any ticks are not at the epoch or level 0,\\n        # or if there are fewer than two ticks and they don't show the year,\\n        # show offset:\\n        if (any(t != 0 and (t % epoch_basis[level] != 0) for t in tickvals) or\\n                (len(tickvals) < 2 and level > 0)):\\n            # but wait, if the year is already shown in the tick labels\\n            # (e.g. level == 0 or level == 1 depending on formats), do we need offset?\\n            # Actually, let's look at how offset_formats is determined.\", \"search\": \"        # if any ticks are not at the epoch or level 0, show offset:\\n        if any(t != 0 and (t % epoch_basis[level] != 0) for t in tickvals):\"}]}, \"id\": \"call_4923216554303003343\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3sB9fBKu5ePB8NwRJtIAAjCXw/l2Zh+O1OoRZly8juJSJojDxq+SFIfXZyNBmaeskQFPtjktNn9PycO5+EGrifScAOvutnf+VsmtmeheCWkkpSIWuUtLl+AC8HtoICuqA8r35aJtzqjR5mZ21xSugYT+8PQoEEStyH48yjFFzF4VIG8t0tImAC3uVauCHJytBf6fYeyEBQshphgdaw=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"        # if any ticks are not at the epoch or level 0,\\n        # or if there are fewer than two ticks and they don't show the year,\\n        # show offset:\\n        if (any(t != 0 and (t % epoch_basis[level] != 0) for t in tickvals) or\\n                (len(tickvals) < 2 and level > 0)):\", \"search\": \"        # if any ticks are not at the epoch or level 0, show offset:\\n        if any(t != 0 and (t % epoch_basis[level] != 0) for t in tickvals):\", \"file\": \"lib/matplotlib/dates.py\"}]}, \"id\": \"call_3792383334466292689\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vHN5RdP4UudO4CquGr+KsbvLFoveWrIdTOv1H2dOKcBmND4a6+KWqL1zdhYSB90vo4sVatc0nb4QE4fN/yND676OgmA7CjhDBdO4HrEq/YarATQd4ApF0pnT+YpHlvxSk8ij0soWfo9vOE+QYRNOoLuAMWqJBUx1Wuab0sxxvtSRyMFa+V7FHO6jRMZZKGJ42WVTRKHVipMkphBhk=\"}]"
+  ],
+  "error": null
+}

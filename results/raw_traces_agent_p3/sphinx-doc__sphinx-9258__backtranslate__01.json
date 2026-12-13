@@ -1,0 +1,52 @@
+{
+  "instance_id": "sphinx-doc__sphinx-9258",
+  "perturbation": "backtranslate",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 24068,
+  "completion_tokens": 526,
+  "thoughts_tokens": 0,
+  "latency_sec": 4.2922,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "test_info_field_list"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"test_info_field_list\"}, \"id\": \"call_6130170709678825242\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3sScKyPBJEpA7aXInGQamyeHtnjs/QSX/Jfk1x309nWL3uV4FiWxkYkA4re/vAx74JCTCGLon1yrtBPubDF3QhX9cQETAaM9dKzo6Lpvw6V2tmsleZlFVhS0ErzwNWIILuSQFn4FyXISX+JKCIwM166f0wfNy7CEHXqxoKYOFUfLLCVvxHqokFSUZDFXaZynWbsSmIGm5QBaI7/3A==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"sphinx/domains/python.py\", \"search\": \"        elif ' or ' in fieldarg:\\n            # multiple types\\n            for t in fieldarg.split(' or '):\\n                node += addnodes.pending_xref(\\n                    '', nodes.Text(t),\\n                    refdomain='py', reftype='obj',\\n                    reftarget=t)\\n                node += nodes.Text(' or ')\\n            node.pop()\\n            return node\", \"replace\": \"        elif ' | ' in fieldarg:\\n            # PEP 604 / PyCharm union type syntax: int | str\\n            for t in fieldarg.split('|'):\\n                node += addnodes.pending_xref(\\n                    '', nodes.Text(t.strip()),\\n                    refdomain='py', reftype='obj',\\n                    reftarget=t.strip())\\n                node += nodes.Text(' or ')\\n            # remove the trailing ' or ' node\\n            node.pop()\\n            return node\"}]}, \"id\": \"call_13931230410754883787\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3tEbM+0LySVO94+17gDJsJxtp/3/hdgyxRKXozaGzdQ1QQUs5ySxJBaUAtcOPxV53cPNBRklrCuJ+yObJOyAzImosgtnCEGnnDfyFLzym1QBCNfXbiFzjwRcopIJJ/EFxuYw3RHQS1gt/J0EYW+7yJk6HED503lXN59rwH9ojVHKkgmXT4B3zOAHyDGJUw7sPg2uS+ccV6Zr964Bw==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"sphinx/domains/python.py\", \"replace\": \"        elif ' | ' in fieldarg or ' or ' in fieldarg:\\n            # multiple types\\n            if ' | ' in fieldarg:\\n                types = [t.strip() for t in fieldarg.split('|')]\\n            else:\\n                types = [t.strip() for t in fieldarg.split(' or ')]\\n            for t in types:\\n                node += addnodes.pending_xref(\\n                    '', nodes.Text(t),\\n                    refdomain='py', reftype='obj',\\n                    reftarget=t)\\n                node += nodes.Text(' or ')\\n            node.pop()\\n            return node\", \"search\": \"        elif ' or ' in fieldarg:\\n            # multiple types\\n            for t in fieldarg.split(' or '):\\n                node += addnodes.pending_xref(\\n                    '', nodes.Text(t),\\n                    refdomain='py', reftype='obj',\\n                    reftarget=t)\\n                node += nodes.Text(' or ')\\n            node.pop()\\n            return node\"}]}, \"id\": \"call_11314491741858775141\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3u8UvA82MU7fSDDWDvRHJuMw8WFaAfYimhFMpH3QZTwXvr4qA9y9rMKu8RBw9DgPtOBitDHQeq/GK05LlrnAa/Th1fuVw5nnTy91wXlMOcHnx/lE8WPcXsuzuDhjzNPpHjwUv8Rgnm2UN7qF5hlOTZRss24d/9VE7zoIk3WvYAJxGw+Tz/HRLynJr/ThYWkJrojVbLSBP5Ohot2yA==\"}]"
+  ],
+  "error": null
+}

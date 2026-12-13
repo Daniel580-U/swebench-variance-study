@@ -1,0 +1,17 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-14053",
+  "backend": "ollama",
+  "model": "qwen2.5:latest",
+  "run_id": 3,
+  "temperature": 0.7,
+  "seed": 45,
+  "prompt_tokens": 2134,
+  "completion_tokens": 82,
+  "latency_sec": 28.9526,
+  "finish_reason": "STOP",
+  "truncated": false,
+  "raw_response": "```json\n{\n  \"file\": \"benchmarks/bench_covertype.py\",\n  \"search\": \"@memory.cache\\\\n    def load_data(dtype=np.float32, order='C', random_state=13):\",\n  \"replace\": \"@memory.cache\\ndef load_data(dtype=np.float32, order='C', random_state=13,):\\n    pass\"\n}\n```",
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": ""
+}

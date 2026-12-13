@@ -1,0 +1,54 @@
+2026-12-13 01:46:19,082 - INFO - Creating container for sphinx-doc__sphinx-7889...
+2026-12-13 01:46:20,721 - INFO - Container for sphinx-doc__sphinx-7889 created: d86c0fed5a87f803c3be9fd9f47410380094f96334f6f2b83a04add753eb2b5b
+2026-12-13 01:46:22,197 - INFO - Container for sphinx-doc__sphinx-7889 started: d86c0fed5a87f803c3be9fd9f47410380094f96334f6f2b83a04add753eb2b5b
+2026-12-13 01:46:22,197 - INFO - Intermediate patch for sphinx-doc__sphinx-7889 written to logs\run_evaluation\p3_paraphrase_T0p0_r03\swebench_study_agent\sphinx-doc__sphinx-7889\patch.diff, now applying to container...
+2026-12-13 01:46:22,588 - INFO - >>>>> Applied Patch:
+Checking patch sphinx/ext/autodoc/mock.py...
+Applied patch sphinx/ext/autodoc/mock.py cleanly.
+
+2026-12-13 01:46:23,065 - INFO - Git diff before:
+diff --git a/sphinx/ext/autodoc/mock.py b/sphinx/ext/autodoc/mock.py
+index 98a3a3a96..299c2cd22 100644
+--- a/sphinx/ext/autodoc/mock.py
++++ b/sphinx/ext/autodoc/mock.py
+@@ -70,7 +70,11 @@ class _MockObject:
+ 
+ def _make_subclass(name: str, module: str, superclass: Any = _MockObject,
+                    attributes: Any = None) -> Any:
+-    attrs = {'__module__': module, '__display_name__': module + '.' + name}
++    if isinstance(module, str):
++        display_name = module + '.' + name
++    else:
++        display_name = '%s.%s' % (module, name)
++    attrs = {'__module__': module, '__display_name__': display_name}
+     attrs.update(attributes or {})
+ 
+     return type(name, (superclass,), attrs)
+2026-12-13 01:46:23,066 - INFO - Eval script for sphinx-doc__sphinx-7889 written to logs\run_evaluation\p3_paraphrase_T0p0_r03\swebench_study_agent\sphinx-doc__sphinx-7889\eval.sh; copying to container...
+2026-12-13 01:46:29,543 - INFO - Test runtime: 6.36 seconds
+2026-12-13 01:46:29,543 - INFO - Test output for sphinx-doc__sphinx-7889 written to logs\run_evaluation\p3_paraphrase_T0p0_r03\swebench_study_agent\sphinx-doc__sphinx-7889\test_output.txt
+2026-12-13 01:46:29,805 - INFO - Git diff after:
+diff --git a/sphinx/ext/autodoc/mock.py b/sphinx/ext/autodoc/mock.py
+index 98a3a3a96..299c2cd22 100644
+--- a/sphinx/ext/autodoc/mock.py
++++ b/sphinx/ext/autodoc/mock.py
+@@ -70,7 +70,11 @@ class _MockObject:
+ 
+ def _make_subclass(name: str, module: str, superclass: Any = _MockObject,
+                    attributes: Any = None) -> Any:
+-    attrs = {'__module__': module, '__display_name__': module + '.' + name}
++    if isinstance(module, str):
++        display_name = module + '.' + name
++    else:
++        display_name = '%s.%s' % (module, name)
++    attrs = {'__module__': module, '__display_name__': display_name}
+     attrs.update(attributes or {})
+ 
+     return type(name, (superclass,), attrs)
+2026-12-13 01:46:29,805 - INFO - Grading answer for sphinx-doc__sphinx-7889...
+2026-12-13 01:46:29,826 - INFO - report: {'sphinx-doc__sphinx-7889': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['tests/test_ext_autodoc_mock.py::test_MockObject']}, 'PASS_TO_PASS': {'success': ['tests/test_ext_autodoc_mock.py::test_MockModule', 'tests/test_ext_autodoc_mock.py::test_mock', 'tests/test_ext_autodoc_mock.py::test_mock_does_not_follow_upper_modules', 'tests/test_ext_autodoc_mock.py::test_abc_MockObject', 'tests/test_ext_autodoc_mock.py::test_mock_decorator'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sphinx-doc__sphinx-7889: resolved: False
+2026-12-13 01:46:29,827 - INFO - Attempting to stop container sweb.eval.sphinx-doc__sphinx-7889.p3_paraphrase_T0p0_r03...
+2026-12-13 01:46:46,848 - INFO - Container sweb.eval.sphinx-doc__sphinx-7889.p3_paraphrase_T0p0_r03 stopped successfully.
+2026-12-13 01:46:46,849 - INFO - Attempting to remove container sweb.eval.sphinx-doc__sphinx-7889.p3_paraphrase_T0p0_r03...
+2026-12-13 01:46:47,752 - INFO - Container sweb.eval.sphinx-doc__sphinx-7889.p3_paraphrase_T0p0_r03 removed successfully.

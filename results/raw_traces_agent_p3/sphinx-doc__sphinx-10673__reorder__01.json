@@ -1,0 +1,52 @@
+{
+  "instance_id": "sphinx-doc__sphinx-10673",
+  "perturbation": "reorder",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 21547,
+  "completion_tokens": 247,
+  "thoughts_tokens": 0,
+  "latency_sec": 3.4685,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "toctree contains reference to nonexisting document"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 2,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"toctree contains reference to nonexisting document\"}, \"id\": \"call_8549016847180684337\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3t1SlqUpxlqTfVQTnr+weJ/AoKp/b/CK0voz8qzudEzL/2KOYnBnsSUvx36TLq8pn59X9TLRQFuWPSc2MMd1R05ifnYzNG50u96DsUdy90lPDmw06B6RfOvYhNlXkULOpGwyNnMWICqqY7u3Vr//ujsLiNNSDg6fX8ZwNhPgfYMaIAYb6GN35YAi8HoPefJkeflq1U1MLn1Di+r1A4=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"                    if docname not in self.env.all_docs:\", \"file\": \"sphinx/environment/adapters/toctree.py\", \"replace\": \"                    if docname not in self.env.all_docs and docname not in ('genindex', 'modindex', 'search'):\"}, {\"replace\": \"                elif (subdoc not in env.all_docs and\\n                      subdoc not in ('genindex', 'modindex', 'search')):\", \"file\": \"sphinx/directives/other.py\", \"search\": \"                elif subdoc not in env.all_docs:\"}]}, \"id\": \"call_9305949156590711765\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3suC0tU4pd6g1FUeTTopJCwaT6pNzfKDysjV2+UrAqh0L2QMNMffnOr5ZP3fBup7cxzMKdpSFF871B7NN15sCrLyeWPMk/oh/p+uNjihjH0PD+N72MQe9aJoQCKcdb9UcPCt7/Ii6QDth3MY3bkU8IabrFrWtxJIIrc3oyv/fTS8gkkzUbf8NBnaK6WQJqxRM6LQJw7nrOo9KMV0wg=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"sphinx/directives/other.py\", \"search\": \"                elif subdoc not in env.all_docs:\", \"replace\": \"                elif (subdoc not in env.all_docs and\\n                      subdoc not in ('genindex', 'modindex', 'search')):\"}]}, \"id\": \"call_11889996655832018201\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3uagrgZZc+9GhG9lKz2A6s86bZsodHPqwz9utlFVH+ITe+edXdW8GU8anTT806jSR1gpP3QslXvIGJt2sawBFJU59dQNY+/PFU8BpQXND9XFGSJc9z9WAwzZXbRxXtElGcyJZBN9i31tfWF8OOwUmmTewZDOLsYCfovVZhlTpDJYyav49b+tOZB4jWOQGzplRDbjULF2qXMxjrrFJ8=\"}]"
+  ],
+  "error": null
+}

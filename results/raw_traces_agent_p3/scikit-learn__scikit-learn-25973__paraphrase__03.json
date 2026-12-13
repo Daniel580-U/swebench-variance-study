@@ -1,0 +1,52 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-25973",
+  "perturbation": "paraphrase",
+  "backend": "gemini_native",
+  "run_id": 3,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 23251,
+  "completion_tokens": 955,
+  "thoughts_tokens": 0,
+  "latency_sec": 4.3498,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "SequentialFeatureSelector"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"SequentialFeatureSelector\"}, \"id\": \"call_472468400646853782\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3to3n52Q1syGJO/IGAmrkBllr0n3hqqkLBzmn0wfp+J/wYHPighRY3PyMj9pgnSDch0zsyuqANFL1NSpMd1B/vVtX/L6NC6g/MzukMoNjPxJBrP3yHhNUgwjjR2Y+4E6TLG+yYnSqMn8KQQ3AhmsjZbNC7vRx0qJ5Vw3RLFzPSpUY1L7u0QGSf9LaWerLy+oeaxcZzibfnhNJ57Kec=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"    cv : int, cross-validation generator or an iterable, default=5\\n        Determines the cross-validation splitting strategy.\\n        Possible inputs for cv are:\\n        \\n        - integer, to specify the number of folds in a (Stratified)KFold,\\n        - CV splitter,\\n        - An iterable yielding (train, test) splits as arrays of indices.\\n        \\n        For int/cv splitter input, if the estimator is a classifier and ``y`` is\\n        either binary or multiclass, :class:`StratifiedKFold` is used. In all\\n        other cases, :class:`KFold` is used. These splitters are instantiated\\n        with `shuffle=False` so the resulting splits will be the same across\\n        every call.\\n        \\n        .. note::\\n           Generators returned by CV splitters (or custom generators) are consumed\\n           the first time they are iterated over. When passing an iterable\\n           as `cv`, make sure that it is reusable (e.g., a list of splits),\\n           as generators will be exhausted and raise an error on subsequent calls.\", \"file\": \"sklearn/feature_selection/_sequential.py\", \"search\": \"    cv : int, cross-validation generator or an iterable, default=5\\n        Determines the cross-validation splitting strategy.\\n        Possible inputs for cv are:\\n        - None, to use the default 5-fold cross validation,\\n        - integer, to specify the number of folds in a (Stratified)KFold,\\n        - An iterable yielding (train, test) splits as arrays of indices.\\n\\n        For int/cv input, if the estimator is a classifier and ``y`` is\\n        either binary or multiclass, :class:`StratifiedKFold` is used. In all\\n        other cases, :class:`KFold` is used. These splitters are instantiated\\n        with `shuffle=False` so the resulting splits will be the same across\\n        every call.\"}]}, \"id\": \"call_8743490734314406787\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vcJM08NJY0R1BHjgokN4I9fLo12glFzwHuJcUXwPCMHHvrIKCK1tkz627S+bYgZnztiL3GGOcs+sMmwJqBGu71LXxe15RRjS+ie0yyh1wK4Q8h+xf3g4RJTtHFRqNAeHfhtjzyoLFGGB/WHqIEMbaz4stGxYYJItAnFaQzas9hks2E4mFSYGoZlP5nQeGuiyvT7+x2ISFDs+tD8bQ=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"    cv : int, cross-validation generator or an iterable, default=5\\n        Determines the cross-validation splitting strategy.\\n        Possible inputs for cv are:\\n\\n        - integer, to specify the number of folds in a (Stratified)KFold,\\n        - CV splitter,\\n        - An iterable yielding (train, test) splits as arrays of indices.\\n\\n        For int/cv splitter input, if the estimator is a classifier and ``y`` is\\n        either binary or multiclass, :class:`StratifiedKFold` is used. In all\\n        other cases, :class:`KFold` is used. These splitters are instantiated\\n        with `shuffle=False` so the resulting splits will be the same across\\n        every call.\\n\\n        .. versionchanged:: 0.24\\n            The default value of `cv` changed from 5 to 5-fold.\", \"replace\": \"    cv : int, cross-validation generator or an iterable, default=5\\n        Determines the cross-validation splitting strategy.\\n        Possible inputs for cv are:\\n\\n        - integer, to specify the number of folds in a (Stratified)KFold,\\n        - CV splitter,\\n        - An iterable yielding (train, test) splits as arrays of indices.\\n\\n        For int/cv splitter input, if the estimator is a classifier and ``y`` is\\n        either binary or multiclass, :class:`StratifiedKFold` is used. In all\\n        other cases, :class:`KFold` is used. These splitters are instantiated\\n        with `shuffle=False` so the resulting splits will be the same across\\n        every call.\\n\\n        .. note::\\n           Generators returned by CV splitters (or custom generators) are consumed\\n           the first time they are iterated over. When passing an iterable\\n           as `cv`, make sure that it is reusable (e.g., a list of splits),\\n           as generators will be exhausted and raise an error on subsequent calls.\\n\\n        .. versionchanged:: 0.24\\n            The default value of `cv` changed from 5 to 5-fold.\", \"file\": \"sklearn/feature_selection/_sequential.py\"}]}, \"id\": \"call_16019098336191559974\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3s1bU+yswLyaVJFPZeCQam2aXRoyutJUUV415o5hdQL/fT0IGFiUUu8mGUH6jkuWcGIay0/J+5uzWoTo6HyOC6nH16oavbcfn0e0e3qh/5J7lpWcMtl9hf0XiqqMZCfDBnnlSPAHkzerew5FNJwyp/uThikH0buHuuL/bcHnfRzk95mqGTMhujp+oETPDaMfkrQ6emZuj2LKyMCWi8=\"}]"
+  ],
+  "error": null
+}

@@ -1,0 +1,17 @@
+{
+  "instance_id": "sympy__sympy-23950",
+  "backend": "ollama",
+  "model": "qwen2.5:latest",
+  "run_id": 2,
+  "temperature": 0.7,
+  "seed": 44,
+  "prompt_tokens": 1686,
+  "completion_tokens": 44,
+  "latency_sec": 16.1135,
+  "finish_reason": "STOP",
+  "truncated": false,
+  "raw_response": "```json\n{\"file\": \"sympy/functions/elementary/piecewise.py\", \"search\": \"Contains(x, Reals).as_set()\", \"replace\": \"Reals.as_set()\"}\n```",
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": ""
+}

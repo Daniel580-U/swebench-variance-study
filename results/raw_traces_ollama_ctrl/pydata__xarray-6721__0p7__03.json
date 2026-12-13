@@ -1,0 +1,17 @@
+{
+  "instance_id": "pydata__xarray-6721",
+  "backend": "ollama",
+  "model": "qwen2.5:latest",
+  "run_id": 3,
+  "temperature": 0.7,
+  "seed": 45,
+  "prompt_tokens": 2055,
+  "completion_tokens": 512,
+  "latency_sec": 202.7539,
+  "finish_reason": "LENGTH",
+  "truncated": true,
+  "raw_response": "```json\n{\n  \"file\": \"xarray/backends/zarr.py\",\n  \"search\": \" 109:         if any(len(set(chunks[:-1])) > 1 for chunks in var_chunks):\\n 110:             raise ValueError(\\n 111:                 \\\"Zarr requires uniform chunk sizes except for final chunk. \\\"\\n 112:                 f\\\"Variable named {name!r} has incompatible dask chunks: {var_chunks!r}. \\\"\\n 113:                 \\\"Consider rechunking using `chunk()`.\\\",\\n 114:             )\\n 115:         if any((chunks[0] < chunks[-1]) for chunks in var_chunks):\\n 116:             raise ValueError(\\n 117:                 \\\"Final chunk of Zarr array must be the same size or smaller \\\"\\n 118:                 f\\\"than the first. Variable named {name!r} has incompatible Dask chunks {var_chunks!r}.\\\"\\n 119:                 \\\"Consider either rechunking using `chunk()` or instead deleting \\\"\\n 120:                 \\\"or modifying `encoding['chunks']`.\\\",\\n 121:             )\\n 122:         # return the first chunk for each dimension\\n 123:         return tuple(chunk[0] for chunk in var_chunks)\",\n  \"replace\": \" 109:         # Zarr allows non-uniform chunks, so we do not need to enforce uniformity here.\\n 110:         # Consider rechunking using `chunk()` if needed.\\n 111:         # if any(len(set(chunks[:-1])) > 1 for chunks in var_chunks):\\n 112:         #     raise ValueError(\\n 113:         #         \\\"Zarr allows non-uniform chunk sizes. Variable named {name!r} has incompatible Dask chunks: {var_chunks!r}. Consider rechunking using `chunk()`.\\\",\\n 114:         #     )\\n 115:         # if any((chunks[0] < chunks[-1]) for chunks in var_chunks):\\n 116:         #     raise ValueError(\\n 117:         #         \\\"Final chunk of Zarr array must",
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": ""
+}

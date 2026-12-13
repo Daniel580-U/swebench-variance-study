@@ -1,0 +1,42 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-14629",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 2,
+  "prompt_tokens": 12629,
+  "completion_tokens": 112,
+  "thoughts_tokens": 0,
+  "latency_sec": 2.3993,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/sklearn/multioutput.py b/sklearn/multioutput.py\n--- a/sklearn/multioutput.py\n+++ b/sklearn/multioutput.py\n@@ -120,6 +120,10 @@\n                 classes[i] if classes is not None else None,\n                 sample_weight, first_time) for i in range(y.shape[1]))\n         return self\n+\n+    @property\n+    def classes_(self):\n+        return [estimator.classes_ for estimator in self.estimators_]\n \n     def fit(self, X, y, sample_weight=None):\n         \"\"\" Fit the model to data.\n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "MultiOutputClassifier"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"MultiOutputClassifier\"}, \"id\": \"call_12674090387060003848\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tXX2fCzgj7n2HbhYzHsbr3zP+EbGA3g07MKIWhr04KA7p+vC425IrjwwpGi25SFtljZq3HpijmScK5R6v8+YEUkMzbkEoS6sDIVSpvtCpwnteEMVis9ZvwGjD6EWSqGLtDQPBkJiD2CqqhtbonhUrjXcHCYQkRG3MPshbis1qD6V3T+cWs3c1AsmLuhxiNlqbrS34CvbYV5Z/PZ/Y=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"    @property\\n    def classes_(self):\\n        return [estimator.classes_ for estimator in self.estimators_]\\n\\n    def fit(self, X, y, sample_weight=None):\", \"search\": \"    def fit(self, X, y, sample_weight=None):\", \"file\": \"sklearn/multioutput.py\"}]}, \"id\": \"call_6001126442248064704\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vxKQuOIXNZGIW6OLwmXZkpKJoUzWMpIY9VXq6YOFjrXrUY3eWIIli6s8H90fP3K5FPbZLch/SrEsl2Zc/WN6BS2EPut2K07ct9ylFVH83UA2vN+i31PTJ/ZaRUaq4FYe7s/WR1TtqRUKX2uDQCFq6GQ3Sf2J4ICw/x1vMrJfJsY6uQmrjlSt8FxiWYqpeE84HZVE0l64soRnjMhZY=\"}]"
+  ],
+  "error": null
+}

@@ -1,0 +1,52 @@
+{
+  "instance_id": "pydata__xarray-7233",
+  "perturbation": "paraphrase",
+  "backend": "gemini_native",
+  "run_id": 2,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 29478,
+  "completion_tokens": 48,
+  "thoughts_tokens": 0,
+  "latency_sec": 3.6717,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "def coarsen"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 0,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 0,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"def coarsen\"}, \"id\": \"call_17752088811933483701\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3t9w00+BLYjJvKrZG97z6JI9+8Tk9fz+E5OVN/jz9AmVqzHY7odDTt9VX7ZgDSuf0Uaenpw+GArE2SH9qKUCCTSk7XbbpHKzsytZIfvep/pC27MRg7Jv8BPZOQz9/efVaSuCSnj8MWi7ezBLIIUQezSIY91a586lBuTgXPZyKVtMdvMZtXcq4kzG87upcZaBm6TBfLFlKd25r+9D8w=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": []}, \"id\": \"call_4496185200009819125\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vc/TtIEBEv+IipRPIU0HOXDzO2ZfvyVV0Oa8zSuucuyInV6x2LrEBlmIX7rJSL1nJ2w2IIeXa6scNtdLXfjeKJfXm7c6a/sxI5oaqpPeUrG9Q7LVN6Aa8rjNmc17cwPN5IrFJu4Ji6uLZDmxkIKCXew43XxQUJsEf3PVsNguAPzwg0PtXqEHBxnlp0vFAfnAnSs5a6TsGI+QwSpR4=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": []}, \"id\": \"call_8448397464397657210\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3so1eDTnOxkiTu2GKBHX970/n8yD5gPhMdZBqFZ3N+kQw60IG9BF+6Yo8AXjDqrZyARCLzog0Yh+iGZxvsl9Zb8dFw93SMSaIJgGWlS4kdn4eDhUqq7AXqhWL8OaAgYURi/ZRTGgztdwvvLnjNA2zti2tSslhxE3CT9sj4icTK6/BoPoXhogRcxVn4OVEeX1rDjHHOVRpQ9r7nlfjg=\"}]"
+  ],
+  "error": null
+}

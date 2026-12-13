@@ -1,0 +1,42 @@
+2026-12-13 01:06:58,294 - INFO - Creating container for sphinx-doc__sphinx-10466...
+2026-12-13 01:07:00,215 - INFO - Container for sphinx-doc__sphinx-10466 created: 6a71c4ad7a5ea8fd259d3f35a9d555c4c673656b5bc0e3437e64ba5dc6e7d957
+2026-12-13 01:07:01,927 - INFO - Container for sphinx-doc__sphinx-10466 started: 6a71c4ad7a5ea8fd259d3f35a9d555c4c673656b5bc0e3437e64ba5dc6e7d957
+2026-12-13 01:07:01,929 - INFO - Intermediate patch for sphinx-doc__sphinx-10466 written to logs\run_evaluation\p3_backtranslate_T0p0_r02\swebench_study_agent\sphinx-doc__sphinx-10466\patch.diff, now applying to container...
+2026-12-13 01:07:02,434 - INFO - >>>>> Applied Patch:
+Checking patch sphinx/builders/gettext.py...
+Applied patch sphinx/builders/gettext.py cleanly.
+
+2026-12-13 01:07:02,938 - INFO - Git diff before:
+diff --git a/sphinx/builders/gettext.py b/sphinx/builders/gettext.py
+index e8bc547b7..980fe49bb 100644
+--- a/sphinx/builders/gettext.py
++++ b/sphinx/builders/gettext.py
+@@ -32,7 +32,7 @@ class Message:
+     """An entry of translatable message."""
+     def __init__(self, text: str, locations: List[Tuple[str, int]], uuids: List[str]):
+         self.text = text
+-        self.locations = locations
++        self.locations = list(dict.fromkeys(locations))
+         self.uuids = uuids
+2026-12-13 01:07:02,939 - INFO - Eval script for sphinx-doc__sphinx-10466 written to logs\run_evaluation\p3_backtranslate_T0p0_r02\swebench_study_agent\sphinx-doc__sphinx-10466\eval.sh; copying to container...
+2026-12-13 01:07:16,288 - INFO - Test runtime: 13.21 seconds
+2026-12-13 01:07:16,289 - INFO - Test output for sphinx-doc__sphinx-10466 written to logs\run_evaluation\p3_backtranslate_T0p0_r02\swebench_study_agent\sphinx-doc__sphinx-10466\test_output.txt
+2026-12-13 01:07:16,405 - INFO - Git diff after:
+diff --git a/sphinx/builders/gettext.py b/sphinx/builders/gettext.py
+index e8bc547b7..980fe49bb 100644
+--- a/sphinx/builders/gettext.py
++++ b/sphinx/builders/gettext.py
+@@ -32,7 +32,7 @@ class Message:
+     """An entry of translatable message."""
+     def __init__(self, text: str, locations: List[Tuple[str, int]], uuids: List[str]):
+         self.text = text
+-        self.locations = locations
++        self.locations = list(dict.fromkeys(locations))
+         self.uuids = uuids
+2026-12-13 01:07:16,405 - INFO - Grading answer for sphinx-doc__sphinx-10466...
+2026-12-13 01:07:16,423 - INFO - report: {'sphinx-doc__sphinx-10466': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': ['tests/test_build_gettext.py::test_Catalog_duplicated_message'], 'failure': []}, 'PASS_TO_PASS': {'success': ['tests/test_build_gettext.py::test_build_gettext', 'tests/test_build_gettext.py::test_gettext_index_entries', 'tests/test_build_gettext.py::test_gettext_disable_index_entries', 'tests/test_build_gettext.py::test_gettext_template', 'tests/test_build_gettext.py::test_gettext_template_msgid_order_in_sphinxpot', 'tests/test_build_gettext.py::test_build_single_pot'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sphinx-doc__sphinx-10466: resolved: True
+2026-12-13 01:07:16,423 - INFO - Attempting to stop container sweb.eval.sphinx-doc__sphinx-10466.p3_backtranslate_T0p0_r02...
+2026-12-13 01:07:33,129 - INFO - Container sweb.eval.sphinx-doc__sphinx-10466.p3_backtranslate_T0p0_r02 stopped successfully.
+2026-12-13 01:07:33,129 - INFO - Attempting to remove container sweb.eval.sphinx-doc__sphinx-10466.p3_backtranslate_T0p0_r02...
+2026-12-13 01:07:34,124 - INFO - Container sweb.eval.sphinx-doc__sphinx-10466.p3_backtranslate_T0p0_r02 removed successfully.

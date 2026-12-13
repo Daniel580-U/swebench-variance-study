@@ -1,0 +1,51 @@
+{
+  "instance_id": "pytest-dev__pytest-7571",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 19947,
+  "completion_tokens": 561,
+  "thoughts_tokens": 0,
+  "latency_sec": 3.6234,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "set_level"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"set_level\"}, \"id\": \"call_978167558683643720\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3uDw4kHzZPQdp/tj/e3AHn7GKLlHrEP48mw/KFIHCCAxengExKX9QRPKcbF4FYsosITII0ZvLxza4/4pGi1CWSH/lZFndTEwhh2PoyM1HLVk0k7hgkidG7PPgFuH6loPD7QATdmGdjX6Xo19yO9n66Teeqjg37zz/f6+Hy45dw4kFvb4vjS3F7lilZT+XYFEUzcqQ2NZeASXMO5X94=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"    def set_level(self, level: Union[int, str], logger: Optional[str] = None) -> None:\\n        if logger is None:\\n            self.handler.setLevel(level)\\n        else:\\n            logger_obj = logging.getLogger(logger)\\n            self._initial_log_levels.setdefault(logger, logger_obj.level)\\n            logger_obj.setLevel(level)\", \"replace\": \"    def set_level(self, level: Union[int, str], logger: Optional[str] = None) -> None:\\n        \\\"\\\"\\\"Set the log level.\\n\\n        The log levels set are restored automatically at the end of the test.\\n        \\\"\\\"\\\"\\n        import warnings\\n\\n        warnings.warn(\\n            \\\"caplog.set_level() is deprecated, use logging.getLogger().setLevel() instead\\\",\\n            DeprecationWarning,\\n            stacklevel=2,\\n        )\\n        if logger is None:\\n            self.handler.setLevel(level)\\n        else:\\n            logger_obj = logging.getLogger(logger)\\n            self._initial_log_levels.setdefault(logger, logger_obj.level)\\n            logger_obj.setLevel(level)\", \"file\": \"src/_pytest/logging.py\"}]}, \"id\": \"call_2493409900945729188\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tpb/rNwueWpib/R0RZR+IowE1WGEeZGBrYt0zRpTOiP0TZJuVKW82V2zes+s2482mTUFPR1pmy2GkTgiaVJKl1pcCcpemPIv0q5MSBkSUWtmPjChc5Hkm9fpI4VDxh8RhkYArvcR/lswtw+RilkSxKPWGT8FY9OTBf3H7l6CC1pOyfELpXpLuuhyDscgtsffg64UAfJp7pzB95ij8=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"    def set_level(self, level: Union[int, str], logger: Optional[str] = None) -> None:\\n        if logger is None:\\n            self._initial_log_levels.setdefault(\\n                self.handler.logger.name, self.handler.level\\n            )\\n            self.handler.setLevel(level)\\n        else:\\n            logger_obj = logging.getLogger(logger)\\n            self._initial_log_levels.setdefault(logger, logger_obj.level)\\n            logger_obj.setLevel(level)\", \"file\": \"src/_pytest/logging.py\", \"search\": \"    def set_level(self, level: Union[int, str], logger: Optional[str] = None) -> None:\\n        if logger is None:\\n            self.handler.setLevel(level)\\n        else:\\n            logger_obj = logging.getLogger(logger)\\n            self._initial_log_levels.setdefault(logger, logger_obj.level)\\n            logger_obj.setLevel(level)\"}]}, \"id\": \"call_7076518562611672710\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tv+k6r7gm5Y5iDvs/jCgUxa8xmbfAgWTIXkevXd8ARpPu4Td70UxII74knlsC26Shl524/ze1Umj/WNiakTzZ4+m0YDTjQ1daHr0AddFctI7EiuFko4o3X2bt4BQPSxdfSSVfU1o2rf+RxHzBuWKUlD+vTnkVkN7pG8KLppeYLW+yUGFUImSEtQWVl63nJFfUf/JzIO1pTjvyntuU=\"}]"
+  ],
+  "error": null
+}

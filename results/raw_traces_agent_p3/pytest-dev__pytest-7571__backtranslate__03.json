@@ -1,0 +1,52 @@
+{
+  "instance_id": "pytest-dev__pytest-7571",
+  "perturbation": "backtranslate",
+  "backend": "gemini_native",
+  "run_id": 3,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 20839,
+  "completion_tokens": 607,
+  "thoughts_tokens": 0,
+  "latency_sec": 3.6431,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "caplog"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"caplog\"}, \"id\": \"call_2048942863252304159\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vW4Miblungk/5Azeg2RelqDeSmiDwiCIqDKjqahf2ELmuVecNQLMoOzH+EVrOz7cqgHGkljGJqrsFiAXt7DnyxMzbRFT/g//yr6Jv2kaVgBRtHp6VZXg5/UZy4KBN6xFfM0oBDJ7sjzrKalrGt6mxyEzSTQesvxVpheJpYK+xYx6kF/eZ2b5vm9hzVHp8K3uhf6j5ZznXYn7vI2pg=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"    def set_level(self, level: Union[int, str], logger: Optional[str] = None) -> None:\\n        \\\"\\\"\\\"\\n        Set the threshold level of a logger for this test.  The logger will be\\n        restored to its previous level at the end of the test.\\n\\n        :param level: The level.\\n        :param logger: The logger to update.\\n        \\\"\\\"\\\"\\n        if logger is None:\\n            self.handler.setLevel(level)\\n            logger_obj = logging.getLogger(logger)\\n            self._initial_logger_levels[logger_obj] = logger_obj.level\\n            logger_obj.setLevel(level)\\n        else:\", \"file\": \"src/_pytest/logging.py\", \"search\": \"    def set_level(self, level: Union[int, str], logger: Optional[str] = None) -> None:\\n        \\\"\\\"\\\"\\n        Set the threshold level of a logger for this test.  The logger will be\\n        restored to its previous level at the end of the test.\\n\\n        :param level: The level.\\n        :param logger: The logger to update.\\n        \\\"\\\"\\\"\\n        if logger is None:\\n            self.handler.setLevel(level)\\n        else:\"}]}, \"id\": \"call_5413927367883835059\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3uV0cMgrV/jPE3PepUNeGn2zuDaTu1IS9+hiMVvaMoxHpQqTu/A6vSZGr/MFhMBTfc8eOcbmI6XeeLiSYbUSqY12FaSY8dhO4VTcTwBM3znQvpSHzxUUgD3Tu6LWdjdtfSQptXgZ8kZ2KHK4k0eyr64U5sAxVRGx5R/91omYh0M/3ZiL7MvRRiKmp0SyxyY/c8LfuNH+SYt/9TQphg=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"    def set_level(self, level: Union[int, str], logger: Optional[str] = None) -> None:\\n        \\\"\\\"\\\"\\n        Set the threshold level of a logger for this test.  The logger will be\\n        restored to its previous level at the end of the test.\\n\\n        :param level: The level.\\n        :param logger: The logger to update.\\n        \\\"\\\"\\\"\\n        if logger is None:\\n            self.handler.setLevel(level)\\n        else:\", \"replace\": \"    def set_level(self, level: Union[int, str], logger: Optional[str] = None) -> None:\\n        \\\"\\\"\\\"\\n        Set the threshold level of a logger for this test.  The logger will be\\n        restored to its previous level at the end of the test.\\n\\n        :param level: The level.\\n        :param logger: The logger to update.\\n        \\\"\\\"\\\"\\n        if logger is None:\\n            self.handler.setLevel(level)\\n            logger_obj = logging.getLogger(logger)\\n            self._initial_logger_levels[logger_obj] = logger_obj.level\\n            logger_obj.setLevel(level)\\n        else:\", \"file\": \"src/_pytest/logging.py\"}]}, \"id\": \"call_3629210888340065550\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3sgvayXyWa394Id6DnC1Q8BjQbglvYEEK9S5SThD7G5r+NcpcVu/BLPuujdc3sagN/i5yuu5nJ6HDWVJ0Q7+bgHa7G8OjK+UiY/UvU+FYQJHYUizgf5ZO9mZ4VK/VOnK7rTBr+qJrVR7x4oHpn1rkffe53+M82Levj0jWp2vQj3qNfJkSRU3Tl1D0a472/vwwSGTkF0Hl/c097lnDQ=\"}]"
+  ],
+  "error": null
+}

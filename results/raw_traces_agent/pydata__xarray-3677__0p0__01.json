@@ -1,0 +1,98 @@
+{
+  "instance_id": "pydata__xarray-3677",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 8,
+  "prompt_tokens": 66394,
+  "completion_tokens": 328,
+  "thoughts_tokens": 0,
+  "latency_sec": 11.5833,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/xarray/core/merge.py b/xarray/core/merge.py\n--- a/xarray/core/merge.py\n+++ b/xarray/core/merge.py\n@@ -809,6 +809,12 @@\n     # method due for backwards compatibility\n     # TODO: consider deprecating it?\n \n+    from .dataarray import DataArray\n+    from .dataset import Dataset\n+\n+    if isinstance(other, DataArray):\n+        other = other.to_dataset()\n+\n     if isinstance(overwrite_vars, Iterable) and not isinstance(overwrite_vars, str):\n         overwrite_vars = set(overwrite_vars)\n     else:\n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "dataset_merge_method"
+    },
+    {
+      "turn": 2,
+      "action": "read_file",
+      "finish_reason": "STOP",
+      "path": "xarray/core/merge.py",
+      "start_line": 795,
+      "end_line": 836
+    },
+    {
+      "turn": 3,
+      "action": "read_file",
+      "finish_reason": "STOP",
+      "path": "xarray/core/merge.py",
+      "start_line": 575,
+      "end_line": 795
+    },
+    {
+      "turn": 4,
+      "action": "read_file",
+      "finish_reason": "STOP",
+      "path": "xarray/core/dataset.py",
+      "start_line": 3545,
+      "end_line": 3615
+    },
+    {
+      "turn": 5,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "dataset_update_method"
+    },
+    {
+      "turn": 6,
+      "action": "read_file",
+      "finish_reason": "STOP",
+      "path": "xarray/core/merge.py",
+      "start_line": 838,
+      "end_line": 864
+    },
+    {
+      "turn": 7,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "test_merge_dataarray"
+    },
+    {
+      "turn": 8,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"dataset_merge_method\"}, \"id\": \"call_3665393422860156183\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vtL7nYPe49UxcTH5D9/DCIxErEaKIhAg/gK/8Yy9Ht5M30e0mJN6o863cgSPhpYu8ZyVY8p1yG0RMVPtXNBsW3w6G2ma8nbMGtp6XObIdcWyY7IcSUEIBSnj8gEHQ+iIGZ2nyW17jrJ5oucQ4woo6d3Izbc048qhSDgrcQDxy5z1F+XKz8cGXG474y80V9DK8PtgSLCJNo4pUjNC8=\"}]",
+    "[{\"functionCall\": {\"name\": \"read_file\", \"args\": {\"end_line\": 836, \"path\": \"xarray/core/merge.py\", \"start_line\": 795}, \"id\": \"call_12143379929294081900\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vPiuFptYqCXzBbBRH2RLMArs0Wel7K4n2tDDu5Mz/OdNwYMNJkAuGa19aLKK0bNIXF++7gBkIEiXw3kKOYJMvMlu4Yx1wVoTxS7p3zzKmp9C1qMByyjjGv5eR2uV/JdgedX7DdYw/SVBEUxUuEerO49HRn9RdML2tcvp3UrGJxbUX8A2JQbEgIeTK4TupiKk3Asq77Dj8I9vs5Pu4=\"}]",
+    "[{\"functionCall\": {\"name\": \"read_file\", \"args\": {\"end_line\": 795, \"path\": \"xarray/core/merge.py\", \"start_line\": 575}, \"id\": \"call_3104030608449276126\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3uguHhbcD3arL+uq3Rctii6EXvVc8p2znDaFAx91/eDktnuN+RV9otvNSyjZ6QeHEx5W+UEBQD8voiTskeIueQyoL5rukf8Tav0oGWj+0WIxx8zauwrGeBs6IHeOEeuZgHZ09v8ZM2ZHhzE9muwGgnY3wrDOjTVMVNbzVNViKk0Sd/d7Vg0hA9i6sybBPe697RJAJuYb0q8UIDAWb0=\"}]",
+    "[{\"functionCall\": {\"name\": \"read_file\", \"args\": {\"end_line\": 3615, \"start_line\": 3545, \"path\": \"xarray/core/dataset.py\"}, \"id\": \"call_6465817986687475504\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3uhTkb8jD0/R0E35aBhWKzdDoHJmHtlYc9cYheRPkTRcTSybCSMEstfgrPbEpPIB263JOcXGZvpWz2afQsWj6KxHo0Agh2eLlxl6uYY5Tk/V/XdMt7ECGbmYQpy7IKorqc27nPVimK6UoPaj+3Eg0qNfzO08T3AUZ/BJxGO+wFKDmlvFnV3Fbd6PM5s2LsREFPelICCwAU6E/Z/Sn8=\"}]",
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"dataset_update_method\"}, \"id\": \"call_181715249372760912\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3stA7XaiPt2C0BzpJF7QWgXwV0Tt1S4EIgdC+0jUSjsT0AjTQM5TrGHcMKtn0c7u8siOpHhxTTxjzwbzZjIJhkRC6m9jGcA/GEn+gbU3xRAbG/tRBkN5PjdqEavdon76Kj6MqDYwrkWUHUXppEh0JttqlDBYMiS/E5K/WSac5ppSPz5AWTjbs3HuoIwx64/BwFsOgvyBGmRsArAFN0=\"}]",
+    "[{\"functionCall\": {\"name\": \"read_file\", \"args\": {\"path\": \"xarray/core/merge.py\", \"start_line\": 838, \"end_line\": 864}, \"id\": \"call_17089737394138054080\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tJ38X+yXiWJBr4cxSnGNr/V2OUq2BrMBgUhQ8W7vv1QeQzZ/nltz+ZHudM/vV2QQleKyfw5ryUXHAj8OPkzIafsXCmaO9OqiXAjInu3N41BFs5gI0w0i4EuRLhel91THhS5ZVLhQXEXoRh9oyktJrWFXZWLJKkr1l6nyotsKApmA09DVVp4Ddtc3E8wCiz0hq6V9Cq4FjBYCaKFuI=\"}]",
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"test_merge_dataarray\"}, \"id\": \"call_15540060131004374261\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3uKL7oXCMIGqaA9Ttsuj6tuu+yEalpeXYVrRYa11LqCQGDYDDm7YIqI07zEKGXTflKPewRhYTIVyzWAtBMqz9rvcm/TCpyCCgnYjrls1nDYBqSpIxVD8iQig4ciaXwj3Dl44DhXbdMNHVrqTHFCtHG+lP1ISkuh4MzR2nauuyPIJwRD4D/cuTVEFbygOpWxADO8ILQCQN5ZBDj+dTA=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"    from .dataarray import DataArray\\n    from .dataset import Dataset\\n\\n    if isinstance(other, DataArray):\\n        other = other.to_dataset()\\n\\n    if isinstance(overwrite_vars, Iterable) and not isinstance(overwrite_vars, str):\", \"file\": \"xarray/core/merge.py\", \"search\": \"    if isinstance(overwrite_vars, Iterable) and not isinstance(overwrite_vars, str):\"}]}, \"id\": \"call_17475078456346441784\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3s4VkFBm55+jF9dzUIOrcYdBWu2/+ML+WQbJmX+m85DltG3hm+01PFBnyUSyZ9wSSNVg0tNnkY0YvDrpIUH9vkbnELmr6auJgCWLh7bDeiakWA4wDQcF4MlGsgA9xAL625oazfyXydrDoITzWKcGIZ75TpD4lQ9fQXmuDocfNtXWVt6B0UrJFPlbDsrUCoDcLT9e/2a1Z1da9+tKEk=\"}]"
+  ],
+  "error": null
+}

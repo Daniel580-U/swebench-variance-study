@@ -1,0 +1,52 @@
+{
+  "instance_id": "sphinx-doc__sphinx-9281",
+  "perturbation": "paraphrase",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 21672,
+  "completion_tokens": 215,
+  "thoughts_tokens": 0,
+  "latency_sec": 3.1549,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "object_description"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"object_description\"}, \"id\": \"call_12828230897111466683\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3uUUqNHOJl19Lr1prSh2/WuRb5FYHBp6K0VwNcwkEqKFyVwKVMCOptuaoD1wsps+GTJoB+uxbbaLO6FDap6r7WcmCCuZ0XmHpGzc4u7xpnfAJjM1spmONBeuXR2sIbWN4AQTRn7lMfB3dGKwHhseGZwBbAnj/nc2o1eXjY9d/n4a9CsIZzO5dAsVhcSHPfuqMzfPgBvdBMMReNT8vw=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"sphinx/util/inspect.py\", \"search\": \"    if isinstance(object, Enum):\\n        return repr(object)\", \"replace\": \"    if isinstance(object, Enum):\\n        return f\\\"{object.__class__.__name__}.{object.name}\\\"\"}]}, \"id\": \"call_17724529999641029658\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vRa0jG1OeQdjmkUNhGctJOWA/h2ESQWn1L4vD3POEDaeQKTkW0zJQS6bBzfs4QfWJXaAuZWgX6hOfhjzfimTQkKRgU52jscEvtPb7c4m2zx5lw5eofCds3sOiNwkBM6xKskNhHoS6mPUqzx3Sp+s1hj0BWBPdUAZD867sVdBFwrWWtJSAso/wye7rsWNuG09kNplLVFD7vxCXi+GM=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"    if isinstance(object, Enum):\\n        return \\\"%s.%s\\\" % (object.__class__.__name__, object.name)\\n    try:\\n        s = repr(object)\\n    except Exception:\\n        s = _repr_fallback(object)\", \"file\": \"sphinx/util/inspect.py\", \"search\": \"    try:\\n        s = repr(object)\\n    except Exception:\\n        s = _repr_fallback(object)\"}]}, \"id\": \"call_16142538656980925219\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3uQ4whRDf0mwzWGgwRjK02mf6WcBNpdDDqomWQsBIm5PBf0ODou3+Coepb/x4u4fLmsbo/PNkeOTWOOD3+NTHzYC6eop65E3uk1hEDSdfwc+ElYqU1K32+7NkLFXCtKtcaoRkSDZL0LxY8rsxP8x5niOmLFv5lBclzs4RyxK2vbzTMVgNIJiyyVWZcwTpO4l/55GTLa6loAbWsvGF4=\"}]"
+  ],
+  "error": null
+}

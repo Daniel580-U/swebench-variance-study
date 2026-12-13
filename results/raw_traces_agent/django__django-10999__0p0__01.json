@@ -1,0 +1,42 @@
+{
+  "instance_id": "django__django-10999",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 2,
+  "prompt_tokens": 21157,
+  "completion_tokens": 299,
+  "thoughts_tokens": 0,
+  "latency_sec": 1.92,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/django/utils/dateparse.py b/django/utils/dateparse.py\n--- a/django/utils/dateparse.py\n+++ b/django/utils/dateparse.py\n@@ -29,7 +29,7 @@\n standard_duration_re = re.compile(\n     r'^'\n     r'(?:(?P<days>-?\\d+) (days?, )?)?'\n-    r'((?:(?P<hours>-?\\d+):)(?=\\d+:\\d+))?'\n+    r'((?:(?P<hours>-?\\d+):)(?=-?\\d+:-?\\d+))?'\n     r'(?:(?P<minutes>-?\\d+):)?'\n     r'(?P<seconds>-?\\d+)'\n     r'(?:\\.(?P<microseconds>\\d{1,6})\\d{0,6})?'\n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "standard_duration_re"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"standard_duration_re\"}, \"id\": \"call_16718024449357671450\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3u8/eCTN/pbb0QweaTuWsdcWFaV61Mv0GDqIeHun4GPAf3V/lwHLQiWXl/w683VNomwTPiFDpkaTrglg+qjs/relHreEo1yUzdjM3P6ZXsywvGDLUMh5XoPREb/Djs7E0VE9/03OcT58im4/+TLYXl7G+E5Mwn0IPd51I3RobNb63BMkYfi3gKN4x/nTMmCYkhtHDgdDfOG1vGdHQ==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"standard_duration_re = re.compile(\\n    r'^'\\n    r'(?:(?P<days>-?\\\\d+) (days?, )?)?'\\n    r'((?:(?P<hours>-?\\\\d+):)(?=\\\\d+:\\\\d+))?'\\n    r'(?:(?P<minutes>-?\\\\d+):)?'\\n    r'(?P<seconds>-?\\\\d+)'\\n    r'(?:\\\\.(?P<microseconds>\\\\d{1,6})\\\\d{0,6})?'\\n    r'$'\\n)\", \"replace\": \"standard_duration_re = re.compile(\\n    r'^'\\n    r'(?:(?P<days>-?\\\\d+) (days?, )?)?'\\n    r'((?:(?P<hours>-?\\\\d+):)(?=-?\\\\d+:-?\\\\d+))?'\\n    r'(?:(?P<minutes>-?\\\\d+):)?'\\n    r'(?P<seconds>-?\\\\d+)'\\n    r'(?:\\\\.(?P<microseconds>\\\\d{1,6})\\\\d{0,6})?'\\n    r'$'\\n)\", \"file\": \"django/utils/dateparse.py\"}]}, \"id\": \"call_8470466538351768457\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3tEksQc3/EHeWkXiFNv7JxqPGWGQwbRetWHvh5gAd6Unf6T1r4n7rxuFp4gCw6+8VS9bSbqtlqTaf0R916JnMMz1ZKSrJLELsigTF0Xu/iLGofn/fPXJ7yUsgANzMe6dmimk2Do3xYPCnKnlBLBOUlq1HEpzXNIBb3aa0IBAG6qMl/Bxh53xAzgKZY858T3/1800FUdPcJE5tOBTA==\"}]"
+  ],
+  "error": null
+}

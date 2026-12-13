@@ -1,0 +1,121 @@
+2026-12-12 23:37:02,838 - INFO - Creating container for sphinx-doc__sphinx-10673...
+2026-12-12 23:37:04,586 - INFO - Container for sphinx-doc__sphinx-10673 created: 732d5db8b42ef109070b996004a35985f11610cebe256e684be783d5852458f2
+2026-12-12 23:37:06,161 - INFO - Container for sphinx-doc__sphinx-10673 started: 732d5db8b42ef109070b996004a35985f11610cebe256e684be783d5852458f2
+2026-12-12 23:37:06,163 - INFO - Intermediate patch for sphinx-doc__sphinx-10673 written to logs\run_evaluation\agent_original_T0p0_r01\swebench_study_agent\sphinx-doc__sphinx-10673\patch.diff, now applying to container...
+2026-12-12 23:37:06,550 - INFO - >>>>> Applied Patch:
+Checking patch sphinx/directives/other.py...
+Checking patch sphinx/environment/adapters/toctree.py...
+Applied patch sphinx/directives/other.py cleanly.
+Applied patch sphinx/environment/adapters/toctree.py cleanly.
+
+2026-12-12 23:37:08,004 - INFO - Git diff before:
+diff --git a/sphinx/directives/other.py b/sphinx/directives/other.py
+index 35e16e623..daa9d99ec 100644
+--- a/sphinx/directives/other.py
++++ b/sphinx/directives/other.py
+@@ -118,6 +118,8 @@ class TocTree(SphinxDirective):
+                 docname = docname_join(self.env.docname, docname)
+                 if url_re.match(ref) or ref == 'self':
+                     toctree['entries'].append((title, ref))
++                elif docname in ('genindex', 'modindex', 'search'):
++                    toctree['entries'].append((title, docname))
+                 elif docname not in self.env.found_docs:
+                     if excluded(self.env.doc2path(docname, False)):
+                         message = __('toctree contains reference to excluded document %r')
+diff --git a/sphinx/environment/adapters/toctree.py b/sphinx/environment/adapters/toctree.py
+index 9678e3c7c..3b90e9653 100644
+--- a/sphinx/environment/adapters/toctree.py
++++ b/sphinx/environment/adapters/toctree.py
+@@ -139,6 +139,20 @@ class TocTree:
+                         item = nodes.list_item('', para)
+                         # don't show subitems
+                         toc = nodes.bullet_list('', item)
++                    elif ref in ('genindex', 'modindex', 'search'):
++                        if title is None:
++                            if ref == 'genindex':
++                                title = _('Index')
++                            elif ref == 'modindex':
++                                title = _('Module Index')
++                            elif ref == 'search':
++                                title = _('Search Page')
++                        reference = nodes.reference('', '', internal=True,
++                                                    refuri=ref, anchorname='',
++                                                    *[nodes.Text(title)])
++                        para = addnodes.compact_paragraph('', '', reference)
++                        item = nodes.list_item('', para)
++                        toc = nodes.bullet_list('', item)
+                     else:
+                         if ref in parents:
+                             logger.warning(__('circular toctree references '
+2026-12-12 23:37:08,005 - INFO - Eval script for sphinx-doc__sphinx-10673 written to logs\run_evaluation\agent_original_T0p0_r01\swebench_study_agent\sphinx-doc__sphinx-10673\eval.sh; copying to container...
+2026-12-12 23:37:27,046 - INFO - Test runtime: 18.91 seconds
+2026-12-12 23:37:27,046 - INFO - Test output for sphinx-doc__sphinx-10673 written to logs\run_evaluation\agent_original_T0p0_r01\swebench_study_agent\sphinx-doc__sphinx-10673\test_output.txt
+2026-12-12 23:37:27,198 - INFO - Git diff after:
+diff --git a/sphinx/directives/other.py b/sphinx/directives/other.py
+index 35e16e623..daa9d99ec 100644
+--- a/sphinx/directives/other.py
++++ b/sphinx/directives/other.py
+@@ -118,6 +118,8 @@ class TocTree(SphinxDirective):
+                 docname = docname_join(self.env.docname, docname)
+                 if url_re.match(ref) or ref == 'self':
+                     toctree['entries'].append((title, ref))
++                elif docname in ('genindex', 'modindex', 'search'):
++                    toctree['entries'].append((title, docname))
+                 elif docname not in self.env.found_docs:
+                     if excluded(self.env.doc2path(docname, False)):
+                         message = __('toctree contains reference to excluded document %r')
+diff --git a/sphinx/environment/adapters/toctree.py b/sphinx/environment/adapters/toctree.py
+index 9678e3c7c..3b90e9653 100644
+--- a/sphinx/environment/adapters/toctree.py
++++ b/sphinx/environment/adapters/toctree.py
+@@ -139,6 +139,20 @@ class TocTree:
+                         item = nodes.list_item('', para)
+                         # don't show subitems
+                         toc = nodes.bullet_list('', item)
++                    elif ref in ('genindex', 'modindex', 'search'):
++                        if title is None:
++                            if ref == 'genindex':
++                                title = _('Index')
++                            elif ref == 'modindex':
++                                title = _('Module Index')
++                            elif ref == 'search':
++                                title = _('Search Page')
++                        reference = nodes.reference('', '', internal=True,
++                                                    refuri=ref, anchorname='',
++                                                    *[nodes.Text(title)])
++                        para = addnodes.compact_paragraph('', '', reference)
++                        item = nodes.list_item('', para)
++                        toc = nodes.bullet_list('', item)
+                     else:
+                         if ref in parents:
+                             logger.warning(__('circular toctree references '
+diff --git a/tests/test_environment_toctree.py b/tests/test_environment_toctree.py
+index 60a9826fd..8d5cfc0b9 100644
+--- a/tests/test_environment_toctree.py
++++ b/tests/test_environment_toctree.py
+@@ -346,3 +346,17 @@ def test_get_toctree_for_includehidden(app):
+ 
+     assert_node(toctree[2],
+                 [bullet_list, list_item, compact_paragraph, reference, "baz"])
++
++
++@pytest.mark.sphinx('xml', testroot='toctree-index')
++def test_toctree_index(app):
++    app.build()
++    toctree = app.env.tocs['index']
++    assert_node(toctree,
++                [bullet_list, ([list_item, (compact_paragraph,  # [0][0]
++                                            [bullet_list, (addnodes.toctree,  # [0][1][0]
++                                                           addnodes.toctree)])])])  # [0][1][1]
++    assert_node(toctree[0][1][1], addnodes.toctree,
++                caption="Indices", glob=False, hidden=False,
++                titlesonly=False, maxdepth=-1, numbered=0,
++                entries=[(None, 'genindex'), (None, 'modindex'), (None, 'search')])
+2026-12-12 23:37:27,199 - INFO - Git diff changed after running eval script
+2026-12-12 23:37:27,199 - INFO - Grading answer for sphinx-doc__sphinx-10673...
+2026-12-12 23:37:27,217 - INFO - report: {'sphinx-doc__sphinx-10673': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['tests/test_environment_toctree.py::test_toctree_index']}, 'PASS_TO_PASS': {'success': ['tests/test_environment_toctree.py::test_process_doc', 'tests/test_environment_toctree.py::test_glob', 'tests/test_environment_toctree.py::test_get_toc_for', 'tests/test_environment_toctree.py::test_get_toc_for_only', 'tests/test_environment_toctree.py::test_get_toc_for_tocdepth', 'tests/test_environment_toctree.py::test_get_toctree_for', 'tests/test_environment_toctree.py::test_get_toctree_for_collapse', 'tests/test_environment_toctree.py::test_get_toctree_for_maxdepth', 'tests/test_environment_toctree.py::test_get_toctree_for_includehidden'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sphinx-doc__sphinx-10673: resolved: False
+2026-12-12 23:37:27,217 - INFO - Attempting to stop container sweb.eval.sphinx-doc__sphinx-10673.agent_original_T0p0_r01...
+2026-12-12 23:37:43,910 - INFO - Container sweb.eval.sphinx-doc__sphinx-10673.agent_original_T0p0_r01 stopped successfully.
+2026-12-12 23:37:43,910 - INFO - Attempting to remove container sweb.eval.sphinx-doc__sphinx-10673.agent_original_T0p0_r01...
+2026-12-12 23:37:44,871 - INFO - Container sweb.eval.sphinx-doc__sphinx-10673.agent_original_T0p0_r01 removed successfully.

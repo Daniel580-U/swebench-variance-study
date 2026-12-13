@@ -1,0 +1,45 @@
+{
+  "instance_id": "pydata__xarray-3677",
+  "perturbation": "backtranslate",
+  "backend": "gemini_native",
+  "run_id": 2,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 2,
+  "prompt_tokens": 15880,
+  "completion_tokens": 147,
+  "thoughts_tokens": 0,
+  "latency_sec": 1.8537,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/xarray/core/merge.py b/xarray/core/merge.py\n--- a/xarray/core/merge.py\n+++ b/xarray/core/merge.py\n@@ -809,6 +809,11 @@\n     # method due for backwards compatibility\n     # TODO: consider deprecating it?\n \n+    from .dataarray import DataArray\n+\n+    if isinstance(other, DataArray):\n+        other = other.to_dataset()\n+\n     if isinstance(overwrite_vars, Iterable) and not isinstance(overwrite_vars, str):\n         overwrite_vars = set(overwrite_vars)\n     else:\n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "read_file",
+      "finish_reason": "STOP",
+      "path": "xarray/core/merge.py",
+      "start_line": 750,
+      "end_line": 838
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"read_file\", \"args\": {\"start_line\": 750, \"path\": \"xarray/core/merge.py\", \"end_line\": 838}, \"id\": \"call_17305553001318592322\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3sbVsPyWJ7wpiZGfRUUniEXlLUYGBtUzGgjFVBU5JjPVHyOxCK+kmv9n2+4uAHWOdLekN2hi+7Uhz7R2xmlNiUPaDML65WYemddbC+cHMla47Bog22HuOczq231CVxRQVxOjkQI7K4DTLXqe5owfGhjcQ3C1+GJqnaMJN+ApiAPuz3tBgt4QIDkBNv3ErPuhvNqa3tmyG52pV+dnYo=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"    if isinstance(overwrite_vars, Iterable) and not isinstance(overwrite_vars, str):\", \"file\": \"xarray/core/merge.py\", \"replace\": \"    from .dataarray import DataArray\\n\\n    if isinstance(other, DataArray):\\n        other = other.to_dataset()\\n\\n    if isinstance(overwrite_vars, Iterable) and not isinstance(overwrite_vars, str):\"}]}, \"id\": \"call_865088918502555516\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vxaMXqBB32ElWdnn1hJ5bCBqYUTKlom/Yr6vy4Ssda0XqHfotcFt/M3hukBf7JtrGeNu9Nm6VG1WjyeYQsomi01xu8/v2+NaU0q1VK12iCYywOstXGFSsCTDESytv721yFgW/5NTF2qARJt42IxUSgaQuYSw06ibh4zcSBuzxVsSKit+qVzkoahlEdnEqRKlufKQIMhv1FcOFsEDs=\"}]"
+  ],
+  "error": null
+}

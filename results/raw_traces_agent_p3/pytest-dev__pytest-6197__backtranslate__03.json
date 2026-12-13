@@ -1,0 +1,52 @@
+{
+  "instance_id": "pytest-dev__pytest-6197",
+  "perturbation": "backtranslate",
+  "backend": "gemini_native",
+  "run_id": 3,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 8220,
+  "completion_tokens": 227,
+  "thoughts_tokens": 0,
+  "latency_sec": 5.356,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/src/_pytest/python.py b/src/_pytest/python.py\n--- a/src/_pytest/python.py\n+++ b/src/_pytest/python.py\n@@ -178,7 +178,7 @@\n     if ext == \".py\":\n         if not parent.session.isinitpath(path):\n             if not path_matches_patterns(\n-                path, parent.config.getini(\"python_files\") + [\"__init__.py\"]\n+                path, parent.config.getini(\"python_files\")\n             ):\n                 return\n         ihook = parent.session.gethookproxy(path)\n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "__init__.py"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"__init__.py\"}, \"id\": \"call_13066454171884345302\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3s6vWoqCwc8jdLYo/eTDkaWsW3qjVwVaoIv134Paz22+IWLYnG+k250QCevUInv1NzRCNdfjGg8quHYS3ZdxBYFEhYdsCL+yfpae/QF51F1VzVLFiWo9GZifpHjauGiNoi5H5srDp+CtGk/to238X5VOnX3KohPzXDeW/lgU2WjFfQz9a65giNBkkbdq5UIB4fCkff7+6c2IanaRjo=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"src/_pytest/python.py\", \"search\": \"        for pattern in self.config.getini(\\\"python_files\\\") + [\\\"__init__.py\\\"]:\\n            if self.istests(fspath, pattern):\\n                return True\", \"replace\": \"        if fspath.basename == \\\"__init__.py\\\":\\n            # always collect package __init__.py files\\n            return True\\n        for pattern in self.config.getini(\\\"python_files\\\"):\\n            if self.istests(fspath, pattern):\\n                return True\"}]}, \"id\": \"call_7034421000073026292\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vFs0jtMncntL5JG6E9kdtHJjgbsZqCkRXCuU4It4EPaNbabMwScu0D75tc7cxoY4M9P7aA7Yv92NC/+nKILYR4/X9m1uTjqzlJH9WIjvm+iz3kZ44yrN5ZGaJk4GUDkkxXcnlMsSTMcLt01JiOkvp58tYxoxlu+D+7x+GzuHztkiV5BX6byW39+5YAW0kp5IMXwwnWB3Cem/YRB9g=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"src/_pytest/python.py\", \"replace\": \"        path, parent.config.getini(\\\"python_files\\\")\", \"search\": \"        path, parent.config.getini(\\\"python_files\\\") + [\\\"__init__.py\\\"]\"}]}, \"id\": \"call_2946994032345816402\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3uEzhImU/0Nu6JYpkxlZANdA4tANhniEFn/EUNnHXE5SAx/jSwko4bWCP/gXXrMnLQ9n35UM9pQjUt1D8zKIjraiXT99+6cxqZc9LgkWdlNj6Dh2dFWobCDexi4qDoAOxAiZXFIM8FVpY7lLxywy1ewZYrnTy8kMUh9csXHCC6mK0SqFtNArlL8WmqPJH89t28cviDDChmBtYbhuVU=\"}]"
+  ],
+  "error": null
+}

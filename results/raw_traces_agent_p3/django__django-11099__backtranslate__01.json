@@ -1,0 +1,52 @@
+{
+  "instance_id": "django__django-11099",
+  "perturbation": "backtranslate",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 10368,
+  "completion_tokens": 565,
+  "thoughts_tokens": 0,
+  "latency_sec": 3.8277,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "UsernameValidator"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"UsernameValidator\"}, \"id\": \"call_8420529911080311433\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3utCVL2qIAXGQY/AjOu9inoG2pr7/pQCZ2gE7gG9QPMISiNhtfM8wa6ZUJ2PDA4iyNoo66/M87OUep4G/GKWJrIyIGd9/TOnnWLkqJOMdrOZntZCPwioCwbk3NxL8vd3y2XW8aUsPxvXPiAvBIGLkmY3mHY6bq3VUETY5Vjaileiz7LAnw9kg6mqOCHhDZeu88S4uwFPhGAJicRZTM=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"class ASCIIUsernameValidator(validators.RegexValidator):\\n    regex = r'\\\\A[\\\\w.@+-]+\\\\Z'\\n    message = _(\\n        'Enter a valid username. This value may contain only English letters, '\\n        'numbers, and @/./+/-/_ characters.'\\n    )\\n    flags = 0\\n\\n\\nclass UnicodeUsernameValidator(validators.RegexValidator):\\n    regex = r'\\\\A[\\\\w.@+-]+\\\\Z'\\n    message = _(\\n        'Enter a valid username. This value may contain only letters, '\\n        'numbers, and @/./+/-/_ characters.'\\n    )\\n    flags = 0\", \"file\": \"django/contrib/auth/validators.py\", \"search\": \"class ASCIIUsernameValidator(validators.RegexValidator):\\n    regex = r'^[\\\\w.@+-]+$'\\n    message = _(\\n        'Enter a valid username. This value may contain only English letters, '\\n        'numbers, and @/./+/-/_ characters.'\\n    )\\n    flags = 0\\n\\n\\nclass UnicodeUsernameValidator(validators.RegexValidator):\\n    regex = r'^[\\\\w.@+-]+$'\\n    message = _(\\n        'Enter a valid username. This value may contain only letters, '\\n        'numbers, and @/./+/-/_ characters.'\\n    )\\n    flags = 0\"}]}, \"id\": \"call_8272664462043990824\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3sP8Eyh/Am/7JgkBsT/rkk8BOguIofKmrQ4MkXNFTouCBIUKVtnmSEGfuDmUg9+EVIXTH/GdJh8AmD+Y1KVvVVm9Hx3a4KoRdnVyKcII1zuNiY93EQyEy5u0BkXz0W2saN+blIIyBsNEynjD9fp0HnaLHOiXP79dOLDlnv5GytVOVxZ1ubZPVTFBHE+sORlIRkcVcskR9tVyKIGq0w=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"class ASCIIUsernameValidator(validators.RegexValidator):\\n    regex = r'^[\\\\w.@+-]+$'\\n    flags = re.ASCII\\n    message = _(\\n        'Enter a valid username. This value may contain only English letters, '\\n        'numbers, and @/./+/-/_ characters.'\\n    )\\n\\n\\nclass UnicodeUsernameValidator(validators.RegexValidator):\\n    regex = r'^[\\\\w.@+-]+$'\\n    flags = 0\", \"file\": \"django/contrib/auth/validators.py\", \"replace\": \"class ASCIIUsernameValidator(validators.RegexValidator):\\n    regex = r'\\\\A[\\\\w.@+-]+\\\\Z'\\n    flags = re.ASCII\\n    message = _(\\n        'Enter a valid username. This value may contain only English letters, '\\n        'numbers, and @/./+/-/_ characters.'\\n    )\\n\\n\\nclass UnicodeUsernameValidator(validators.RegexValidator):\\n    regex = r'\\\\A[\\\\w.@+-]+\\\\Z'\\n    flags = 0\"}]}, \"id\": \"call_3795632931467508443\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tnM1Dvu1eT5sFdWhUcTD3my8Pm0u4voXb7i1uLOkpyb5AdJHEq4H0J4G5PD3C7H0yRBSXdJ00JJQiP6qIhu8IYo6hVvOXPEKOoDnM5D3Dg7CfsrZ50ubb1AH6Z52pT+lKd/jEkDtxbmR5iUaLip1E6jqubMFAvkSEYhJGotrKXqltGOIWUhFuL7NROGkdcpc3mglc5AesT/gToKeU=\"}]"
+  ],
+  "error": null
+}

@@ -1,0 +1,52 @@
+{
+  "instance_id": "django__django-11099",
+  "perturbation": "reorder",
+  "backend": "gemini_native",
+  "run_id": 2,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 10360,
+  "completion_tokens": 425,
+  "thoughts_tokens": 0,
+  "latency_sec": 2.9825,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "UsernameValidator"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"UsernameValidator\"}, \"id\": \"call_536792595954630512\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tYZv715fnX3YOm++9HNGE8cVvM5DV3MmUcrPGVnoiRB9jQW+Q3TKt60XpJQ4gttogCW2iTmrldOYmhSUbCe4qX4knYxDRyO9q82vjh+Ec3MCpfpDqsmkjnegDpdyZJ97t2xubJm2IyXSlAJtoyujCYiciR31NTJ+0snCqrfgztkmmA+8Ocqxr6czg35gQvw4OGAeM5KsO+DfTTeC4=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"class ASCIIUsernameValidator(validators.RegexValidator):\\n    regex = r'\\\\A[\\\\w.@+-]+\\\\Z'\\n    message = _(\\n        'Enter a valid username. This value may contain only letters, '\\n        'numbers, and @/./+/-/_ characters.'\\n    )\\n    flags = 0\\n\\n\\nclass UnicodeUsernameValidator(validators.RegexValidator):\\n    regex = r'\\\\A[\\\\w.@+-]+\\\\Z'\\n    message = _(\\n        'Enter a valid username. This value may contain only letters, '\\n        'numbers, and @/./+/-/_ characters.'\\n    )\\n    flags = 0\", \"file\": \"django/contrib/auth/validators.py\", \"search\": \"class ASCIIUsernameValidator(validators.RegexValidator):\\n    regex = r'^[\\\\w.@+-]+$'\\n    message = _(\\n        'Enter a valid username. This value may contain only letters, '\\n        'numbers, and @/./+/-/_ characters.'\\n    )\\n    flags = 0\\n\\n\\nclass UnicodeUsernameValidator(validators.RegexValidator):\\n    regex = r'^[\\\\w.@+-]+$'\\n    message = _(\\n        'Enter a valid username. This value may contain only letters, '\\n        'numbers, and @/./+/-/_ characters.'\\n    )\\n    flags = 0\"}]}, \"id\": \"call_4911008652468658380\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tIKlX9M2RE792a83NDJ3apWWXyH6zo9ERtrExmUi38tb8PWz5vJU4zdfyfcQTTsmnqRsQzP0j4csQCmXyepkDs5W7BVCD3Qyb0V+u9UbuH23zRWY/Y07Bk84cI9w7bTH9o/0tGC6hXfg86qkYM2GCtrf52HJTvxtsS/PAJ5sj98jRhuJj6hMLZN2kUJEZGgytohRlkIu8lQDnokC0=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"class ASCIIUsernameValidator(validators.RegexValidator):\\n    regex = r'\\\\A[\\\\w.@+-]+\\\\Z'\\n    flags = re.ASCII\", \"file\": \"django/contrib/auth/validators.py\", \"search\": \"class ASCIIUsernameValidator(validators.RegexValidator):\\n    regex = r'^[\\\\w.@+-]+$'\\n    flags = re.ASCII\"}]}, \"id\": \"call_15790958369124604758\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3s5gWA9aN6ji6EJCMM+e7YawIsnNPttjaSD/mhtAbkaSbme7GkJtXHg0zHpLCVpzRL/NFvrD0mq7A+QTLY19A7Sqdb+g/nx61qKsrSTombbl28265yycv3t6jSdtb6nYlLkJOeO9kAs+upFsPR7rsTtecI7OZ2ol+wDwBQeJbXM6S49da9/rcH5MUaTopYMA/aEruoCcGpjV7v/AxI=\"}]"
+  ],
+  "error": null
+}

@@ -1,0 +1,51 @@
+{
+  "instance_id": "pylint-dev__pylint-4970",
+  "backend": "gemini_native",
+  "run_id": 3,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 19775,
+  "completion_tokens": 531,
+  "thoughts_tokens": 0,
+  "latency_sec": 3.2238,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "min-similarity-lines"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 2,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 2,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"min-similarity-lines\"}, \"id\": \"call_2671470876302355776\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3v0qB14bsyWBbOHnBdSrdKt9XONXzljGqTeZ+X5kX6RFUmHgftWMrPUzYu1WE5nu8dbgsGmAvUbRYK3POq1BELb6RRcA8k0F+MNPcrUvf8zczXb3c5XMkrB+WNv31LlU0IqnsqTBnAdNug90TgtJYwVR9jpMr0CtgaTqleNb9sEE0wZ+AqhbZA7GuWXV5ShlfTRdQILGj9J1Cn6kw==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"pylint/checkers/similar.py\", \"replace\": \"    def close(self) -> None:\\n        \\\"\\\"\\\"compute and display similarities\\\"\\\"\\\"\\n        if self.config.min_similarity_lines == 0:\\n            return\\n        if not self._lines_sets:\", \"search\": \"    def close(self) -> None:\\n        \\\"\\\"\\\"compute and display similarities\\\"\\\"\\\"\\n        if not self._lines_sets:\"}, {\"search\": \"    def reduce_map_data(\\n        self, linter: PyLinter, map_data: List[Tuple[str, List[str]]]\\n    ) -> None:\\n        stream_data = collections.defaultdict(list)\", \"file\": \"pylint/checkers/similar.py\", \"replace\": \"    def reduce_map_data(\\n        self, linter: PyLinter, map_data: List[Tuple[str, List[str]]]\\n    ) -> None:\\n        if self.config.min_similarity_lines == 0:\\n            return\\n        stream_data = collections.defaultdict(list)\"}]}, \"id\": \"call_12327625887923751194\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3vtOU4Deafza209Jjl1hTu3KVuz4n9xH8kPTEriXOsmJdo+wxapeYlBotRGdXu2j2PGQYPkveO6nt1YI4WZjzOdjIk4wzBuXYNz5l+/+3roZsoWyysG+PnD/bmX1lLHqb8ThCq64u9ayhHw9L9S3kXS1bd7Q9Rx5b0JVBC7aES9AYmGDlaTSpER+WKI1jq95ugtSq6sauKkrR/90w==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"    def close(self) -> None:\\n        \\\"\\\"\\\"compute and display similarities\\\"\\\"\\\"\\n        if self.config.min_similarity_lines == 0:\\n            return\\n        if not self._lines_sets:\", \"search\": \"    def close(self) -> None:\\n        \\\"\\\"\\\"compute and display similarities\\\"\\\"\\\"\\n        if not self._lines_sets:\", \"file\": \"pylint/checkers/similar.py\"}, {\"replace\": \"    @classmethod\\n    def reduce_map_data(\\n        cls, linter: PyLinter, map_data: List[Any]\\n    ) -> None:\\n        if linter.config.min_similarity_lines == 0:\\n            return\\n        similar = cls(linter)\", \"file\": \"pylint/checkers/similar.py\", \"search\": \"    @classmethod\\n    def reduce_map_data(\\n        cls, linter: PyLinter, map_data: List[Any]\\n    ) -> None:\\n        similar = cls(linter)\"}]}, \"id\": \"call_6595201790173292918\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3t8+aMk0j3+wABe1oK1Vg+muEtzWdzm3FRf66c9DtSwlUlcbzpArV1J7JyJkOERjNdC9zqLRhY6XeRNVXbJ/XDaa8sfE2i4zO31jW9KiVg6uU0SezZnZXRuWYK+XlYjfFh+SXEn/SdUOP+OrZ28HvMdmxyeJtrSFqVzvf2vz7hc/bDLziJoocXUQASiN7vZGyOrMS/g0+xOhj3EPw==\"}]"
+  ],
+  "error": null
+}

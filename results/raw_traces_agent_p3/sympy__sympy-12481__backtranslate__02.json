@@ -1,0 +1,52 @@
+{
+  "instance_id": "sympy__sympy-12481",
+  "perturbation": "backtranslate",
+  "backend": "gemini_native",
+  "run_id": 2,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 26800,
+  "completion_tokens": 427,
+  "thoughts_tokens": 0,
+  "latency_sec": 3.0396,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "class Permutation"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"class Permutation\"}, \"id\": \"call_13308939510642756923\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3uCWoeqOc2bfl9AckSgbMPoR5f1sMtGYl3hLE8yFURd6W2/0JM1EtZAML+1jpeP6usEWenBuukyGkHGIJh/5x3M2RwPb+pEPLWNwMQW6jaGBOVO25vDDTSI9+FkHlvG+4LL6DX5kRZ0Ju5Wqib+9erqtPxEThs0slp0TypiQGmQBK9zzPf8wVmSnLFsyzQXGkT79FpjFTn7eGFYgw==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"        # apply cycles from left to right\\n        if cycles and all(isinstance(c, (list, tuple)) for c in cycles):\\n            temp = _af_identity(0)\\n            for c in cycles:\\n                temp = _af_mul(temp, _print_cycles_to_permutation([c], size))\\n            return _af_new(temp)\", \"file\": \"sympy/combinatorics/permutations.py\", \"search\": \"        # check for disjoint cycles if any\\n            # e.g.\\n            # (1 2)(1 3) -> overlap!\\n            # err out\\n            if cycles and all(isinstance(c, (list, tuple)) for c in cycles):\\n                if not are_disjoint(cycles):\\n                    raise ValueError('Cycles must be disjoint.')\"}]}, \"id\": \"call_13359736109648850544\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3te7IhJSSkZDUfb7IUytpaYZL7lbRmsFBSJgEwgbrK/HXdQDvvXB1+zVNPjrVJedsrKakRftH4Cc4z/Ms1fUod0cFIGM9JqUdDVHqEyc7YBmHs2iZctbOiWtPtArgjgRcV7QKS++kYc5cNHWzMRXzePmBw2eCojk/CNjeDirKwhgkP05F7Nce3C7K7fY7gZAEg3NvcYo6XZ2r2yKg==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"        # apply cycles from left to right\\n        if cycles and all(isinstance(c, (list, tuple)) for c in cycles):\\n            if not are_disjoint(cycles):\\n                temp = _af_identity(0)\\n                for c in cycles:\\n                    temp = _af_mul(temp, _print_cycles_to_permutation([c], size))\\n                return _af_new(temp)\", \"file\": \"sympy/combinatorics/permutations.py\", \"search\": \"        # check for disjoint cycles if any\\n            # e.g.\\n            # (1 2)(1 3) -> overlap!\\n            # err out\\n            if cycles and all(isinstance(c, (list, tuple)) for c in cycles):\\n                if not are_disjoint(cycles):\\n                    raise ValueError('Cycles must be disjoint.')\"}]}, \"id\": \"call_14199051595803630155\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3u1bo4DWV1asEo2FDQEr5wo6xyFGmK83PUDgkSMxN3rl+hRDL0KasGEQ6D26mA07Ipmz7N8K7tOW0naC1THHOBnFbpg9gn0UfyzX9/Na8FVZKzI0x72QIYPiUmWyWV+DBZvVyvkW/8IYVyHK0/GvyoNNVnsb9Ut0U7ggmVRWQ+kkCQ0OLYYIwsibbXmEW78SXY6blpAeLqAVZLu1Q==\"}]"
+  ],
+  "error": null
+}

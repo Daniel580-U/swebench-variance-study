@@ -1,0 +1,51 @@
+{
+  "instance_id": "pytest-dev__pytest-7571",
+  "backend": "gemini_native",
+  "run_id": 3,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.7,
+  "seed": 45,
+  "turns_used": 3,
+  "prompt_tokens": 20929,
+  "completion_tokens": 716,
+  "thoughts_tokens": 0,
+  "latency_sec": 3.684,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "caplog"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"caplog\"}, \"id\": \"call_7071006436615772796\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3uezNAHONUeKOMiM77cGyJrawX2rz4dX0VjnyhwDnL0Wb3E6Fx1v8whR6ObeqwccZkUr3+1iKbEzsr6QKmseDIr1XLhz1f7SvLzlTnp1KuTvJE0HkE6fcwaJJsA+inqMv5cNzwI8OPewNBhGOyqGXiyRhmSaNtXJs23FsBBPUwNL/HtQfgeCD3V/NXgklF4J5+kSLVhHokKbN6f0Q==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"    def set_level(self, level: Union[int, str], logger: Optional[str] = None) -> None:\\n        \\\"\\\"\\\"Set the threshold level of a logger for the duration of a test.\\n\\n        Changes the logger level and restores it to its previous value at the\\n        end of the test.\\n        \\\"\\\"\\\"\\n        if logger is None:\\n            self.handler.setLevel(level)\\n            return\\n\\n        logger_obj = logging.getLogger(logger)\\n        # save the original level for restoration\\n        self._initial_logger_levels.setdefault(logger, logger_obj.level)\\n        logger_obj.setLevel(level)\", \"replace\": \"    def set_level(self, level: Union[int, str], logger: Optional[str] = None) -> None:\\n        \\\"\\\"\\\"Set the threshold level of a logger for the duration of a test.\\n\\n        Changes the logger level and restores it to its previous value at the\\n        end of the test.\\n        \\\"\\\"\\\"\\n        if logger is None:\\n            self.handler.setLevel(level)\\n            logger_obj = self.live_logging_handler\\n            if logger_obj is not None:\\n                logger_obj.setLevel(level)\\n            return\\n\\n        logger_obj = logging.getLogger(logger)\\n        # save the original level for restoration\\n        self._initial_logger_levels.setdefault(logger, logger_obj.level)\\n        logger_obj.setLevel(level)\", \"file\": \"src/_pytest/logging.py\"}]}, \"id\": \"call_17882333906778583306\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3tbPEBl6A9NerQWIwnnJpj6g4EhtWltIVCevBjXcWItXp5ssHlUlaRJeuy0CzgdvbAewbv0ajYDa2/RBsYW7pS8kvHdV04BMC3QOnK0BeaGNpuwGWOk5+XyN1ABqIrcYHrJzpfYJV/RfWfeTeV1PvRYOwY+u+vp/UbLuAVNdhLeGLDVDx2Di4fR+w7f47KCwTTmuDf5IyjwADxCSw==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"    def set_level(self, level: Union[int, str], logger: Optional[str] = None) -> None:\\n        \\\"\\\"\\\"Set the threshold level of a logger for the duration of a test.\\n\\n        Changes the logger level and restores it to its previous value at the\\n        end of the test.\\n        \\\"\\\"\\\"\\n        if logger is None:\\n            self.handler.setLevel(level)\\n            return\\n\\n        logger_obj = logging.getLogger(logger)\\n        # save the original level for restoration\\n        self._initial_logger_levels.setdefault(logger, logger_obj.level)\\n        logger_obj.setLevel(level)\", \"file\": \"src/_pytest/logging.py\", \"replace\": \"    def set_level(self, level: Union[int, str], logger: Optional[str] = None) -> None:\\n        \\\"\\\"\\\"Set the threshold level of a logger for the duration of a test.\\n\\n        Changes the logger level and restores it to its previous value at the\\n        end of the test.\\n        \\\"\\\"\\\"\\n        if logger is None:\\n            self.handler.setLevel(level)\\n            if self.live_logging_handler is not None:\\n                self.live_logging_handler.setLevel(level)\\n            return\\n\\n        logger_obj = logging.getLogger(logger)\\n        # save the original level for restoration\\n        self._initial_logger_levels.setdefault(logger, logger_obj.level)\\n        logger_obj.setLevel(level)\"}]}, \"id\": \"call_12437472883412833303\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3vU0thdf1Jlr+F755Q5lgZEARzC5PllLtEvmwTO9lluUMPVB9TyHVrb9OKjV/s1rcZBQpikw3b8i2K2IgeJIyMt2j7vft76I8ksMKCnw5W+m3sBWPxx58LD6Sbcr0c6MVt2i5FjYb05SL9EHCS6TTMo8ACVcjKUtAszdZvHMNx+tinEgS4uUxXaOlQQJRBqZRu66IM1Am/DCiD1sA==\"}]"
+  ],
+  "error": null
+}

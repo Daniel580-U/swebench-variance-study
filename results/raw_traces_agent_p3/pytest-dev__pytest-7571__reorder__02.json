@@ -1,0 +1,52 @@
+{
+  "instance_id": "pytest-dev__pytest-7571",
+  "perturbation": "reorder",
+  "backend": "gemini_native",
+  "run_id": 2,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 19963,
+  "completion_tokens": 580,
+  "thoughts_tokens": 0,
+  "latency_sec": 3.3138,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "set_level"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"set_level\"}, \"id\": \"call_8980654553096611989\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3t6GhsreNUaQNzVPyYQo9MnnUPrH9MZn898pd6FTEExJY+tHNj9tkxp0vaq1YO2Lb7BkNIIlIaxt3NrS4LSmY4Ya1qmOmT9+36NY9snSMKs7c5MMz5hxXdmLYIuVRQdDyCt3FhGj6AX7FS2wcMyB3uFMQ0e4MSfCSoKTqNcpzjD8QLiC7cyKaP8e2pKUoq1isCeRrkuqSRcDCJq3bc=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"src/_pytest/logging.py\", \"search\": \"    def set_level(self, level: Union[int, str], logger: Optional[str] = None) -> None:\\n        \\\"\\\"\\\"Set the log level.\\n\\n        The log levels set are restored automatically at the end of the test.\\n        \\\"\\\"\\\"\\n        if logger is None:\\n            self.handler.setLevel(level)\\n            self._initial_handler_level = self.handler.level\\n        else:\\n            logger_obj = logging.getLogger(logger)\\n            self._record_prior_log_level(logger_obj, logger_obj.level)\\n            logger_obj.setLevel(level)\", \"replace\": \"    def set_level(self, level: Union[int, str], logger: Optional[str] = None) -> None:\\n        \\\"\\\"\\\"Set the log level.\\n\\n        The log levels set are restored automatically at the end of the test.\\n        \\\"\\\"\\\"\\n        import warnings\\n\\n        warnings.warn(\\n            \\\"caplog.set_level() takes no logger argument anymore, as it changes the level of the handler. \\\"\\n            \\\"If you want to set the level of a logger, use logger.setLevel() instead.\\\",\\n            DeprecationWarning,\\n            stacklevel=2,\\n        )\\n        self.handler.setLevel(level)\"}]}, \"id\": \"call_4726104305430056415\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vfkbL4/yvGobhJ5yau3GhRnbzsEH9w5Sb/3JjUJHwxcPjw6KsiC/ZeS6Oqh19ot6Swjxa8F60le9xI7aYZkUeL2E5GJ4Iw8/9Cr5jw1iAZsXHeY0jKDWFxmYbUDjbuKK3ricvUZwfESxya9k0TK7ip/1e9R7EsojsgsBbjCKjCiV7Mfe4kze1zS+U2g2Oy3myt5mnxnbdUYafkHuk=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"    def set_level(self, level: Union[int, str], logger: Optional[str] = None) -> None:\\n        \\\"\\\"\\\"Set the log level.\\n\\n        The log levels set are restored automatically at the end of the test.\\n        \\\"\\\"\\\"\\n        if logger is None:\\n            self.handler.setLevel(level)\\n            self._initial_handler_level = self.handler.level\\n        else:\\n            logger_obj = logging.getLogger(logger)\\n            self._record_prior_log_level(logger_obj, logger_obj.level)\\n            logger_obj.setLevel(level)\", \"file\": \"src/_pytest/logging.py\", \"replace\": \"    def set_level(self, level: Union[int, str], logger: Optional[str] = None) -> None:\\n        \\\"\\\"\\\"Set the log level.\\n\\n        The log levels set are restored automatically at the end of the test.\\n        \\\"\\\"\\\"\\n        self.handler.setLevel(level)\\n        self._initial_handler_level = self.handler.level\"}]}, \"id\": \"call_2396877189657945616\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3sGQMwiVKyZLi536v38/31CwR8Bm2efHi9+/6wuYDmX4J/2Ko8gWpk9K/9q96Rl08KrDCmQQEmwpMk3C8PMYo3Ar6S3Zorh2uYGnNRTWnrBhlSYl7zq4+1avCM38o5CuJonTkiZJp5fn+JPvgMWNDFrpaqU6lvHSFlp5cXSKB1K0/+iPDw86W3nWVriSl63Nwj4qOZCMiIxsbAwA38=\"}]"
+  ],
+  "error": null
+}

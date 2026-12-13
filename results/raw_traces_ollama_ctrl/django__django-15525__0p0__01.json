@@ -1,0 +1,17 @@
+{
+  "instance_id": "django__django-15525",
+  "backend": "ollama",
+  "model": "qwen2.5:latest",
+  "run_id": 1,
+  "temperature": 0.0,
+  "seed": 42,
+  "prompt_tokens": 1759,
+  "completion_tokens": 110,
+  "latency_sec": 189.3552,
+  "finish_reason": "STOP",
+  "truncated": false,
+  "raw_response": "```json\n{\"file\": \"django/core/serializers/base.py\", \"search\": \"File \\\"/Users/francois/lmad/src/django-bug/testbug/models.py\", line 33, in natural_key\\n\\treturn (self.title,) + self.author.natural_key()\", \"replace\": \"File \\\"/Users/francois/lmad/src/django-bug/testbug/models.py\", line 33, in natural_key\\n\\treturn (self.title,) + self.author.natural_key().get()\"}\n```",
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": ""
+}

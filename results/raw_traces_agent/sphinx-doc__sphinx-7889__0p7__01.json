@@ -1,0 +1,42 @@
+{
+  "instance_id": "sphinx-doc__sphinx-7889",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.7,
+  "seed": 43,
+  "turns_used": 2,
+  "prompt_tokens": 14075,
+  "completion_tokens": 711,
+  "thoughts_tokens": 0,
+  "latency_sec": 2.2618,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/sphinx/ext/autodoc/mock.py b/sphinx/ext/autodoc/mock.py\n--- a/sphinx/ext/autodoc/mock.py\n+++ b/sphinx/ext/autodoc/mock.py\n@@ -32,7 +32,8 @@\n             superclass = args[1][-1].__class__\n             if superclass is cls:\n                 # subclassing MockObject\n-                return _make_subclass(args[0], superclass.__display_name__,\n+                display_name = getattr(superclass, '__display_name__', superclass.__name__)\n+                return _make_subclass(args[0], display_name,\n                                       superclass=superclass, attributes=args[2])\n \n         return super().__new__(cls)\n@@ -53,10 +54,12 @@\n         return (self.__class__,)\n \n     def __getitem__(self, key: str) -> \"_MockObject\":\n-        return _make_subclass(key, self.__display_name__, self.__class__)()\n+        display_name = getattr(self.__class__, '__display_name__', self.__class__.__name__)\n+        return _make_subclass(key, display_name, self.__class__)()\n \n     def __getattr__(self, key: str) -> \"_MockObject\":\n-        return _make_subclass(key, self.__display_name__, self.__class__)()\n+        display_name = getattr(self.__class__, '__display_name__', self.__class__.__name__)\n+        return _make_subclass(key, display_name, self.__class__)()\n \n     def __call__(self, *args: Any, **kwargs: Any) -> Any:\n         if args and type(args[0]) in [type, FunctionType, MethodType]:\n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "_make_subclass"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"_make_subclass\"}, \"id\": \"call_18130113162968590228\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3v/blK3y3fl6wNXSyiImjMzWZqM0b7sroSZbkhalhuQbHkYnviBJh69sgHrdk4YWVgjeTcR5RgwnzdDp4JlGhlZOp9vRQtLzqWufe9aozajD1TD52rU4/+I1KdMpddwq5FTkj14bdmJbGFWxnLqBPVIlJZRQ6lCdmc7HW66+ZcC/9TSo1AxrPspVLhZ8QaX8QYavHZ2TtdokvDQOH0=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"    def __new__(cls, *args: Any, **kwargs: Any) -> Any:\\n        if len(args) == 3 and isinstance(args[1], tuple):\\n            superclass = args[1][-1].__class__\\n            if superclass is cls:\\n                # subclassing MockObject\\n                display_name = getattr(superclass, '__display_name__', superclass.__name__)\\n                return _make_subclass(args[0], display_name,\\n                                      superclass=superclass, attributes=args[2])\\n\\n        return super().__new__(cls)\\n\\n    def __init__(self, *args: Any, **kwargs: Any) -> None:\\n        self.__qualname__ = ''\\n\\n    def __len__(self) -> int:\\n        return 0\\n\\n    def __contains__(self, key: str) -> bool:\\n        return False\\n\\n    def __iter__(self) -> Iterator:\\n        return iter([])\\n\\n    def __mro_entries__(self, bases: Tuple) -> Tuple:\\n        return (self.__class__,)\\n\\n    def __getitem__(self, key: str) -> \\\"_MockObject\\\":\\n        display_name = getattr(self.__class__, '__display_name__', self.__class__.__name__)\\n        return _make_subclass(key, display_name, self.__class__)()\\n\\n    def __getattr__(self, key: str) -> \\\"_MockObject\\\":\\n        display_name = getattr(self.__class__, '__display_name__', self.__class__.__name__)\\n        return _make_subclass(key, display_name, self.__class__)()\", \"search\": \"    def __new__(cls, *args: Any, **kwargs: Any) -> Any:\\n        if len(args) == 3 and isinstance(args[1], tuple):\\n            superclass = args[1][-1].__class__\\n            if superclass is cls:\\n                # subclassing MockObject\\n                return _make_subclass(args[0], superclass.__display_name__,\\n                                      superclass=superclass, attributes=args[2])\\n\\n        return super().__new__(cls)\\n\\n    def __init__(self, *args: Any, **kwargs: Any) -> None:\\n        self.__qualname__ = ''\\n\\n    def __len__(self) -> int:\\n        return 0\\n\\n    def __contains__(self, key: str) -> bool:\\n        return False\\n\\n    def __iter__(self) -> Iterator:\\n        return iter([])\\n\\n    def __mro_entries__(self, bases: Tuple) -> Tuple:\\n        return (self.__class__,)\\n\\n    def __getitem__(self, key: str) -> \\\"_MockObject\\\":\\n        return _make_subclass(key, self.__display_name__, self.__class__)()\\n\\n    def __getattr__(self, key: str) -> \\\"_MockObject\\\":\\n        return _make_subclass(key, self.__display_name__, self.__class__)()\", \"file\": \"sphinx/ext/autodoc/mock.py\"}]}, \"id\": \"call_7358129554487502425\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3uSss5APk1ClBxbLyN52P2FbXp1TJU37bAnvXH/i63s8MBwnXarfFIRn3ZlWpvq8Dl7xUjNZDjS3v1IvSsDC9gHqYANwKJELPqTpVNT7h13PFDjv0DEXxjR0zjANKEs/lBaEFQlyGYqh+8nsnCmIeRrWN73naBJC3szX1aeC4hgpPpxMwfTwKkiCS0c90nTxT2+khUxrEFvffb5oP4=\"}]"
+  ],
+  "error": null
+}

@@ -1,0 +1,42 @@
+{
+  "instance_id": "pydata__xarray-4629",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 2,
+  "prompt_tokens": 12986,
+  "completion_tokens": 153,
+  "thoughts_tokens": 0,
+  "latency_sec": 2.4143,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/xarray/core/merge.py b/xarray/core/merge.py\n--- a/xarray/core/merge.py\n+++ b/xarray/core/merge.py\n@@ -501,7 +501,7 @@\n     if combine_attrs == \"drop\":\n         return {}\n     elif combine_attrs == \"override\":\n-        return variable_attrs[0]\n+        return dict(variable_attrs[0])\n     elif combine_attrs == \"no_conflicts\":\n         result = dict(variable_attrs[0])\n         for attrs in variable_attrs[1:]:\n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "test_merge_attrs_override_copy"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"test_merge_attrs_override_copy\"}, \"id\": \"call_2963309174611660009\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3u+m9hbvJ0VDTZNE0QWOnYswupFUvQ1L9oTYixu+CG5/5hdhERQoNITHe06IJoRtxh1aLeOeqkJrT+0ALOdPsT6MoFpiKdzqStNucv41bCOTS0BFbkJs7wN7om45uxCSpjLEQJP4Lu8+FN5F2pWjjF/vvF7SPo0mzV8jJ1UBPkM3Dcl9DJ1WetJQ2QaPtxOqMszTUeADf/v8JPGtFE=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"xarray/core/merge.py\", \"search\": \"    if combine_attrs == \\\"drop\\\":\\n        return {}\\n    elif combine_attrs == \\\"override\\\":\\n        return variable_attrs[0]\\n    elif combine_attrs == \\\"no_conflicts\\\":\", \"replace\": \"    if combine_attrs == \\\"drop\\\":\\n        return {}\\n    elif combine_attrs == \\\"override\\\":\\n        return dict(variable_attrs[0])\\n    elif combine_attrs == \\\"no_conflicts\\\":\"}]}, \"id\": \"call_4220730603621589471\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3sED359TWmIYE8XbR9WqVvxadEpyE7qN4n8C67hMPHACvrvQ5vD8iqOKqaf8H5AphZG2xatxiHIGsGqgw5bJLtCHBKbVxysq8lJ5M23E8w0GcKVxLUoaSZHR5IM6vbRZ2rg+paB+uq8YczFQPP2alMegbGAl6I2aEkE1rdoWQKQrq2m39LlC8Ug/dV3ZOY+wNKrefGLIiwTKqV7UjY=\"}]"
+  ],
+  "error": null
+}

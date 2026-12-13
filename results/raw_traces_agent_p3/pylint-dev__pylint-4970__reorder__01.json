@@ -1,0 +1,52 @@
+{
+  "instance_id": "pylint-dev__pylint-4970",
+  "perturbation": "reorder",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 28832,
+  "completion_tokens": 376,
+  "thoughts_tokens": 0,
+  "latency_sec": 3.3456,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "min-similarity-lines"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"min-similarity-lines\"}, \"id\": \"call_16757619876577556223\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vtx9JKEbN5/ppyCoqTfpoCF9TypkNyBibWy5LgTsPmnfjn86kmrupaRWzG0MJm0/cXMDOU8s+zkhvy66P/hkJw4ha7VpuosEN4TDN6pni0gNl2OVW3lsnf7+7xuwGXYdyQkJ7X1nK7p4ItNFnkMy171pPjBgHA4iB6nhz+PjYBC7P12jVbRbcbTP7HlbwhOFWGAxg9kTs2wOuPQp4=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"    def set_option(self, optname, value):\\n        if optname == \\\"min-similarity-lines\\\":\\n            self._config.min_similarity_lines = value\\n            self.config.min_similarity_lines = value\\n            return\", \"file\": \"pylint/checkers/similar.py\", \"replace\": \"    def set_option(self, optname, value):\\n        if optname == \\\"min-similarity-lines\\\":\\n            if value == 0:\\n                self.linter.disable(\\\"duplicate-code\\\")\\n            self._config.min_similarity_lines = value\\n            self.config.min_similarity_lines = value\\n            return\"}]}, \"id\": \"call_5497485041569395158\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3uCMT1bmlUAE2XKT232/gnoDWfxfl4BE3jpUPHB3dHe7dvaLRviRDoxMMbCiWLXZtZGJMTPGwsOYZg4ho4GTIoka7bRr75uciXjpg13tBHTofNEsMUZv5Z4GGSMgjp11vkFoqoY3NuKS3q9JG6k3qWXdY/Jh/f8DUuhmOxYK9zvXuyqLDxg+4dB2kmm3XMpJkTJfxgKy5bDEPtEFYw=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"    def set_option(self, optname: str, value: Any) -> None:\\n        if optname == \\\"min-similarity-lines\\\":\\n            self._config.min_similarity_lines = value\\n            self.config.min_similarity_lines = value\\n            return\", \"file\": \"pylint/checkers/similar.py\", \"replace\": \"    def set_option(self, optname: str, value: Any) -> None:\\n        if optname == \\\"min-similarity-lines\\\":\\n            if value == 0:\\n                self.linter.disable(\\\"duplicate-code\\\")\\n            self._config.min_similarity_lines = value\\n            self.config.min_similarity_lines = value\\n            return\"}]}, \"id\": \"call_7153678575514487462\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3ugIZR2GrdwdJJG5UMK0BmQ3AMBct00G2KCQQMkyOGKeYWDy+gpwXwCADLqnzbxaDvpg+9/zHoPt/jB6LDSPdVD0rHvyQgBjSTiyBg9wCfDvbDDuI7fhiXAfClV2c0R+9iWqAabzD+V4aU7LZ3L2NMrZuVXGvkOhc8KPvx4nPh7igJrUsBv9UHEhfWFBADZPOGrZkYkuBThXeiLwfs=\"}]"
+  ],
+  "error": null
+}

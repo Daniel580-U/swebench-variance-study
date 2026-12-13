@@ -1,0 +1,52 @@
+{
+  "instance_id": "pylint-dev__pylint-4661",
+  "perturbation": "paraphrase",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 21993,
+  "completion_tokens": 824,
+  "thoughts_tokens": 0,
+  "latency_sec": 4.8529,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/pylint/config/__init__.py b/pylint/config/__init__.py\n--- a/pylint/config/__init__.py\n+++ b/pylint/config/__init__.py\n@@ -61,9 +61,9 @@\n     if USER_HOME == \"~\":\n         USER_HOME = os.path.dirname(PYLINT_HOME)\n elif USER_HOME == \"~\":\n-    PYLINT_HOME = \".pylint.d\"\n+    PYLINT_HOME = os.path.join(USER_HOME, \".local\", \"share\", \"pylint\")\n else:\n-    PYLINT_HOME = os.path.join(USER_HOME, \".pylint.d\")\n+    PYLINT_HOME = os.path.join(USER_HOME, \".local\", \"share\", \"pylint\")\n \n \n def _get_pdata_path(base_name, recurs):\n\ndiff --git a/tests/lint/unittest_lint.py b/tests/lint/unittest_lint.py\n--- a/tests/lint/unittest_lint.py\n+++ b/tests/lint/unittest_lint.py\n@@ -629,13 +629,13 @@\n def test_pylint_home():\n     uhome = os.path.expanduser(\"~\")\n     if uhome == \"~\":\n-        expected = \".pylint.d\"\n+        expected = \".local/share/pylint\"\n     else:\n-        expected = os.path.join(uhome, \".pylint.d\")\n+        expected = os.path.join(uhome, \".local\", \"share\", \"pylint\")\n     assert config.PYLINT_HOME == expected\n \n     try:\n-        pylintd = join(tempfile.gettempdir(), \".pylint.d\")\n+        pylintd = join(tempfile.gettempdir(), \".local\", \"share\", \"pylint\")\n         os.environ[\"PYLINTHOME\"] = pylintd\n         try:\n             reload(config)\n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": ".pylint.d"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 4,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 5,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \".pylint.d\"}, \"id\": \"call_7352307670422476331\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vZW2fqG4R06CrtBa4jQN5Ev0qg0e7+N4LJ0NnkbXwLQ33NpgNKCqr7pnwVMTcfBDTqSwxvp+Zl9whXQcgbUONoANdCeldAwgTq5zUA2e8U/FxfQVfycOenQ3Z/WUiwwAvXFVPVRjVc+rc5UnWCKStNfy2Ly1A1qTElrwGtjLl77BCnEEmYQHLhAUy68U0fYdEiuzclkCn6ia4BPMs=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"    PYLINT_HOME = \\\".pylint.d\\\"\\n    USER_HOME = \\\"~\\\"\\nelse:\\n    PYLINT_HOME = os.path.join(USER_HOME, \\\".pylint.d\\\")\", \"file\": \"pylint/config/__init__.py\", \"replace\": \"    if \\\"user_data_dir\\\" in sys.modules or True:\\n        try:\\n            import platformdirs\\n            USER_DATA = platformdirs.user_data_dir(\\\"pylint\\\", roaming=False)\\n        except ImportError:\\n            try:\\n                import appdirs\\n                USER_DATA = appdirs.user_data_dir(\\\"pylint\\\")\\n            except ImportError:\\n                USER_DATA = os.path.join(USER_HOME, \\\".local\\\", \\\"share\\\", \\\"pylint\\\")\\n    else:\\n        USER_DATA = os.path.join(USER_HOME, \\\".local\\\", \\\"share\\\", \\\"pylint\\\")\\n    PYLINT_HOME = USER_DATA\"}, {\"search\": \"        expected = \\\".pylint.d\\\"\", \"file\": \"tests/lint/unittest_lint.py\", \"replace\": \"        expected = platformdirs.user_data_dir(\\\"pylint\\\", roaming=False) if \\\"platformdirs\\\" in sys.modules or True else os.path.join(uhome, \\\".local\\\", \\\"share\\\", \\\"pylint\\\")\"}, {\"file\": \"tests/lint/unittest_lint.py\", \"replace\": \"        expected = os.path.join(uhome, \\\".local\\\", \\\"share\\\", \\\"pylint\\\")\", \"search\": \"        expected = os.path.join(uhome, \\\".pylint.d\\\")\"}, {\"replace\": \"        pylintd = join(tempfile.gettempdir(), \\\"pylint\\\")\", \"search\": \"        pylintd = join(tempfile.gettempdir(), \\\".pylint.d\\\")\", \"file\": \"tests/lint/unittest_lint.py\"}]}, \"id\": \"call_9808669393393142856\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3twb8e+jBei8cY9G5vkvxm+Ejk0L1ZYoHDagwmvyBb+3/uz+7ISEreqV2e1bCbTrPhw+o6U73/ukaqELoHY5fCQq11Z5SYx4y6WKgxg0x0N+YTtP3doKsHEtnpSGqv8/XzqL1PSZQaUnMAlc4U8UVtHucczeCsYFUeiYDa8Oxf2kqp1oQDTn2CHj35tRsXESK/+bHgedRn54r35mrQ=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"pylint/config/__init__.py\", \"replace\": \"    PYLINT_HOME = os.path.join(USER_HOME, \\\".local\\\", \\\"share\\\", \\\"pylint\\\")\", \"search\": \"    PYLINT_HOME = \\\".pylint.d\\\"\"}, {\"replace\": \"    PYLINT_HOME = os.path.join(USER_HOME, \\\".local\\\", \\\"share\\\", \\\"pylint\\\")\", \"search\": \"    PYLINT_HOME = os.path.join(USER_HOME, \\\".pylint.d\\\")\", \"file\": \"pylint/config/__init__.py\"}, {\"search\": \"        expected = \\\".pylint.d\\\"\", \"replace\": \"        expected = \\\".local/share/pylint\\\"\", \"file\": \"tests/lint/unittest_lint.py\"}, {\"search\": \"        expected = os.path.join(uhome, \\\".pylint.d\\\")\", \"file\": \"tests/lint/unittest_lint.py\", \"replace\": \"        expected = os.path.join(uhome, \\\".local\\\", \\\"share\\\", \\\"pylint\\\")\"}, {\"replace\": \"        pylintd = join(tempfile.gettempdir(), \\\".local\\\", \\\"share\\\", \\\"pylint\\\")\", \"search\": \"        pylintd = join(tempfile.gettempdir(), \\\".pylint.d\\\")\", \"file\": \"tests/lint/unittest_lint.py\"}]}, \"id\": \"call_17360808085561792285\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3uP3O7xrRpMm22Zz767wMWLNJccFU89SC4ZpI9KpAPnlDZ+nF5Sr7z9PtyYKRPHf+nX7dI5SFwsoLxy24B2b5m5zM7HYxN268bt/a5GvHdf7a3Dm31fZvH1GLP2paG1G5brDW2Vpmd+apEN7tKJ+h5akx4zSiS5A1fKehaO+5lMiPhg+uFEevdtwWgmXpjPJLNrNZ8/VW/oR5FGiWY=\"}]"
+  ],
+  "error": null
+}

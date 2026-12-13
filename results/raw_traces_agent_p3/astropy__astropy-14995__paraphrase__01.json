@@ -1,0 +1,52 @@
+{
+  "instance_id": "astropy__astropy-14995",
+  "perturbation": "paraphrase",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 29820,
+  "completion_tokens": 604,
+  "thoughts_tokens": 0,
+  "latency_sec": 3.8325,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "handle_mask"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"handle_mask\"}, \"id\": \"call_9194562851353378296\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tjA5mYORiSKJEhOG6FigdPvZxS9I/I0H20cofNgXGsMU47Tzz3gcfU6PCktE11oRIXenY8EHDQawPzqqsX8lK4eKPs6jvgBCTk2jSviuhO6fyX0OUBfvhpqAHfhLPWzPgD7sHo1dRt+a/Gg4P+7HhlGOSDTL2+iEjU+Ftm55B5A++0OYsxWy+r2suuBkSSS9VZw3vq+7YRpaEHtVU=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"astropy/nddata/mixins/ndarithmetic.py\", \"replace\": \"        if self.mask is None and operand.mask is None:\\n            return None\\n        elif self.mask is None:\\n            return _pixel_to_mask(operand.mask, copy=True)\\n        elif operand.mask is None:\\n            return _pixel_to_mask(self.mask, copy=True)\\n        else:\\n            return handle_mask(self.mask, operand.mask, **kwds)\", \"search\": \"        if self.mask is None and operand.mask is None:\\n            return None\\n        elif self.mask is None or operand.mask is None:\\n            # TODO: What if only one is None?\\n            # For now return the one that is not None (if any)\\n            # or should we run the handle_mask with padded Nones?\\n            # Let's check how it was handled before v5.3.\\n            # Actually before v5.3 if one was None it returned None or did it?\\n            # Let's check what test_ndarithmetic expects.\\n            return (\\n                _pixel_to_mask(self.mask, copy=True)\\n                if operand.mask is None\\n                else _pixel_to_mask(operand.mask, copy=True)\\n            )\\n        else:\\n            return handle_mask(self.mask, operand.mask, **kwds)\"}]}, \"id\": \"call_1327011886130388097\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tFXYIMxCfsZvywYHZ8ungHrui8VXMLLZINgt0JsmwwvIqcrl38+/P0mTttXTzUhHEECgBKrScrbGQT+XmfgN3Iofsbvr+I4kaiCJcf6w+jrhLdAlmEsHEogmJnPFqgtmE90ZfFdsknMu+cWaKizDimWFNASaawoql8dCRbAOyKzHtVOc8ZMBADI67QLXb+NOSCdUc66DjpY18y13Q=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"astropy/nddata/mixins/ndarithmetic.py\", \"search\": \"        if self.mask is None and operand.mask is None:\\n            return None\\n        elif self.mask is None or operand.mask is None:\\n            return (\\n                _pixel_to_mask(self.mask, copy=True)\\n                if operand.mask is None\\n                else _pixel_to_mask(operand.mask, copy=True)\\n            )\\n        else:\\n            return handle_mask(self.mask, operand.mask, **kwds)\", \"replace\": \"        if self.mask is None and operand.mask is None:\\n            return None\\n        elif self.mask is None:\\n            return _pixel_to_mask(operand.mask, copy=True)\\n        elif operand.mask is None:\\n            return _pixel_to_mask(self.mask, copy=True)\\n        else:\\n            return handle_mask(self.mask, operand.mask, **kwds)\"}]}, \"id\": \"call_4928977548963393765\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3uDDGdW0inySrp8FpwEmJs7h758Qq+NCf1si9sc5ZlMa9nC01LA7wvHiQlQUP+h2aqaQQTp/lsQ00oluJPJDhOcexdBC6T+qDPtN6wEFmHD9OuwjGHpLELj1M1EPLte9LUbZNrb7V/U49qZgMuyTOzdyTLIsxl153rmVf6eucgJv2VkLtT4c16pjxU7uzcgEW26W+hEoqm4fI9ONL0=\"}]"
+  ],
+  "error": null
+}

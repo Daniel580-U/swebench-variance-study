@@ -1,0 +1,45 @@
+{
+  "instance_id": "sphinx-doc__sphinx-10466",
+  "perturbation": "paraphrase",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 2,
+  "prompt_tokens": 11430,
+  "completion_tokens": 211,
+  "thoughts_tokens": 0,
+  "latency_sec": 6.2598,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/sphinx/builders/gettext.py b/sphinx/builders/gettext.py\n--- a/sphinx/builders/gettext.py\n+++ b/sphinx/builders/gettext.py\n@@ -32,7 +32,7 @@\n     \"\"\"An entry of translatable message.\"\"\"\n     def __init__(self, text: str, locations: List[Tuple[str, int]], uuids: List[str]):\n         self.text = text\n-        self.locations = locations\n+        self.locations = list(set(locations))\n         self.uuids = uuids\n \n \n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "read_file",
+      "finish_reason": "STOP",
+      "path": "sphinx/builders/gettext.py",
+      "start_line": 31,
+      "end_line": 63
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"read_file\", \"args\": {\"start_line\": 31, \"path\": \"sphinx/builders/gettext.py\", \"end_line\": 63}, \"id\": \"call_18164599230012046692\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3sv7A9rj55/zaov9BXbQAu9TTXCb81ZKG2LJ3Fa2xh40VI9XYGWyFAbOD1gkYs/vsAL+F3giqCN5MWnLLLefbU2YdS3W8d3Hifj/Qsv0XNAWsZx8BxEBFeTzioSrQs6c593DC2FdnnLorkFrFTsh9id1q4yIIdBFXvBUa65M1z9WAY6wVvIghYlPUaCcKABW81ai1MOxLjRR1CmGA==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"sphinx/builders/gettext.py\", \"search\": \"class Message:\\n    \\\"\\\"\\\"An entry of translatable message.\\\"\\\"\\\"\\n    def __init__(self, text: str, locations: List[Tuple[str, int]], uuids: List[str]):\\n        self.text = text\\n        self.locations = locations\\n        self.uuids = uuids\", \"replace\": \"class Message:\\n    \\\"\\\"\\\"An entry of translatable message.\\\"\\\"\\\"\\n    def __init__(self, text: str, locations: List[Tuple[str, int]], uuids: List[str]):\\n        self.text = text\\n        self.locations = list(set(locations))\\n        self.uuids = uuids\"}]}, \"id\": \"call_15793403219104143591\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3sAyxYhpd9QAA8InSQOzLqVqzfJLqh8nsD6DM/vnCFqfPOUVb9CXQ9LpT6YV/Xo2fV9g0/aAwnoQZ51osOhenBSZD1w8pUmi7Y6ZTcT1UsRnA366ZaqBxmxcbSx1d4rYfe1SK5ophTSDYC2NEB5iUmx3oPii4DFgDJvKj28iBVwnWwDhXr+9TvFnLgEx4XMxK6o8/UA8nXO8onOjA==\"}]"
+  ],
+  "error": null
+}

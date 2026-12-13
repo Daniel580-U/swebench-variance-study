@@ -1,0 +1,43 @@
+{
+  "instance_id": "mwaskom__seaborn-3069",
+  "perturbation": "paraphrase",
+  "backend": "gemini_native",
+  "run_id": 2,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 2,
+  "prompt_tokens": 13465,
+  "completion_tokens": 289,
+  "thoughts_tokens": 0,
+  "latency_sec": 2.9811,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/seaborn/_core/plot.py b/seaborn/_core/plot.py\n--- a/seaborn/_core/plot.py\n+++ b/seaborn/_core/plot.py\n@@ -833,6 +833,13 @@\n         # Process the scale spec for coordinate variables and transform their data\n         coord_vars = [v for v in self._variables if re.match(r\"^x|y\", v)]\n         plotter._setup_scales(self, common, layers, coord_vars)\n+\n+        for axis in [\"x\", \"y\"]:\n+            if axis in plotter._scales and isinstance(plotter._scales[axis], Nominal):\n+                for ax in plotter._subplots:\n+                    getattr(ax, f\"set_{axis}lim\")(-0.5, len(plotter._scales[axis].converter.level_units) - 0.5, autoscale=False)\n+                    ax.invert_yaxis() if axis == \"y\" else None\n+                    ax.grid(False, which=\"both\", axis=axis)\n \n         # Apply statistical transform(s)\n         plotter._compute_stats(self, layers)\n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "Nominal"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"Nominal\"}, \"id\": \"call_8100603001664837758\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3vUuIz5/9jxx7kCchxc7nqGuOktUH9m27ZSrokhXssjmwpRw0nywakUwGGk4e1uIeMU0ku+4nLErDNCU3fF6ym45xSwTnVIurZ/wQtdFenbx2CNxMXczhfdH3VZgA2njt/FCl725xP4uX4ja+Z+aUVxhWfnlwlFu4byWFFCC3/qfSTD33ifqjwqwZAf0gkytiFBqVmpkZyVl5EjFA==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"        # Process the scale spec for coordinate variables and transform their data\\n        coord_vars = [v for v in self._variables if re.match(r\\\"^x|y\\\", v)]\\n        plotter._setup_scales(self, common, layers, coord_vars)\\n\\n        for axis in [\\\"x\\\", \\\"y\\\"]:\\n            if axis in plotter._scales and isinstance(plotter._scales[axis], Nominal):\\n                for ax in plotter._subplots:\\n                    getattr(ax, f\\\"set_{axis}lim\\\")(-0.5, len(plotter._scales[axis].converter.level_units) - 0.5, autoscale=False)\\n                    ax.invert_yaxis() if axis == \\\"y\\\" else None\\n                    ax.grid(False, which=\\\"both\\\", axis=axis)\", \"search\": \"        # Process the scale spec for coordinate variables and transform their data\\n        coord_vars = [v for v in self._variables if re.match(r\\\"^x|y\\\", v)]\\n        plotter._setup_scales(self, common, layers, coord_vars)\", \"file\": \"seaborn/_core/plot.py\"}]}, \"id\": \"call_16105857426135390412\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3suT0Ff5ijiMZfee17yMxaTV/jUqJzbXWYQZnKTk4a/qqod24N3wClr1eNbBHonForvHBP6pSxUqYBRk6BaHEoZvT0m2By3ReXa+nu8PvszHREgOpWBMMXDoaMYJJEe8/8/qHRGLnPB2hW3n/K6xbYiStR+EAytoquofAG5LV2p+P0/R7/4smk+Mf0jbqvCQAZXTq5iJLnVrjfzLg==\"}]"
+  ],
+  "error": null
+}

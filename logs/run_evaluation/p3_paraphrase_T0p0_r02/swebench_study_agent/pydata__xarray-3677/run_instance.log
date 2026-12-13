@@ -1,0 +1,58 @@
+2026-12-13 01:33:58,496 - INFO - Creating container for pydata__xarray-3677...
+2026-12-13 01:34:00,264 - INFO - Container for pydata__xarray-3677 created: ed3ec8abd29ad7f55705adc73499e148f558354f8ac2386eac4470439566b3cf
+2026-12-13 01:34:02,124 - INFO - Container for pydata__xarray-3677 started: ed3ec8abd29ad7f55705adc73499e148f558354f8ac2386eac4470439566b3cf
+2026-12-13 01:34:02,126 - INFO - Intermediate patch for pydata__xarray-3677 written to logs\run_evaluation\p3_paraphrase_T0p0_r02\swebench_study_agent\pydata__xarray-3677\patch.diff, now applying to container...
+2026-12-13 01:34:02,615 - INFO - >>>>> Applied Patch:
+Checking patch xarray/core/merge.py...
+Applied patch xarray/core/merge.py cleanly.
+
+2026-12-13 01:34:02,971 - INFO - Git diff before:
+diff --git a/xarray/core/merge.py b/xarray/core/merge.py
+index 10c7804d..7e90e139 100644
+--- a/xarray/core/merge.py
++++ b/xarray/core/merge.py
+@@ -814,10 +814,13 @@ def dataset_merge_method(
+     else:
+         overwrite_vars = {overwrite_vars}
+ 
++    if isinstance(other, DataArray):
++        other = other.to_dataset()
++
+     if not overwrite_vars:
+         objs = [dataset, other]
+         priority_arg = None
+-    elif overwrite_vars == set(other):
++    elif overwrite_vars == set(other) or isinstance(other, DataArray):
+         objs = [dataset, other]
+         priority_arg = 1
+     else:
+2026-12-13 01:34:02,973 - INFO - Eval script for pydata__xarray-3677 written to logs\run_evaluation\p3_paraphrase_T0p0_r02\swebench_study_agent\pydata__xarray-3677\eval.sh; copying to container...
+2026-12-13 01:34:19,932 - INFO - Test runtime: 15.72 seconds
+2026-12-13 01:34:19,933 - INFO - Test output for pydata__xarray-3677 written to logs\run_evaluation\p3_paraphrase_T0p0_r02\swebench_study_agent\pydata__xarray-3677\test_output.txt
+2026-12-13 01:34:20,046 - INFO - Git diff after:
+diff --git a/xarray/core/merge.py b/xarray/core/merge.py
+index 10c7804d..7e90e139 100644
+--- a/xarray/core/merge.py
++++ b/xarray/core/merge.py
+@@ -814,10 +814,13 @@ def dataset_merge_method(
+     else:
+         overwrite_vars = {overwrite_vars}
+ 
++    if isinstance(other, DataArray):
++        other = other.to_dataset()
++
+     if not overwrite_vars:
+         objs = [dataset, other]
+         priority_arg = None
+-    elif overwrite_vars == set(other):
++    elif overwrite_vars == set(other) or isinstance(other, DataArray):
+         objs = [dataset, other]
+         priority_arg = 1
+     else:
+2026-12-13 01:34:20,046 - INFO - Grading answer for pydata__xarray-3677...
+2026-12-13 01:34:20,064 - INFO - report: {'pydata__xarray-3677': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['xarray/tests/test_merge.py::TestMergeMethod::test_merge_dataarray']}, 'PASS_TO_PASS': {'success': ['xarray/tests/test_merge.py::TestMergeInternals::test_broadcast_dimension_size', 'xarray/tests/test_merge.py::TestMergeFunction::test_merge_arrays', 'xarray/tests/test_merge.py::TestMergeFunction::test_merge_datasets', 'xarray/tests/test_merge.py::TestMergeFunction::test_merge_dataarray_unnamed', 'xarray/tests/test_merge.py::TestMergeFunction::test_merge_dicts_simple', 'xarray/tests/test_merge.py::TestMergeFunction::test_merge_dicts_dims', 'xarray/tests/test_merge.py::TestMergeFunction::test_merge_error', 'xarray/tests/test_merge.py::TestMergeFunction::test_merge_alignment_error', 'xarray/tests/test_merge.py::TestMergeFunction::test_merge_wrong_input_error', 'xarray/tests/test_merge.py::TestMergeFunction::test_merge_no_conflicts_single_var', 'xarray/tests/test_merge.py::TestMergeFunction::test_merge_no_conflicts_multi_var', 'xarray/tests/test_merge.py::TestMergeFunction::test_merge_no_conflicts_preserve_attrs', 'xarray/tests/test_merge.py::TestMergeFunction::test_merge_no_conflicts_broadcast'], 'failure': ['xarray/tests/test_merge.py::TestMergeMethod::test_merge', 'xarray/tests/test_merge.py::TestMergeMethod::test_merge_broadcast_equals', 'xarray/tests/test_merge.py::TestMergeMethod::test_merge_compat', 'xarray/tests/test_merge.py::TestMergeMethod::test_merge_auto_align', 'xarray/tests/test_merge.py::TestMergeMethod::test_merge_fill_value[fill_value0]', 'xarray/tests/test_merge.py::TestMergeMethod::test_merge_fill_value[2]', 'xarray/tests/test_merge.py::TestMergeMethod::test_merge_fill_value[2.0]', 'xarray/tests/test_merge.py::TestMergeMethod::test_merge_no_conflicts']}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for pydata__xarray-3677: resolved: False
+2026-12-13 01:34:20,066 - INFO - Attempting to stop container sweb.eval.pydata__xarray-3677.p3_paraphrase_T0p0_r02...
+2026-12-13 01:34:36,705 - INFO - Container sweb.eval.pydata__xarray-3677.p3_paraphrase_T0p0_r02 stopped successfully.
+2026-12-13 01:34:36,705 - INFO - Attempting to remove container sweb.eval.pydata__xarray-3677.p3_paraphrase_T0p0_r02...
+2026-12-13 01:34:37,690 - INFO - Container sweb.eval.pydata__xarray-3677.p3_paraphrase_T0p0_r02 removed successfully.

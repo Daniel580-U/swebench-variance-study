@@ -1,0 +1,52 @@
+{
+  "instance_id": "matplotlib__matplotlib-25332",
+  "perturbation": "paraphrase",
+  "backend": "gemini_native",
+  "run_id": 2,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 16296,
+  "completion_tokens": 218,
+  "thoughts_tokens": 0,
+  "latency_sec": 2.975,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "align_xlabels"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"align_xlabels\"}, \"id\": \"call_7341958702226167610\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3viK1/mx92h82TWje8ZgUUx+W0oKh+s0DXB57em0ntP33KC+QcOzfsLprZlmjop5pG5i4q6aUuD7vVfmyVBrC58cuAzQFKjffWtrjKTM0SQJwkC751SGXr3RCDo5Fwz2St729QFoDbz0RXGpvQGFocZSOy25C0wFaXnls9EDm1lW++WpUtktkVNGyTF/W4HGYH7IpnxeTXD9w4F2A0=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"lib/matplotlib/figure.py\", \"search\": \"    def __getstate__(self):\\n        state = super().__getstate__()\\n        return state\", \"replace\": \"    def __getstate__(self):\\n        state = super().__getstate__()\\n        # remove callbacks or weakrefs that cannot be pickled\\n        state.pop('_align_label_groups', None)\\n        return state\"}]}, \"id\": \"call_1345839774325836927\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tNMxvg7nP3kKVztfotDnyE1NqJx7yH/E61QDWdYz66IRXMz7ofizFk6EsZB+rZRZVCAIkPY7QIFi1CroH2pQjUOjsPV1soe6znvSNKVagM7IaVZruUXv//FqARIghhGqtaU7J1eQ2VZ1c8mVX/W9wsnocL+PdH28tnY73HeaC0e0DgTflU7e2V5n1AE9obnVsc0/CA+3e8dd3jnp0=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"    def __getstate__(self):\\n        # pickle-safe\\n        return super().__getstate__()\", \"replace\": \"    def __getstate__(self):\\n        state = super().__getstate__()\\n        state.pop('_align_label_groups', None)\\n        return state\", \"file\": \"lib/matplotlib/figure.py\"}]}, \"id\": \"call_11163731668310511866\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3uLfttSeFOL/usZ4VezW3QF6uq+cQlSmPCmXu7FWLLGpYH/7ud9F1ShUncWZudJQjdIMAMgbialbhw+i/y6S0OoOByni4r3QEMjPVdQc/jEpDbTuIZF0rGJOrejXeXpq/tdGYrLDo1sxiHBTnWBk6sWc5u7IAI4g2Gk9PFkpKodK8auqUETCuPV5PfTTlVCfeFvoREDnM/Fh4ElP3U=\"}]"
+  ],
+  "error": null
+}

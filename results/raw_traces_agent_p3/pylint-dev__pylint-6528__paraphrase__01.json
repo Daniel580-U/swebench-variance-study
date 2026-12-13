@@ -1,0 +1,52 @@
+{
+  "instance_id": "pylint-dev__pylint-6528",
+  "perturbation": "paraphrase",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 12326,
+  "completion_tokens": 58,
+  "thoughts_tokens": 0,
+  "latency_sec": 2.093,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "recursive"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 0,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 0,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"path_prefix\": \"pylint/lint\", \"query\": \"recursive\"}, \"id\": \"call_9185434292813906766\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3vfMWffBe6jg/Hv7PBxqXQjkLgd5L2CoO2Gi3eIdig61sSDY0NDhiMvhCe1WB5MwDNItHYOAz8ZGHGAkAG0nNPXa3WIlP0AZcOYOlYhqZuGeDwsTOmbAkZWMGsxNUU/c1ys0zMnRItjpaL1wWgPGVBVBDESXEJ1GsjStNdLQ3yNNAOEhEnFQYk1DAF2ejgcaDZdHj5VCulqk6JAvA==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": []}, \"id\": \"call_18096826165799241620\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3t8i2CaaEQafpo5jc5go6Kj+ahd7UlZ65GHo8lL1mK2qkIYA06z4MKAs+rFV64jYarOAd2OS4aeKTp/T5ovK3al+wfxNbwduQF0KZpVeGn+ESUwJx+jGYm+tPrz/0Zk+N5VbEJkj3HsBO7V4q7mq6yb9vOKAfHk1xa1det5AKQQDWGB3xWnuirZMCigVSTBOuohziIM6gAl6mXvrg==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": []}, \"id\": \"call_8225681166499135526\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3tjMG01SqDgxmhkZ8LX+ttj1DsEiW0jW2YByuo7gwyFRmf34Jps/b2fxGJt+B4xOLBqkS4v50G9UlaXh4IeXDkY4/WifG1BYzOI0jdi8H0X0qr5oNXXutc83kM+tJt7YqfNWfVVNjy0lFMtkHMwDHkxcR5rKhpo5BhGXABmfcYP3KFWlkJE6tcOuLOsiPZon4WzwRilzADsoyaCRg==\"}]"
+  ],
+  "error": null
+}

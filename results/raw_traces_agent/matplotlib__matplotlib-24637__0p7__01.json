@@ -1,0 +1,51 @@
+{
+  "instance_id": "matplotlib__matplotlib-24637",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.7,
+  "seed": 43,
+  "turns_used": 3,
+  "prompt_tokens": 20834,
+  "completion_tokens": 664,
+  "thoughts_tokens": 0,
+  "latency_sec": 5.1663,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "AnnotationBbox"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"AnnotationBbox\"}, \"id\": \"call_14469881809004544167\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3stdxAObp2irOpu32StWDZsSPpwucqlwF5UMBJI8nFZtdS94Jd2J267c4o/KfR/q1LmiXrd9FSa3r5Yont0t38BVUlz3zcgsuMbRRnudKKuwDzeaxXJONrHA2pkCvIHg6hboYYgMl4rKrK1Ber2YAjlryK7jdjnLrbjAYVF+VRcg7E5b6M8kIsKeeZS+CX17guAz1cQ+yinW74hBtE=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"    def draw(self, renderer):\\n        # docstring inherited\\n        if not self.get_visible():\\n            return\\n        self.patch.draw(renderer)\\n        self.offsetbox.draw(renderer)\\n        if self.arrow_patch is not None:\\n            self.arrow_patch.draw(renderer)\\n        self.stale = False\", \"file\": \"lib/matplotlib/offsetbox.py\", \"replace\": \"    def draw(self, renderer):\\n        # docstring inherited\\n        if not self.get_visible():\\n            return\\n        renderer.open_group(self.__class__.__name__, self.get_gid())\\n        self.patch.draw(renderer)\\n        self.offsetbox.draw(renderer)\\n        if self.arrow_patch is not None:\\n            self.arrow_patch.draw(renderer)\\n        renderer.close_group(self.__class__.__name__)\\n        self.stale = False\"}]}, \"id\": \"call_10960082305324248371\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tNfO85OOnRtY+EKSyopXpyR1ghXZsVEJMe4gnPi2eEU0qwFLIcfM73brxN+BgrMPHJflVWvMIilrYtMZgXd8jlMnMHliiEzQm/tXRV0fmVMnmXs23c/SuXrvvDJ57KSb9tALCxVLVEoA1PYxpx0pC3djbXb9dzrvrNgwTu2DzVQcJrXPLz+7RGjJPR2F+MXXX7Hg/RA7O225IQU/k=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"lib/matplotlib/tests/test_backend_svg.py\", \"search\": \"def test_offsetbox_clip():\\n    # Test that OffsetBox drawing respects axes clipping\\n    fig, ax = plt.subplots()\\n    b = mpl.offsetbox.OffsetBox()\\n    b.get_window_extent = lambda renderer: Bbox([[0, 0], [10, 10]])\\n    loc = (0.5, 0.5)\\n    abox = mpl.offsetbox.AnnotationBbox(b, loc, zorder=2.1)\\n    ax.add_artist(abox)\\n    ax.set_xlim(0, 1)\\n    ax.set_ylim(0, 1)\\n    buf = io.BytesIO()\\n    fig.savefig(buf, format=\\\"svg\\\")\\n    svg = buf.getvalue().decode('utf-8')\\n    assert 'clip-path' in svg\\n\\n    abox.set_clip_on(False)\\n    buf = io.BytesIO()\\n    fig.savefig(buf, format=\\\"svg\\\")\\n    svg = buf.getvalue().decode('utf-8')\\n    assert 'clip-path' not in svg\", \"replace\": \"def test_annotationbbox_gid():\\n    fig, ax = plt.subplots()\\n    ab = mpl.offsetbox.AnnotationBbox(\\n        mpl.offsetbox.TextArea(\\\"test\\\"), (0, 0), gid=\\\"my_annotationbox_gid\\\"\\n    )\\n    ax.add_artist(ab)\\n    buf = io.BytesIO()\\n    fig.savefig(buf, format=\\\"svg\\\")\\n    svg = buf.getvalue().decode(\\\"utf-8\\\")\\n    assert 'id=\\\"my_annotationbox_gid\\\"' in svg\\n\"}]}, \"id\": \"call_13379653057193342649\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3sjzexdgUK74vUTqPKwaFP32ltu7duJNHLOTvYabl9ySnJ8ZJWoElUJDcIF18ZdCYO82RTQ6g8u9LkWrj78yEye/2q3HBOMPL/oEIXaL58nPVazsWMbmFm6Fk6SrJ04y1p/U8JXSq4o5q+ErzpXBrUzLvwuYWiIHXdHdj2Nh2F+oxaEKgHnoeBZBZjxuR5zI/u0VaF2YEE81cnOk8g=\"}]"
+  ],
+  "error": null
+}

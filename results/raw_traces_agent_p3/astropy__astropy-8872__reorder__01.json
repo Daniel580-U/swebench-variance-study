@@ -1,0 +1,52 @@
+{
+  "instance_id": "astropy__astropy-8872",
+  "perturbation": "reorder",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 18441,
+  "completion_tokens": 382,
+  "thoughts_tokens": 0,
+  "latency_sec": 2.9986,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/astropy/units/quantity.py b/astropy/units/quantity.py\n--- a/astropy/units/quantity.py\n+++ b/astropy/units/quantity.py\n@@ -296,7 +296,8 @@\n                 if not copy:\n                     return value\n \n-                if not (np.can_cast(np.float32, value.dtype) or\n+                if not (np.can_cast(np.float16, value.dtype) or\n+                        np.can_cast(np.float32, value.dtype) or\n                         value.dtype.fields):\n                     dtype = float\n \n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "can_cast"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 2,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"can_cast\"}, \"id\": \"call_10065100664940995301\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vsdiXQZf10s6i3GX2P8Qi9H33mSsn1xbB7sBSkppCY4IxhQq/16qHhwuyX5+vXQ0cCf+Y+PUC1OwfTHf+NV8s3X5t2sL04KoL1G+2PS/ZCgmgnn6Cp671AcJm4Dw3cdge05Lojuu5saDxBChFKkC7Y6Y/VTvU2xjTxPQqUxMEKZC0wRL9PH3PASk9q/k6cocfXt0WzJHTmWMICS64=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"                if not (np.can_cast(np.float16, value.dtype) or\\n                        np.can_cast(np.float32, value.dtype) or\", \"search\": \"                if not (np.can_cast(np.float32, value.dtype) or\", \"file\": \"astropy/units/quantity.py\"}, {\"search\": \"        if dtype is None and (not (np.can_cast(np.float32, value.dtype)\\n                              or np.issubdtype(value.dtype, np.signedinteger)\\n                              or np.issubdtype(value.dtype, np.unsignedinteger))):\", \"replace\": \"        if dtype is None and (not (np.can_cast(np.float16, value.dtype)\\n                              or np.can_cast(np.float32, value.dtype)\\n                              or np.issubdtype(value.dtype, np.signedinteger)\\n                              or np.issubdtype(value.dtype, np.unsignedinteger))):\", \"file\": \"astropy/units/quantity.py\"}]}, \"id\": \"call_12961587924768202857\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tTiObP5DaJWPeFM72apyln9H5I5vuu9XlQas9vFpxeGYse4K6hRM73HKkohI9fErOBYkqN5Hf6O+0FDqWqnENxRi7TlXsNznNtLz7GHEieurosMiRAO/Yow9DrqTWpZcOfOs01YoXbLAF68/OjK1wHNgGBMWaD/CfVCMCH9Z/ogSNKf8K+5vApwLTi1BAxBr+NVL6mHaYZY6ixmjk=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"                if not (np.can_cast(np.float16, value.dtype) or\\n                        np.can_cast(np.float32, value.dtype) or\", \"search\": \"                if not (np.can_cast(np.float32, value.dtype) or\", \"file\": \"astropy/units/quantity.py\"}]}, \"id\": \"call_11163984709362462723\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3uka05YjYlvQJzzNebeoM2Ya4wsmbPmwLf31REbj8TcIGQawhRcwXI10yMEgWD7gEAZzyweZxUviSKkzTqeu6MUK0xz1Eohg2iAcwjgoQM6SP8e0d85jgaj1SJcNuVa1XxNlzW/1QvLtdp+FxmzG99xXpcyoh9LszXc7wJb+AAPD9PNo5FQOOTslvUtW8C6eREAFjHuEbOniT0Hu0E=\"}]"
+  ],
+  "error": null
+}

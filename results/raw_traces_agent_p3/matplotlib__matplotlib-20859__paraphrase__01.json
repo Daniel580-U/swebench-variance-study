@@ -1,0 +1,43 @@
+{
+  "instance_id": "matplotlib__matplotlib-20859",
+  "perturbation": "paraphrase",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 2,
+  "prompt_tokens": 14362,
+  "completion_tokens": 400,
+  "thoughts_tokens": 0,
+  "latency_sec": 4.199,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/lib/matplotlib/legend.py b/lib/matplotlib/legend.py\n--- a/lib/matplotlib/legend.py\n+++ b/lib/matplotlib/legend.py\n@@ -437,6 +437,10 @@\n         elif isinstance(parent, Figure):\n             self.isaxes = False\n             self.set_figure(parent)\n+        elif isinstance(parent, Artist):\n+            # 0.5 is a dummy value, it will be updated later\n+            self.parent = parent\n+            self.axes = parent.axes\n         else:\n             raise TypeError(\"Legend needs either Axes or Figure as parent\")\n         self.parent = parent\n\ndiff --git a/lib/matplotlib/figure.py b/lib/matplotlib/figure.py\n--- a/lib/matplotlib/figure.py\n+++ b/lib/matplotlib/figure.py\n@@ -1587,6 +1587,9 @@\n         for ax in self.axes:\n             if ax.get_visible():\n                 bbox_artists.extend(ax.get_default_bbox_extra_artists())\n+        for subfig in self.subfigs:\n+            if subfig.get_visible():\n+                bbox_artists.extend(subfig.get_default_bbox_extra_artists())\n         return bbox_artists\n \n     def get_tightbbox(self, renderer, bbox_extra_artists=None):\n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "Legend needs either Axes or Figure as parent"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 2,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"Legend needs either Axes or Figure as parent\", \"path_prefix\": \"lib/matplotlib/\"}, \"id\": \"call_5615379251955272321\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tqIMdcsv2WTnI9YTb34GvCse8TfxLnBtpkBGGsOlO6ty8LXKeT5BDuxwWEemiQo9VCUCYwhAOAlWbu8gJBvy6MAQwfkPEAzkPuM5uJ0RsagnncGFNoEQcjeZJBJp1AeLiH3Ljw8B2jcJwOvlc7XZvHrwCXeKcIGuLN5gNT6UFzu3phnouvgjFYM3ht21drvH/YheBDmeM1icEk9NY=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"        else:\\n            raise TypeError(\\\"Legend needs either Axes or Figure as parent\\\")\", \"file\": \"lib/matplotlib/legend.py\", \"replace\": \"        elif isinstance(parent, Artist):\\n            # 0.5 is a dummy value, it will be updated later\\n            self.parent = parent\\n            self.axes = parent.axes\\n        else:\\n            raise TypeError(\\\"Legend needs either Axes or Figure as parent\\\")\"}, {\"search\": \"    def get_default_bbox_extra_artists(self):\\n        bbox_artists = [artist for artist in self.get_children()\\n                        if (artist.get_visible() and artist.get_in_layout())]\\n        for ax in self.axes:\\n            if ax.get_visible():\\n                bbox_artists.extend(ax.get_default_bbox_extra_artists())\\n        return bbox_artists\", \"file\": \"lib/matplotlib/figure.py\", \"replace\": \"    def get_default_bbox_extra_artists(self):\\n        bbox_artists = [artist for artist in self.get_children()\\n                        if (artist.get_visible() and artist.get_in_layout())]\\n        for ax in self.axes:\\n            if ax.get_visible():\\n                bbox_artists.extend(ax.get_default_bbox_extra_artists())\\n        for subfig in self.subfigs:\\n            if subfig.get_visible():\\n                bbox_artists.extend(subfig.get_default_bbox_extra_artists())\\n        return bbox_artists\"}]}, \"id\": \"call_687310807654968323\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3u3uIMT1sDsvVZLo4OofB0WCfUKy/ryAuduh3SdbfsId/zkJKAbPrYlfNmPrHZDX/yPI4thO20cloCe9K/sO0wktRC+nxfBoeftc2djjwOSrmW7rF3pLkiEiA3racGtm/Agll2+GVwuzhAn+9XOd8fsmbmg60SSt2K1c7B+K5r4zzvoLmbjEBP/zvXW/OZX5PT4sJqDTgDLsYIBO10=\"}]"
+  ],
+  "error": null
+}

@@ -1,0 +1,15 @@
+diff --git a/sklearn/multioutput.py b/sklearn/multioutput.py
+--- a/sklearn/multioutput.py
++++ b/sklearn/multioutput.py
+@@ -120,6 +120,11 @@
+                 classes[i] if classes is not None else None,
+                 sample_weight, first_time) for i in range(y.shape[1]))
+         return self
++
++    @property
++    def classes_(self):
++        """Returns a list of the unique classes of each estimator."""
++        return [estimator.classes_ for estimator in self.estimators_]
+ 
+     def fit(self, X, y, sample_weight=None):
+         """ Fit the model to data.

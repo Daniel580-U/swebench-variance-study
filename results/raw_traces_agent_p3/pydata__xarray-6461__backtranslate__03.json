@@ -1,0 +1,52 @@
+{
+  "instance_id": "pydata__xarray-6461",
+  "perturbation": "backtranslate",
+  "backend": "gemini_native",
+  "run_id": 3,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 21773,
+  "completion_tokens": 230,
+  "thoughts_tokens": 0,
+  "latency_sec": 4.769,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/xarray/core/computation.py b/xarray/core/computation.py\n--- a/xarray/core/computation.py\n+++ b/xarray/core/computation.py\n@@ -1829,7 +1829,7 @@\n     if keep_attrs is True:\n         # keep the attributes of x, the second parameter, by default to\n         # be consistent with the `where` method of `DataArray` and `Dataset`\n-        keep_attrs = lambda attrs, context: attrs[1]\n+        keep_attrs = lambda attrs, context: attrs[1] if len(attrs) > 1 else attrs[0]\n \n     # alignment for three arguments is complicated, so don't support it yet\n     return apply_ufunc(\n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "test_where_attrs"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"test_where_attrs\"}, \"id\": \"call_12843395295027580918\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vzR6d0Egp+QWoFcp6Zx3Y6198l8ZguQgIkIBjQZTgvhnUC2/GvroEuTdTkfJE3/CAb+5O0PTRM8CPNwXgYnNpbexwE8uof56OvTKZFj/+TM3yTm7RcTHtNaxYzamAPtAjgPJZDcGrhkm7CkOpzV1rDjwhuZuU6qQ2zwEOdCs3jiuMSg0JLEcUKKDahYXIBmJr8U3urto2ErjiKex8=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"xarray/tests/test_computation.py\", \"search\": \"\", \"replace\": \"\"}]}, \"id\": \"call_16535453699111540496\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3uheJOlitgjnODwWysH0L0EAySIqtom7Ha7FDE1K9QWXbrc3a/YUCbkyV5awbdXERgIFdpkB0Qrx37L9B3aE7zjeDgOlRDogcwr6WhJtBpNvr2BqkHcvqtKMlO8St+MoS0NUJEFxablrddKiIanNb7YqukKHn9+4biGN8Q/MbUdpU+nbhYMW9/k8MEZZ+025v57RkiEwJhfQt/uHcc=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"xarray/core/computation.py\", \"replace\": \"    if keep_attrs is True:\\n        # keep the attributes of x, the second parameter, by default to\\n        # be consistent with the `where` method of `DataArray` and `Dataset`\\n        keep_attrs = lambda attrs, context: attrs[1] if len(attrs) > 1 else attrs[0]\", \"search\": \"    if keep_attrs is True:\\n        # keep the attributes of x, the second parameter, by default to\\n        # be consistent with the `where` method of `DataArray` and `Dataset`\\n        keep_attrs = lambda attrs, context: attrs[1]\"}]}, \"id\": \"call_14591391503430868221\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3v0METLz82sD/b5D2kUKunBPazoc1N1GK4AaJo3geWQzWo/mTv1uagTTFO+kqU9lnhRIkV8319VL0ek3e0YQn9zFGoci2Aj8amuelay0nq0Y2MkkD0wMShJ8hWJ7aME1LniTSdER/5vXZbFTvtWzJ8wYQnGXve2HccbOZfHOQJqCdB2xJDCoatPR2A9GRlrwWsCbBtFODBbGGOq0BU=\"}]"
+  ],
+  "error": null
+}

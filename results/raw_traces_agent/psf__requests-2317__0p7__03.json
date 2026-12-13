@@ -1,0 +1,42 @@
+{
+  "instance_id": "psf__requests-2317",
+  "backend": "gemini_native",
+  "run_id": 3,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.7,
+  "seed": 45,
+  "turns_used": 2,
+  "prompt_tokens": 15575,
+  "completion_tokens": 75,
+  "thoughts_tokens": 0,
+  "latency_sec": 1.6228,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/requests/sessions.py b/requests/sessions.py\n--- a/requests/sessions.py\n+++ b/requests/sessions.py\n@@ -425,7 +425,7 @@\n             If Tuple, ('cert', 'key') pair.\n         \"\"\"\n \n-        method = builtin_str(method)\n+        method = to_native_string(method)\n \n         # Create the Request.\n         req = Request(\n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "builtin_str(method)"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"builtin_str(method)\"}, \"id\": \"call_31260396596722331\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3shYjJpJeVQ1Q3fn6oRBYvEDvohyejo4v9dp9PRMoHnukP+W08DkMcQ2lZ/GdAFgJriOf//JjNZPWaIM7WIDltCzhi0rs0xeSXnZwat7uY/FBcZ+pE58Nl7hOR0tbz5MncD/gwnoV6Mr5o0lmilk4Mzp2WjpL6vlKPE1tqOjNInx5TJoY85Q8vtyqXsgen9/O6J35RzTpdEGWsW/2M=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"        method = to_native_string(method)\", \"search\": \"        method = builtin_str(method)\", \"file\": \"requests/sessions.py\"}]}, \"id\": \"call_17934037646893374259\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3u+LCnT6lC4lyc3BJMJQDC8GRBU25hLdP86vQtnyMh61fjdd+uTUu3E73truh+lFMdept1B5GyN7j9TeBq3AFHPjo9+aPGYF+dc4f2KHPCwYEaz9oiaGCbisD4kqcUKXT0vnksYybJBfHNVCDfpMaUgW3hNuC1vY+9GM62WaTFgwa6zEBrP1KpcrDXHEe6EzZ6ryTXk+/UVSAM58qE=\"}]"
+  ],
+  "error": null
+}

@@ -1,0 +1,17 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-14053",
+  "backend": "ollama",
+  "model": "qwen2.5:latest",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 42,
+  "prompt_tokens": 2134,
+  "completion_tokens": 55,
+  "latency_sec": 20.9294,
+  "finish_reason": "STOP",
+  "truncated": false,
+  "raw_response": "```json\n{\"file\": \"benchmarks/bench_covertype.py\", \"search\": \"    'CART': DecisionTreeClassifier(min_samples_split=5),\", \"replace\": \"    'CART': DecisionTreeClassifier(min_samples_split=2),\"}\n```",
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": ""
+}

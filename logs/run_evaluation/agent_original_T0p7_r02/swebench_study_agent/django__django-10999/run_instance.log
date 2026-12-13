@@ -1,0 +1,46 @@
+2026-12-13 00:18:12,960 - INFO - Creating container for django__django-10999...
+2026-12-13 00:18:25,634 - INFO - Container for django__django-10999 created: ad638eddca5e6cf7a7c3e24302ed25eb019f96a3acddeb149ec30ec14fc3819d
+2026-12-13 00:18:28,960 - INFO - Container for django__django-10999 started: ad638eddca5e6cf7a7c3e24302ed25eb019f96a3acddeb149ec30ec14fc3819d
+2026-12-13 00:18:28,961 - INFO - Intermediate patch for django__django-10999 written to logs\run_evaluation\agent_original_T0p7_r02\swebench_study_agent\django__django-10999\patch.diff, now applying to container...
+2026-12-13 00:18:29,484 - INFO - >>>>> Applied Patch:
+Checking patch django/utils/dateparse.py...
+Applied patch django/utils/dateparse.py cleanly.
+
+2026-12-13 00:18:34,763 - INFO - Git diff before:
+diff --git a/django/utils/dateparse.py b/django/utils/dateparse.py
+index 8d08b7d1d3..a037758784 100644
+--- a/django/utils/dateparse.py
++++ b/django/utils/dateparse.py
+@@ -29,7 +29,7 @@ datetime_re = re.compile(
+ standard_duration_re = re.compile(
+     r'^'
+     r'(?:(?P<days>-?\d+) (days?, )?)?'
+-    r'((?:(?P<hours>-?\d+):)(?=\d+:\d+))?'
++    r'((?:(?P<hours>-?\d+):)(?=-?\d+:-?\d+))?'
+     r'(?:(?P<minutes>-?\d+):)?'
+     r'(?P<seconds>-?\d+)'
+     r'(?:\.(?P<microseconds>\d{1,6})\d{0,6})?'
+2026-12-13 00:18:34,765 - INFO - Eval script for django__django-10999 written to logs\run_evaluation\agent_original_T0p7_r02\swebench_study_agent\django__django-10999\eval.sh; copying to container...
+2026-12-13 00:18:47,087 - INFO - Test runtime: 12.19 seconds
+2026-12-13 00:18:47,087 - INFO - Test output for django__django-10999 written to logs\run_evaluation\agent_original_T0p7_r02\swebench_study_agent\django__django-10999\test_output.txt
+2026-12-13 00:18:47,186 - INFO - Git diff after:
+diff --git a/django/utils/dateparse.py b/django/utils/dateparse.py
+index 8d08b7d1d3..a037758784 100644
+--- a/django/utils/dateparse.py
++++ b/django/utils/dateparse.py
+@@ -29,7 +29,7 @@ datetime_re = re.compile(
+ standard_duration_re = re.compile(
+     r'^'
+     r'(?:(?P<days>-?\d+) (days?, )?)?'
+-    r'((?:(?P<hours>-?\d+):)(?=\d+:\d+))?'
++    r'((?:(?P<hours>-?\d+):)(?=-?\d+:-?\d+))?'
+     r'(?:(?P<minutes>-?\d+):)?'
+     r'(?P<seconds>-?\d+)'
+     r'(?:\.(?P<microseconds>\d{1,6})\d{0,6})?'
+2026-12-13 00:18:47,186 - INFO - Grading answer for django__django-10999...
+2026-12-13 00:18:47,197 - INFO - report: {'django__django-10999': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_negative (utils_tests.test_dateparse.DurationParseTests)', 'test_parse_postgresql_format (utils_tests.test_dateparse.DurationParseTests)']}, 'PASS_TO_PASS': {'success': ['test_parse_date (utils_tests.test_dateparse.DateParseTests)', 'test_parse_datetime (utils_tests.test_dateparse.DateParseTests)', 'test_parse_time (utils_tests.test_dateparse.DateParseTests)', 'test_days (utils_tests.test_dateparse.DurationParseTests)', 'test_fractions_of_seconds (utils_tests.test_dateparse.DurationParseTests)', 'test_hours_minutes_seconds (utils_tests.test_dateparse.DurationParseTests)', 'test_iso_8601 (utils_tests.test_dateparse.DurationParseTests)', 'test_minutes_seconds (utils_tests.test_dateparse.DurationParseTests)', 'test_parse_python_format (utils_tests.test_dateparse.DurationParseTests)', 'test_seconds (utils_tests.test_dateparse.DurationParseTests)'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for django__django-10999: resolved: False
+2026-12-13 00:18:47,198 - INFO - Attempting to stop container sweb.eval.django__django-10999.agent_original_T0p7_r02...
+2026-12-13 00:19:05,930 - INFO - Container sweb.eval.django__django-10999.agent_original_T0p7_r02 stopped successfully.
+2026-12-13 00:19:05,930 - INFO - Attempting to remove container sweb.eval.django__django-10999.agent_original_T0p7_r02...
+2026-12-13 00:19:06,928 - INFO - Container sweb.eval.django__django-10999.agent_original_T0p7_r02 removed successfully.

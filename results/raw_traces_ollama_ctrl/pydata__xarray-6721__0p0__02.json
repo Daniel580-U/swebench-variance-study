@@ -1,0 +1,17 @@
+{
+  "instance_id": "pydata__xarray-6721",
+  "backend": "ollama",
+  "model": "qwen2.5:latest",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 42,
+  "prompt_tokens": 2055,
+  "completion_tokens": 48,
+  "latency_sec": 18.1063,
+  "finish_reason": "STOP",
+  "truncated": false,
+  "raw_response": "```json\n{\"file\": \"xarray/backends/zarr.py\", \"search\": \"return array.oindex[key.tuple]\", \"replace\": \"return array.oindex[key.tuple] if key.tuple else array\"}\n```",
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": ""
+}

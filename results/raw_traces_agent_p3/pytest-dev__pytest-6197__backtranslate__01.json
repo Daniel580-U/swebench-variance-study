@@ -1,0 +1,43 @@
+{
+  "instance_id": "pytest-dev__pytest-6197",
+  "perturbation": "backtranslate",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 2,
+  "prompt_tokens": 5037,
+  "completion_tokens": 90,
+  "thoughts_tokens": 0,
+  "latency_sec": 1.7735,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/src/_pytest/python.py b/src/_pytest/python.py\n--- a/src/_pytest/python.py\n+++ b/src/_pytest/python.py\n@@ -178,7 +178,7 @@\n     if ext == \".py\":\n         if not parent.session.isinitpath(path):\n             if not path_matches_patterns(\n-                path, parent.config.getini(\"python_files\") + [\"__init__.py\"]\n+                path, parent.config.getini(\"python_files\")\n             ):\n                 return\n         ihook = parent.session.gethookproxy(path)\n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "__init__.py"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"__init__.py\"}, \"id\": \"call_12203405231831235920\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3sEj//g2aXUKLeqgK88im/ci9BXFjvaYXRz/XxxLQzmS47yo0RgsbKzuO6ESS4NQ393JRYD5gl97u0v5Cgosp5ECZThck+FQHNQLm8IBh5cjHj9GkBokVjsO3f7mTguDKiH34zJjKSKL8uzEru/kF9bL/a+Yho7tIYc4G9v0/0yjpsgLYp8ab4omNOKBWP+n0lLYc8+KnjxA0OgiUE=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"src/_pytest/python.py\", \"search\": \"            path, parent.config.getini(\\\"python_files\\\") + [\\\"__init__.py\\\"]\", \"replace\": \"            path, parent.config.getini(\\\"python_files\\\")\"}]}, \"id\": \"call_14156054691452719170\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3trYFj/QLt7sxv7TSAWBj5ualKqDaOv5pHMwtSJLMb0aSWLG5eExj2iKYUk5gFFQYe81TubHcYNleDtlEP+TCbdq+PlZG/bUWBR8Pp1Q6Zs5W6SJcU6vMoIJXEdNP9pWTnvA4blrLi/lw+ocpY0oZeEpYTszhs4ZuaMe46sPdmP8tEhyXcrddwajvHch7Fu8ksuEXE9/lf/H3+gEdM=\"}]"
+  ],
+  "error": null
+}

@@ -1,0 +1,52 @@
+{
+  "instance_id": "psf__requests-5414",
+  "perturbation": "reorder",
+  "backend": "gemini_native",
+  "run_id": 3,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 12684,
+  "completion_tokens": 169,
+  "thoughts_tokens": 0,
+  "latency_sec": 2.5504,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "InvalidURL"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"InvalidURL\"}, \"id\": \"call_4828101226854403586\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3v2Tk3F7b7mSKak1tol60+uL6/C/SrWgSne8XDwDDVuo2Ogt30P6OWsaLGqdtxsHG6pD7ajNBsxdMtwfiY9l2pbs+eP+W6GXvZVkiXr6TJuYc31rvTZdxbiAgkcdSw7+xTjWUXo05vKDbcAVMcYBGevLYZKKhSi1Hcc6QkpCoOUgM2V7bRQwGkvOlxuu3UksTx+5Z0Mu3Q7YlMcAXY=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"        except (UnicodeError, ValueError, TypeError):\\n            raise InvalidURL('URL has an invalid label.')\", \"search\": \"        except (ValueError, TypeError):\\n            raise InvalidURL('URL has an invalid label.')\", \"file\": \"requests/models.py\"}]}, \"id\": \"call_16682094863043236411\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3txxGSuNYrMKDIbMGLUIRQf4WKeN6NXGGa9JCfUR8WUuZkjmXR56AO4eI/k7/+KNwZpx2oKS4LrVEiispGS0eRc33HwqX3gfQTYVo5YrBUg5GocPHGhCKabCCGNA/4SK7ahk7jzVjmiOXikADB1lmfMyHeX0LyAKNaKsaGMwH2CtAUSTYH9d9ZuBS4+m8sQO3/ITr9NWYk/H+N1BXk=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"requests/models.py\", \"search\": \"            except (ValueError, TypeError):\\n                raise InvalidURL('URL has an invalid label.')\", \"replace\": \"            except (UnicodeError, ValueError, TypeError):\\n                raise InvalidURL('URL has an invalid label.')\"}]}, \"id\": \"call_13236257013251703767\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3uXhyym5ZC1mYHYe9sEaEF/FxPBtbOk0DeUeWdvy5aZi5kULIMsQuAW3lf7cWYYsgTCeyslGvA16+lWp/Ikum7zgkvpzEZom8ANIHcACaJyqJxkkFirvlFmzFdoqxHkpkNzVszyCT6VVKxC0HBMCOaGQ0Pbnx26ng9eHf7tIHz1X5dSHQhil/M56PzvUV0t71W62O+RB84a/M4P8s0=\"}]"
+  ],
+  "error": null
+}

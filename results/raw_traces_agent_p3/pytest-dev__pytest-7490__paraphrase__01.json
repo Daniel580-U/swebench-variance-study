@@ -1,0 +1,52 @@
+{
+  "instance_id": "pytest-dev__pytest-7490",
+  "perturbation": "paraphrase",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 7065,
+  "completion_tokens": 859,
+  "thoughts_tokens": 0,
+  "latency_sec": 3.5536,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "add_marker"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"add_marker\"}, \"id\": \"call_7804844235686478642\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3umaP4Mrz8n1kXJ/1LyJrF+VM/+e6z9o+tPIq1SHk8CLOh3wiyQuFDgUeekzRStQtRSr/quKssHB1lOz1ab3u9ZpFRzHMu9mtPRwghl7wUPPnScBraqWTmJS8Lg7Hd2czYGoLrsY63hmAOR4w3ZZHA4mY1mwXlk2VRdl/jlpHio8l9SI/coeE20caLvTYMl2vjl09qte4Kb8GsZAw==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"src/_pytest/nodes.py\", \"search\": \"    def add_marker(self, marker: Union[str, MarkDecorator], append: bool = True) -> None:\\n        from _pytest.mark import MARK_GEN\\n\\n        if isinstance(marker, str):\\n            marker = MARK_GEN[marker]()\\n        elif not isinstance(marker, Mark):\\n            marker = marker.mark\\n\\n        if not isinstance(self, Item):\\n            # TODO: Remove check when static/dynamic markers are unified.\\n            raise ValueError(\\\"isinstance(self, Item) is required for adding markers\\\")\\n\\n        if append:\\n            self.keywords[marker.name] = True\\n            self.own_markers.append(marker)\\n        else:\\n            self.keywords[marker.name] = True\\n            self.own_markers.insert(0, marker)\", \"replace\": \"    def add_marker(self, marker: Union[str, MarkDecorator], append: bool = True) -> None:\\n        from _pytest.mark import MARK_GEN\\n\\n        if isinstance(marker, str):\\n            marker = MARK_GEN[marker]()\\n        elif not isinstance(marker, Mark):\\n            marker = marker.mark\\n\\n        # TODO: 6.0: Remove check for `not isinstance(self, Item)` after deprecation period (#7550)\\n        if not isinstance(self, Item):\\n            # TODO: Remove check when static/dynamic markers are unified.\\n            raise ValueError(\\\"isinstance(self, Item) is required for adding markers\\\")\\n\\n        if append:\\n            self.keywords[marker.name] = True\\n            self.own_markers.append(marker)\\n        else:\\n            self.keywords[marker.name] = True\\n            self.own_markers.insert(0, marker)\"}]}, \"id\": \"call_7592257476548281157\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3vARN5KpLhslXwy8qfRuUE1OpzcbRzHaPxMyXZJEiChT4w8gdj4YXKOYJ4glrjpUeDnDMMX0MZOMgnDvlid9VevQszYH3dK4hMVS/qM9qUkgrRtDIXjjvVTlRGPUKsVwQ7ju08NwuDrr0UkWewZR02RnUUhgg2WthyOq0L3NjuFEWC4k6NYyJVAxrzssd7PS73ob+P+QJEDpYmliQ==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"    def add_marker(self, marker: Union[str, MarkDecorator], append: bool = True) -> None:\\n        from _pytest.mark import MARK_GEN\\n\\n        if isinstance(marker, str):\\n            marker = MARK_GEN[marker]()\\n        elif not isinstance(marker, Mark):\\n            marker = marker.mark\\n\\n        # TODO: 6.0: Remove check for `not isinstance(self, Item)` after deprecation period (#7550)\\n        # if not isinstance(self, Item):\\n        #     # TODO: Remove check when static/dynamic markers are unified.\\n        #     raise ValueError(\\\"isinstance(self, Item) is required for adding markers\\\")\\n\\n        if append:\\n            self.keywords[marker.name] = True\\n            self.own_markers.append(marker)\\n        else:\\n            self.keywords[marker.name] = True\\n            self.own_markers.insert(0, marker)\", \"file\": \"src/_pytest/nodes.py\", \"search\": \"    def add_marker(self, marker: Union[str, MarkDecorator], append: bool = True) -> None:\\n        from _pytest.mark import MARK_GEN\\n\\n        if isinstance(marker, str):\\n            marker = MARK_GEN[marker]()\\n        elif not isinstance(marker, Mark):\\n            marker = marker.mark\\n\\n        if not isinstance(self, Item):\\n            # TODO: Remove check when static/dynamic markers are unified.\\n            raise ValueError(\\\"isinstance(self, Item) is required for adding markers\\\")\\n\\n        if append:\\n            self.keywords[marker.name] = True\\n            self.own_markers.append(marker)\\n        else:\\n            self.keywords[marker.name] = True\\n            self.own_markers.insert(0, marker)\"}]}, \"id\": \"call_14065442854816259179\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3uxIxxGGsUnMKtE3X6+39JK9TTrCEvS82/uPq2LDxWdde4a5mOgcMDbFNbox7BZtOJV/DwVgrOIx3UJSfzBBz3g6PlUPWC/+1wA5IttRyiV4cpueABmLGN3u05KRn5bNP/5XPqjiceEs8C5u4Y/G4UsZGAyDy9uTAARh1DUn7nkipGRBvBeLWBdD9Xd18PD2x0FGkXNGL+JCnf1Gg==\"}]"
+  ],
+  "error": null
+}

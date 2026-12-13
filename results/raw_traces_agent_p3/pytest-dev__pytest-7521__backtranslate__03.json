@@ -1,0 +1,52 @@
+{
+  "instance_id": "pytest-dev__pytest-7521",
+  "perturbation": "backtranslate",
+  "backend": "gemini_native",
+  "run_id": 3,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 7147,
+  "completion_tokens": 342,
+  "thoughts_tokens": 0,
+  "latency_sec": 2.8531,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "EncodedFile"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"EncodedFile\"}, \"id\": \"call_1584259893337627748\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3teou2QeuJzUvyCkOojfGRd8JF/SNxwxMx3HVks2OQTcKKtvZw1Uqu1OVzGDbaxdiro28gSLH6YuNF0mFwZBiSGSS41mxIeuPaxj+VlA/o63/1Y5lWdxTSGDnf67Ht7/OuvNz8r/utU7O9x5ldsrOy/G36Yo68dxN6VHjIAEtMY/13Zk7Bx0Ke98YyVqI3ekmsTyIgnUFZhZ0FUR9U=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"class EncodedFile(io.TextIOWrapper):\\n    def write(self, data: str) -> int:\\n        # TextIOWrapper translates \\\\n to os.linesep by default.\\n        # We don't want this, and specifically we want to preserve \\\\r.\\n        res = super().write(data)\\n        self.flush()\\n        return res\\n\\n    def writelines(self, lines: Iterable[str]) -> None:\\n        for line in lines:\\n            self.write(line)\", \"file\": \"src/_pytest/capture.py\", \"search\": \"class EncodedFile(io.TextIOWrapper):\\n    def writelines(self, lines: Iterable[str]) -> None:\\n        for line in lines:\\n            self.write(line)\"}]}, \"id\": \"call_2253307151139161223\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3s5exSFDIfsk+JsvnRXLgQ3Q5YpCfgL9G20slY5cgcp9RAQ0Bf9GXdh/gCLzoUfRMx1NHDBFX+yUSfI2p8uXkyko5UNBx5nN+c7MuZjFsbNI5PhCdE7tjT0aruU71ZpnnG2VGmeiZV/c5yXtXKgA3RN2vZgx576iWxNJP0m/bO0lOq8Cd/JN/KGpOzGdTYgDTmjmJbl3K0pq1oN4bk=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"src/_pytest/capture.py\", \"replace\": \"class EncodedFile(io.TextIOWrapper):\\n    def write(self, data: str) -> int:\\n        res = super().write(data)\\n        self.flush()\\n        return res\\n\\n    def writelines(self, lines: Iterable[str]) -> None:\", \"search\": \"class EncodedFile(io.TextIOWrapper):\\n    def writelines(self, lines: Iterable[str]) -> None:\"}]}, \"id\": \"call_341679651217981325\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vg/kuIvuRvqLs9PXcVYrNUqXD6Q6HFfI6q9O40c3fK2h/XZFOcgWvRllmuu59uQ5ekpC5x5cIoczQ2GZmL8dzZ+ERhm148Mptq72PZtWBFK4pFnGMEYHMV0FDH+D16EyQBxGn2hRraib4B2kAOxtHxiQuVcjkIvZBidRvFQRU6A2HRU8nt1ZLyGu2blvRwY3HVnOIGdWAk0+UQ00k=\"}]"
+  ],
+  "error": null
+}

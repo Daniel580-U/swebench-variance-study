@@ -1,0 +1,51 @@
+{
+  "instance_id": "pylint-dev__pylint-7277",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.7,
+  "seed": 43,
+  "turns_used": 3,
+  "prompt_tokens": 13696,
+  "completion_tokens": 241,
+  "thoughts_tokens": 0,
+  "latency_sec": 2.7465,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "sys.path"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"sys.path\"}, \"id\": \"call_4064478113844923123\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vLGV0sz+vgVkeIHjWnxpubwfEoR7iU0o6CWQbN3+m11zdyiWfzARKaK1OQ2rKA3+RYzbnqlQCHK8qwygj7hMzDkzFQ7rxmGNb49ERjnyomtq2bJTa5KMFC0sVSTpM685gu8vEo1VbfZoWLqwIcrQ6l6tXRuaEglVyvElrhfsiXmWLsfjPPUC+ipIR7yn+/6JGBAPq3+tcWDgw9ebw=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"    if sys.path and sys.path[0] in (\\\"\\\", \\\".\\\", os.getcwd()):\\n        sys.path.pop(0)\", \"file\": \"pylint/__init__.py\", \"search\": \"    sys.path.pop(0)\"}]}, \"id\": \"call_10983126810048643636\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3uN11bBRHX3AqmR9Mnu7Xpc6sxIV9pju0jHvO5IBfI2A+N7bebFWKh0y8k8EFZ5RU5USwXJdlmbev4cAwNoxU1Q6y2UA5Q0JvK02cnrjMGvtut31XiFtnLF95Ycga5gjiOWsMAu10qeHZybIYrb4v/ICsmp3fcCaV7Hg4UyXL/Myg1ko0EAolfi4mn7GS05rGZ27HkEqKB8awy17zI=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"    # Strip out the current working directory from sys.path.\\n    # Having the working directory in `sys.path` means that `pylint` might\\n    # import local modules with the same name as standard library modules\\n    # (e.g. `email.py`). This is done to prevent this from source of errors.\\n    sys.path.pop(0)\", \"file\": \"pylint/__init__.py\", \"replace\": \"    if sys.path and sys.path[0] in (\\\"\\\", \\\".\\\", os.getcwd()):\\n        sys.path.pop(0)\"}]}, \"id\": \"call_13614360721331621504\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tJRFH8QMI1OwZBIZrsBUWNzmqqTJx+5idt4NySrqcuE+O25XwWepXsm6gfgjoyN+VGl0QOwX9k0GVcKonnPwxMSA4w60x9+w5TRim5ertMn/jjSYpz969k8FazvTLVVZdjrnODIT/ewBDxB//F0tB5Uul2ik2UR4rcHOMlE7cSyLuiH+t/2s+KECAiXnsxIqItI+a/PqlShq9GOOQ=\"}]"
+  ],
+  "error": null
+}

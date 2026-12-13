@@ -1,0 +1,54 @@
+2026-12-13 00:09:14,640 - INFO - Creating container for scikit-learn__scikit-learn-14053...
+2026-12-13 00:09:16,620 - INFO - Container for scikit-learn__scikit-learn-14053 created: 0b6d43dde1f733fba4b251f482f97173e7839dce81763a801e0ba35e067d0fa7
+2026-12-13 00:09:18,505 - INFO - Container for scikit-learn__scikit-learn-14053 started: 0b6d43dde1f733fba4b251f482f97173e7839dce81763a801e0ba35e067d0fa7
+2026-12-13 00:09:18,506 - INFO - Intermediate patch for scikit-learn__scikit-learn-14053 written to logs\run_evaluation\agent_original_T0p7_r01\swebench_study_agent\scikit-learn__scikit-learn-14053\patch.diff, now applying to container...
+2026-12-13 00:09:18,970 - INFO - >>>>> Applied Patch:
+Checking patch sklearn/tree/export.py...
+Applied patch sklearn/tree/export.py cleanly.
+
+2026-12-13 00:09:19,297 - INFO - Git diff before:
+diff --git a/sklearn/tree/export.py b/sklearn/tree/export.py
+index 1fe11e596..44e10a436 100644
+--- a/sklearn/tree/export.py
++++ b/sklearn/tree/export.py
+@@ -890,9 +890,11 @@ def export_text(decision_tree, feature_names=None, max_depth=10,
+         value_fmt = "{}{} value: {}\n"
+ 
+     if feature_names:
+-        feature_names_ = [feature_names[i] for i in tree_.feature]
++        feature_names_ = [feature_names[i] if i != _tree.TREE_UNDEFINED else None
++                            for i in tree_.feature]
+     else:
+-        feature_names_ = ["feature_{}".format(i) for i in tree_.feature]
++        feature_names_ = ["feature_{}".format(i) if i != _tree.TREE_UNDEFINED else None
++                            for i in tree_.feature]
+ 
+     export_text.report = ""
+2026-12-13 00:09:19,298 - INFO - Eval script for scikit-learn__scikit-learn-14053 written to logs\run_evaluation\agent_original_T0p7_r01\swebench_study_agent\scikit-learn__scikit-learn-14053\eval.sh; copying to container...
+2026-12-13 00:09:27,240 - INFO - Test runtime: 7.80 seconds
+2026-12-13 00:09:27,241 - INFO - Test output for scikit-learn__scikit-learn-14053 written to logs\run_evaluation\agent_original_T0p7_r01\swebench_study_agent\scikit-learn__scikit-learn-14053\test_output.txt
+2026-12-13 00:09:27,340 - INFO - Git diff after:
+diff --git a/sklearn/tree/export.py b/sklearn/tree/export.py
+index 1fe11e596..44e10a436 100644
+--- a/sklearn/tree/export.py
++++ b/sklearn/tree/export.py
+@@ -890,9 +890,11 @@ def export_text(decision_tree, feature_names=None, max_depth=10,
+         value_fmt = "{}{} value: {}\n"
+ 
+     if feature_names:
+-        feature_names_ = [feature_names[i] for i in tree_.feature]
++        feature_names_ = [feature_names[i] if i != _tree.TREE_UNDEFINED else None
++                            for i in tree_.feature]
+     else:
+-        feature_names_ = ["feature_{}".format(i) for i in tree_.feature]
++        feature_names_ = ["feature_{}".format(i) if i != _tree.TREE_UNDEFINED else None
++                            for i in tree_.feature]
+ 
+     export_text.report = ""
+2026-12-13 00:09:27,340 - INFO - Grading answer for scikit-learn__scikit-learn-14053...
+2026-12-13 00:09:27,356 - INFO - report: {'scikit-learn__scikit-learn-14053': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': ['sklearn/tree/tests/test_export.py::test_export_text'], 'failure': []}, 'PASS_TO_PASS': {'success': ['sklearn/tree/tests/test_export.py::test_graphviz_toy', 'sklearn/tree/tests/test_export.py::test_graphviz_errors', 'sklearn/tree/tests/test_export.py::test_friedman_mse_in_graphviz', 'sklearn/tree/tests/test_export.py::test_precision', 'sklearn/tree/tests/test_export.py::test_export_text_errors'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for scikit-learn__scikit-learn-14053: resolved: True
+2026-12-13 00:09:27,358 - INFO - Attempting to stop container sweb.eval.scikit-learn__scikit-learn-14053.agent_original_T0p7_r01...
+2026-12-13 00:09:44,195 - INFO - Container sweb.eval.scikit-learn__scikit-learn-14053.agent_original_T0p7_r01 stopped successfully.
+2026-12-13 00:09:44,195 - INFO - Attempting to remove container sweb.eval.scikit-learn__scikit-learn-14053.agent_original_T0p7_r01...
+2026-12-13 00:09:45,293 - INFO - Container sweb.eval.scikit-learn__scikit-learn-14053.agent_original_T0p7_r01 removed successfully.

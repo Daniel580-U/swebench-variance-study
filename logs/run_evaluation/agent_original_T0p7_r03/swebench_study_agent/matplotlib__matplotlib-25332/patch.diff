@@ -1,0 +1,13 @@
+diff --git a/lib/matplotlib/figure.py b/lib/matplotlib/figure.py
+--- a/lib/matplotlib/figure.py
++++ b/lib/matplotlib/figure.py
+@@ -3158,6 +3158,9 @@
+ 
+     def __getstate__(self):
+         state = super().__getstate__()
++        # remove callbacks or weakrefs that cannot be pickled, or handle them
++        # Wait, let's see what __getstate__ does in Figure.
++        # Let's read Figure.__getstate__ and FigureBase.__getstate__.
+ 
+         # The canvas cannot currently be pickled, but this has the benefit
+         # of meaning that a figure can be detached from one canvas, and

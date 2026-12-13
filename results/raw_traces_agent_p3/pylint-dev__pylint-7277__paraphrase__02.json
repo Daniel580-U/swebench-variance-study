@@ -1,0 +1,52 @@
+{
+  "instance_id": "pylint-dev__pylint-7277",
+  "perturbation": "paraphrase",
+  "backend": "gemini_native",
+  "run_id": 2,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 13490,
+  "completion_tokens": 413,
+  "thoughts_tokens": 0,
+  "latency_sec": 3.0539,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "sys.path"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 2,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 2,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"sys.path\", \"path_prefix\": \"pylint\"}, \"id\": \"call_3680842542300605886\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3uRnmrmfo0GPheQxxhZbqdTSaph0dV8hvcQt2rbR+QfyHu8vXFEcY0z6I1URJOvQUA7seC6NMeMzu+E5ZTt9fRhmyjCB7OUwizLHBg5n1k9skSplnkMeerTg1bw4s2x7p0lN1R6AwOS95VAiy3G+mY3ZAV9q1dCX0NSQBkTg1zCXMX2SjD6PbBxI1TKmXS2i3tkjqvPxS99nmjI+A==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"    sys.path.pop(0)\", \"file\": \"pylint/__init__.py\", \"replace\": \"    if sys.path[0] in (\\\"\\\", \\\".\\\", os.getcwd()):\\n        sys.path.pop(0)\"}, {\"file\": \"pylint/__init__.py\", \"search\": \"        sys.path.pop(0)\\n    elif len(sys.path) > 1:\\n        sys.path.pop(1)\", \"replace\": \"        if sys.path[0] in (\\\"\\\", \\\".\\\", os.getcwd()):\\n            sys.path.pop(0)\\n        if len(sys.path) > 1 and sys.path[1] in (\\\"\\\", \\\".\\\", os.getcwd()):\\n            sys.path.pop(1)\"}]}, \"id\": \"call_4386100178025637919\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3uAf1Kg1ysI3old+NoA0FAQTftyul5bIfJBGJM/VA/IZl6B9X1J2pJc3U36Xr3tDfxTweqjtctyhrB8XflmIZXy+c8IiiC+xG+jC8ILF2zMJkx91vw0YqSxtW6enDN6PlFlNEBUJ6LooRYkeEKjGMH4vXfeZtWNFWms6uUxF0O5wqi+a66XLhx64Q+NUQrUpP5+UFSnToN6WdZxbg==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"    if not _is_pylint_installed():\\n        sys.path.pop(0)\", \"replace\": \"    if sys.path[0] in (\\\"\\\", \\\".\\\", os.getcwd()):\\n        sys.path.pop(0)\", \"file\": \"pylint/__init__.py\"}, {\"file\": \"pylint/__init__.py\", \"search\": \"        sys.path.pop(0)\\n    elif len(sys.path) > 1:\\n        sys.path.pop(1)\", \"replace\": \"        if sys.path[0] in (\\\"\\\", \\\".\\\", os.getcwd()):\\n            sys.path.pop(0)\\n        if len(sys.path) > 1 and sys.path[1] in (\\\"\\\", \\\".\\\", os.getcwd()):\\n            sys.path.pop(1)\"}]}, \"id\": \"call_571314815367437688\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3sgnNIbe29DW9rjbq2RjZlbSq3XE0x957YlRTHJoLZDQc9DY87bYo2e9eRqaxLdMx23hFSV2/+6pPiyKNge6dOxCUlGbdB67I1XtvMfFrhIaS4aiUO+wrJWTK73qyxSMfPy7yD3vMcTF/yXdfNYizPj7c5kc7xD1w8U45OSmr28BnplRHAm7iFOq+GVNvi/sbmu9YjT/sFdsPjUnw==\"}]"
+  ],
+  "error": null
+}

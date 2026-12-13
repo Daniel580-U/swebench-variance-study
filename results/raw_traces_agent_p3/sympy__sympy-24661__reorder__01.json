@@ -1,0 +1,45 @@
+{
+  "instance_id": "sympy__sympy-24661",
+  "perturbation": "reorder",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 2,
+  "prompt_tokens": 16303,
+  "completion_tokens": 305,
+  "thoughts_tokens": 0,
+  "latency_sec": 1.9173,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/sympy/parsing/sympy_parser.py b/sympy/parsing/sympy_parser.py\n--- a/sympy/parsing/sympy_parser.py\n+++ b/sympy/parsing/sympy_parser.py\n@@ -1109,6 +1109,12 @@\n         ast.BitOr: 'Or',\n         ast.BitAnd: 'And',\n         ast.BitXor: 'Not',\n+        ast.Eq: 'Eq',\n+        ast.NotEq: 'Ne',\n+        ast.Lt: 'Lt',\n+        ast.LtE: 'Le',\n+        ast.Gt: 'Gt',\n+        ast.GtE: 'Ge',\n     }\n     functions = (\n         'Abs', 'im', 're', 'sign', 'arg', 'conjugate',\n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "read_file",
+      "finish_reason": "STOP",
+      "path": "sympy/parsing/sympy_parser.py",
+      "start_line": 1102,
+      "end_line": 1193
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"read_file\", \"args\": {\"end_line\": 1193, \"start_line\": 1102, \"path\": \"sympy/parsing/sympy_parser.py\"}, \"id\": \"call_2157827413449412912\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3uYnLa+uZETUbxcEBezP9NcSNLpLFHu7vz9zaextJ6LZCp/ynaXBxvwZF3ji5ZKFa8kDui0I2dcgKcoazUhurDzVHidXzc0mdqlDGJitmQ5rPHSp43mLwpU2ioPl7rDiEk3ACADoS7xM3+0sAopeaKkmWCY/oQzla0F7BOtGIwWIC4GLd4dxz0BF5DPaH8ONwfDxu4NUIbe3VXqE1o=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"    operators = {\\n        ast.Add: 'Add',\\n        ast.Mult: 'Mul',\\n        ast.Pow: 'Pow',\\n        ast.Sub: 'Add',\\n        ast.Div: 'Mul',\\n        ast.BitOr: 'Or',\\n        ast.BitAnd: 'And',\\n        ast.BitXor: 'Not',\\n        ast.Eq: 'Eq',\\n        ast.NotEq: 'Ne',\\n        ast.Lt: 'Lt',\\n        ast.LtE: 'Le',\\n        ast.Gt: 'Gt',\\n        ast.GtE: 'Ge',\\n    }\", \"search\": \"    operators = {\\n        ast.Add: 'Add',\\n        ast.Mult: 'Mul',\\n        ast.Pow: 'Pow',\\n        ast.Sub: 'Add',\\n        ast.Div: 'Mul',\\n        ast.BitOr: 'Or',\\n        ast.BitAnd: 'And',\\n        ast.BitXor: 'Not',\\n    }\", \"file\": \"sympy/parsing/sympy_parser.py\"}]}, \"id\": \"call_52686833993584722\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vELlQ5ZfAAM6ldYZnq8G6R7VoGCDv90MrDBUfQa4xWYWplFFpc/4tCU741e8spJ7J1To4Moy6HDxGLohM0E6RG5dKAJIIVZ8+yd3Cp6pWghlDrSPDApceF9sOutkFhX9r13adasc0PqUd/4hnfxOFfNgxwDpQQ6cxLnZMSLwYLZvd/Cq5joyKYs7gHRfFMCV/dnpAtaFCdzzL6nOc=\"}]"
+  ],
+  "error": null
+}

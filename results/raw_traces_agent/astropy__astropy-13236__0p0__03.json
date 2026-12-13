@@ -1,0 +1,44 @@
+{
+  "instance_id": "astropy__astropy-13236",
+  "backend": "gemini_native",
+  "run_id": 3,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 2,
+  "prompt_tokens": 20508,
+  "completion_tokens": 163,
+  "thoughts_tokens": 0,
+  "latency_sec": 1.438,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/astropy/table/table.py b/astropy/table/table.py\n--- a/astropy/table/table.py\n+++ b/astropy/table/table.py\n@@ -1239,12 +1239,6 @@\n                                 f'{fully_qualified_name} '\n                                 'did not return a valid mixin column')\n \n-        # Structured ndarray gets viewed as a mixin unless already a valid\n-        # mixin class\n-        if (not isinstance(data, Column) and not data_is_mixin\n-                and isinstance(data, np.ndarray) and len(data.dtype) > 1):\n-            data = data.view(NdarrayMixin)\n-            data_is_mixin = True\n \n         # Get the final column name using precedence.  Some objects may not\n         # have an info attribute. Also avoid creating info as a side effect.\n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "read_file",
+      "finish_reason": "STOP",
+      "path": "astropy/table/table.py",
+      "start_line": 1240,
+      "end_line": 1258
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"read_file\", \"args\": {\"path\": \"astropy/table/table.py\", \"end_line\": 1258, \"start_line\": 1240}, \"id\": \"call_18071203191777814748\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3uz7+y2fV825Q/SaHalQJAFxy6Acy0mObluJiPhvTCZLOlL/GbYGwEOL54UorsaSaNidMC7wD8F3y/7HSyEa7I1YwYqPtWuL28qybbVfeQOXM/tWSrhpX/3IXvguimgkRIX4i1EaBB9AEuCeN+81adChuM9Hf4IvNGEouNbqqNnD3nJdhsiKgje6ZUJBtwttPfPqKIol9XAKU5pbdA=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"        # Structured ndarray gets viewed as a mixin unless already a valid\\n        # mixin class\\n        if (not isinstance(data, Column) and not data_is_mixin\\n                and isinstance(data, np.ndarray) and len(data.dtype) > 1):\\n            data = data.view(NdarrayMixin)\\n            data_is_mixin = True\\n\", \"file\": \"astropy/table/table.py\", \"replace\": \"\"}]}, \"id\": \"call_8356968630661104220\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tTKh5YdRifq6Ho8DWAtwpNevCqrSVslcJD75s/119+SgsiUO35eZcHUX9TlgyBGtRy78L18TUOa+DSsmW6KtGrO887kL2rq2vKzrZ40ZyhvIswicUGzzzoKt7sSYp2AbBPlWGsMhaTyw6sGW4juez/5UYoDScN7ueqrRDzCgrWfOLrWcySmEbCEbGxnBvYzG0ZavAcUXc5uesdOeg=\"}]"
+  ],
+  "error": null
+}

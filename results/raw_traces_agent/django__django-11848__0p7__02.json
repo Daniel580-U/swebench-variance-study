@@ -1,0 +1,51 @@
+{
+  "instance_id": "django__django-11848",
+  "backend": "gemini_native",
+  "run_id": 2,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.7,
+  "seed": 44,
+  "turns_used": 3,
+  "prompt_tokens": 18864,
+  "completion_tokens": 542,
+  "thoughts_tokens": 0,
+  "latency_sec": 3.6128,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "parse_http_date"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"parse_http_date\"}, \"id\": \"call_17257767102840807262\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tDL4NLwd4+MF2sFQRl0oOh0+nOo4X3JeXFz/KWKCtFkvtCh6/M3mr04K2a0wuLj4jZPzQpDOF+nneoeDMpzTJAUK1ykooWy+js1Ig5xpCi3XVxERJHqOyth5vhc0qBJERIiswyXs4W5cWTMYJr0ukim1a7QAAabi5jIwM+LMskl72VETZhAMFRQjH3a8Xb0Nr57KU1lqqhybwFAVk=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"django/utils/http.py\", \"replace\": \"    # RFC 7231 section 7.1.1.1 / RFC 2822 section 3.3:\\n    # Recipients of a timestamp value in rfc850-date format, which uses a\\n    # two-digit year, MUST interpret a timestamp that appears to be more\\n    # than 50 years in the future as representing the most recent year in\\n    # the past that had the same last two digits.\\n    if year < 100:\\n        current_year = datetime.datetime.utcnow().year\\n        current_century = current_year // 100 * 100\\n        if year >= (current_year % 100) + 50:\\n            year += current_century - 100\\n        else:\\n            year += current_century\", \"search\": \"    if year < 100:\\n        if year < 70:\\n            year += 2000\\n        else:\\n            year += 1900\"}]}, \"id\": \"call_4153331339791607320\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3u6isPrRC8eh6Ho2tZDmQZ+nDoVLSYYI8UAVzeYiqThnEYKNOPkpHiq/5mZqewFLO7CRpYmux5mTldHF3bZXGFIyC85p+50SobymcUSykIUHN/F6yE2GOgbN1IUT9zAWacvyyZWBTNFlop99RA0Ht5ZbmrM3Pk01UPfH/mVGfgyE347vAs0Dp7CTqBH7kCSxZO4AwtwHHaloFbjWzg=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"    # RFC 7231 section 7.1.1.1 / RFC 2822 section 3.3:\\n    # Recipients of a timestamp value in rfc850-date format, which uses a\\n    # two-digit year, MUST interpret a timestamp that appears to be more\\n    # than 50 years in the future as representing the most recent year in\\n    # the past that had the same last two digits.\\n    if year < 100:\\n        current_year = datetime.datetime.utcnow().year\\n        current_century = current_year // 100 * 100\\n        if year >= (current_year % 100) + 50:\\n            year += current_century - 100\\n        else:\\n            year += current_century\", \"file\": \"django/utils/http.py\", \"search\": \"    if year < 100:\\n        if year < 70:\\n            year += 2000\\n        else:\\n            year += 1900\"}]}, \"id\": \"call_12072702711041517575\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3svpWINeT9v04gSyStZPTTMH3ga8oaW3+q0ZvlEr3BDEEEppwhThMLtZZfyW4wNMbg28m+E1Ow0Wv/eFwbl019/hAWqqg1EOyRcezDYUX4LQntnTwRjGb5/livwad8k3lCVN+BMjIWfwAof6h5xhYVt+MyS4K71E+mltRSWxU3kBVs8YM2+q59T9lxTR6pHio61qH/mb0KGPPUFFBM=\"}]"
+  ],
+  "error": null
+}

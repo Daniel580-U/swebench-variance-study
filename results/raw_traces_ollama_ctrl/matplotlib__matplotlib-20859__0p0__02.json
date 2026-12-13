@@ -1,0 +1,17 @@
+{
+  "instance_id": "matplotlib__matplotlib-20859",
+  "backend": "ollama",
+  "model": "qwen2.5:latest",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 42,
+  "prompt_tokens": 1820,
+  "completion_tokens": 65,
+  "latency_sec": 27.3599,
+  "finish_reason": "STOP",
+  "truncated": false,
+  "raw_response": "```json\n{\"file\": \"lib/matplotlib/legend.py\", \"search\": \"raise TypeError\\\\(\\\"Legend needs either Axes or Figure as parent\\\"\\)\", \"replace\": \"if not isinstance(parent, (Figure, FigureSubplot)): raise TypeError\\\\(\\\"Legend needs either Axes or Figure as parent\\\"\\)\"}\n```",
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": ""
+}

@@ -1,0 +1,52 @@
+{
+  "instance_id": "django__django-11951",
+  "perturbation": "paraphrase",
+  "backend": "gemini_native",
+  "run_id": 2,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 21881,
+  "completion_tokens": 443,
+  "thoughts_tokens": 0,
+  "latency_sec": 2.9211,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "bulk_create"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"bulk_create\"}, \"id\": \"call_13668072778079200114\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3uGOwww6dGM78lsN6J6BvmYo7dj17HkqVqpogobImLiIcSVwqW7mLPqQ+Og8twdcnD41RCoXzlPeNSJrSXanYSbfSP9e7IEMK1pCroEly+Rh8ttxNJ1Szp3srArp4ooT2C2MsOI5Se5HyjqnwVJ02OsGLuEy9Tl4tvnGYEG4e5m9x4qluBQ2WkYvIGgaJ5b0oqN/bpLoKXUkcaWWP4=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"        max_batch_size = connections[self.db].ops.bulk_batch_size(fields, objs)\\n        if batch_size:\\n            max_batch_size = min(batch_size, max_batch_size)\\n        batches = (objs[i:i + max_batch_size] for i in range(0, len(objs), max_batch_size))\", \"replace\": \"        max_batch_size = connections[self.db].ops.bulk_batch_size(fields, objs)\\n        batch_size = min(batch_size, max_batch_size) if batch_size else max_batch_size\\n        batches = (objs[i:i + batch_size] for i in range(0, len(objs), batch_size))\", \"file\": \"django/db/models/query.py\"}]}, \"id\": \"call_11239461260621736273\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3t3w+ACOh6D3YXMb+o4+sM8VuIvfea/AAHQGvbw9WH2dMs/PR4vIu8m0iW9yJa0whWLku91hOPZqcgUGTGxZPpScwKa2I2rcRUI/uZaobdCURvQzUL9COpXtaGM9d2doZEdfAiaYX31fpoPCfesfD0O40aOkbwC0g1HkuW8MsyDLRBaFHZzjDpB3K0KFomYi1aT6L3mYjhSyqyINHQ=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"        max_batch_size = connections[self.db].ops.bulk_batch_size(fields, objs)\\n        if batch_size:\\n            batch_size = min(batch_size, max_batch_size)\\n        else:\\n            batch_size = max_batch_size\\n        batches = (objs[i:i + batch_size] for i in range(0, len(objs), batch_size))\", \"replace\": \"        max_batch_size = connections[self.db].ops.bulk_batch_size(fields, objs)\\n        batch_size = min(batch_size, max_batch_size) if batch_size else max_batch_size\\n        batches = (objs[i:i + batch_size] for i in range(0, len(objs), batch_size))\", \"file\": \"django/db/models/query.py\"}]}, \"id\": \"call_16695049252682915709\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3sMVmcd0SCYw5xEhCgKi65u8k7h81TGjw5s8zc1QOKfLbrJ5kxinrGaZnwHHm6qNEy8k+zhpkrF6RM38gtrUdQ8VZ9J63r8TNvh9bBjrcjg6JMAqgaxN0PWCsIVetkCDUrQeWS3YC7k2H51bNUcLayYj8PKZOPPHA4THlQgZdQ2rhVkQTLwc6tomdyX9xuuO1hbVWt5/8QlwBqc3Z4=\"}]"
+  ],
+  "error": null
+}

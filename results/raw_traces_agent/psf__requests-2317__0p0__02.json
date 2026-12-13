@@ -1,0 +1,42 @@
+{
+  "instance_id": "psf__requests-2317",
+  "backend": "gemini_native",
+  "run_id": 2,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 2,
+  "prompt_tokens": 15575,
+  "completion_tokens": 75,
+  "thoughts_tokens": 0,
+  "latency_sec": 1.7132,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/requests/sessions.py b/requests/sessions.py\n--- a/requests/sessions.py\n+++ b/requests/sessions.py\n@@ -425,7 +425,7 @@\n             If Tuple, ('cert', 'key') pair.\n         \"\"\"\n \n-        method = builtin_str(method)\n+        method = to_native_string(method)\n \n         # Create the Request.\n         req = Request(\n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "builtin_str(method)"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"builtin_str(method)\"}, \"id\": \"call_16137394683922378047\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tQQRvt2rV0480LcqUDvQKLOlC+wKbQElBjyw9OoT+agn42WUYCOWLcGDAW8bqSlXJuxu2sEAgdTEJkgylHhHjFqIJxu0uWfmSbM8Fi2UZPRz32IBdYqd2sCbt6KhDp5dfUeZpRfhVIxsVkEFU1QdkcsS/s41hGYMTeficZuJ1sPcwDt5rNfyK5afEaASpSXdIUvZWbsL2HDlZTkQ8=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"        method = builtin_str(method)\", \"file\": \"requests/sessions.py\", \"replace\": \"        method = to_native_string(method)\"}]}, \"id\": \"call_8346860077070471550\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3uDkHqQrtbR9xCtmUjtN1GbMdfGXf5MzZdvrzWduugBYdHkKoN8tx2ztf4i9MyUpQgUUtSDeSLEM0drs5EyyUzY0msGKIIxS38oMiGVgEFdfTLOHxrxxgiLBZ2rKiYU+Ck558CM2N9Le9C4rcFEDIRxAzG9qCV43p1pGk0LXEUVxMeGSuNl9FjSPsCuuHJQ9Qp/3vw8eguwSyb9Nxk=\"}]"
+  ],
+  "error": null
+}

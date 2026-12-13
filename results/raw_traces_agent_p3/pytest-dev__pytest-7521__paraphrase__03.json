@@ -1,0 +1,52 @@
+{
+  "instance_id": "pytest-dev__pytest-7521",
+  "perturbation": "paraphrase",
+  "backend": "gemini_native",
+  "run_id": 3,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 7071,
+  "completion_tokens": 286,
+  "thoughts_tokens": 0,
+  "latency_sec": 2.6657,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "EncodedFile"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"EncodedFile\"}, \"id\": \"call_9364977140958741430\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3tUvJJLRScsQA7ZCjHp1LTJR5vbmA5o6hxwwDSi9hWqIaAwi3Kdn0goaexhtD7zNQahD2nOQ2H3qstCmfwxAGVmXAIVlVzYBLInAsVCwFsvWupETSpfHGrvxIlzIFj3GH+wpkci6k1RT2EewpQh4ad9/u4HIFVojPaOEPtmsgQDnkvvHEvJJBID+rt6iq6SPwmhbRvF8pBhghjjlg==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"class EncodedFile(io.TextIOWrapper):\\n    pass\", \"file\": \"src/_pytest/capture.py\", \"replace\": \"class EncodedFile(io.TextIOWrapper):\\n    def write(self, obj: str) -> int:\\n        res = super().write(obj)\\n        self.flush()\\n        return res\\n\\n    def writelines(self, lines: Iterable[str]) -> None:\\n        super().writelines(lines)\\n        self.flush()\"}]}, \"id\": \"call_1788094351409486596\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3uasn4i1DpErpXzD25fFmwyhZGL1GEKPok1EikyyMgACVttw517SEPzdJDRjmpI02HWULbhytskM5PjYCMo8L0iQT++jIGqPAeawmVtSUhoi+lp3NXZuv7TUNMvEsDSDgsSXbYQy+puKxCjG/DNyzjyakRAVZt9YfxHN/Sq4YwhF/C6bV1j1KpnT3D+ecO9JqpLesCdpKybxJL9Ew==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"class EncodedFile(io.TextIOWrapper):\\n    def write(self, obj: str) -> int:\\n        res = super().write(obj)\\n        self.flush()\\n        return res\\n\\n    def writelines(self, lines: Iterable[str]) -> None:\\n        super().writelines(lines)\\n        self.flush()\", \"search\": \"class EncodedFile(io.TextIOWrapper):\\n    # XXX: is this exact implementation necessary?\\n    pass\", \"file\": \"src/_pytest/capture.py\"}]}, \"id\": \"call_949444892116190494\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3vEcG42Zu00afPpc5LUXEhAm36mM6dhSJqXielQKb062a+ndA4sVrsYcJQKns1VJRVOWs4th+oluhf76LDmMywVO2prCQG/OtKf4RwqOBzMqmo+63r8YsE2OzZEsxFKMNCmxC3rdyXSJ4CEGVYBMadypSEfEQMgAcH9NRSC/tznRVRMgszq3/fV2P5BMPHShJM0Lz2Y7KV9DbINsw==\"}]"
+  ],
+  "error": null
+}

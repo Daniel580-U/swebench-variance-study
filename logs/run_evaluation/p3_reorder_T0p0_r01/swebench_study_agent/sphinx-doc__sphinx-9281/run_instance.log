@@ -1,0 +1,50 @@
+2026-12-13 01:58:25,881 - INFO - Creating container for sphinx-doc__sphinx-9281...
+2026-12-13 01:58:27,501 - INFO - Container for sphinx-doc__sphinx-9281 created: 2ee4890caf9ac925eef96a3061c3c71c460ef5062f1e616ff7b934038d4b7bdc
+2026-12-13 01:58:29,103 - INFO - Container for sphinx-doc__sphinx-9281 started: 2ee4890caf9ac925eef96a3061c3c71c460ef5062f1e616ff7b934038d4b7bdc
+2026-12-13 01:58:29,103 - INFO - Intermediate patch for sphinx-doc__sphinx-9281 written to logs\run_evaluation\p3_reorder_T0p0_r01\swebench_study_agent\sphinx-doc__sphinx-9281\patch.diff, now applying to container...
+2026-12-13 01:58:29,473 - INFO - >>>>> Applied Patch:
+Checking patch sphinx/util/inspect.py...
+Applied patch sphinx/util/inspect.py cleanly.
+
+2026-12-13 01:58:30,675 - INFO - Git diff before:
+diff --git a/sphinx/util/inspect.py b/sphinx/util/inspect.py
+index a415a7074..9d2a04b43 100644
+--- a/sphinx/util/inspect.py
++++ b/sphinx/util/inspect.py
+@@ -442,7 +442,9 @@ def object_description(object: Any) -> str:
+                      (object_description(key), object_description(object[key]))
+                      for key in sorted_keys)
+             return "{%s}" % ", ".join(items)
+-    if isinstance(object, set):
++    if isinstance(object, Enum):
++        return "%s.%s" % (object.__class__.__name__, object.name)
++    elif isinstance(object, set):
+         try:
+             sorted_values = sorted(object)
+         except TypeError:
+2026-12-13 01:58:30,676 - INFO - Eval script for sphinx-doc__sphinx-9281 written to logs\run_evaluation\p3_reorder_T0p0_r01\swebench_study_agent\sphinx-doc__sphinx-9281\eval.sh; copying to container...
+2026-12-13 01:58:42,716 - INFO - Test runtime: 11.92 seconds
+2026-12-13 01:58:42,717 - INFO - Test output for sphinx-doc__sphinx-9281 written to logs\run_evaluation\p3_reorder_T0p0_r01\swebench_study_agent\sphinx-doc__sphinx-9281\test_output.txt
+2026-12-13 01:58:42,810 - INFO - Git diff after:
+diff --git a/sphinx/util/inspect.py b/sphinx/util/inspect.py
+index a415a7074..9d2a04b43 100644
+--- a/sphinx/util/inspect.py
++++ b/sphinx/util/inspect.py
+@@ -442,7 +442,9 @@ def object_description(object: Any) -> str:
+                      (object_description(key), object_description(object[key]))
+                      for key in sorted_keys)
+             return "{%s}" % ", ".join(items)
+-    if isinstance(object, set):
++    if isinstance(object, Enum):
++        return "%s.%s" % (object.__class__.__name__, object.name)
++    elif isinstance(object, set):
+         try:
+             sorted_values = sorted(object)
+         except TypeError:
+2026-12-13 01:58:42,810 - INFO - Grading answer for sphinx-doc__sphinx-9281...
+2026-12-13 01:58:42,836 - INFO - report: {'sphinx-doc__sphinx-9281': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['tests/test_util_inspect.py::test_object_description_enum']}, 'PASS_TO_PASS': {'success': ['tests/test_util_inspect.py::test_TypeAliasNamespace', 'tests/test_util_inspect.py::test_signature_methods', 'tests/test_util_inspect.py::test_signature_annotations_py38', 'tests/test_util_inspect.py::test_signature_from_str_basic', 'tests/test_util_inspect.py::test_signature_from_str_default_values', 'tests/test_util_inspect.py::test_signature_from_str_annotations', 'tests/test_util_inspect.py::test_signature_from_str_complex_annotations', 'tests/test_util_inspect.py::test_signature_from_str_kwonly_args', 'tests/test_util_inspect.py::test_signature_from_str_positionaly_only_args', 'tests/test_util_inspect.py::test_signature_from_str_invalid', 'tests/test_util_inspect.py::test_signature_from_ast', 'tests/test_util_inspect.py::test_safe_getattr_with_default', 'tests/test_util_inspect.py::test_safe_getattr_with_exception', 'tests/test_util_inspect.py::test_safe_getattr_with_property_exception', 'tests/test_util_inspect.py::test_safe_getattr_with___dict___override', 'tests/test_util_inspect.py::test_getslots', 'tests/test_util_inspect.py::test_isclassmethod', 'tests/test_util_inspect.py::test_isstaticmethod', 'tests/test_util_inspect.py::test_iscoroutinefunction', 'tests/test_util_inspect.py::test_isfunction', 'tests/test_util_inspect.py::test_isbuiltin', 'tests/test_util_inspect.py::test_isdescriptor', 'tests/test_util_inspect.py::test_isattributedescriptor', 'tests/test_util_inspect.py::test_isproperty', 'tests/test_util_inspect.py::test_isgenericalias', 'tests/test_util_inspect.py::test_unpartial', 'tests/test_util_inspect.py::test_getdoc_inherited_decorated_method', 'tests/test_util_inspect.py::test_is_builtin_class_method'], 'failure': ['tests/test_util_inspect.py::test_signature', 'tests/test_util_inspect.py::test_signature_partial', 'tests/test_util_inspect.py::test_signature_partialmethod', 'tests/test_util_inspect.py::test_signature_annotations', 'tests/test_util_inspect.py::test_dictionary_sorting', 'tests/test_util_inspect.py::test_set_sorting', 'tests/test_util_inspect.py::test_set_sorting_fallback', 'tests/test_util_inspect.py::test_frozenset_sorting', 'tests/test_util_inspect.py::test_frozenset_sorting_fallback', 'tests/test_util_inspect.py::test_dict_customtype']}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sphinx-doc__sphinx-9281: resolved: False
+2026-12-13 01:58:42,838 - INFO - Attempting to stop container sweb.eval.sphinx-doc__sphinx-9281.p3_reorder_T0p0_r01...
+2026-12-13 01:58:59,823 - INFO - Container sweb.eval.sphinx-doc__sphinx-9281.p3_reorder_T0p0_r01 stopped successfully.
+2026-12-13 01:58:59,823 - INFO - Attempting to remove container sweb.eval.sphinx-doc__sphinx-9281.p3_reorder_T0p0_r01...
+2026-12-13 01:59:00,798 - INFO - Container sweb.eval.sphinx-doc__sphinx-9281.p3_reorder_T0p0_r01 removed successfully.

@@ -1,0 +1,52 @@
+{
+  "instance_id": "pylint-dev__pylint-6528",
+  "perturbation": "reorder",
+  "backend": "gemini_native",
+  "run_id": 3,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 14422,
+  "completion_tokens": 272,
+  "thoughts_tokens": 0,
+  "latency_sec": 2.1982,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "recursive"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"recursive\"}, \"id\": \"call_451819366100374045\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vid0YMcgtzM+a7krr4GFbhJ5uP46Zi4xXaAist40fcKgyPugFsHwa0BIzYo90FtqbzT3hEmz8OrvrIhPCPan+cy6dVwYoVtuzP4qQE1XPVcDkeiQo0IKcFAXsc8DEbr8cI5Sc8aE/d6M3+ykLU0ICxAlHbO3bIlJHTUhK7uclhSB1nM+QlOLmSHxG/PWLo1eFh0LHBDCLu/03WG/M=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"        if self.config.recursive:\\n            files_or_directories = _expand_files(\\n                files_or_directories,\\n                self.config.ignore,\\n                self.config.ignore_patterns,\\n                self.config.ignore_paths,\\n            )\", \"file\": \"pylint/lint/pylinter.py\", \"search\": \"        if self.config.recursive:\\n            files_or_directories = _expand_files(files_or_directories)\"}]}, \"id\": \"call_9204698375056748434\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3swKAPGkR4JGO9LUWauZeQhRDVhlDXxLkmvaCctbdPU8+88XVXr2Ogzv01qTqpj/had5lWviecYFlIYzq+6WX7wxJksOQkg9w3EMYJrbPz+ZoqUke0H0mm3CZ8mB13zvOYi1I0BBDDexDMwDnDm9JSj7ywmw7rE2GUXY89eic2GngTBPItmm3mOfuXwBdp8IEDY7Vsa8uzTp9sMrnA=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"        if self.config.recursive:\\n            files_or_directories = _expand_files(files_or_directories)\", \"replace\": \"        if self.config.recursive:\\n            files_or_directories = _expand_files(\\n                files_or_directories,\\n                self.config.ignore,\\n                self.config.ignore_patterns,\\n                self.config.ignore_paths,\\n            )\", \"file\": \"pylint/lint/pylinter.py\"}]}, \"id\": \"call_379600704295760928\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3v1nqCLNNq/6bxNqoRWvoc6b5PdDxYuk64vufqOFjvooFD6HaqgTJ9X7EDvjO/9DC8OmKBAmKLi02QJkdwujdj4YOMuyIs2TXwBMmvciy/HmEivTguVt2AhM/kwIns2cg8Er7MdjRjneY+8SzYtJegzyX4VF36VSfZYIxtrd7ik1nSe1TXP7sy4oAG9nYFZKUbqk6A738cAo5E2AQY=\"}]"
+  ],
+  "error": null
+}

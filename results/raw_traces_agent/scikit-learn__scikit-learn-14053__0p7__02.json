@@ -1,0 +1,62 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-14053",
+  "backend": "gemini_native",
+  "run_id": 2,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.7,
+  "seed": 44,
+  "turns_used": 4,
+  "prompt_tokens": 31667,
+  "completion_tokens": 268,
+  "thoughts_tokens": 0,
+  "latency_sec": 4.5359,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/sklearn/tree/export.py b/sklearn/tree/export.py\n--- a/sklearn/tree/export.py\n+++ b/sklearn/tree/export.py\n@@ -890,9 +890,11 @@\n         value_fmt = \"{}{} value: {}\\n\"\n \n     if feature_names:\n-        feature_names_ = [feature_names[i] for i in tree_.feature]\n+        feature_names_ = [feature_names[i] if i != _tree.TREE_UNDEFINED else None\n+                            for i in tree_.feature]\n     else:\n-        feature_names_ = [\"feature_{}\".format(i) for i in tree_.feature]\n+        feature_names_ = [\"feature_{}\".format(i) if i != _tree.TREE_UNDEFINED else None\n+                            for i in tree_.feature]\n \n     export_text.report = \"\"\n \n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "export_text"
+    },
+    {
+      "turn": 2,
+      "action": "read_file",
+      "finish_reason": "STOP",
+      "path": "sklearn/tree/export.py",
+      "start_line": 800,
+      "end_line": 960
+    },
+    {
+      "turn": 3,
+      "action": "read_file",
+      "finish_reason": "STOP",
+      "path": "sklearn/tree/tests/test_export.py",
+      "start_line": 310,
+      "end_line": 405
+    },
+    {
+      "turn": 4,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"export_text\"}, \"id\": \"call_16931682474710953752\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3utjIpA+a4s4aEzduPY9wnvujTcpvz245qgDFgOTFxZ6s0GlV2JP5DgqeJBqbp/+YFnvfko6Lmv5rZE1LXMWJmchfFs+lgWCI6mmFRPw10vkQjwDYYu1nizRh7JVxsbNlG4IuUzfy6PoGT0YVOpFmteiO5pgyFld08Gg0naiwXcaxG/oTNEtw5xFBfOgi84/bMNmkLhbXxZPWibWGE=\"}]",
+    "[{\"functionCall\": {\"name\": \"read_file\", \"args\": {\"end_line\": 960, \"path\": \"sklearn/tree/export.py\", \"start_line\": 800}, \"id\": \"call_10729893425740094122\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vL33QxhOcKiDYwfYfauBrzXrOp8I6opv9GTztQJQSvW1KVfPV4N6QqzoFvA+rXuGEEgIT6ljZzRdvvUNBMBvliMQU2Xju0/Lc2/x7ozhYGvEYhUK4fkn5uBXPEYAHSZupoMnvT4bgwc5R1TxopGTHr86KsVlu9NdJB+9+CwkZ2hBNBFKan900Ip3Un5hD7KhkPVdcET2bugN2mSMw=\"}]",
+    "[{\"functionCall\": {\"name\": \"read_file\", \"args\": {\"end_line\": 405, \"path\": \"sklearn/tree/tests/test_export.py\", \"start_line\": 310}, \"id\": \"call_8610969949640097761\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vDVTfNzHsxFql3pCXDhjn5DEnRQkuUP3XSeakNP/mKRigXFA3iVyqXmGeMmqyfWyLLQPT+0AmD+i2aoUhcJy0sNKX19VL15K7wl5O3FxRQROaMxEH6PKMP6xQdUpxDMR2YTbIJ+zyUBCEhCmNXkRteIb+mnIW6t8FGV6KkDD07OPvFrZAUoOpcTkjsbwHIw/aK26l/9+vLZ260W60=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"sklearn/tree/export.py\", \"replace\": \"    if feature_names:\\n        feature_names_ = [feature_names[i] if i != _tree.TREE_UNDEFINED else None\\n                            for i in tree_.feature]\\n    else:\\n        feature_names_ = [\\\"feature_{}\\\".format(i) if i != _tree.TREE_UNDEFINED else None\\n                            for i in tree_.feature]\", \"search\": \"    if feature_names:\\n        feature_names_ = [feature_names[i] for i in tree_.feature]\\n    else:\\n        feature_names_ = [\\\"feature_{}\\\".format(i) for i in tree_.feature]\"}]}, \"id\": \"call_11412621681244509912\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3s5g9Ze0ypFvt4+cWTnOBIzukSxkUwCILkq+7ZnGj1cvrSmj5//X+xV1FdRcnHrsfHPop3w5jnNxkjIIwqP5G/srQnS3b+GovVUtKY4TuHZCCzEEiCJ3tu6UnfIR4SbF+y/950EDWolPmm6TNqFfAvnQTI8MZD9gjauTr6LwBnUo+lYGkhDs1nwrib71or+BFceBFnpYRZqjKYyWzY=\"}]"
+  ],
+  "error": null
+}

@@ -1,0 +1,51 @@
+{
+  "instance_id": "pylint-dev__pylint-7277",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 13696,
+  "completion_tokens": 228,
+  "thoughts_tokens": 0,
+  "latency_sec": 2.211,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "sys.path"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"sys.path\"}, \"id\": \"call_16096739583845885440\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vPO4LhHReWun64ptgrFWpqgN0M2/YqrhXnHGnphwWvjz+5V6/fgr/Z3u/AeMgSDm8RhDQ5VrDNWTY/fl21yBhFBpm+m3c11AVJL/bFKag98jw0vEbXFqf76S1NFl6rV3zQU+JuMkyeHgWAI9e6m0oC6G9EGlDOlIakUV5ckoQRoTT9XgLcLnlwy29dc+jPuGTvpIPRPC7ZgwpEXtE=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"    sys.path.pop(0)\", \"replace\": \"    if sys.path and sys.path[0] in (\\\"\\\", \\\".\\\", os.getcwd()):\\n        sys.path.pop(0)\", \"file\": \"pylint/__init__.py\"}]}, \"id\": \"call_573852357600849042\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vynjviZTFUc/T/fkr+xBqNDCqu4bFnr1Et3E1lO0xu3R+mjm+JijgGBh7Lfm3OljhX1zrvvaj3vQxvsEBfOTt5bc15TcWkg26eZrP08vEWAV/ENrMEAiuo8Azh385COAdUibogagIFT5E2sFAWXh3cl4AMfAgn3gYtoQT/I1+Q8bYbVFaDf9bZ65qzt9g6/NWjjN4EjZUCA9lzej0=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"def _patch_sys_path() -> None:\\n    \\\"\\\"\\\"Strip out the current working directory from sys.path.\\n\\n    Having the working directory in `sys.path` means that `pylint` might\\n    import local files instead of the installed library.\\n    \\\"\\\"\\\"\\n    sys.path.pop(0)\", \"replace\": \"    if sys.path and sys.path[0] in (\\\"\\\", \\\".\\\", os.getcwd()):\\n        sys.path.pop(0)\", \"file\": \"pylint/__init__.py\"}]}, \"id\": \"call_11585480733520851768\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tp4XRzUXV51yI+v49zld7p6ovpzYmi4jAGnBcWQrNkhfcd7UEMbLQzssTMeVa43LEGJW1egQmoi3jgj6nFOmyzqYT91dJC2wvTTKxTJv7gi6ot78Cc/8rCB+BTnaAJCP80dpf1QjGWeq6Wa+3n8EVDU9sLayIXVS881O5s/yKGx60zBn6JhPc2i5Ddk/FL8kpRfQKewqPUvq5pcf4=\"}]"
+  ],
+  "error": null
+}

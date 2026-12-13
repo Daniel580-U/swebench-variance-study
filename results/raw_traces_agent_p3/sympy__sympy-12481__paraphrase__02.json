@@ -1,0 +1,52 @@
+{
+  "instance_id": "sympy__sympy-12481",
+  "perturbation": "paraphrase",
+  "backend": "gemini_native",
+  "run_id": 2,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 28206,
+  "completion_tokens": 394,
+  "thoughts_tokens": 0,
+  "latency_sec": 2.855,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "Permutation"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"Permutation\"}, \"id\": \"call_14455086260486828364\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3sR3mb2LSYpHNC5pC7Mq7Qy0rsz+h9OKQ0cT4Lob0BZCPjYTlE46SK7tF6raFBiku3ZOTneb3WIJsHJHzjOD+y276FhPLSsXhzmNmcmWFxMiHS+2qWAk2lp8cEFtwUSkSoqrlm1TJTInPMlCBry+xbrcOn+c1Nf9y+0Bb16AAhFb2TpqiWc1d1pQsgMlox4zfcDl8j+HOKXd7i4xA==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"        if has_cycles and not is_cycle:\\n            temp = flatten(args)\\n            if len(set(temp)) < len(temp):\\n                raise ValueError('Cycles must be disjoint.')\\n\", \"file\": \"sympy/combinatorics/permutations.py\", \"replace\": \"        # check for non-disjoint cycles\\n        # cycles are evaluated from left to right\\n        from sympy.combinatorics.cycles import Cycle\\n        if has_cycles and not is_cycle:\\n            # combine non-disjoint cycles using Cycle multiplication\\n            c = Cycle()\\n            for arg in args:\\n                c = c * Cycle(arg)\\n            args = c.list()\\n            is_cycle = True\\n            size = max(size, len(args)) if size is not None else len(args)\\n\"}]}, \"id\": \"call_16816566187420375427\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3tBCXUpaqHzpk6ZyI2LSCgOqFe7SWI3Jk7L7UD+1aBZil/b/G6rtKEmpx/rtnMSw2rOnu/GhPB5nc86O2b8itZI6mykI7FAKMjJSOb9gs+ESOVvEnWc1NLgTnyWXlk+bA9CgJOMJRilehgqTaNH9secgwsh2iib/yXEu2KKOZ7wpZBoiygun1JfKqfdOIcYLu3x4oAzqdBy/8Usaw==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"        if has_cycles and not is_cycle:\\n            temp = flatten(args)\\n            if len(set(temp)) < len(temp):\\n                raise ValueError('Cycles must be disjoint.')\\n\", \"file\": \"sympy/combinatorics/permutations.py\", \"replace\": \"        # evaluate non-disjoint cycles from left to right\\n        from sympy.combinatorics.cycles import Cycle\\n        if has_cycles and not is_cycle:\\n            c = Cycle()\\n            for arg in args:\\n                c = c * Cycle(arg)\\n            args = c.list()\\n            is_cycle = True\\n            size = max(size, len(args)) if size is not None else len(args)\\n\"}]}, \"id\": \"call_12930566689807784551\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3vB01lv/SQ4ONjqXJd8+lYKFL0Akdsm4HMoQpqqiiE2sGuja7QGt81CLKkA0THuzFwy99mOI7KTMlfAHNrPjtgAPVXktviOhvwj69fsBu6SvNcLux5N3bkVp82rp5KEbZCFbmka1WfIrZqFPKv+8EBlSpU8jNxWzuPxe/ChNXIiIcEa2yJupVoS7cmd4S9xjnffovrIFdChDFDTwQ==\"}]"
+  ],
+  "error": null
+}

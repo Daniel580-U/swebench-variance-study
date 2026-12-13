@@ -1,0 +1,17 @@
+{
+  "instance_id": "astropy__astropy-14995",
+  "backend": "ollama",
+  "model": "qwen2.5:latest",
+  "run_id": 3,
+  "temperature": 0.7,
+  "seed": 45,
+  "prompt_tokens": 758,
+  "completion_tokens": 55,
+  "latency_sec": 18.776,
+  "finish_reason": "STOP",
+  "truncated": false,
+  "raw_response": "```json\n{\"file\": \"astropy/astropy/numpy_compat.py\", \"search\": \"handle_mask=np.bitwise_or\", \"replace\": \"handle_mask=np.bitwise_or if mask1 is not None and mask2 is not None else None\"}\n```",
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": ""
+}

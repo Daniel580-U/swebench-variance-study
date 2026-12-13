@@ -1,0 +1,51 @@
+{
+  "instance_id": "django__django-11848",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.7,
+  "seed": 43,
+  "turns_used": 3,
+  "prompt_tokens": 18867,
+  "completion_tokens": 548,
+  "thoughts_tokens": 0,
+  "latency_sec": 3.2616,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "parse_http_date"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"parse_http_date\"}, \"id\": \"call_8400930260574519702\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3uQym7wa6wXtR/0CiWM156w87A+TwZHdWgrO1f4a8aDWhrpH0eQPpKPkwlOYiwdepEjREFg7De1bimgSxUXI0uTWLDTuUivVitkPAwgCbDEmQCB4+l21OWrRUweM4OFDGmEtp02uQuwvjOVlLKc4k8XhOn42yv+F1Cq8h8FgtooSqd9BJkL/1vagxZsS4gKSTdf3tiYiw0ehR/TfYQ=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"    year = int(m.group('year'))\\n    if year < 100:\\n        current_year = datetime.datetime.utcnow().year\\n        # RFC 7231 section 7.1.1.1 / RFC 2822 section 3.3:\\n        # Two-digit years are to be interpreted as representing the most recent\\n        # year in the past that had the same last two digits, if that year is\\n        # no more than 50 years in the future.\\n        year += 100 * (current_year // 100)\\n        if year - current_year > 50:\\n            year -= 100\\n        elif year - current_year < -50:\\n            year += 100\", \"file\": \"django/utils/http.py\", \"search\": \"    year = int(m.group('year'))\\n    if year < 100:\\n        if year < 70:\\n            year += 2000\\n        else:\\n            year += 1900\"}]}, \"id\": \"call_17280161285493454230\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3veiUxyMEIr2Ve8q3xaYk1t9JbG2zfOE6O82act4jmeqo6tYdB6ayGQZTmH9a7KDmM4tvNhfEbCwhW0dbC49ZiPRXkCJNomFNALgl2tgcnKroROCMxdxa6y5Jw/H4PG9HsJLcg+4obxKIDkBP0brJSjvm56SapmDlwFf/lGwhh0/A0VmyBdfGnPmMYydOstRZMsY3jzV3WUMv6lOWs=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"    year = int(m.group('year'))\\n    if year < 100:\\n        if year < 70:\\n            year += 2000\\n        else:\\n            year += 1900\", \"file\": \"django/utils/http.py\", \"replace\": \"    year = int(m.group('year'))\\n    if year < 100:\\n        current_year = datetime.datetime.utcnow().year\\n        # RFC 7231 section 7.1.1.1 / RFC 2822 section 3.3:\\n        # Two-digit years are to be interpreted as representing the most recent\\n        # year in the past that had the same last two digits, if that year is\\n        # no more than 50 years in the future.\\n        year += 100 * (current_year // 100)\\n        if year - current_year > 50:\\n            year -= 100\\n        elif year - current_year < -50:\\n            year += 100\"}]}, \"id\": \"call_10807850834573983965\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3uh5F+C1graH21QYG6jtt7pFrL4ht15DIKtpmxzqdDXDp8bOx6KhRg092LucTxNaosUe9LY2KOA9elm25xkd2wEFIFinTT3dTzmNZWGhT9AdjxtahrjU7H+I3uOE9RUCI5BDVK3m/MSwLWFBK8jp1yJHmRs8UE89shSqevq9g9uVkJEtPK085LTWNni6BOKre1QnQXV/iNz9+sSVy0=\"}]"
+  ],
+  "error": null
+}

@@ -1,0 +1,43 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-14629",
+  "perturbation": "backtranslate",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 2,
+  "prompt_tokens": 12455,
+  "completion_tokens": 126,
+  "thoughts_tokens": 0,
+  "latency_sec": 1.5978,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/sklearn/multioutput.py b/sklearn/multioutput.py\n--- a/sklearn/multioutput.py\n+++ b/sklearn/multioutput.py\n@@ -120,6 +120,11 @@\n                 classes[i] if classes is not None else None,\n                 sample_weight, first_time) for i in range(y.shape[1]))\n         return self\n+\n+    @property\n+    def classes_(self):\n+        \"\"\"Returns a list of the unique classes of each estimator.\"\"\"\n+        return [estimator.classes_ for estimator in self.estimators_]\n \n     def fit(self, X, y, sample_weight=None):\n         \"\"\" Fit the model to data.\n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "MultiOutputClassifier"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"MultiOutputClassifier\"}, \"id\": \"call_7797945599569412033\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vWU7Adw+ksjdNV1pBe9zqbDnhHHPJbVZdCotFmQd2sGpSFW8EZZuMOMpauAN0y/u+hzvXsK89JJYr6Jy9LmsMIER+MHeUdR+uNySo/XetRTYjXQycvoJkz5RkrcaZEAciyXfKHNd4omXOJSE/M7rd9zd0DTC7H9bG4bR3EXSnBdpCiG6v2XHVmeYjsLCOXBaUydq8SABbtLKMiKL4=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"sklearn/multioutput.py\", \"search\": \"    def fit(self, X, y, sample_weight=None):\", \"replace\": \"    @property\\n    def classes_(self):\\n        \\\"\\\"\\\"Returns a list of the unique classes of each estimator.\\\"\\\"\\\"\\n        return [estimator.classes_ for estimator in self.estimators_]\\n\\n    def fit(self, X, y, sample_weight=None):\"}]}, \"id\": \"call_10118413647009482332\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3t0pTA0sQmRl+eaQCSMsewQNw7zrrfLdmCUkFBSGnNYR7L6wuD4e9cXa+5cDoXma65nsrcjfu3wfPf4zmw7ZjKlTVJs+QzvR3Si6J/4DnOc2GZEiwPh4D3fMp25bPnOlpdeQkMl3xNGyUGyNnwjqTfTJ+We3EqvynXqQLDjSUEgKv735BFomcQEFIcbBlcufyjbalXK2OM5TYiyjuo=\"}]"
+  ],
+  "error": null
+}

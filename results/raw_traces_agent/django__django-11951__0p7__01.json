@@ -1,0 +1,51 @@
+{
+  "instance_id": "django__django-11951",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.7,
+  "seed": 43,
+  "turns_used": 3,
+  "prompt_tokens": 21877,
+  "completion_tokens": 552,
+  "thoughts_tokens": 0,
+  "latency_sec": 3.1841,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "bulk_create"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"bulk_create\"}, \"id\": \"call_5023845252753763716\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vfj9FeChAp0oiatEGHpJJo2QKtWgZIBq0XMjJrtuMaah4DYBd+IujD7EGNq9srCySuadqo4080qsWbuAmnMVUHy/Q3MmozgMTEvurGfPismzk8jnAF3D7AEZQLn35CNTz3pqGD4fIbJ7+kLfwryR8/vffo/90ep89F6jARAscKY/18kPKIFFhqPLDqgYJHZlW+BdiQYAZdWd2jqwI=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"        if batch_size is not None and batch_size < 0:\\n            raise ValueError('Batch size must be a positive integer.')\\n        if not objs:\\n            return objs\\n        field_names = [f.name for f in opts.concrete_fields if not f.primary_key or f.auto_created]\\n        max_batch_size = connections[self.db].ops.bulk_batch_size(field_names, objs)\\n        batch_size = min(batch_size, max_batch_size) if batch_size else max_batch_size\", \"search\": \"        if batch_size is not None and batch_size < 0:\\n            raise ValueError('Batch size must be a positive integer.')\\n        if not objs:\\n            return objs\\n        field_names = [f.name for f in opts.concrete_fields if not f.primary_key or f.auto_created]\\n        batch_size = batch_size or connections[self.db].ops.bulk_batch_size(field_names, objs)\", \"file\": \"django/db/models/query.py\"}]}, \"id\": \"call_11839909178793715840\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3ss9x5Te4JTgaqke03Y9MqUmG3C4ydUXJ4H3e0hHbgP67e7UsXzvep8pHi1yR/kZCD664w9XUq6BOJEPG8fglk336hE/2B0w72HsWVWDUjm/QkMzQJHSyeU4eSNqgFC9huyXe7bT1Dcp3sxWSOWuOGXsUiPgnCmm0mzcVvMkn+i8KHs8bfo/RDlrZ7u/Q1q7JZJdtSOvOUHeUZ5ric=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"        if batch_size is not None and batch_size < 0:\\n            raise ValueError('Batch size must be a positive integer.')\\n        if not objs:\\n            return objs\\n        field_names = [f.name for f in opts.concrete_fields if not f.primary_key or f.auto_created]\\n        max_batch_size = connections[self.db].ops.bulk_batch_size(field_names, objs)\\n        batch_size = min(batch_size, max_batch_size) if batch_size else max_batch_size\", \"search\": \"        if batch_size is not None and batch_size < 0:\\n            raise ValueError('Batch size must be a positive integer.')\\n        if not objs:\\n            return objs\\n        field_names = [f.name for f in opts.concrete_fields if not f.primary_key or f.auto_created]\\n        batch_size = batch_size or connections[self.db].ops.bulk_batch_size(field_names, objs)\", \"file\": \"django/db/models/query.py\"}]}, \"id\": \"call_12560336561353623620\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vO7iPo0eFcaIa+TJsqLhrfph1HmI3Bd37dAyTVR77mpxxQhe8k0xCwV297IL+HJU3GtyDksqATcJfGljWncNW7Z9vnn0SgiQGlFU8UmeQG4zUYswxABe2Q0WdQw/G/vZ03Ps57eht1+pRvhINg7pmffEshjIpNeRIrjsJsX7mmW0WLJbmTMFNvz58DdN1XPMGE3JB5hBq0Fvd4f6Y=\"}]"
+  ],
+  "error": null
+}

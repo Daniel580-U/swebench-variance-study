@@ -1,0 +1,48 @@
+2026-12-13 01:58:09,227 - INFO - Creating container for sphinx-doc__sphinx-7889...
+2026-12-13 01:58:10,960 - INFO - Container for sphinx-doc__sphinx-7889 created: 93932b1c203c5c68655473c3a8436d29b79117fba37456a24c45038e0335f860
+2026-12-13 01:58:12,637 - INFO - Container for sphinx-doc__sphinx-7889 started: 93932b1c203c5c68655473c3a8436d29b79117fba37456a24c45038e0335f860
+2026-12-13 01:58:12,639 - INFO - Intermediate patch for sphinx-doc__sphinx-7889 written to logs\run_evaluation\p3_reorder_T0p0_r01\swebench_study_agent\sphinx-doc__sphinx-7889\patch.diff, now applying to container...
+2026-12-13 01:58:12,983 - INFO - >>>>> Applied Patch:
+Checking patch sphinx/ext/autodoc/mock.py...
+Applied patch sphinx/ext/autodoc/mock.py cleanly.
+
+2026-12-13 01:58:13,896 - INFO - Git diff before:
+diff --git a/sphinx/ext/autodoc/mock.py b/sphinx/ext/autodoc/mock.py
+index 98a3a3a96..0a9c58554 100644
+--- a/sphinx/ext/autodoc/mock.py
++++ b/sphinx/ext/autodoc/mock.py
+@@ -70,7 +70,8 @@ class _MockObject:
+ 
+ def _make_subclass(name: str, module: str, superclass: Any = _MockObject,
+                    attributes: Any = None) -> Any:
+-    attrs = {'__module__': module, '__display_name__': module + '.' + name}
++    display_name = "%s.%s" % (module, name)
++    attrs = {'__module__': module, '__display_name__': display_name}
+     attrs.update(attributes or {})
+ 
+     return type(name, (superclass,), attrs)
+2026-12-13 01:58:13,897 - INFO - Eval script for sphinx-doc__sphinx-7889 written to logs\run_evaluation\p3_reorder_T0p0_r01\swebench_study_agent\sphinx-doc__sphinx-7889\eval.sh; copying to container...
+2026-12-13 01:58:20,801 - INFO - Test runtime: 6.78 seconds
+2026-12-13 01:58:20,802 - INFO - Test output for sphinx-doc__sphinx-7889 written to logs\run_evaluation\p3_reorder_T0p0_r01\swebench_study_agent\sphinx-doc__sphinx-7889\test_output.txt
+2026-12-13 01:58:20,880 - INFO - Git diff after:
+diff --git a/sphinx/ext/autodoc/mock.py b/sphinx/ext/autodoc/mock.py
+index 98a3a3a96..0a9c58554 100644
+--- a/sphinx/ext/autodoc/mock.py
++++ b/sphinx/ext/autodoc/mock.py
+@@ -70,7 +70,8 @@ class _MockObject:
+ 
+ def _make_subclass(name: str, module: str, superclass: Any = _MockObject,
+                    attributes: Any = None) -> Any:
+-    attrs = {'__module__': module, '__display_name__': module + '.' + name}
++    display_name = "%s.%s" % (module, name)
++    attrs = {'__module__': module, '__display_name__': display_name}
+     attrs.update(attributes or {})
+ 
+     return type(name, (superclass,), attrs)
+2026-12-13 01:58:20,881 - INFO - Grading answer for sphinx-doc__sphinx-7889...
+2026-12-13 01:58:20,902 - INFO - report: {'sphinx-doc__sphinx-7889': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['tests/test_ext_autodoc_mock.py::test_MockObject']}, 'PASS_TO_PASS': {'success': ['tests/test_ext_autodoc_mock.py::test_MockModule', 'tests/test_ext_autodoc_mock.py::test_mock', 'tests/test_ext_autodoc_mock.py::test_mock_does_not_follow_upper_modules', 'tests/test_ext_autodoc_mock.py::test_abc_MockObject', 'tests/test_ext_autodoc_mock.py::test_mock_decorator'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sphinx-doc__sphinx-7889: resolved: False
+2026-12-13 01:58:20,903 - INFO - Attempting to stop container sweb.eval.sphinx-doc__sphinx-7889.p3_reorder_T0p0_r01...
+2026-12-13 01:58:37,831 - INFO - Container sweb.eval.sphinx-doc__sphinx-7889.p3_reorder_T0p0_r01 stopped successfully.
+2026-12-13 01:58:37,831 - INFO - Attempting to remove container sweb.eval.sphinx-doc__sphinx-7889.p3_reorder_T0p0_r01...
+2026-12-13 01:58:38,951 - INFO - Container sweb.eval.sphinx-doc__sphinx-7889.p3_reorder_T0p0_r01 removed successfully.

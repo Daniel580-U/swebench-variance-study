@@ -1,22 +1,26 @@
 #!/usr/bin/env python3
 """
-Script 3 — Evaluate Patches
-=============================
-Reads every trace JSON in results/raw_traces/, attempts to apply each patch
-against the base commit of the target repository, and records a binary
-`resolved` outcome.
+Script 3 — Evaluate Patches (git apply --check + Docker swebench tests)
+=======================================================================
+Evaluates all JSON traces in a trace directory (`raw_traces_agent` or
+`raw_traces_agent_p3` or `raw_traces_ollama_ctrl`):
+  1. Checks `patch_valid_syntax` (unidiff) and `patch_applied` (`git apply --check`
+     against each instance's exact `base_commit` in `data/repos_cache/`).
+  2. When `--docker` is enabled (or `evaluation.use_docker: true`), batches all
+     traces with `patch_applied == True` by `(condition_tag, run_id)` and runs
+     the official `swebench.harness.run_evaluation` inside Docker containers to
+     verify `FAIL_TO_PASS` and `PASS_TO_PASS` (`resolved` = True/False).
 
-Two evaluation modes (configured in config.yaml → evaluation.use_docker):
-  - False (default): "dry-run" with `git apply --check` in a temporary clone.
-  - True  : invokes swebench.harness.run_evaluation with Docker (requires the
-            swebench package installed and Docker running).
-
-Output: results/summary_pilot.csv
+Outputs a detailed CSV separating `patch_valid_syntax`, `patch_applied` (Apply@k),
+and `resolved` (Pass@k), plus truncation metadata (`truncated_turns`, `any_truncated`).
 
 Usage:
     python src/3_evaluate_patches.py
-    python src/3_evaluate_patches.py --config config.yaml
+    python src/3_evaluate_patches.py --traces-dir results/raw_traces_agent_p3 --out-csv results/summary_agent_p3.csv --run-prefix p3
+    python src/3_evaluate_patches.py --traces-dir results/raw_traces_ollama_ctrl --out-csv results/summary_ollama_ctrl.csv --no-docker
 """
+
+from __future__ import annotations
 
 import argparse
 import csv
@@ -25,7 +29,7 @@ import os
 import subprocess
 import sys
 import tempfile
-import traceback
+from collections import defaultdict
 from pathlib import Path
 
 import yaml
@@ -34,331 +38,295 @@ from rich.progress import BarColumn, MofNCompleteColumn, Progress, SpinnerColumn
 from rich.table import Table
 
 SCRIPT_DIR = Path(__file__).parent
-REPO_ROOT  = SCRIPT_DIR.parent
+REPO_ROOT = SCRIPT_DIR.parent
 CONFIG_PATH = REPO_ROOT / "config.yaml"
+
+sys.path.insert(0, str(SCRIPT_DIR))
+from repo_context import ensure_repo_checkout  # noqa: E402
 
 console = Console()
 
+CSV_FIELDS = [
+    "instance_id",
+    "perturbation",
+    "backend",
+    "model",
+    "run_id",
+    "temperature",
+    "seed",
+    "turns_used",
+    "prompt_tokens",
+    "completion_tokens",
+    "thoughts_tokens",
+    "latency_sec",
+    "truncated_turns",
+    "any_truncated",
+    "patch_valid_syntax",
+    "patch_applied",
+    "resolved",
+    "docker_eval_status",
+    "error",
+]
 
-# ── Config ────────────────────────────────────────────────────────────────────
 
 def load_config(path: Path) -> dict:
-    with open(path) as f:
+    with open(path, encoding="utf-8") as f:
         return yaml.safe_load(f)
 
 
-# ── Git-based patch application (no Docker) ───────────────────────────────────
-
-def _git(*args, cwd: Path, check: bool = True, capture: bool = True) -> subprocess.CompletedProcess:
-    return subprocess.run(
-        ["git", *args],
-        cwd=str(cwd),
-        capture_output=capture,
-        text=True,
-        check=check,
-    )
-
-
-def clone_repo(repo: str, base_commit: str, dest: Path) -> bool:
-    """
-    Shallow-clone the GitHub repo at `base_commit` into `dest`.
-    Returns True on success.
-
-    For the empirical study we clone from GitHub. If the repo is unavailable
-    (CI/offline), we fall back to a synthetic evaluation (patch syntax only).
-    """
-    github_url = f"https://github.com/{repo}.git"
-    try:
-        # Fetch only the exact base_commit (works even for older SWE-bench commits)
-        _git("init", "--quiet", cwd=dest)
-        _git("remote", "add", "origin", github_url, cwd=dest)
-        subprocess.run(
-            ["git", "fetch", "--depth=1", "--quiet", "origin", base_commit],
-            cwd=str(dest),
-            capture_output=True, text=True, timeout=120, check=True,
-        )
-        _git("checkout", "FETCH_HEAD", "--quiet", cwd=dest)
-        return True
-    except Exception:
+def apply_patch_check(patch_text: str, repo_dir: Path | None) -> bool:
+    if not patch_text or not patch_text.strip() or repo_dir is None or not repo_dir.exists():
         return False
-
-
-def apply_patch_check(patch_text: str, repo_dir: Path) -> bool:
-    """
-    Use `git apply --check` to verify the patch applies cleanly.
-    Returns True if it would apply without errors.
-    """
-    if not patch_text or not patch_text.strip():
-        return False
-    with tempfile.NamedTemporaryFile(
-        mode="w", suffix=".patch", delete=False, encoding="utf-8"
-    ) as tmp:
+    with tempfile.NamedTemporaryFile(mode="w", suffix=".patch", delete=False, encoding="utf-8") as tmp:
         tmp.write(patch_text)
         tmp_path = tmp.name
     try:
-        result = subprocess.run(
+        res = subprocess.run(
             ["git", "apply", "--check", tmp_path],
             cwd=str(repo_dir),
             capture_output=True,
             text=True,
         )
-        return result.returncode == 0
+        return res.returncode == 0
     except Exception:
         return False
     finally:
         Path(tmp_path).unlink(missing_ok=True)
 
 
-def evaluate_with_git_apply(trace: dict, instance_meta: dict, clone_cache: dict, persistent_cache_root: Path | None = None) -> bool:
+def run_swebench_docker_batch(
+    run_id_tag: str,
+    preds_list: list[dict],
+    dataset_name: str,
+    split: str,
+    timeout_sec: int,
+    max_workers: int,
+    report_dir: Path,
+) -> dict[str, tuple[bool, str]]:
     """
-    Reuse cached repo (or clone), checkout base commit, check if patch applies cleanly.
-    Returns True (applies cleanly) / False.
+    Execute `swebench.harness.run_evaluation` for one batch of unique instance_ids.
+    Returns {instance_id: (resolved_bool, status_str)}.
     """
-    repo        = instance_meta.get("repo", "")
-    base_commit = instance_meta.get("base_commit", "HEAD")
-    patch_text  = trace.get("patch_diff", "")
-
-    if not patch_text.strip():
-        return False
-
-    cache_key = f"{repo}@{base_commit}"
-    if cache_key not in clone_cache:
-        if persistent_cache_root is not None:
-            safe_name = f"{repo.replace('/', '__')}__{base_commit[:10]}"
-            cached_dir = persistent_cache_root / safe_name
-            if (cached_dir / ".swebench_ready").exists():
-                clone_cache[cache_key] = cached_dir
-        if cache_key not in clone_cache:
-            tmp_dir = Path(tempfile.mkdtemp(prefix="swebench_clone_"))
-            success = clone_repo(repo, base_commit, tmp_dir)
-            clone_cache[cache_key] = tmp_dir if success else None
-
-    repo_dir = clone_cache.get(cache_key)
-    if repo_dir is None:
-        return trace.get("patch_valid_syntax", False)
-
-    return apply_patch_check(patch_text, repo_dir)
-
-
-# ── Docker-based evaluation (official SWE-bench harness) ─────────────────────
-
-def evaluate_with_docker(traces_for_instance: list[dict], instance_meta: dict, cfg: dict) -> dict[str, bool]:
-    """
-    Writes a predictions file and calls swebench.harness.run_evaluation.
-    Returns a mapping {run_key: resolved}.
-
-    `traces_for_instance` is all traces for one instance_id.
-    """
-    try:
-        from swebench.harness.run_evaluation import run_evaluation  # noqa: F401
-    except ImportError:
-        console.print("[yellow]⚠ swebench package not installed. "
-                      "Falling back to git-apply mode.[/yellow]")
+    if not preds_list:
         return {}
 
-    import tempfile
-    import uuid
+    report_dir.mkdir(parents=True, exist_ok=True)
+    pred_file = report_dir / f"preds_{run_id_tag}.json"
+    pred_file.write_text(json.dumps(preds_list, indent=2), encoding="utf-8")
 
-    iid          = instance_meta["instance_id"]
-    timeout      = cfg["evaluation"]["docker_timeout_sec"]
-    run_id_local = str(uuid.uuid4())[:8]
+    instance_ids = [p["instance_id"] for p in preds_list]
+    model_dir = preds_list[0]["model_name_or_path"].replace("/", "__")
 
-    predictions = {}
-    for trace in traces_for_instance:
-        key = f"{iid}__{trace['temperature']}__{trace['run_id']:02d}"
-        predictions[key] = {
-            "instance_id": iid,
-            "model_patch": trace.get("patch_diff", ""),
-            "model_name_or_path": "study_agent",
+    # Check already completed reports in logs/run_evaluation/<run_id_tag>/<model_dir>/<iid>/report.json
+    log_root = REPO_ROOT / "logs" / "run_evaluation" / run_id_tag / model_dir
+    pending_ids = []
+    results: dict[str, tuple[bool, str]] = {}
+    for iid in instance_ids:
+        rep_path = log_root / iid / "report.json"
+        if rep_path.exists():
+            try:
+                rep = json.loads(rep_path.read_text(encoding="utf-8"))
+                resolved = bool(rep.get(iid, {}).get("resolved", False))
+                results[iid] = (resolved, "resolved" if resolved else "failed")
+                continue
+            except Exception:
+                pass
+        pending_ids.append(iid)
+
+    if pending_ids:
+        # Pre-pull needed images cleanly via docker CLI without inherited proxy env vars
+        clean_env = {
+            k: v for k, v in os.environ.items()
+            if k.lower() not in ("http_proxy", "https_proxy", "all_proxy")
         }
+        eval_ds_path = Path(dataset_name)
+        if eval_ds_path.exists():
+            ds_map = {r["instance_id"]: r for r in json.loads(eval_ds_path.read_text(encoding="utf-8"))}
+            for iid in pending_ids:
+                img = (ds_map.get(iid) or {}).get("image")
+                if img:
+                    chk = subprocess.run(["docker", "image", "inspect", img], env=clean_env, capture_output=True)
+                    if chk.returncode != 0:
+                        console.print(f"[dim]Pulling Docker image {img}...[/dim]")
+                        subprocess.run(["docker", "pull", img], env=clean_env)
 
-    with tempfile.TemporaryDirectory() as tmp:
-        pred_file = Path(tmp) / "predictions.json"
-        with open(pred_file, "w") as f:
-            json.dump(predictions, f)
+        # Run swebench inside a wrapper that forces LF (\n) for .sh/.diff/.patch on Windows
+        runner_code = (
+            "import json, sys; from pathlib import Path; "
+            "_orig = Path.write_text; "
+            "Path.write_text = lambda s, d, encoding=None, errors=None, newline=None: "
+            "_orig(s, d, encoding=encoding or 'utf-8', errors=errors, newline=('\\n' if (newline is None and s.suffix in ('.sh','.diff','.patch')) else newline)); "
+            "from swebench.harness.run_evaluation import main; "
+            "main(dataset_name=sys.argv[1], split=sys.argv[2], instance_ids=json.loads(sys.argv[3]), "
+            "predictions_path=sys.argv[4], max_workers=int(sys.argv[5]), open_file_limit=4096, "
+            "run_id=sys.argv[6], timeout=int(sys.argv[7]), rewrite_reports=False, modal=False, report_dir=sys.argv[8])"
+        )
+        cmd = [
+            sys.executable, "-c", runner_code,
+            dataset_name, split, json.dumps(pending_ids),
+            str(pred_file), str(max_workers), run_id_tag, str(timeout_sec), str(report_dir),
+        ]
+        console.print(f"[cyan]Docker eval batch '{run_id_tag}': {len(pending_ids)} instance(s)...[/cyan]")
+        proc = subprocess.run(cmd, cwd=str(REPO_ROOT), env=clean_env, text=True)
+        if proc.returncode != 0:
+            console.print(f"[yellow]⚠ swebench batch '{run_id_tag}' exited with code {proc.returncode}[/yellow]")
 
-        log_dir = Path(tmp) / "logs"
-        log_dir.mkdir()
+        for iid in pending_ids:
+            rep_path = log_root / iid / "report.json"
+            if rep_path.exists():
+                try:
+                    rep = json.loads(rep_path.read_text(encoding="utf-8"))
+                    resolved = bool(rep.get(iid, {}).get("resolved", False))
+                    results[iid] = (resolved, "resolved" if resolved else "failed")
+                except Exception:
+                    results[iid] = (False, "report_parse_error")
+            else:
+                results[iid] = (False, "eval_error")
 
-        try:
-            result = subprocess.run(
-                [
-                    sys.executable, "-m", "swebench.harness.run_evaluation",
-                    "--dataset_name",    "princeton-nlp/SWE-bench_Verified",
-                    "--predictions_path", str(pred_file),
-                    "--max_workers",     "1",
-                    "--run_id",          run_id_local,
-                    "--timeout",         str(timeout),
-                ],
-                capture_output=True, text=True, timeout=timeout + 60,
-            )
-            # Parse output for resolved status
-            resolved_map: dict[str, bool] = {}
-            for line in result.stdout.splitlines():
-                for key in predictions:
-                    if key in line:
-                        resolved_map[key] = "resolved" in line.lower()
-            return resolved_map
-        except Exception as exc:
-            console.print(f"[red]Docker evaluation failed: {exc}[/red]")
-            return {}
-
-
-# ── Load all traces ───────────────────────────────────────────────────────────
-
-def load_traces(raw_dir: Path) -> list[dict]:
-    traces = []
-    for f in sorted(raw_dir.glob("*.json")):
-        try:
-            with open(f, encoding="utf-8") as fh:
-                traces.append(json.load(fh))
-        except Exception as exc:
-            console.print(f"[yellow]⚠ Skipping {f.name}: {exc}[/yellow]")
-    return traces
-
-
-def load_instance_meta(sample_file: Path) -> dict[str, dict]:
-    """Return mapping instance_id → instance metadata dict."""
-    if not sample_file.exists():
-        return {}
-    with open(sample_file, encoding="utf-8") as f:
-        meta = json.load(f)
-    return {inst["instance_id"]: inst for inst in meta.get("instances", [])}
-
-
-# ── Main ──────────────────────────────────────────────────────────────────────
-
-CSV_FIELDS = [
-    "instance_id", "perturbation", "run_id", "temperature", "seed",
-    "prompt_tokens", "completion_tokens", "latency_sec",
-    "patch_valid_syntax", "resolved", "error",
-]
+    return results
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Evaluate generated patches")
+    parser = argparse.ArgumentParser(description="Evaluate agent patches via git apply + Docker swebench")
     parser.add_argument("--config", default=str(CONFIG_PATH))
-    parser.add_argument("--traces-dir", default=None, help="Override raw traces directory")
-    parser.add_argument("--out-csv", default=None, help="Override output CSV path")
+    parser.add_argument("--traces-dir", default=None)
+    parser.add_argument("--out-csv", default=None)
+    parser.add_argument("--run-prefix", default="agent")
+    parser.add_argument("--dataset-name", default=str(REPO_ROOT / "data" / "swebench_verified_50_eval.json"))
+    parser.add_argument("--docker", dest="use_docker", action="store_true", default=None)
+    parser.add_argument("--no-docker", dest="use_docker", action="store_false")
+    parser.add_argument("--docker-workers", type=int, default=None)
     args = parser.parse_args()
 
-    cfg         = load_config(Path(args.config))
-    p_cfg       = cfg["paths"]
-    eval_cfg    = cfg["evaluation"]
-    use_docker  = eval_cfg["use_docker"]
+    cfg = load_config(Path(args.config))
+    eval_cfg = cfg["evaluation"]
+    use_docker = eval_cfg["use_docker"] if args.use_docker is None else args.use_docker
+    docker_workers = args.docker_workers or int(eval_cfg.get("docker_max_workers", 2))
+    docker_timeout = int(eval_cfg.get("docker_timeout_sec", 600))
 
-    raw_dir     = Path(args.traces_dir) if args.traces_dir else (REPO_ROOT / p_cfg["raw_traces"])
-    sample_file = REPO_ROOT / cfg["dataset"]["sample_file"]
-    out_csv     = Path(args.out_csv) if args.out_csv else (REPO_ROOT / p_cfg["summary_pilot"])
+    raw_dir = Path(args.traces_dir) if args.traces_dir else (REPO_ROOT / cfg["paths"]["raw_traces"])
+    out_csv = Path(args.out_csv) if args.out_csv else (REPO_ROOT / cfg["paths"]["summary_final"])
     out_csv.parent.mkdir(parents=True, exist_ok=True)
-    persistent_cache_root = REPO_ROOT / "data" / "repos_cache"
 
-    traces        = load_traces(raw_dir)
-    instance_meta = load_instance_meta(sample_file)
+    with open(REPO_ROOT / cfg["dataset"]["sample_file"], encoding="utf-8") as f:
+        inst_meta = {x["instance_id"]: x for x in json.load(f)["instances"]}
 
-    if not traces:
-        console.print(f"[red]✗ No trace files found in {raw_dir}.\n"
-                      "Run  python src/2_run_agent_pilot.py  first.[/red]")
+    trace_files = sorted(raw_dir.glob("*.json"))
+    if not trace_files:
+        console.print(f"[red]No trace JSON files found in {raw_dir}[/red]")
         sys.exit(1)
 
-    console.print(f"[bold blue]Loaded {len(traces)} trace(s) from {raw_dir}[/bold blue]")
-    console.print(f"[bold]Evaluation mode:[/bold] {'Docker (SWE-bench harness)' if use_docker else 'git apply --check'}\n")
+    traces = [json.loads(tf.read_text(encoding="utf-8")) for tf in trace_files]
+    cache_dir = REPO_ROOT / "data" / "repos_cache"
+    repo_dirs: dict[str, Path | None] = {}
 
-    # Group traces by instance_id for Docker mode
-    from collections import defaultdict
-    by_instance: dict[str, list[dict]] = defaultdict(list)
-    for t in traces:
-        by_instance[t["instance_id"]].append(t)
+    console.print(f"[bold blue]Loaded {len(traces)} traces from {raw_dir}[/bold blue]")
+    console.print(f"[bold]Docker SWE-bench evaluation:[/bold] {use_docker}\n")
 
-    rows        = []
-    clone_cache: dict[str, Path | None] = {}   # repo@commit → cloned path
+    # Step 1: Verify git apply --check for every trace
+    applied_flags: list[bool] = []
+    with Progress(SpinnerColumn(), TextColumn("{task.description}"), BarColumn(), MofNCompleteColumn(), console=console) as prog:
+        task = prog.add_task("Checking git apply --check...", total=len(traces))
+        for tr in traces:
+            iid = tr["instance_id"]
+            if iid not in repo_dirs:
+                meta = inst_meta.get(iid, {})
+                repo_dirs[iid] = ensure_repo_checkout(meta["repo"], meta["base_commit"], cache_dir) if meta else None
+            ok = apply_patch_check(tr.get("patch_diff", ""), repo_dirs[iid])
+            applied_flags.append(ok)
+            prog.update(task, description=f"[cyan]{iid}[/cyan]")
+            prog.advance(task)
 
-    with Progress(
-        SpinnerColumn(),
-        TextColumn("[progress.description]{task.description}"),
-        BarColumn(),
-        MofNCompleteColumn(),
-        console=console,
-    ) as progress:
-        task = progress.add_task("Evaluating patches...", total=len(traces))
+    # Step 2: Group applicable patches into unique-instance batches for Docker swebench
+    docker_status: dict[tuple[str, str, float, int], tuple[bool, str]] = {}
+    if use_docker:
+        batches: dict[str, list[tuple[tuple[str, str, float, int], dict]]] = defaultdict(list)
+        for tr, ok in zip(traces, applied_flags):
+            iid = tr["instance_id"]
+            pert = tr.get("perturbation", "original")
+            temp = float(tr["temperature"])
+            rid = int(tr["run_id"])
+            key = (iid, pert, temp, rid)
+            if not ok:
+                docker_status[key] = (False, "not_applied")
+                continue
+            t_tag = str(temp).replace(".", "p")
+            batch_id = f"{args.run_prefix}_{pert}_T{t_tag}_r{rid:02d}"
+            pred = {
+                "instance_id": iid,
+                "model_patch": tr["patch_diff"],
+                "model_name_or_path": "swebench_study_agent",
+            }
+            batches[batch_id].append((key, pred))
 
-        # Docker mode: batch per instance
-        docker_results: dict[str, bool] = {}
+        report_dir = REPO_ROOT / "results" / "swebench_reports"
+        for batch_id, items in sorted(batches.items()):
+            preds_list = [p for _, p in items]
+            batch_res = run_swebench_docker_batch(
+                run_id_tag=batch_id,
+                preds_list=preds_list,
+                dataset_name=args.dataset_name,
+                split=cfg["dataset"]["split"],
+                timeout_sec=docker_timeout,
+                max_workers=docker_workers,
+                report_dir=report_dir,
+            )
+            for key, pred in items:
+                iid = pred["instance_id"]
+                docker_status[key] = batch_res.get(iid, (False, "eval_error"))
+
+    # Step 3: Write CSV
+    rows = []
+    for tr, ok in zip(traces, applied_flags):
+        iid = tr["instance_id"]
+        pert = tr.get("perturbation", "original")
+        temp = float(tr["temperature"])
+        rid = int(tr["run_id"])
+        key = (iid, pert, temp, rid)
         if use_docker:
-            for iid, itraces in by_instance.items():
-                meta = instance_meta.get(iid, {"instance_id": iid})
-                docker_results.update(evaluate_with_docker(itraces, meta, cfg))
+            resolved, dstat = docker_status.get(key, (False, "not_evaluated"))
+        else:
+            resolved, dstat = False, ("docker_disabled_applied" if ok else "not_applied")
 
-        for trace in traces:
-            iid  = trace["instance_id"]
-            temp = trace["temperature"]
-            rid  = trace["run_id"]
-            meta = instance_meta.get(iid, {"instance_id": iid})
+        rows.append({
+            "instance_id": iid,
+            "perturbation": pert,
+            "backend": tr.get("backend", ""),
+            "model": tr.get("model", ""),
+            "run_id": rid,
+            "temperature": temp,
+            "seed": tr.get("seed", -1),
+            "turns_used": tr.get("turns_used", 1),
+            "prompt_tokens": tr.get("prompt_tokens", -1),
+            "completion_tokens": tr.get("completion_tokens", -1),
+            "thoughts_tokens": tr.get("thoughts_tokens", 0),
+            "latency_sec": tr.get("latency_sec", -1.0),
+            "truncated_turns": tr.get("truncated_turns", int(bool(tr.get("truncated", False)))),
+            "any_truncated": bool(tr.get("any_truncated", tr.get("truncated", False))),
+            "patch_valid_syntax": bool(tr.get("patch_valid_syntax", False)),
+            "patch_applied": bool(ok),
+            "resolved": bool(resolved),
+            "docker_eval_status": dstat,
+            "error": tr.get("error") or "",
+        })
 
-            progress.update(task, description=f"[cyan]{iid}[/cyan] temp={temp} run={rid}")
-
-            resolved = False
-            try:
-                if use_docker:
-                    key      = f"{iid}__{temp}__{rid:02d}"
-                    resolved = docker_results.get(key, False)
-                else:
-                    resolved = evaluate_with_git_apply(trace, meta, clone_cache, persistent_cache_root)
-            except Exception:
-                console.print(f"\n[red]Error evaluating {iid} temp={temp} run={rid}[/red]")
-                console.print(traceback.format_exc())
-
-            rows.append({
-                "instance_id":        iid,
-                "perturbation":       trace.get("perturbation", "original"),
-                "run_id":             rid,
-                "temperature":        temp,
-                "seed":               trace.get("seed", -1),
-                "prompt_tokens":      trace.get("prompt_tokens", -1),
-                "completion_tokens":  trace.get("completion_tokens", -1),
-                "latency_sec":        trace.get("latency_sec", -1.0),
-                "patch_valid_syntax": trace.get("patch_valid_syntax", False),
-                "resolved":           resolved,
-                "error":              trace.get("error", ""),
-            })
-            progress.advance(task)
-
-    # Write CSV
     with open(out_csv, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=CSV_FIELDS)
         writer.writeheader()
         writer.writerows(rows)
 
-    console.print(f"\n[bold green]✓ Summary saved → {out_csv}[/bold green]")
-
-    # Print quick summary table
-    n_resolved = sum(1 for r in rows if r["resolved"])
-    table = Table(title="Evaluation Summary", show_lines=True)
-    table.add_column("instance_id", style="cyan")
-    table.add_column("temp", justify="center")
-    table.add_column("run", justify="center")
-    table.add_column("valid_diff", justify="center")
-    table.add_column("resolved", justify="center")
-    for r in rows:
-        table.add_row(
-            r["instance_id"],
-            str(r["temperature"]),
-            str(r["run_id"]),
-            "✓" if r["patch_valid_syntax"] else "✗",
-            "[green]✓[/green]" if r["resolved"] else "[red]✗[/red]",
-        )
-    console.print(table)
-    console.print(f"\nTotal resolved: [bold]{n_resolved}/{len(rows)}[/bold] "
-                  f"({100*n_resolved/len(rows):.1f}%)")
-
-    # Cleanup only temporary cloned repos (never delete persistent_cache_root)
-    import shutil
-    for path in clone_cache.values():
-        if path and path.exists() and (persistent_cache_root is None or persistent_cache_root not in path.parents):
-            try:
-                shutil.rmtree(path, ignore_errors=True)
-            except Exception:
-                pass
+    n_syn = sum(r["patch_valid_syntax"] for r in rows)
+    n_app = sum(r["patch_applied"] for r in rows)
+    n_res = sum(r["resolved"] for r in rows)
+    t = Table(title=f"Evaluation Summary ({out_csv.name})")
+    t.add_column("Metric")
+    t.add_column("Count", justify="right")
+    t.add_column("Rate", justify="right")
+    t.add_row("Total runs", str(len(rows)), "100.0%")
+    t.add_row("Valid syntax", str(n_syn), f"{100*n_syn/len(rows):.1f}%")
+    t.add_row("Applied (git apply --check)", str(n_app), f"{100*n_app/len(rows):.1f}%")
+    t.add_row("Resolved (Docker tests)", str(n_res), f"{100*n_res/len(rows):.1f}%")
+    console.print(t)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,13 @@
+diff --git a/lib/matplotlib/figure.py b/lib/matplotlib/figure.py
+--- a/lib/matplotlib/figure.py
++++ b/lib/matplotlib/figure.py
+@@ -1587,6 +1587,9 @@
+         for ax in self.axes:
+             if ax.get_visible():
+                 bbox_artists.extend(ax.get_default_bbox_extra_artists())
++        for subfig in self.subfigs:
++            if subfig.get_visible():
++                bbox_artists.extend(subfig.get_default_bbox_extra_artists())
+         return bbox_artists
+ 
+     def get_tightbbox(self, renderer, bbox_extra_artists=None):

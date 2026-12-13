@@ -1,0 +1,48 @@
+2026-12-13 02:14:34,230 - INFO - Creating container for pydata__xarray-3677...
+2026-12-13 02:14:35,752 - INFO - Container for pydata__xarray-3677 created: d83e2f34bb0c51f4724b93d53623bf1c6a66e1088ba47b1ebb76de1b8b1ef8f3
+2026-12-13 02:14:37,360 - INFO - Container for pydata__xarray-3677 started: d83e2f34bb0c51f4724b93d53623bf1c6a66e1088ba47b1ebb76de1b8b1ef8f3
+2026-12-13 02:14:37,360 - INFO - Intermediate patch for pydata__xarray-3677 written to logs\run_evaluation\p3_reorder_T0p0_r03\swebench_study_agent\pydata__xarray-3677\patch.diff, now applying to container...
+2026-12-13 02:14:37,593 - INFO - >>>>> Applied Patch:
+Checking patch xarray/core/merge.py...
+Applied patch xarray/core/merge.py cleanly.
+
+2026-12-13 02:14:37,767 - INFO - Git diff before:
+diff --git a/xarray/core/merge.py b/xarray/core/merge.py
+index 10c7804d..a59cac28 100644
+--- a/xarray/core/merge.py
++++ b/xarray/core/merge.py
+@@ -809,6 +809,9 @@ def dataset_merge_method(
+     # method due for backwards compatibility
+     # TODO: consider deprecating it?
+ 
++    if isinstance(other, DataArray):
++        other = other.to_dataset()
++
+     if isinstance(overwrite_vars, Iterable) and not isinstance(overwrite_vars, str):
+         overwrite_vars = set(overwrite_vars)
+     else:
+2026-12-13 02:14:37,768 - INFO - Eval script for pydata__xarray-3677 written to logs\run_evaluation\p3_reorder_T0p0_r03\swebench_study_agent\pydata__xarray-3677\eval.sh; copying to container...
+2026-12-13 02:14:51,634 - INFO - Test runtime: 13.76 seconds
+2026-12-13 02:14:51,636 - INFO - Test output for pydata__xarray-3677 written to logs\run_evaluation\p3_reorder_T0p0_r03\swebench_study_agent\pydata__xarray-3677\test_output.txt
+2026-12-13 02:14:51,733 - INFO - Git diff after:
+diff --git a/xarray/core/merge.py b/xarray/core/merge.py
+index 10c7804d..a59cac28 100644
+--- a/xarray/core/merge.py
++++ b/xarray/core/merge.py
+@@ -809,6 +809,9 @@ def dataset_merge_method(
+     # method due for backwards compatibility
+     # TODO: consider deprecating it?
+ 
++    if isinstance(other, DataArray):
++        other = other.to_dataset()
++
+     if isinstance(overwrite_vars, Iterable) and not isinstance(overwrite_vars, str):
+         overwrite_vars = set(overwrite_vars)
+     else:
+2026-12-13 02:14:51,733 - INFO - Grading answer for pydata__xarray-3677...
+2026-12-13 02:14:51,751 - INFO - report: {'pydata__xarray-3677': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['xarray/tests/test_merge.py::TestMergeMethod::test_merge_dataarray']}, 'PASS_TO_PASS': {'success': ['xarray/tests/test_merge.py::TestMergeInternals::test_broadcast_dimension_size', 'xarray/tests/test_merge.py::TestMergeFunction::test_merge_arrays', 'xarray/tests/test_merge.py::TestMergeFunction::test_merge_datasets', 'xarray/tests/test_merge.py::TestMergeFunction::test_merge_dataarray_unnamed', 'xarray/tests/test_merge.py::TestMergeFunction::test_merge_dicts_simple', 'xarray/tests/test_merge.py::TestMergeFunction::test_merge_dicts_dims', 'xarray/tests/test_merge.py::TestMergeFunction::test_merge_error', 'xarray/tests/test_merge.py::TestMergeFunction::test_merge_alignment_error', 'xarray/tests/test_merge.py::TestMergeFunction::test_merge_wrong_input_error', 'xarray/tests/test_merge.py::TestMergeFunction::test_merge_no_conflicts_single_var', 'xarray/tests/test_merge.py::TestMergeFunction::test_merge_no_conflicts_multi_var', 'xarray/tests/test_merge.py::TestMergeFunction::test_merge_no_conflicts_preserve_attrs', 'xarray/tests/test_merge.py::TestMergeFunction::test_merge_no_conflicts_broadcast'], 'failure': ['xarray/tests/test_merge.py::TestMergeMethod::test_merge', 'xarray/tests/test_merge.py::TestMergeMethod::test_merge_broadcast_equals', 'xarray/tests/test_merge.py::TestMergeMethod::test_merge_compat', 'xarray/tests/test_merge.py::TestMergeMethod::test_merge_auto_align', 'xarray/tests/test_merge.py::TestMergeMethod::test_merge_fill_value[fill_value0]', 'xarray/tests/test_merge.py::TestMergeMethod::test_merge_fill_value[2]', 'xarray/tests/test_merge.py::TestMergeMethod::test_merge_fill_value[2.0]', 'xarray/tests/test_merge.py::TestMergeMethod::test_merge_no_conflicts']}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for pydata__xarray-3677: resolved: False
+2026-12-13 02:14:51,752 - INFO - Attempting to stop container sweb.eval.pydata__xarray-3677.p3_reorder_T0p0_r03...
+2026-12-13 02:15:08,267 - INFO - Container sweb.eval.pydata__xarray-3677.p3_reorder_T0p0_r03 stopped successfully.
+2026-12-13 02:15:08,267 - INFO - Attempting to remove container sweb.eval.pydata__xarray-3677.p3_reorder_T0p0_r03...
+2026-12-13 02:15:09,223 - INFO - Container sweb.eval.pydata__xarray-3677.p3_reorder_T0p0_r03 removed successfully.

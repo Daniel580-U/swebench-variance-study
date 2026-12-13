@@ -1,0 +1,52 @@
+{
+  "instance_id": "sympy__sympy-23950",
+  "perturbation": "paraphrase",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 19115,
+  "completion_tokens": 183,
+  "thoughts_tokens": 0,
+  "latency_sec": 2.6096,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "def as_set"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"def as_set\"}, \"id\": \"call_16757452707502954026\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3t39EAIWQPV1sXIP8eRrIA3KL8qwvZfeqYUY4lza1HFPS+2EExpao0vZjae3ANbYsTojHk4e6r6Z6eUZ/I0o0iQ04W2541x953YVRwQykCsyMjtwvlPa89e56EflSLUgW6p4LjcTdTHhsElhFQ/G9Imvj0RxxLOi6MKb5s8sHFRkjAVEYKp+SFmecZkEop02O0DqHDLY4bRvyfxDok=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"    def as_set(self):\\n        from sympy.sets.conditionset import ConditionSet\\n        return ConditionSet(self.args[0], self, self.args[1])\", \"file\": \"sympy/sets/contains.py\", \"search\": \"    def as_set(self):\\n        return self\"}]}, \"id\": \"call_12088867900832221833\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tpwaQ0Lo3iqGbIT8D3CQaVLkxS68y4BhAka/QRW1/yomAvrclOgb6/acGMa8/w1r/mtfPo7X34qjMpKhvZmoCIPKkdbZweveR4AfUS1pmI1QTs4Q1f2jPgWo914Mlv0B2NhP5CmPIRsOD3qvvzYpyywtMV88Hz20dHn0+PPWMHnsbuIa+UE2P4Ww18TqmMhqMxjeRtYK/lr6iG510=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"    def as_set(self):\\n        return self\", \"file\": \"sympy/sets/contains.py\", \"replace\": \"    def as_set(self):\\n        # TODO: support multivariables\\n        return self.args[1]\"}]}, \"id\": \"call_10150545895365111128\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vK4EUus6z5C7goqVHH8M6zDrZPVncZ+2fW6VYFbTZB3NFvdpN8lpN1U7df5HOr6xp0OZujFrq03DdCY3yBRuv3q2Afsd2gwC/piEKBepXFgHGSFRZDWxSeSQdya7VPs/TpOXZkyWoo4PbMBsM5BFGVrz5lH1Un1k8j/DWABkQG81HILNgJniPcjGltvWKBeUUrlGS7acoA2V4+MNg=\"}]"
+  ],
+  "error": null
+}

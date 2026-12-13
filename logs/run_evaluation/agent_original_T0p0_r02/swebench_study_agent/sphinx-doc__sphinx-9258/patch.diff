@@ -1,0 +1,37 @@
+diff --git a/tests/test_domain_py.py b/tests/test_domain_py.py
+--- a/tests/test_domain_py.py
++++ b/tests/test_domain_py.py
+@@ -923,7 +923,8 @@
+             "   :type age: int\n"
+             "   :param items: blah blah\n"
+             "   :type items: Tuple[str, ...]\n"
+-            "   :param Dict[str, str] params: blah blah\n")
++            "   :param Dict[str, str] params: blah blah\n"
++            "   :type text: bytes | str\n")
+     doctree = restructuredtext.parse(app, text)
+     print(doctree)
+ 
+@@ -940,6 +941,23 @@
+                                                         [nodes.list_item, nodes.paragraph],
+                                                         [nodes.list_item, nodes.paragraph],
+                                                         [nodes.list_item, nodes.paragraph])]))
++
++def test_info_field_list_piped_type(app):
++    text = (".. py:module:: example\n"
++            ".. py:class:: Class\n"
++            "\n"
++            "   :param text: a text\n"
++            "   :type text: bytes | str\n")
++    doctree = restructuredtext.parse(app, text)
++    assert_node(doctree[3][1][0][0][1][0][0][0],
++                ([addnodes.literal_strong, "text"],
++                 " (",
++                 [pending_xref, addnodes.literal_emphasis, "bytes"],
++                 [addnodes.literal_emphasis, " | "],
++                 [pending_xref, addnodes.literal_emphasis, "str"],
++                 ")",
++                 " -- ",
++                 "a text"))
+ 
+     # :param str name:
+     assert_node(doctree[3][1][0][0][1][0][0][0],

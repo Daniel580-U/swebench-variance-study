@@ -1,0 +1,51 @@
+{
+  "instance_id": "pytest-dev__pytest-6197",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 8331,
+  "completion_tokens": 189,
+  "thoughts_tokens": 0,
+  "latency_sec": 2.2634,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "__init__.py"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"__init__.py\"}, \"id\": \"call_828788446775940312\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vE3Bjv4IetRhHqcPOuPYh13INurtcc4513RogM3PZV8J7xCkJRcfbt++fnfrLxOBpjXCGsZASrmY3/yy+ojS6qGyWm7LNdPVxfmwScGa242gM9EV7N8al4RQa8DVTLVP69hHa/MbsQTjnlUztGcKJeTFkxJmiLFfi+DWHHqvbMhIKymr0KXSdxywGnlwthweEhGEp+RVPB9xuZUf0=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"src/_pytest/python.py\", \"search\": \"    if path.basename == \\\"__init__.py\\\":\\n        path, parent.config.getini(\\\"python_files\\\") + [\\\"__init__.py\\\"]\", \"replace\": \"    if path.basename == \\\"__init__.py\\\":\\n        return False\"}]}, \"id\": \"call_14426041979608811621\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3sIx30u/WRQn9dyaWxNNpNuP1SgVGtEGqBYAIhevXFRCsi0EioMwnQEQZJMSdugWZzKBZQOL4I8rw//Ms+qFACyWkAWai7vWj91Rh7/XJNOMkXkvL6THBjpFijhKfuhfwNbSdd+h+LB7JvRxdtcPtWANJ8fXrzT7Y0idiLeVyz5/j2FuZ6GDVoERD9BOMw5RVYCLi/kprxGOGVuCEE=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"    if path.basename == \\\"__init__.py\\\":\\n        return False\", \"search\": \"    if path.basename == \\\"__init__.py\\\":\\n            path, parent.config.getini(\\\"python_files\\\") + [\\\"__init__.py\\\"]\", \"file\": \"src/_pytest/python.py\"}]}, \"id\": \"call_8941642467369547024\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tDKn6Ltiosp2vj3rahl/+BIiWGqKZvAj2hlTb0cF4RbiKgVnMzBbLrsgeJExhGjox3t6W31E6mQ/mREUsXQF5J8uvrgikowo/VuP2o+QgOhqC4xLjKKXFFopPMoRvDHB3qkXkzHBSrRW8BNQT0ivLLnyJC/tHfJCn4sx/NSD/ZppzNTLiNTE0tvoN7gA94jenis5llrdMwj/zRX+M=\"}]"
+  ],
+  "error": null
+}

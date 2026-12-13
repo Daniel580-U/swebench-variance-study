@@ -1,0 +1,45 @@
+{
+  "instance_id": "pydata__xarray-4629",
+  "perturbation": "reorder",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 2,
+  "prompt_tokens": 9233,
+  "completion_tokens": 116,
+  "thoughts_tokens": 0,
+  "latency_sec": 1.7622,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/xarray/core/merge.py b/xarray/core/merge.py\n--- a/xarray/core/merge.py\n+++ b/xarray/core/merge.py\n@@ -501,7 +501,7 @@\n     if combine_attrs == \"drop\":\n         return {}\n     elif combine_attrs == \"override\":\n-        return variable_attrs[0]\n+        return dict(variable_attrs[0])\n     elif combine_attrs == \"no_conflicts\":\n         result = dict(variable_attrs[0])\n         for attrs in variable_attrs[1:]:\n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "read_file",
+      "finish_reason": "STOP",
+      "path": "xarray/core/merge.py",
+      "start_line": 495,
+      "end_line": 526
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"read_file\", \"args\": {\"end_line\": 526, \"path\": \"xarray/core/merge.py\", \"start_line\": 495}, \"id\": \"call_14903257086692638215\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3s3zyuIotaM43E4eAAV29BOQLiRrS2Gu74YhI4MXoCh0GXgezr84mdbSVD2npVi93aQ1IZmk8g2zlM9nh1ESakNJH85DUVjGTRkpSsODXHfLE250/r2wfsjRKuZEpv8vrUiKCHz257EpfJ1BsLYZncGLv3ZqVrKKHnB5Yqd03u4GUAl8BSNe4F3xoq9tyMaSOle2S7Msfew8ys4XZE=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"xarray/core/merge.py\", \"search\": \"    elif combine_attrs == \\\"override\\\":\\n        return variable_attrs[0]\", \"replace\": \"    elif combine_attrs == \\\"override\\\":\\n        return dict(variable_attrs[0])\"}]}, \"id\": \"call_9675917058694824046\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3ssVsHLrxXk9RyISHVAqGp+QWJGQzNAQyEQuhmXmXq5ZL0DSH7El/s3NiI/ti5eJe0ocduZJ3xZaFGjlSMoL2MKpMsMNEnKhC4SMVtrnlG2/P/DGP6ck9JsurlLz3zY8aaOtaA+FuFKKmHOVyYU5ewfS5XNRK0CwiizC9tH7iRmqBjlzjuvzuhUyrvRIF8GhVrFh+ziXy3rmwfuqlw=\"}]"
+  ],
+  "error": null
+}

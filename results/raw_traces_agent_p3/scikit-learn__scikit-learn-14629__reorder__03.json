@@ -1,0 +1,43 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-14629",
+  "perturbation": "reorder",
+  "backend": "gemini_native",
+  "run_id": 3,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 2,
+  "prompt_tokens": 12629,
+  "completion_tokens": 112,
+  "thoughts_tokens": 0,
+  "latency_sec": 1.3759,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/sklearn/multioutput.py b/sklearn/multioutput.py\n--- a/sklearn/multioutput.py\n+++ b/sklearn/multioutput.py\n@@ -120,6 +120,10 @@\n                 classes[i] if classes is not None else None,\n                 sample_weight, first_time) for i in range(y.shape[1]))\n         return self\n+\n+    @property\n+    def classes_(self):\n+        return [estimator.classes_ for estimator in self.estimators_]\n \n     def fit(self, X, y, sample_weight=None):\n         \"\"\" Fit the model to data.\n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "MultiOutputClassifier"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"MultiOutputClassifier\"}, \"id\": \"call_17874869378928587233\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3scAoVIES2qHUrHY4LDTrTrWwRg8gWk8n5PKI4eFSLeCP7gR0AnV6VX0nJE9ZVYyu2NYqTXDPuL9UAAFQOa1aCy1vNOZSlFnEgaqrVPglAuGczz+su9Cj3gkwtMb8aXtu6dq+ThpZOe721Lc4DFzI2Ohpv5Px6zW3Pps6P+VzH1NQyNsjCf7xBE2zBogTca2XKnhRp2YJpA97FwaY4=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"    @property\\n    def classes_(self):\\n        return [estimator.classes_ for estimator in self.estimators_]\\n\\n    def fit(self, X, y, sample_weight=None):\", \"file\": \"sklearn/multioutput.py\", \"search\": \"    def fit(self, X, y, sample_weight=None):\"}]}, \"id\": \"call_15326804937538550779\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3uJHQtOYbmHcCE9qJLiEtENi8oLdhBOGy8NjnfsGsA/wyZKFftSAQQSFw4Oi8rT7QUm7JakQ0hX29JrQRKsxKTrQHFa/KlE6XO8QCi5XlD/SwIxYo4f9N7D14R6j/rILhcEn20FJ8OSD3fDdCMvufLZ7IEXzGZRnVZiMhgo+eSLtkafHEuFmBlu+L83yv+wbJok0yu50TfVpLADEgE=\"}]"
+  ],
+  "error": null
+}

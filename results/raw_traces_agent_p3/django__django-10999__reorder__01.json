@@ -1,0 +1,43 @@
+{
+  "instance_id": "django__django-10999",
+  "perturbation": "reorder",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 2,
+  "prompt_tokens": 21157,
+  "completion_tokens": 299,
+  "thoughts_tokens": 0,
+  "latency_sec": 2.1723,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/django/utils/dateparse.py b/django/utils/dateparse.py\n--- a/django/utils/dateparse.py\n+++ b/django/utils/dateparse.py\n@@ -29,7 +29,7 @@\n standard_duration_re = re.compile(\n     r'^'\n     r'(?:(?P<days>-?\\d+) (days?, )?)?'\n-    r'((?:(?P<hours>-?\\d+):)(?=\\d+:\\d+))?'\n+    r'((?:(?P<hours>-?\\d+):)(?=-?\\d+:-?\\d+))?'\n     r'(?:(?P<minutes>-?\\d+):)?'\n     r'(?P<seconds>-?\\d+)'\n     r'(?:\\.(?P<microseconds>\\d{1,6})\\d{0,6})?'\n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "standard_duration_re"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"standard_duration_re\"}, \"id\": \"call_17811829839560354534\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tau4Dz18GGwjY+SVWV2CHQZjtJzhjLLD4pCuZ5zk02KE34lS66XfLZpmIbjQcvZaOoG3A4P7m8kvamPvWyWsOBB6YohTgbWCaPo2LnDodpETN0pKeWndNWwuDvMRlcrYWuIra1sI4XJo2ZjKaV40MB5nfBpN/s2+t6q0EewVgJIZzBq6aqo59iDMsiqWruLb21on5UrBl3aBZvVTU=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"django/utils/dateparse.py\", \"search\": \"standard_duration_re = re.compile(\\n    r'^'\\n    r'(?:(?P<days>-?\\\\d+) (days?, )?)?'\\n    r'((?:(?P<hours>-?\\\\d+):)(?=\\\\d+:\\\\d+))?'\\n    r'(?:(?P<minutes>-?\\\\d+):)?'\\n    r'(?P<seconds>-?\\\\d+)'\\n    r'(?:\\\\.(?P<microseconds>\\\\d{1,6})\\\\d{0,6})?'\\n    r'$'\\n)\", \"replace\": \"standard_duration_re = re.compile(\\n    r'^'\\n    r'(?:(?P<days>-?\\\\d+) (days?, )?)?'\\n    r'((?:(?P<hours>-?\\\\d+):)(?=-?\\\\d+:-?\\\\d+))?'\\n    r'(?:(?P<minutes>-?\\\\d+):)?'\\n    r'(?P<seconds>-?\\\\d+)'\\n    r'(?:\\\\.(?P<microseconds>\\\\d{1,6})\\\\d{0,6})?'\\n    r'$'\\n)\"}]}, \"id\": \"call_12796852496678699830\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vtFIZFoBaVI8G3ENiQH1QVGI1Jg/NJjQT8WCE39GmBHvBMMCT9FKp1x9s6U8s6wUIBBKfLdMX+Co4tNyQiNzSvg+1Qc4dP+UEKjESRxixpXU9O7XqTQq0jyfFCPfPfT999TToZ4kwQn5SycthH4Wus+Q7/nCty/DnveC4Wd47rRhnrwfxpYXln2XQbFKhy/l/Id4SNdpJuj7YOKKo=\"}]"
+  ],
+  "error": null
+}

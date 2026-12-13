@@ -1,0 +1,54 @@
+2026-12-13 01:08:12,192 - INFO - Creating container for sympy__sympy-24661...
+2026-12-13 01:08:13,886 - INFO - Container for sympy__sympy-24661 created: ff78ac7e459e17dbbdc8693e62e4d2ffae7a95e5b9b81256858a23df948a71cc
+2026-12-13 01:08:15,509 - INFO - Container for sympy__sympy-24661 started: ff78ac7e459e17dbbdc8693e62e4d2ffae7a95e5b9b81256858a23df948a71cc
+2026-12-13 01:08:15,510 - INFO - Intermediate patch for sympy__sympy-24661 written to logs\run_evaluation\p3_backtranslate_T0p0_r02\swebench_study_agent\sympy__sympy-24661\patch.diff, now applying to container...
+2026-12-13 01:08:16,042 - INFO - >>>>> Applied Patch:
+Checking patch sympy/parsing/sympy_parser.py...
+Applied patch sympy/parsing/sympy_parser.py cleanly.
+
+2026-12-13 01:08:16,826 - INFO - Git diff before:
+diff --git a/sympy/parsing/sympy_parser.py b/sympy/parsing/sympy_parser.py
+index 52711d1324..2fb8e755f3 100644
+--- a/sympy/parsing/sympy_parser.py
++++ b/sympy/parsing/sympy_parser.py
+@@ -1109,6 +1109,12 @@ class EvaluateFalseTransformer(ast.NodeTransformer):
+         ast.BitOr: 'Or',
+         ast.BitAnd: 'And',
+         ast.BitXor: 'Not',
++        ast.Eq: 'Eq',
++        ast.NotEq: 'Ne',
++        ast.Lt: 'Lt',
++        ast.LtE: 'Le',
++        ast.Gt: 'Gt',
++        ast.GtE: 'Ge',
+     }
+     functions = (
+         'Abs', 'im', 're', 'sign', 'arg', 'conjugate',
+2026-12-13 01:08:16,827 - INFO - Eval script for sympy__sympy-24661 written to logs\run_evaluation\p3_backtranslate_T0p0_r02\swebench_study_agent\sympy__sympy-24661\eval.sh; copying to container...
+2026-12-13 01:08:25,155 - INFO - Test runtime: 7.97 seconds
+2026-12-13 01:08:25,156 - INFO - Test output for sympy__sympy-24661 written to logs\run_evaluation\p3_backtranslate_T0p0_r02\swebench_study_agent\sympy__sympy-24661\test_output.txt
+2026-12-13 01:08:25,236 - INFO - Git diff after:
+diff --git a/sympy/parsing/sympy_parser.py b/sympy/parsing/sympy_parser.py
+index 52711d1324..2fb8e755f3 100644
+--- a/sympy/parsing/sympy_parser.py
++++ b/sympy/parsing/sympy_parser.py
+@@ -1109,6 +1109,12 @@ class EvaluateFalseTransformer(ast.NodeTransformer):
+         ast.BitOr: 'Or',
+         ast.BitAnd: 'And',
+         ast.BitXor: 'Not',
++        ast.Eq: 'Eq',
++        ast.NotEq: 'Ne',
++        ast.Lt: 'Lt',
++        ast.LtE: 'Le',
++        ast.Gt: 'Gt',
++        ast.GtE: 'Ge',
+     }
+     functions = (
+         'Abs', 'im', 're', 'sign', 'arg', 'conjugate',
+2026-12-13 01:08:25,237 - INFO - Grading answer for sympy__sympy-24661...
+2026-12-13 01:08:25,252 - INFO - report: {'sympy__sympy-24661': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_issue_24288']}, 'PASS_TO_PASS': {'success': ['test_sympy_parser', 'test_rationalize', 'test_factorial_fail', 'test_repeated_fail', 'test_repeated_dot_only', 'test_local_dict', 'test_local_dict_split_implmult', 'test_local_dict_symbol_to_fcn', 'test_global_dict', 'test_no_globals', 'test_issue_2515', 'test_issue_7663', 'test_recursive_evaluate_false_10560', 'test_function_evaluate_false', 'test_issue_10773', 'test_split_symbols', 'test_split_symbols_function', 'test_functional_exponent', 'test_match_parentheses_implicit_multiplication', 'test_convert_equals_signs', 'test_parse_function_issue_3539', 'test_split_symbols_numeric', 'test_unicode_names', 'test_python3_features', 'test_issue_19501', 'test_parsing_definitions', 'test_builtins'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sympy__sympy-24661: resolved: False
+2026-12-13 01:08:25,254 - INFO - Attempting to stop container sweb.eval.sympy__sympy-24661.p3_backtranslate_T0p0_r02...
+2026-12-13 01:08:41,762 - INFO - Container sweb.eval.sympy__sympy-24661.p3_backtranslate_T0p0_r02 stopped successfully.
+2026-12-13 01:08:41,762 - INFO - Attempting to remove container sweb.eval.sympy__sympy-24661.p3_backtranslate_T0p0_r02...
+2026-12-13 01:08:42,782 - INFO - Container sweb.eval.sympy__sympy-24661.p3_backtranslate_T0p0_r02 removed successfully.

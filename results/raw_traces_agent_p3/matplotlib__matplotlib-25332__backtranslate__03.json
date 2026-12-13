@@ -1,0 +1,52 @@
+{
+  "instance_id": "matplotlib__matplotlib-25332",
+  "perturbation": "backtranslate",
+  "backend": "gemini_native",
+  "run_id": 3,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 16521,
+  "completion_tokens": 615,
+  "thoughts_tokens": 0,
+  "latency_sec": 3.7142,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "align_xlabels"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 3,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"align_xlabels\"}, \"id\": \"call_2535569669753379568\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vNsQ3O8KFaLT95JmIaPK8sFOIicmK08n8vmLrGR3viWBrPFH8gLZt21acAj3FXW5qN/G4s4CvXD0MjyD3aO16v0xPb9I/BVPFHWp5rg9GhsUG+uH7g1Sz9/p74SMvraJbZJM7+189Ts0RTde7CIQdaJ1AO2oB0BP85A6BTrsiDIRV96LAnmE6gCnW2hdf7WbtibarXB9sowrD/gjQ=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"lib/matplotlib/figure.py\", \"search\": \"        self._align_label_groups = {\\n            'x': cbook.Grouper(),\\n            'y': cbook.Grouper(),\\n        }\", \"replace\": \"        self._align_label_groups = {'x': [], 'y': []}\"}, {\"file\": \"lib/matplotlib/figure.py\", \"replace\": \"        self._align_label_groups = {'x': cbook.Grouper(), 'y': cbook.Grouper()}\", \"search\": \"        self._align_label_groups = {'x': [], 'y': []}\"}, {\"replace\": \"    def __getstate__(self):\\n        state = super().__getstate__()\\n        state['_align_label_groups'] = {\\n            'x': [list(group) for group in self._align_label_groups['x']],\\n            'y': [list(group) for group in self._align_label_groups['y']],\\n        }\\n        return state\\n\\n    def __setstate__(self, state):\\n        super().__setstate__(state)\\n        groups = state.get('_align_label_groups', {'x': [], 'y': []})\\n        self._align_label_groups = {\\n            'x': cbook.Grouper(*groups['x']),\\n            'y': cbook.Grouper(*groups['y']),\\n        }\", \"search\": \"    def __getstate__(self):\\n        state = super().__getstate__()\\n        return state\", \"file\": \"lib/matplotlib/figure.py\"}]}, \"id\": \"call_8030741844170193295\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vvm9reswIMqbAWgDjNpDKqUKgqA8g7E4+d3h+yz4RsGBtgYEncxKfj3tctWDXpyWbQMuWzOBQSrxzLxBTsEDERN5ToYEfgy2dPHbachAGNM2u/7WSNdG3OS3bO+fd2tZtU+RxbCo1vO/TunhXCBZg0jPwRtWpbiKlajCA+bZ2DSlOKBQL3JxRx0jmgb0AYrZzT6IM7N2sxPh8YaAk=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"    def __getstate__(self):\\n        state = super().__getstate__()\\n        state['_align_label_groups'] = {\\n            'x': [list(group) for group in self._align_label_groups['x']],\\n            'y': [list(group) for group in self._align_label_groups['y']],\\n        }\\n        return state\\n\\n    def __setstate__(self, state):\\n        super().__setstate__(state)\\n        groups = state.get('_align_label_groups', {'x': [], 'y': []})\\n        self._align_label_groups = {\\n            'x': cbook.Grouper(*groups['x']),\\n            'y': cbook.Grouper(*groups['y']),\\n        }\", \"file\": \"lib/matplotlib/figure.py\", \"search\": \"    def __getstate__(self):\\n        state = super().__getstate__()\\n        return state\"}]}, \"id\": \"call_15724490828544776442\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3s4xuYeKXmpL16HSEQZOR19Nn3Gw7ONex7BBCDv/5xZKej+HDlXFEN0XcnycMOl8ldntuSVrhxM2+3GZrFU15SggRET0bNIf78iXlpm+voa8YreDVH+lC6L1gGdm4RMuOvMpkMEQvG5+b82bXEXdODU5NK/ymXGANtCuDmHU7gc3OqvghWkXcZR7xWcqbdeW8msOPF8v9FJKXF6GKs=\"}]"
+  ],
+  "error": null
+}

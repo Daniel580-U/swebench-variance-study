@@ -1,0 +1,18 @@
+diff --git a/xarray/core/merge.py b/xarray/core/merge.py
+--- a/xarray/core/merge.py
++++ b/xarray/core/merge.py
+@@ -814,10 +814,13 @@
+     else:
+         overwrite_vars = {overwrite_vars}
+ 
++    if isinstance(other, DataArray):
++        other = other.to_dataset()
++
+     if not overwrite_vars:
+         objs = [dataset, other]
+         priority_arg = None
+-    elif overwrite_vars == set(other):
++    elif overwrite_vars == set(other) or isinstance(other, DataArray):
+         objs = [dataset, other]
+         priority_arg = 1
+     else:

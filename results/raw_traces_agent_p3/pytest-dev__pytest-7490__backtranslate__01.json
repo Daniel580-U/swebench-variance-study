@@ -1,0 +1,52 @@
+{
+  "instance_id": "pytest-dev__pytest-7490",
+  "perturbation": "backtranslate",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 7038,
+  "completion_tokens": 975,
+  "thoughts_tokens": 0,
+  "latency_sec": 3.867,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "add_marker"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"add_marker\"}, \"id\": \"call_13842510573706961764\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3u4LY8XVvquO7h2yd+Wg3GnRSQ+4q3/+UaT9z5ZxvXRl30WMRIpvEu1PQl/n9IMH3F/Rc2LatTquUsL52622bqf/gwS9CM4mGoXMo/nvnpV6yUaCvsrgMCsWuD6qfuTi9BfyrGWL+B+RebEcSycIvns0h3fnoRRLZLQ0tic0tAfyd1dkDWJ9ojHm3iwJBkQ2Be26GgDDAeMMRXtijY=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"    def add_marker(self, marker: Union[str, MarkDecorator], append: bool = True) -> None:\\n        from _pytest.mark import MARK_GEN\\n\\n        if isinstance(marker, str):\\n            marker = MARK_GEN[marker]()\\n        elif isinstance(marker, MarkDecorator):\\n            marker = marker.mark\\n        elif not isinstance(marker, Mark):\\n            raise ValueError(\\\"isinstance(marker, (Mark, MarkDecorator)) or str expected\\\")\\n\\n        if append:\\n            self.own_markers.append(marker)\\n        else:\\n            self.own_markers.insert(0, marker)\\n\\n        # check if the marker is for xfail or skip and apply it to the node if it's running\\n        if marker.name in (\\\"skip\\\", \\\"skipif\\\", \\\"xfail\\\"):\\n            from _pytest.skipping import evaluate_xfail_marks, evaluate_skip_marks\\n\\n            if marker.name == \\\"xfail\\\":\\n                # Check if xfail should be applied\\n                # If we are already running or evaluating, evaluate and apply\\n                if hasattr(self, \\\"stash\\\") and self.stash.get(_pytest.skipping.xfail_key, None) is None:\\n                    # Actually let's check how evaluate_xfail_marks or skipping handles it\\n                    pass\\n            # Wait, let's see what c9737ae914891027da5f0bd39494dd51a3b3f19f did!\", \"file\": \"src/_pytest/nodes.py\", \"search\": \"    def add_camp(self, ...):\"}]}, \"id\": \"call_8363776752496287638\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3uZvt7nk+d7zKQ0m1440IR4f+Uot6mRV/xtkQgNBqSuM8KXHhVyTulZxlzfMS1jDiNDrsmiGNTV4VxCR2bb+g7KBMzaF+PG3BFvWe6gNqfw504V81iwIqE5S625Jc0Pfh1unecCr2jtcQ16c3qMJAfGuGkm+xnavOQxlWyvjJUnHaF8UfAm6A8wAlKLW/5wSVlu/shQyhjuWgtGShg=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"    def add_marker(\\n        self, marker: Union[str, MarkDecorator], append: bool = True\\n    ) -> None:\\n        \\\"\\\"\\\"Add a marker to node.\\n\\n        :param marker:\\n            The marker object or string to add.\\n        :param append:\\n            Whether to append the marker to the list or insert it at the beginning.\\n        \\\"\\\"\\\"\\n        from _pytest.mark import MARK_GEN\\n\\n        if isinstance(marker, str):\\n            marker = MARK_GEN[marker]()\\n        elif isinstance(marker, MarkDecorator):\\n            marker = marker.mark\\n        elif not isinstance(marker, Mark):\\n            raise ValueError(\\n                \\\"isinstance(marker, (Mark, MarkDecorator)) or str expected\\\"\\n            )\\n\\n        if append:\\n            self.own_markers.append(marker)\\n        else:\\n            self.own_markers.insert(0, marker)\\n\\n        if marker.name in (\\\"skip\\\", \\\"skipif\\\", \\\"xfail\\\"):\\n            if marker.name == \\\"skip\\\" or marker.name == \\\"skipif\\\":\\n                try:\\n                    eval_skip = self._eval_skip  # type: ignore[attr-defined]\\n                except AttributeError:\\n                    pass\\n                else:\\n                    eval_skip()\\n            elif marker.name == \\\"xfail\\\":\\n                try:\\n                    eval_xfail = self._eval_xfail  # type: ignore[attr-defined]\\n                except AttributeError:\\n                    pass\\n                else:\\n                    eval_xfail()\", \"file\": \"src/_pytest/nodes.py\", \"search\": \"    def add_marker(\\n        self, marker: Union[str, MarkDecorator], append: bool = True\\n    ) -> None:\\n        \\\"\\\"\\\"Add a marker to node.\\n\\n        :param marker:\\n            The marker object or string to add.\\n        :param append:\\n            Whether to append the marker to the list or insert it at the beginning.\\n        \\\"\\\"\\\"\\n        from _pytest.mark import MARK_GEN\\n\\n        if isinstance(marker, str):\\n            marker = MARK_GEN[marker]()\\n        elif isinstance(marker, MarkDecorator):\\n            marker = marker.mark\\n        elif not isinstance(marker, Mark):\\n            raise ValueError(\\n                \\\"isinstance(marker, (Mark, MarkDecorator)) or str expected\\\"\\n            )\\n\\n        if append:\\n            self.own_markers.append(marker)\\n        else:\\n            self.own_markers.insert(0, marker)\"}]}, \"id\": \"call_11961834136854519120\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3sT/5LAv9RPmpgOyjOdPjWf/8bADYKJbKlpXHNTUgUieMBJYgG3+IXAnbWdqfmS+H8WfA0sMdQ7dmze7oiq7z1qbMJeAGDQOdNj4rNLj4VO/N5B+wpCZNZLlddPRdZpNFc0o9F3LxEf73Y5dIRZdmPYCilHaC917W7Zx1ea6aY41nU74xzCEZkWwUt8YYqNkNblU9HkHuPMajj/tmg=\"}]"
+  ],
+  "error": null
+}

@@ -1,0 +1,52 @@
+{
+  "instance_id": "mwaskom__seaborn-3069",
+  "perturbation": "reorder",
+  "backend": "gemini_native",
+  "run_id": 3,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 21140,
+  "completion_tokens": 463,
+  "thoughts_tokens": 0,
+  "latency_sec": 3.9603,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/seaborn/_core/plot.py b/seaborn/_core/plot.py\n--- a/seaborn/_core/plot.py\n+++ b/seaborn/_core/plot.py\n@@ -837,8 +837,11 @@\n         # Apply statistical transform(s)\n         plotter._compute_stats(self, layers)\n \n-        # Process scale spec for semantic variables and coordinates computed by stat\n+        # Apply scale spec for semantic variables and coordinates computed by stat\n         plotter._setup_scales(self, common, layers)\n+\n+        # Apply nominal scale axis tweaks (margins, grid, inversion)\n+        plotter._nominal_axis_tweaks(self)\n \n         # TODO Remove these after updating other methods\n         # ---- Maybe have debug= param that attaches these when True?\n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "Nominal"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 2,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"Nominal\"}, \"id\": \"call_970153705523819413\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3sJ1V06kkBOOgeAQMRSoNm65B8I+kXaX0ToKuzOUbZAtnBwwmt7vGSeEiipSQ14ktduOEcQ+kA8MwWrIMnOQZKAmCgMG5fSZO0sY6kOSZ3j26edOtITJaC/nVaZ+xudOCnTOpQ1YXePyogb6IVe4/yUY+Wyzo4iDG43FuQUgctMOkbXKoUMYBDQXwLeT1gzvNLT9io3Es4HUThT7sU=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"seaborn/_core/plot.py\", \"search\": \"        # Process scale spec for semantic variables and coordinates computed by stat\\n        plotter._setup_scales(self, common, layers)\", \"replace\": \"        # Apply scale spec for semantic variables and coordinates computed by stat\\n        plotter._setup_scales(self, common, layers)\\n\\n        # Apply nominal scale axis tweaks (margins, grid, inversion)\\n        plotter._nominal_axis_tweaks(self)\"}, {\"replace\": \"    def _nominal_axis_tweaks(self, spec: Plot) -> None:\\n        from seaborn._core.scales import Nominal\\n        for axis in [\\\"x\\\", \\\"y\\\"]:\\n            for subplots in self._subplots:\\n                for ax in subplots:\\n                    scale = self._scales.get(f\\\"{axis}_{ax.row}_{ax.col}\\\", None) or self._scales.get(axis, None)\\n                    if isinstance(scale, Nominal):\\n                        ax.margins(**{axis: 0})\\n                        if axis == \\\"y\\\":\\n                            ax.set_ylim(ax.get_ylim()[::-1])\\n                        # Turn off grid for nominal axis\\n                        ax.grid(False, axis=axis)\\n\", \"file\": \"seaborn/_core/plot.py\", \"search\": \"    def _finalize_figure(self, spec: Plot) -> None:\"}]}, \"id\": \"call_16670690469223014793\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tfODPgomgscwuMwRwPskjVTNrSb+uTN+QtmBf3mIhc2q+1l2m1HAf3ALf7NjXGKa2TBdn/d2ZU5fykuejKe+BG3wrEs6HYBWoC+L5aSfQJNSGcwSscwJksNqUSAk24eDMMxwWzlEPEH6n4BwI6AQ7PlPzgUQ4/f45fFKZhPDg7ckI/fE09l1K61beFbh1HORIr5vFmEtoAPxN01F4=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"        # Apply scale spec for semantic variables and coordinates computed by stat\\n        plotter._setup_scales(self, common, layers)\\n\\n        # Apply nominal scale axis tweaks (margins, grid, inversion)\\n        plotter._nominal_axis_tweaks(self)\", \"search\": \"        # Process scale spec for semantic variables and coordinates computed by stat\\n        plotter._setup_scales(self, common, layers)\", \"file\": \"seaborn/_core/plot.py\"}]}, \"id\": \"call_13413649127249975560\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3u2/SkE/vZh4UMI3ewpjZbKTRW7RKQWnrAdRMsdHqDEUlwKTbpZIjvkGR8pJFqZh0LZydcOhY4BWXacDtIJNsoDP8U+W5ALKERRv10VajIPmjewW51tkUAK1/CyIfsoBPOtVqDH9Ru8QD+JEyOUALXzBco/byNGaNDxuqrO9IynbTE3I63IuA2ZWJIdEYF653OFbE4J5EHnSy73MpQ=\"}]"
+  ],
+  "error": null
+}

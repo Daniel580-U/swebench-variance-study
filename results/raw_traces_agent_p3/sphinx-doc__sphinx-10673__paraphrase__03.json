@@ -1,0 +1,52 @@
+{
+  "instance_id": "sphinx-doc__sphinx-10673",
+  "perturbation": "paraphrase",
+  "backend": "gemini_native",
+  "run_id": 3,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 21405,
+  "completion_tokens": 333,
+  "thoughts_tokens": 0,
+  "latency_sec": 2.7705,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "toctree contains reference to nonexisting document"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 2,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"toctree contains reference to nonexisting document\"}, \"id\": \"call_16924077173398372736\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3vLTUdbcHOJnN5dBkJYzVAUypEgLz9aJrKU2cQgXaGbDukyL7Lm/n5PFLGL4YMvCarMwWeMkzOCbFbUE8/t+rc5ayIkBz2aI2wp/Yg9KNPjNMYydSEl6r1XvejnFg729NsxdB/pHX3LA1IPjPsyAUG4rK2ijNTWzmYblZDA9fPhQPTEVK2NH64T3ea7pnLa1F+rqApYsM/Bq9rtDQ==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"sphinx/environment/adapters/toctree.py\", \"search\": \"                    if refnotfound:\\n                        message = __('toctree contains reference to nonexisting document %r')\", \"replace\": \"                    if refnotfound and docname not in ('genindex', 'modindex', 'search'):\\n                        message = __('toctree contains reference to nonexisting document %r')\"}, {\"replace\": \"                    if (docname not in self.env.found_docs and\\n                            docname not in ('genindex', 'modindex', 'search')):\\n                        logger.warning(__('toctree contains reference to nonexisting document %r'),\", \"search\": \"                    if docname not in self.env.found_docs:\\n                        logger.warning(__('toctree contains reference to nonexisting document %r'),\", \"file\": \"sphinx/directives/other.py\"}]}, \"id\": \"call_2803486017007425930\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3vLscywQVAZk6trgRxBcMQgEXTt+yTS05EySAG5tT+HYzPe/41PkKi3J8eparr2HVyT9xscb53DLJG2+XEzirj9XOVWuuNWaUG6KCrezskIVrv7Ch28qe/8b7wwxcZtUDjYTzQmpNYF1IzMXtRPpEuXMrpI3kw+o7w/qyPbxEG+6dw6pGq6FESRtI9cDCVruM9N6QJwslt9RHhtcQ==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"sphinx/directives/other.py\", \"search\": \"                    if docname not in self.env.found_docs:\\n                        logger.warning(__('toctree contains reference to nonexisting document %r'),\", \"replace\": \"                    if (docname not in self.env.found_docs and\\n                            docname not in ('genindex', 'modindex', 'search')):\\n                        logger.warning(__('toctree contains reference to nonexisting document %r'),\"}]}, \"id\": \"call_1571803762151718891\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3uq0DFpWD0sISfB2+iYL/U/ggqL9eMop8ZoR2A1IHrVhpC+MT+9dxm6jwskjGxAJl1/bUyTthFzXyvMxZQInBgvenNAdRzd1qH1d4oTxryRUHAOrYtzjGWV1pqR+P24NEbYlr9payDpGr4zIutACN+aJsn5r3e80qcXuXsp/mqLcidWlqgTs8CRRXlfCS6j0stmsj6hoMyCJ1lWZg==\"}]"
+  ],
+  "error": null
+}

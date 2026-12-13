@@ -1,0 +1,51 @@
+{
+  "instance_id": "pytest-dev__pytest-7571",
+  "backend": "gemini_native",
+  "run_id": 2,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.7,
+  "seed": 44,
+  "turns_used": 3,
+  "prompt_tokens": 20912,
+  "completion_tokens": 711,
+  "thoughts_tokens": 0,
+  "latency_sec": 3.578,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "caplog"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"caplog\"}, \"id\": \"call_15818265753600862852\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3s64CMZBD1Sl5aT6oTGYBdoRMEC5n0sBlCu7HvJwbtnGBQLRn4AOdWwEIsSDfCsL/iKlOvsfauBwjAG6vLlPo7WuIxMUdccTJjb8DpBFrxtZ+pZHIX+y/Y6mnOs7GSYM1Xt9/ypAbCtVpI10jarToFuXVnNwD7BNVj7bMGyOSzQRS5Xg6l2/Dd8nbfD/ubmNQFkK+61z95JLNMtZTI=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"    def set_level(self, level: Union[int, str], logger: Optional[str] = None) -> None:\\n        \\\"\\\"\\\"Set the threshold level of a logger for this run.\\n\\n        The current level is saved and restored automatically at the\\n        end of the test.\\n\\n        :param level: The level.\\n        :param logger: The logger to update.\\n        \\\"\\\"\\\"\\n        if logger is None:\\n            self.caplog_handler.setLevel(level)\\n            logger_obj = logging.getLogger(logger)\\n            self._initial_handler_level = logger_obj.level\\n            restore_level = lambda: logger_obj.setLevel(self._initial_handler_level)\\n            self._item.add_report_section(\\\"call\\\", \\\"log\\\", restore_level)  # wait, let's check how logging level restoration works in _pytest/logging.py\", \"file\": \"src/_pytest/logging.py\", \"search\": \"    def set_level(self, level: Union[int, str], logger: Optional[str] = None) -> None:\\n        \\\"\\\"\\\"Set the threshold level of a logger for this run.\\n\\n        The current level is saved and restored automatically at the\\n        end of the test.\\n\\n        :param level: The level.\\n        :param logger: The logger to update.\\n        \\\"\\\"\\\"\\n        if logger is None:\\n            self.caplog_handler.setLevel(level)\"}]}, \"id\": \"call_16921952437918254287\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3uZoBCTzv+Ljto+g6232biF0I//6bbILjg1eWDAd3JOpu4bc0xI8A7nQOFStaeMqb+AZVc6L5L18IC/CanpfVR2FucYVnXQTZh3WP899pCbIK3x1tVc4DEaDQvV8dro9DkuwZRPoVHoE6btQA5jctIW1LOEOlApZlN3lUJ6aTAylHvIScF593YXCHjz4QiAnljiCFrdrQMN5VrKW78=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"    def set_level(self, level: Union[int, str], logger: Optional[str] = None) -> None:\\n        \\\"\\\"\\\"Set the threshold level of a logger for this run.\\n\\n        The current level is saved and restored automatically at the\\n        end of the test.\\n\\n        :param level: The level.\\n        :param logger: The logger to update.\\n        \\\"\\\"\\\"\\n        if logger is None:\\n            self.caplog_handler.setLevel(level)\\n        self.log_level_lock.acquire()\\n        try:\\n            if logger is None:\\n                self._initial_handler_level = self.caplog_handler.level\\n                self.caplog_handler.setLevel(level)\\n            else:\\n                logger_obj = logging.getLogger(logger)\\n                self._original_levels.setdefault(logger, logger_obj.level)\\n                logger_obj.setLevel(level)\\n        finally:\\n            self.log_level_lock.release()\", \"search\": \"    def set_level(self, level: Union[int, str], logger: Optional[str] = None) -> None:\\n        \\\"\\\"\\\"Set the threshold level of a logger for this run.\\n\\n        The current level is saved and restored automatically at the\\n        end of the test.\\n\\n        :param level: The level.\\n        :param logger: The logger to update.\\n        \\\"\\\"\\\"\\n        if logger is None:\\n            self.caplog_handler.setLevel(level)\", \"file\": \"src/_pytest/logging.py\"}]}, \"id\": \"call_15862457311347983711\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3uABccMW9iNuBd1QiaYoisHM1/81tcqqePbGBkzMtMhr+yU7gUS7zPpIwv1tEUEw1teur09W/9rdUOHCuijTDCHDte0lqmodL5ykRy+zZRCVQWZ+1CvU7L0w+Vmc15gJSa2EhNXA7hCHoUrznBXAcWqLYU9THL85efNb1ruIArVDRABsz/o6scULAOGrwUCYb8HnwmJS6QQNGUtpSE=\"}]"
+  ],
+  "error": null
+}

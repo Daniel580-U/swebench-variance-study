@@ -1,0 +1,52 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-25232",
+  "perturbation": "reorder",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 24794,
+  "completion_tokens": 1149,
+  "thoughts_tokens": 0,
+  "latency_sec": 4.5374,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "IterativeImputer"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 3,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 3,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"IterativeImputer\"}, \"id\": \"call_12296815559231108200\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3t87tV5HbGznCAhgGyhB9TcjGUiYwSECwiMyut4LpBAAnhQQ7igJlRAnqRH9gC8BHi5XQBEAByZ0n/5ilAolGI76Of0tKf+/3Vs39qUYnlIZewC7o8uo6q6nHjKt4MyIou6aPAX/JHoAiZCCysCGaWmbjJ+A3A65hYwSxK1eXCE7h8qoArJIfnSuN2V/qP3BbdZYKfYWx4hHpL2KLQ=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"sklearn/impute/_iterative.py\", \"replace\": \"        self,\\n        estimator=None,\\n        *,\\n        missing_values=np.nan,\\n        sample_posterior=False,\\n        max_iter=10,\\n        tol=1e-3,\\n        n_nearest_features=None,\\n        initial_strategy=\\\"mean\\\",\\n        fill_value=None,\\n        imputation_order=\\\"ascending\\\",\", \"search\": \"        self,\\n        estimator=None,\\n        *,\\n        missing_values=np.nan,\\n        sample_posterior=False,\\n        max_iter=10,\\n        tol=1e-3,\\n        n_nearest_features=None,\\n        initial_strategy=\\\"mean\\\",\\n        imputation_order=\\\"ascending\\\",\"}, {\"file\": \"sklearn/impute/_iterative.py\", \"replace\": \"        self.n_nearest_features = n_nearest_features\\n        self.initial_strategy = initial_strategy\\n        self.fill_value = fill_value\\n        self.imputation_order = imputation_order\", \"search\": \"        self.n_nearest_features = n_nearest_features\\n        self.initial_strategy = initial_strategy\\n        self.imputation_order = imputation_order\"}, {\"search\": \"        allowed_strategies = [\\\"mean\\\", \\\"median\\\", \\\"most_frequent\\\", \\\"constant\\\"]\\n        if self.initial_strategy not in allowed_strategies:\\n            raise ValueError(\\n                \\\"Can only use these strategies: {0} \\\"\\n                \\\" got strategy={1}\\\".format(allowed_strategies, self.initial_strategy)\\n            )\\n\\n        self._initial_imputer = SimpleImputer(\\n            missing_values=self.missing_values, strategy=self.initial_strategy\\n        )\", \"replace\": \"        allowed_strategies = [\\\"mean\\\", \\\"median\\\", \\\"most_frequent\\\", \\\"constant\\\"]\\n        if self.initial_strategy not in allowed_strategies:\\n            raise ValueError(\\n                \\\"Can only use these strategies: {0} \\\"\\n                \\\" got strategy={1}\\\".format(allowed_strategies, self.initial_strategy)\\n            )\\n\\n        self._initial_imputer = SimpleImputer(\\n            missing_values=self.missing_values,\\n            strategy=self.initial_strategy,\\n            fill_value=self.fill_value,\\n        )\", \"file\": \"sklearn/impute/_iterative.py\"}]}, \"id\": \"call_10902601425110974400\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3u5m7UoXijf5LhK1QUcXS+25Lc0cBdHe9+j1PBoJTzbY4pCIWmrHvLv0DxUzlrtorQTqKcL3YDnHRp/eeDhEkobSF9YYyFfJ0rRmqslQnoH6g7gcu39jFViXpxXcr00J3meFe4WktF8lx7KkDatY5XbLyVaJTZmYjjlz1lV2A4BgK6Wnk8c9/zR3N4+x4fDVyNrE/6zJVR39QTZ92I=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"        self,\\n        estimator=None,\\n        *,\\n        missing_values=np.nan,\\n        sample_posterior=False,\\n        max_iter=10,\\n        tol=1e-3,\\n        n_nearest_features=None,\\n        initial_strategy=\\\"mean\\\",\\n        imputation_order=\\\"ascending\\\",\", \"replace\": \"        self,\\n        estimator=None,\\n        *,\\n        missing_values=np.nan,\\n        sample_posterior=False,\\n        max_iter=10,\\n        tol=1e-3,\\n        n_nearest_features=None,\\n        initial_strategy=\\\"mean\\\",\\n        fill_value=None,\\n        imputation_order=\\\"ascending\\\",\", \"file\": \"sklearn/impute/_iterative.py\"}, {\"file\": \"sklearn/impute/_iterative.py\", \"search\": \"        self.n_nearest_features = n_nearest_features\\n        self.initial_strategy = initial_strategy\\n        self.imputation_order = imputation_order\", \"replace\": \"        self.n_nearest_features = n_nearest_features\\n        self.initial_strategy = initial_strategy\\n        self.fill_value = fill_value\\n        self.imputation_order = imputation_order\"}, {\"file\": \"sklearn/impute/_iterative.py\", \"search\": \"        allowed_strategies = [\\\"mean\\\", \\\"median\\\", \\\"most_frequent\\\", \\\"constant\\\"]\\n        if self.initial_strategy not in allowed_strategies:\\n            raise ValueError(\\n                \\\"Can only use these strategies: {0} \\\"\\n                \\\" got strategy={1}\\\".format(allowed_strategies, self.initial_strategy)\\n            )\\n\\n        self._initial_imputer = SimpleImputer(\\n            missing_values=self.missing_values, strategy=self.initial_strategy\\n        )\", \"replace\": \"        allowed_strategies = [\\\"mean\\\", \\\"median\\\", \\\"most_frequent\\\", \\\"constant\\\"]\\n        if self.initial_strategy not in allowed_strategies:\\n            raise ValueError(\\n                \\\"Can only use these strategies: {0} \\\"\\n                \\\" got strategy={1}\\\".format(allowed_strategies, self.initial_strategy)\\n            )\\n\\n        self._initial_imputer = SimpleImputer(\\n            missing_values=self.missing_values,\\n            strategy=self.initial_strategy,\\n            fill_value=self.fill_value,\\n        )\"}]}, \"id\": \"call_4234421677750641292\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3uPCPpXMT5ZGJgIcaNf4aID9kBV7yXoCp2xdTcGyMB33AeR/hPsg6B96a2fWrs4ovpXLzz70amtbe5uSWMuG8LzCGotYduZIWStKPi7v8oHTR2uq5BNoN1xrYg0ub0Xqv/Wf+GjNmY4y84PJM2BY5TKjQ3XQRArgeFYzXnavmV1FRTjoJjqSV1Hk1NeIEjR2Zrn/y6kVSks3NbPB+I=\"}]"
+  ],
+  "error": null
+}

@@ -1,0 +1,52 @@
+{
+  "instance_id": "matplotlib__matplotlib-24637",
+  "perturbation": "paraphrase",
+  "backend": "gemini_native",
+  "run_id": 2,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 20594,
+  "completion_tokens": 482,
+  "thoughts_tokens": 0,
+  "latency_sec": 4.1769,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "AnnotationBbox"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"AnnotationBbox\"}, \"id\": \"call_15906378188325073174\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3uybpgevJ7T9i6dPMn6CAetyBmC18Rqp6R3vuXNy77Y5OAouJOdry5XF8tURwGRCXb3qXX5Qnzz7zW9luiqKJlQs7FicG6FT11qo5SGWMjMg80WBkD+9B+ZCFkQXpdTygMz406t/MyLpWc9hQ8kVYkXLHy9wGb/Ifu4UtILS//vpBwO/D9sv6sX9D6nWURhwyJqwz26polM4UOGjw==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"    def draw(self, renderer):\\n        # docstring inherited\\n        if not self.get_visible():\\n            return\\n        renderer.open_group(self.__class__.__name__, self.get_gid())\\n        self.patch.draw(renderer)\\n        self.offsetbox.draw(renderer)\\n        if self.arrow_patch is not None:\\n            self.arrow_patch.draw(renderer)\\n        renderer.close_group(self.__class__.__name__)\\n        self.stale = False\", \"search\": \"    def draw(self, renderer):\\n        # docstring inherited\\n        if not self.get_visible():\\n            return\\n        self.patch.draw(renderer)\\n        self.offsetbox.draw(renderer)\\n        if self.arrow_patch is not None:\\n            self.arrow_patch.draw(renderer)\\n        self.stale = False\", \"file\": \"lib/matplotlib/offsetbox.py\"}]}, \"id\": \"call_16672055004396928172\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3tUu42SqCDkWfguM4F5ni7t/MpSZJImGPASK2/30AtYYl/cMQSFBfb2qrJlP7pYjccnpph7PhmfD2a9vTrlz4bDw2HzphxHc8HR+j00qfqz216KfViC57u+CtzvJEwRcdH9ARIj04vhEZlT3BOrbAhJpKp4PKAbNhwSAxvGY/LAW6GcYpgSp6S9wtTLwy7WQmnuPBWI6zoW3YN7Sg==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"lib/matplotlib/offsetbox.py\", \"search\": \"    def draw(self, renderer):\\n        # docstring inherited\\n        if not self.get_visible():\\n            return\\n        self.patch.draw(renderer)\\n        self.offsetbox.draw(renderer)\\n        if self.arrow_patch is not None:\\n            self.arrow_patch.draw(renderer)\\n        self.stale = False\", \"replace\": \"    def draw(self, renderer):\\n        # docstring inherited\\n        if not self.get_visible():\\n            return\\n        renderer.open_group(self.__class__.__name__, self.get_gid())\\n        self.patch.draw(renderer)\\n        self.offsetbox.draw(renderer)\\n        if self.arrow_patch is not None:\\n            self.arrow_patch.draw(renderer)\\n        renderer.close_group(self.__class__.__name__)\\n        self.stale = False\"}]}, \"id\": \"call_12361424462643972861\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3t2GyDVbNkz7bDhbPEFCh1XR33nXCPf+9v47wSO6y4Kcfxb3jSJaYvXk8Jg5BqNtIHrxmIHpkSNU2lVssnwLTQGLFXXzXf4LX9USngp82dupfTTIIuWPE8iY8g2u+kfvnlBZri6AvzAikdzD7adnp8AQgyA1gFhbGEiCsUph2dUYHdckB0AOmF7iBzrVsaSrwbfAjweoW3GhHv10g==\"}]"
+  ],
+  "error": null
+}

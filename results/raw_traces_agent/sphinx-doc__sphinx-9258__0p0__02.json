@@ -1,0 +1,92 @@
+{
+  "instance_id": "sphinx-doc__sphinx-9258",
+  "backend": "gemini_native",
+  "run_id": 2,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 8,
+  "prompt_tokens": 42042,
+  "completion_tokens": 1079,
+  "thoughts_tokens": 0,
+  "latency_sec": 9.7035,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/tests/test_domain_py.py b/tests/test_domain_py.py\n--- a/tests/test_domain_py.py\n+++ b/tests/test_domain_py.py\n@@ -923,7 +923,8 @@\n             \"   :type age: int\\n\"\n             \"   :param items: blah blah\\n\"\n             \"   :type items: Tuple[str, ...]\\n\"\n-            \"   :param Dict[str, str] params: blah blah\\n\")\n+            \"   :param Dict[str, str] params: blah blah\\n\"\n+            \"   :type text: bytes | str\\n\")\n     doctree = restructuredtext.parse(app, text)\n     print(doctree)\n \n@@ -940,6 +941,23 @@\n                                                         [nodes.list_item, nodes.paragraph],\n                                                         [nodes.list_item, nodes.paragraph],\n                                                         [nodes.list_item, nodes.paragraph])]))\n+\n+def test_info_field_list_piped_type(app):\n+    text = (\".. py:module:: example\\n\"\n+            \".. py:class:: Class\\n\"\n+            \"\\n\"\n+            \"   :param text: a text\\n\"\n+            \"   :type text: bytes | str\\n\")\n+    doctree = restructuredtext.parse(app, text)\n+    assert_node(doctree[3][1][0][0][1][0][0][0],\n+                ([addnodes.literal_strong, \"text\"],\n+                 \" (\",\n+                 [pending_xref, addnodes.literal_emphasis, \"bytes\"],\n+                 [addnodes.literal_emphasis, \" | \"],\n+                 [pending_xref, addnodes.literal_emphasis, \"str\"],\n+                 \")\",\n+                 \" -- \",\n+                 \"a text\"))\n \n     # :param str name:\n     assert_node(doctree[3][1][0][0][1][0][0][0],\n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "or"
+    },
+    {
+      "turn": 2,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "test_info_field_list"
+    },
+    {
+      "turn": 3,
+      "action": "read_file",
+      "finish_reason": "STOP",
+      "path": "tests/test_domain_py.py",
+      "start_line": 910,
+      "end_line": 1030
+    },
+    {
+      "turn": 4,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "find_type"
+    },
+    {
+      "turn": 5,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "or"
+    },
+    {
+      "turn": 6,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "type"
+    },
+    {
+      "turn": 7,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "field"
+    },
+    {
+      "turn": 8,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"or\"}, \"id\": \"call_14336549425863797904\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vcjwhBVk03yARPxf1kdciHhLdyxdNqojln6KNopHvKWqS/6+ftvR6DRqzN4X04NAToc190gGp1FCLn8WR0IV7LQZyS40BQevQ6E1puoIi9XzwVHvITOrz89acJqtuMCEYYAurW9b8nMf636+q7zmlp5RY/8MT0K0IUZcaZfs4UJ7A0lWcnAY4w0oPZOHbPT5ygVpwGstRGGXb8Wb8=\"}]",
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"test_info_field_list\"}, \"id\": \"call_5476124993145611399\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tUA/AuFSkR50rhymgXyZo4kupIirVhVvTC2/p8R2vKPqwltkZDelTAbmmasa9UNV2Pjy8SwaFLc2jP1Noexcep1ptLkpvz2x5ArUC52qDnukDcAvAl00NtGtZAlQBqyVkHpWEzNACgK+iDwmf1hyDXbDY6GemyvirKM6/tc3dz96Ak0gFnbP7K012rZcQPKTCSr9/hGmf9F0JgRAE=\"}]",
+    "[{\"functionCall\": {\"name\": \"read_file\", \"args\": {\"end_line\": 1030, \"start_line\": 910, \"path\": \"tests/test_domain_py.py\"}, \"id\": \"call_4645245437599852024\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3v0f1Ld1XuBGfCnFtvLJnnAacgHCkDRkh86aqwW19hRhnmAEi4XVpFsTS26JAY1mo3mMtb+/8VPgOWhEpI89Pg62ckaqNIx5A3FY6ENwYJPuXxrZkqZKj998njnFoBft9SIjG1nZsrVtV6gcUtbKRuTHsBs/+uJVRkCXelRlGrDY7qZvXHuYwdpm8kFJJ2Fki12Tcdy40V8uOEhp5g=\"}]",
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"find_type\"}, \"id\": \"call_7744743104855455827\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3u69LIwX7l4uNnNB7e+Jue0HN0H+2QoKN6Wdx20HTpYlqID0l7Xf0mQdJskaHGU0cpDKBGfALEuh9vuw5GKm3sBd1KUIihbwMd/pwyh88ltD7ZyVtVyuOj8EBNrzhMmDi9yBnspmJLrgKybe39/dMH/EdcxSv4uwCbvVOfSM2ggcpOf9HpefZ1ez1SjCOLq2PZ99cX5Sj+nA5Wxz3Q=\"}]",
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"or\"}, \"id\": \"call_15474538689057041724\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3u/y9h5d/Kco39Utsmvf5khFghl2s4N2R2wyrUm4CBdqgDrHvahIcWjByBv9FMt5GlS2LgHKsZwOaSnQhlxm19+biKOkCaI4C8WIz/r2QWvOjP8K4iRNHB85YMbVDXtSjw33E1j2Dxb/772yYhfLp8ueGjaFkSA2jn2cBa/MM+HSOfpqX4j38MlbEDtPuBVdtKmAYBrkkJlEW1CPuY=\"}]",
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"type\", \"path_prefix\": \"sphinx/domains\"}, \"id\": \"call_7429095924500925281\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3sFaxlKQrjRspOWLeOimM7826zskgJuiEF+Tpc7/jdTDWgiTgtgcX4agdj7HiloX3Op7lpmCXfq61G/UxgMFEPWxrw+Ad0dJoVRwncDBLxOjJGhtlhuI+AdzCkcsChKZrYZgS7OG94xuV5ltKJ0mnBNceXk72tUFz789gAehmg1diULA9EYLpGGKzy6pPX87jPccLzdDRBWijLU4OA=\"}]",
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"field\", \"path_prefix\": \"sphinx/domains/python.py\"}, \"id\": \"call_18103892987087721835\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3thDaczdHMgZSupqqAybqFjoMVt93iT/POXBBCyJ3gGV9nPnnGAJaiItd34bZHvB6zww4VcxGSs83e/JGyOXPCpvY97yi3NZZnYGgOLFcakacvsdfCweTI9BKNFsXe1BpnOrA5oD5G33akxFZHoNB+1TEBZwTZB6KdcSuOzJQZUA1T641nIGsRkv/A/QOHos8v3ntiS5pGD/Kvll9Y=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"tests/test_domain_py.py\", \"replace\": \"def test_info_field_list(app):\\n    text = (\\\".. py:module:: example\\\\n\\\"\\n            \\\".. py:class:: Class\\\\n\\\"\\n            \\\"\\\\n\\\"\\n            \\\"   :param str name: blah blah\\\\n\\\"\\n            \\\"   :param age: blah blah\\\\n\\\"\\n            \\\"   :type age: int\\\\n\\\"\\n            \\\"   :param items: blah blah\\\\n\\\"\\n            \\\"   :type items: Tuple[str, ...]\\\\n\\\"\\n            \\\"   :param Dict[str, str] params: blah blah\\\\n\\\"\\n            \\\"   :type text: bytes | str\\\\n\\\")\\n    doctree = restructuredtext.parse(app, text)\\n    print(doctree)\\n\\n    assert_node(doctree, (nodes.target,\\n                          addnodes.index,\\n                          addnodes.index,\\n                          [desc, ([desc_signature, ([desc_annotation, \\\"class \\\"],\\n                                                    [desc_addname, \\\"example.\\\"],\\n                                                    [desc_name, \\\"Class\\\"])],\\n                                  [desc_content, nodes.field_list, nodes.field])]))\\n    assert_node(doctree[3][1][0][0],\\n                ([nodes.field_name, \\\"Parameters\\\"],\\n                 [nodes.field_body, nodes.bullet_list, ([nodes.list_item, nodes.paragraph],\\n                                                        [nodes.list_item, nodes.paragraph],\\n                                                        [nodes.list_item, nodes.paragraph],\\n                                                        [nodes.list_item, nodes.paragraph])]))\\n\\ndef test_info_field_list_piped_type(app):\\n    text = (\\\".. py:module:: example\\\\n\\\"\\n            \\\".. py:class:: Class\\\\n\\\"\\n            \\\"\\\\n\\\"\\n            \\\"   :param text: a text\\\\n\\\"\\n            \\\"   :type text: bytes | str\\\\n\\\")\\n    doctree = restructuredtext.parse(app, text)\\n    assert_node(doctree[3][1][0][0][1][0][0][0],\\n                ([addnodes.literal_strong, \\\"text\\\"],\\n                 \\\" (\\\",\\n                 [pending_xref, addnodes.literal_emphasis, \\\"bytes\\\"],\\n                 [addnodes.literal_emphasis, \\\" | \\\"],\\n                 [pending_xref, addnodes.literal_emphasis, \\\"str\\\"],\\n                 \\\")\\\",\\n                 \\\" -- \\\",\\n                 \\\"a text\\\"))\", \"search\": \"def test_info_field_list(app):\\n    text = (\\\".. py:module:: example\\\\n\\\"\\n            \\\".. py:class:: Class\\\\n\\\"\\n            \\\"\\\\n\\\"\\n            \\\"   :param str name: blah blah\\\\n\\\"\\n            \\\"   :param age: blah blah\\\\n\\\"\\n            \\\"   :type age: int\\\\n\\\"\\n            \\\"   :param items: blah blah\\\\n\\\"\\n            \\\"   :type items: Tuple[str, ...]\\\\n\\\"\\n            \\\"   :param Dict[str, str] params: blah blah\\\\n\\\")\\n    doctree = restructuredtext.parse(app, text)\\n    print(doctree)\\n\\n    assert_node(doctree, (nodes.target,\\n                          addnodes.index,\\n                          addnodes.index,\\n                          [desc, ([desc_signature, ([desc_annotation, \\\"class \\\"],\\n                                                    [desc_addname, \\\"example.\\\"],\\n                                                    [desc_name, \\\"Class\\\"])],\\n                                  [desc_content, nodes.field_list, nodes.field])]))\\n    assert_node(doctree[3][1][0][0],\\n                ([nodes.field_name, \\\"Parameters\\\"],\\n                 [nodes.field_body, nodes.bullet_list, ([nodes.list_item, nodes.paragraph],\\n                                                        [nodes.list_item, nodes.paragraph],\\n                                                        [nodes.list_item, nodes.paragraph],\\n                                                        [nodes.list_item, nodes.paragraph])]))\"}]}, \"id\": \"call_7637320625131435230\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3u9wNlI8C0rO0/LTdClEQQdmu5NLjpgqPojrE5R3V1urxjv0TDCPZHShW9ahOIHV49sooVTL6m8v6Cua17tJIRIUDrnpB8KNMVo5IEMLemKvH/Y/aE+Ouo/W1QF6FnSppRp9fmHKaeY/F2dSLyxNw0PLE3tjYzJmuGfkU9xeqWQZ82RB4BY1KdUXFny7DCAFNrPX4lXQg/LbVjrucI=\"}]"
+  ],
+  "error": null
+}

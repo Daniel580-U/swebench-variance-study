@@ -1,0 +1,51 @@
+{
+  "instance_id": "pytest-dev__pytest-7490",
+  "backend": "gemini_native",
+  "run_id": 2,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.7,
+  "seed": 44,
+  "turns_used": 3,
+  "prompt_tokens": 7209,
+  "completion_tokens": 686,
+  "thoughts_tokens": 0,
+  "latency_sec": 3.5195,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "add_marker"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"add_marker\"}, \"id\": \"call_6890172809760549907\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3sbItYb6lC6tpzPwIc/nuCjyobUGbhmC09H5TVPOGsLIATA3LlDlxjkgENdWtdfLtPsBigmj+b9YgIAyGjpPoI5Ki5VTeabs1tm89RrAG8eR1i2bLCFXY9FabtORamBXjtkimAE1ijlObf5GJu6YbYP5MQPkcEwo56fjYlEchSe6MhBTs4JjpN4SabRLANUrtaJj1ocLWC5tRjsG10=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"    def add_marker(\\n        self, marker: Union[str, MarkDecorator], append: bool = True\\n    ) -> None:\\n        \\\"\\\"\\\"Dynamically add a marker to a node.\\n\\n        :param marker:\\n            The marker to add.\\n        :param append:\\n            Whether to append the marker\\n        \\\"\\\"\\\"\\n        from _pytest.mark import MARK_GEN\\n\\n        if isinstance(marker, str):\\n            marker = MARK_GEN[marker]\\n        elif not isinstance(marker, MarkDecorator):\\n            raise ValueError(\\\"isinstance(marker, MarkDecorator) expected\\\")\\n\\n        self.own_markers.append(marker.mark)\", \"file\": \"src/_pytest/nodes.py\", \"replace\": \"    def add_marker(\\n        self, marker: Union[str, MarkDecorator], append: bool = True\\n    ) -> None:\\n        \\\"\\\"\\\"Dynamically add a marker to a node.\\n\\n        :param marker:\\n            The marker to add.\\n        :param append:\\n            Whether to append the marker\\n        \\\"\\\"\\\"\\n        from _pytest.mark import MARK_GEN\\n\\n        if isinstance(marker, str):\\n            marker = MARK_GEN[marker]\\n        elif not isinstance(marker, MarkDecorator):\\n            raise ValueError(\\\"isinstance(marker, MarkDecorator) expected\\\")\\n\\n        self.own_markers.append(marker.mark)\\n        self.config.apply_field_setters(self)\"}]}, \"id\": \"call_15778864965755404100\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tFdpYcYYDfKcYdbT9mS/L4o+6LhbeMpP7+i4+Z0fomkfGGWoIQxLcgmhlyERKMHiMNzvuwovnxlYIKWKi0kRz7ggm5tI7eam5Mgxk+IQrrvnLGEhzPTuaINcvYL0jqXb+H79odFPCqZ7b1xVEEsOuSe2gc1RR33ox5C+JuPiIRvylqmzCrT49yQKTJd6EPAMa8PGG9yGtOEV1E0pU=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"    def add_marker(\\n        self, marker: Union[str, MarkDecorator], append: bool = True\\n    ) -> None:\\n        \\\"\\\"\\\"Dynamically add a marker to a node.\\n\\n        :param marker:\\n            The marker to add.\\n        :param append:\\n            Whether to append the marker\\n        \\\"\\\"\\\"\\n        from _pytest.mark import MARK_GEN\\n\\n        if isinstance(marker, str):\\n            marker = MARK_GEN[marker]\\n        elif not isinstance(marker, MarkDecorator):\\n            raise ValueError(\\\"isinstance(marker, MarkDecorator) expected\\\")\\n\\n        self.own_markers.append(marker.mark)\", \"file\": \"src/_pytest/nodes.py\", \"replace\": \"    def add_marker(\\n        self, marker: Union[str, MarkDecorator], append: bool = True\\n    ) -> None:\\n        \\\"\\\"\\\"Dynamically add a marker to a node.\\n\\n        :param marker:\\n            The marker to add.\\n        :param append:\\n            Whether to append the marker\\n        \\\"\\\"\\\"\\n        from _pytest.mark import MARK_GEN\\n\\n        if isinstance(marker, str):\\n            marker = MARK_GEN[marker]\\n        elif not isinstance(marker, MarkDecorator):\\n            raise ValueError(\\\"isinstance(marker, MarkDecorator) expected\\\")\\n\\n        self.own_markers.append(marker.mark)\\n        self.config.apply_field_setters(self)\"}]}, \"id\": \"call_2713864282204008815\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tTIH/z6VcY6tHaXMPN9k98Kvnm3Us1nRGJ2Ae3QGNRLPSusshGIR//rWYUhGWuslaAw6GRi+SP6AwHhqSA6/MEFi+XkvpYdOlYlxec/CYZcJ9rHMnTohwmqnLxzH6pGaPF6l++5D2bs7GZEdRf50nr6C18Iza7RTMPN2Ck0bpXuu2RDPklbOl23a3ErJbwZhaogLOQVTNseswnlys=\"}]"
+  ],
+  "error": null
+}

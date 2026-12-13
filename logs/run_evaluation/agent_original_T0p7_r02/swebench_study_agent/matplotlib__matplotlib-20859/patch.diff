@@ -1,0 +1,29 @@
+diff --git a/lib/matplotlib/legend.py b/lib/matplotlib/legend.py
+--- a/lib/matplotlib/legend.py
++++ b/lib/matplotlib/legend.py
+@@ -434,9 +434,9 @@
+             self.isaxes = True
+             self.axes = parent
+             self.set_figure(parent.figure)
+-        elif isinstance(parent, Figure):
++        elif isinstance(parent, FigureBase):
+             self.isaxes = False
+-            self.set_figure(parent)
++            self.set_figure(parent._figallpages if hasattr(parent, '_figallpages') else parent)
+         else:
+             raise TypeError("Legend needs either Axes or Figure as parent")
+         self.parent = parent
+
+diff --git a/lib/matplotlib/figure.py b/lib/matplotlib/figure.py
+--- a/lib/matplotlib/figure.py
++++ b/lib/matplotlib/figure.py
+@@ -1587,6 +1587,9 @@
+         for ax in self.axes:
+             if ax.get_visible():
+                 bbox_artists.extend(ax.get_default_bbox_extra_artists())
++        for subfig in self.subfigs:
++            if subfig.get_visible():
++                bbox_artists.extend(subfig.get_default_bbox_extra_artists())
+         return bbox_artists
+ 
+     def get_tightbbox(self, renderer, bbox_extra_artists=None):

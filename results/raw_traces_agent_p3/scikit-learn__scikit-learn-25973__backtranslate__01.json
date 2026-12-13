@@ -1,0 +1,52 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-25973",
+  "perturbation": "backtranslate",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 23036,
+  "completion_tokens": 546,
+  "thoughts_tokens": 0,
+  "latency_sec": 3.1419,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "SequentialFeatureSelector"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 2,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 2,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"SequentialFeatureSelector\"}, \"id\": \"call_16113394830511762647\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3tdDMKhehMAY2ANMBBRV5Wf27bfhk8ggD8BEjtTYOrqhYAC7RqQREUe2JVdoFX/YOLteKIQlE5msAxpoJsri+INQ4uwe4qJIfyqaLVqJ+RAK1+fuf0uLFELquWz4nAesvkcTXaOg/aYIe9jVGxRCeVi8HbLj1XIOcyOcaETKWiuuFy2D1KVsjH1ECUI2DCIbOw53PlUMMMQl9xaTg==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"        cv = check_cv(self.cv)\\n        cv = list(cv)\", \"search\": \"        cv = check_cv(self.cv)\", \"file\": \"sklearn/feature_selection/_sequential.py\"}, {\"search\": \"def test_sequential_feature_selector_n_features_to_select():\", \"replace\": \"def test_cv_generator_support():\\n    # Check that cv can be a generator / iterable of splits.\\n    X, y = make_classification(n_samples=10, n_features=5, random_state=42)\\n    cv = KFold(n_splits=3)\\n    splits = cv.split(X, y)\\n    sfs = SequentialFeatureSelector(\\n        LinearRegression(), n_features_to_select=2, cv=splits\\n    )\\n    sfs.fit(X, y)\\n\\n\\ndef test_sequential_feature_selector_n_features_to_select():\", \"file\": \"sklearn/feature_selection/tests/test_sequential.py\"}]}, \"id\": \"call_16513078526652780229\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3sVtrfONVxRKulAIC35e+I/tplmNbvUmauWIlyc/RHswlTmLcpUxr4/z7lFb6lFdZNuWFhXSCa+V51dkR/yrFLdkwRnG91FOOgMp1Y8BTVtAtCyWxIOuP6tI156RowgmAKpJcf8Gkybmp8dDqRsVPYpWY9H22ry8AQwx+RmVJM0KJDPqp15vfmC6yqHMyz/Bdn24PwfSsqKAxjOTQ==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"        cv = check_cv(self.cv, y, classifier=is_classifier(self.estimator))\", \"file\": \"sklearn/feature_selection/_sequential.py\", \"replace\": \"        cv = check_cv(self.cv, y, classifier=is_classifier(self.estimator))\\n        cv = list(cv)\"}, {\"file\": \"sklearn/feature_selection/tests/test_sequential.py\", \"search\": \"def test_sequential_feature_selector_n_features_to_select():\", \"replace\": \"def test_cv_generator_support():\\n    # Check that cv can be a generator / iterable of splits.\\n    X, y = make_classification(n_samples=10, n_features=5, random_state=42)\\n    cv = KFold(n_splits=3)\\n    splits = cv.split(X, y)\\n    sfs = SequentialFeatureSelector(\\n        LinearRegression(), n_features_to_select=2, cv=splits\\n    )\\n    sfs.fit(X, y)\\n\\n\\ndef test_sequential_feature_selector_n_features_to_select():\"}]}, \"id\": \"call_5429917917999942876\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3vd2Sna8myJtb1lzdFCUsUS/nQ6ci3LeciEA25w19y2vvNR9HzEoyqiNJ2ClJuYRnPSSAqglf3DXhKkUStOUgntfbWRNoWpz5dnH6kp+3wb4A207vGABsqXNiOkXVikvPiRAoDWc73JvfIXOoA2GSY7RHYdP+JX8E5xH2+AwfW0Bsr/gPMX6q1XGlvxtbbDQhTFBQBxBX9bdhL5gw==\"}]"
+  ],
+  "error": null
+}

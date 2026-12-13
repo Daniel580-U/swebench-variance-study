@@ -1,0 +1,45 @@
+{
+  "instance_id": "django__django-15525",
+  "perturbation": "backtranslate",
+  "backend": "gemini_native",
+  "run_id": 3,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 2,
+  "prompt_tokens": 13360,
+  "completion_tokens": 119,
+  "thoughts_tokens": 0,
+  "latency_sec": 1.9511,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/django/core/serializers/base.py b/django/core/serializers/base.py\n--- a/django/core/serializers/base.py\n+++ b/django/core/serializers/base.py\n@@ -336,7 +336,8 @@\n         and hasattr(default_manager, \"get_by_natural_key\")\n         and hasattr(Model, \"natural_key\")\n     ):\n-        natural_key = Model(**data).natural_key()\n+        obj = Model.from_db(db, [], data)\n+        natural_key = obj.natural_key()\n         try:\n             data[Model._meta.pk.attname] = Model._meta.pk.to_python(\n                 default_manager.db_manager(db).get_by_natural_key(*natural_key).pk\n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "read_file",
+      "finish_reason": "STOP",
+      "path": "django/core/serializers/base.py",
+      "start_line": 325,
+      "end_line": 346
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"read_file\", \"args\": {\"start_line\": 325, \"path\": \"django/core/serializers/base.py\", \"end_line\": 346}, \"id\": \"call_12367720539956561108\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3snQWEqZTt0bmyll5ii3Cwn46Gq8aduDF/2tcG/5ydTv7y75AhFkNFS6l2UhI4eoNokF/wPipQqh4AQ+qEmCMWn/Ty8Nh02uA8BqwWGDDiJv+MZ/e4dsCFPDyZDtQ+1qCK7/eajcWNLSxJN7hSLDYJWFAxZkZSLwKdOVsNfFCk1IoC8IDAA46Vn0i6gnzOTfo9xYMdR//FGZLClWw==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"        obj = Model.from_db(db, [], data)\\n        natural_key = obj.natural_key()\", \"file\": \"django/core/serializers/base.py\", \"search\": \"        natural_key = Model(**data).natural_key()\"}]}, \"id\": \"call_7630973367800614401\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3sQgxfIPSqU0f5FyaEJCZmHOutwc4LoPK5J2up7Q4hVDnNsyDvCCipVvByGJ1XQsj+N58mFCckb+VAPElWOneaSTmxNZN3GK3kEUYVDqoa3f/iGgk8rjMHGtYyuGsynSmQOra7O+ByeRIw9lJqajw/5L1Oiy9p841SIkb27GZ2tUzZL5hfpXpjjjUM/rM/JSzxf6euEDuwda5X+DA==\"}]"
+  ],
+  "error": null
+}

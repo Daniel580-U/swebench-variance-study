@@ -1,0 +1,17 @@
+{
+  "instance_id": "psf__requests-1142",
+  "backend": "ollama",
+  "model": "qwen2.5:latest",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 42,
+  "prompt_tokens": 1548,
+  "completion_tokens": 69,
+  "latency_sec": 21.4989,
+  "finish_reason": "STOP",
+  "truncated": false,
+  "raw_response": "```json\n{\"file\": \"requests/api.py\", \"search\": \"def get(url, **kwargs):\", \"replace\": \"def get(url, **kwargs):\\n    kwargs.pop('headers', None)\\n    kwargs.setdefault('allow_redirects', True)\\n    return request('get', url, **kwargs)\"}\n```",
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": ""
+}

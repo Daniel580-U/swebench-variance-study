@@ -1,0 +1,51 @@
+{
+  "instance_id": "pytest-dev__pytest-7490",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.7,
+  "seed": 43,
+  "turns_used": 3,
+  "prompt_tokens": 7364,
+  "completion_tokens": 660,
+  "thoughts_tokens": 0,
+  "latency_sec": 3.7005,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "add_marker"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"add_marker\"}, \"id\": \"call_15418481207012446260\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vYozRJk9B7Gs4uvBJYC6B2zmD2mk4JQI1sWRuEbwDgzn4xbPmdLQmAAoSWLCxalf2aMlc3t7KtyfapLTuMfUafNMg84WOKx6CGL+lq439gElbH/bPa5O+/Z5bOUY0eo75qUq4BpgGLahGYqvYmkGhY2ysgGmKte3kLLOhvxOFgTGXv69v5SnnhLzlk8nskqFpy5A6239mqq8xfONQ=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"src/_pytest/nodes.py\", \"replace\": \"    def add_marker(\\n        self, marker: Union[str, MarkDecorator], append: bool = True\\n    ) -> None:\\n        \\\"\\\"\\\"Add a marker to node.\\n\\n        :type marker: Union[str, MarkDecorator]\\n        :param bool append: Whether to append the marker, or prepend it.\\n        \\\"\\\"\\\"\\n        from _pytest.mark import MARK_GEN\\n\\n        if isinstance(marker, str):\\n            marker = MARK_GEN[marker]\\n        elif not isinstance(marker, MarkDecorator):\\n            raise ValueError(\\\"isinstance(marker, MarkDecorator) expected\\\")\\n\\n        self.keywords[marker.name] = True\\n        if append:\\n            self.own_markers.append(marker.mark)\\n        else:\\n            self.own_markers.insert(0, marker.mark)\\n\\n        # check if xfail or skip needs to be evaluated/updated\\n        if marker.name in (\\\"xfail\\\", \\\"skip\\\"):\\n            # If the test is already running or has run, evaluate the dynamic marker\\n            if self.ihook.pytest_runtest_setup.get_hookimpls(): # or check stage/session\\n                # Let's see how xfail/skip handles dynamic marks during runtest\\n                pass\", \"search\": \"    def add_marker(\\n        self, marker: Union[str, MarkDecorator], append: bool = True\\n    ) -> None:\\n        \\\"\\\"\\\"Add a marker to node.\\n\\n        :type marker: Union[str, MarkDecorator]\\n        :param bool append: Whether to append the marker, or prepend it.\\n        \\\"\\\"\\\"\\n        from _pytest.mark import MARK_GEN\\n\\n        if isinstance(marker, str):\\n            marker = MARK_GEN[marker]\\n        elif not isinstance(marker, MarkDecorator):\\n            raise ValueError(\\\"isinstance(marker, MarkDecorator) expected\\\")\\n\\n        self.keywords[marker.name] = True\\n        if append:\\n            self.own_markers.append(marker.mark)\\n        else:\\n            self.own_markers.insert(0, marker.mark)\"}]}, \"id\": \"call_15048010005821104193\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3spSOKiuh4nsxP0SS/VaOoAvfM1eI3uWW1zOmASxXv3zJDpiZeUeJOqz2IvY+0t/isMMvMNR+Hc9y1IZt2b4k4ZmqSPuIgrtcYnL7QnyPIGO0MFg6sxK373Pgp1CdU5XLq4PfAd6aGBdJM/KORzyLmOdBQCbakdXBFAgmPCEEZ/GaXShYwbBWqb+BdzVPdNa+vNhK6zcXH+9DxPk4E=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"def pytest_runtest_setup(item: Item) -> None:\\n    eval_skip(item)\\n    eval_xfail(item)\\n    # Check if xfail or skip was added dynamically during setup\\n    if not hasattr(item, \\\"_skipped_by_dynamic_mark\\\"):\\n        # wait, let's see how eval_xfail and eval_skip work\\n\", \"search\": \"def pytest_runtest_setup(item: Item) -> None:\\n    eval_skip(item)\\n    eval_xfail(item)\", \"file\": \"src/_pytest/skipping.py\"}]}, \"id\": \"call_4577348732429952889\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3v9d4ySwuHdK10GIm+A4P7duTWxm7LBQOA7Qvu+11jCzJQnQaVy9g9q5U9hmq1EBNmNe/6Ork7lRVPOPBIxQaHmqAXD3YK9vTURoZBnUANkrIR8cutK4SxDJ0edSd9N3HRLkPuHRIGpbO6kz35VQ1nXoTr0nLeXX+7Edc0TAawe4bS8P3IlwdYKfR+EXVZh85jAo11yy/7VwLwwFXM=\"}]"
+  ],
+  "error": null
+}

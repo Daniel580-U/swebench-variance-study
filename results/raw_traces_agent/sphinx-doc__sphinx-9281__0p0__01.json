@@ -1,0 +1,51 @@
+{
+  "instance_id": "sphinx-doc__sphinx-9281",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 21790,
+  "completion_tokens": 234,
+  "thoughts_tokens": 0,
+  "latency_sec": 3.0037,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "object_description"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"object_description\"}, \"id\": \"call_12802652461965865674\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3uu4oI/rdbGLpdSReSusXo6Fxgf5jnh9EgeP5DWtMdsHGwBPLnxLQ+KZwN7BaBTN4l5fYgnD1TXA9YnaQEReobffridas6gP36TYZ0mmSSH7GtAz3ZMZkB+U7rrTRyPPtILNOOxHHiIdIcGAWWAjFSuoB47aDRXBX6zAobowtmuhrV++SkY8QiiGYizQ1zcgyeftQ0k+CVp9GDl+g==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"    try:\", \"file\": \"sphinx/util/inspect.py\", \"replace\": \"    if isinstance(object, Enum):\\n        return \\\"%s.%s\\\" % (object.__class__.__name__, object.name)\\n    try:\"}]}, \"id\": \"call_7211426398939418844\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3st0btf+tyhpsSBlupfUucwvXqbRmeuMT1V/JRwdFraB41G/GZoQWdfdBUiE4UDxYBHcQE52Fil42oZ4DmEVGSFg5Ewi4VSNYNHvmPR75M2lxhDn+hh0AQbJJIwtWtkgLl3TB2epebOWkG6EayGLjSUkUsSY9e7DlTYbdBrz+DiExr9v2VFWNVlNJI47NJfIjZjjSmbnwVw05qwjg==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"sphinx/util/inspect.py\", \"replace\": \"def object_description(object: Any) -> str:\\n    \\\"\\\"\\\"A repr() implementation that returns a-string safe for use in\\n    signatures.\\n    \\\"\\\"\\\"\\n    if isinstance(object, Enum):\\n        return \\\"%s.%s\\\" % (object.__class__.__name__, object.name)\\n    try:\", \"search\": \"def object_description(object: Any) -> str:\\n    \\\"\\\"\\\"A repr() implementation that returns a-string safe for use in\\n    signatures.\\n    \\\"\\\"\\\"\\n    try:\"}]}, \"id\": \"call_7090064768861024482\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3s/3WBCqNcEf4V/Mib8h0zpH3Q5r5vJA7sspPZ2CE1KIQM+89LD8f4u0/t5a8dxyfBxdAP+3se/qSEKTtJuAqKqFdbJ2rqOcTtaESe2+/+A88ddDLt8nlqpySb6ENj9CwKB5S2qj5AL/CTqLzUwUYr8Mg7CXRCwPMMy7hiHWedqmr3RlCyZyjsskNSDUr8A0zO0WZM2wfoefMocRA==\"}]"
+  ],
+  "error": null
+}

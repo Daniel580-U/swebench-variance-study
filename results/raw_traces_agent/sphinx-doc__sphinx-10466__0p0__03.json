@@ -1,0 +1,44 @@
+{
+  "instance_id": "sphinx-doc__sphinx-10466",
+  "backend": "gemini_native",
+  "run_id": 3,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 2,
+  "prompt_tokens": 11925,
+  "completion_tokens": 237,
+  "thoughts_tokens": 0,
+  "latency_sec": 1.937,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/sphinx/builders/gettext.py b/sphinx/builders/gettext.py\n--- a/sphinx/builders/gettext.py\n+++ b/sphinx/builders/gettext.py\n@@ -57,7 +57,7 @@\n \n     def __iter__(self) -> Generator[Message, None, None]:\n         for message in self.messages:\n-            positions = [(source, line) for source, line, uuid in self.metadata[message]]\n+            positions = sorted(set((source, line) for source, line, uuid in self.metadata[message]))\n             uuids = [uuid for source, line, uuid in self.metadata[message]]\n             yield Message(message, positions, uuids)\n \n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "read_file",
+      "finish_reason": "STOP",
+      "path": "sphinx/builders/gettext.py",
+      "start_line": 30,
+      "end_line": 75
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"read_file\", \"args\": {\"path\": \"sphinx/builders/gettext.py\", \"end_line\": 75, \"start_line\": 30}, \"id\": \"call_2351079322181406089\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3s9YcPfE7MJSCZUDMhhvkmZNuGr3xIspDegTA51qmcetU+jASqDHvl7R9pY2HZuEkF5cOV5ekoCUatams7+0/288s26b+KBqVx0odMfCHM7M8aNtU5qDfiDE6kgH7FZqQAIz9TZTW2vusm0QPnSEjqK90OeOzSaRa1fzxyf2VJPOLUAfzSWj/6yIl8dMQXm8+mey42J0CKjsAUsjyk=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"    def __iter__(self) -> Generator[Message, None, None]:\\n        for message in self.messages:\\n            positions = [(source, line) for source, line, uuid in self.metadata[message]]\\n            uuids = [uuid for source, line, uuid in self.metadata[message]]\\n            yield Message(message, positions, uuids)\", \"file\": \"sphinx/builders/gettext.py\", \"replace\": \"    def __iter__(self) -> Generator[Message, None, None]:\\n        for message in self.messages:\\n            positions = sorted(set((source, line) for source, line, uuid in self.metadata[message]))\\n            uuids = [uuid for source, line, uuid in self.metadata[message]]\\n            yield Message(message, positions, uuids)\"}]}, \"id\": \"call_12828261043006907715\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vWvRky/r7H+SI5tlcTwstqnOvDPKsI9G4QtXORCSuNh5nwvzV0Om5/SVgCjZo9+McCCQREvGnvdcxEUCa4nkqLaWsYtgbtF9AtilNtLY1fOfUdUtCk6VNBPb2idaD6uCTO0nfBcsYw1SNNv7Ut/TVKUMYBho9iy1jgNlz6Kb+aw9R0nH/m7KRwk8vICzHKwrBE+HyhOLeYFnKc7gE=\"}]"
+  ],
+  "error": null
+}

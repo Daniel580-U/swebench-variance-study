@@ -1,0 +1,43 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-14629",
+  "perturbation": "backtranslate",
+  "backend": "gemini_native",
+  "run_id": 3,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 2,
+  "prompt_tokens": 12455,
+  "completion_tokens": 126,
+  "thoughts_tokens": 0,
+  "latency_sec": 1.5522,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/sklearn/multioutput.py b/sklearn/multioutput.py\n--- a/sklearn/multioutput.py\n+++ b/sklearn/multioutput.py\n@@ -120,6 +120,11 @@\n                 classes[i] if classes is not None else None,\n                 sample_weight, first_time) for i in range(y.shape[1]))\n         return self\n+\n+    @property\n+    def classes_(self):\n+        \"\"\"Returns a list of the unique classes of each estimator.\"\"\"\n+        return [estimator.classes_ for estimator in self.estimators_]\n \n     def fit(self, X, y, sample_weight=None):\n         \"\"\" Fit the model to data.\n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "MultiOutputClassifier"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"MultiOutputClassifier\"}, \"id\": \"call_8806835060539493465\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vwFdhFJwhVa7pyap965NMMx5maHSlSFtOEc0kRQwwGodbkJiIEkfkSZtuUHh01dELRywRrCp3qSfSHS+6O7KvEuVrDaeRnFdBOqhz7+G67nHnW6k7w4JxRRMaNB3IQLiXzIoaayYRwpjG8m+1yc/mA8Qp8uuLtpXGSDcvfORr4bzIHzOSZ2zjHpp6rnJKYUH3c40AKoDLSte/8oYQ=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"    @property\\n    def classes_(self):\\n        \\\"\\\"\\\"Returns a list of the unique classes of each estimator.\\\"\\\"\\\"\\n        return [estimator.classes_ for estimator in self.estimators_]\\n\\n    def fit(self, X, y, sample_weight=None):\", \"search\": \"    def fit(self, X, y, sample_weight=None):\", \"file\": \"sklearn/multioutput.py\"}]}, \"id\": \"call_2923872018467962078\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vdk4xLgZxZ/yydOrQQ8TID7GsOI0WXDqhwzqyc+5gIfqqTQme4ROG84Hua0Pchwb5CPhs+T9cjOo/2kE0ZVYwWyzsPazcH4YhLbJX6iuaKgVJgcsaXhGgYZqfA7tU/XdpM+KNrJfmaRAYChzrgEj2SbOy1Ddy0vMR6PKhkBPnEF/ODck1NCbRCRoTZZP9Xu6Un/gjKdVkkSTXEe2k=\"}]"
+  ],
+  "error": null
+}

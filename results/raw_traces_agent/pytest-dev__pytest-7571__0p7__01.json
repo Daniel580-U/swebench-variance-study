@@ -1,0 +1,51 @@
+{
+  "instance_id": "pytest-dev__pytest-7571",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.7,
+  "seed": 43,
+  "turns_used": 3,
+  "prompt_tokens": 20711,
+  "completion_tokens": 287,
+  "thoughts_tokens": 0,
+  "latency_sec": 2.7856,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "caplog"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"caplog\"}, \"id\": \"call_16113002467297851596\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tB4OwPY8vB7slo344mswaIg/07D/VTDGjTayLmg0NnsUK5Nq8rUuy9nNsNKt1P9v7d5TdGSCShyplwnxtkqvMTtilApnUfWpKw+UcM6Rxb/Ar5qP+Z7lvpiY/ml0rGmpnGedPECbudoWPhc0eGreilfOzjUcyQnrTHUD1BsUJ1hVFNJf6BM0qZ3vEsKwtnhzbdXur0YIQSszvR5Sc=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"        with catching_logs(\\n            self.caplog_handler, level=self.log_level,\\n        ) as caplog_handler, catching_logs(\\n            self.caplog_handler, level=self.level,\\n        ):\", \"replace\": \"        with catching_logs(\\n            self.caplog_handler, level=self.log_level,\\n        ) as caplog_handler, caplog_handler.set_level(level):\", \"file\": \"src/_pytest/logging.py\"}]}, \"id\": \"call_12992085392914012485\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3sGY/X0tYNycUJUzvMtQX1h28D7YmPSefimBh7LG4CPm5P42KadaUhbg1JXodl/vtU10x9wSE7VyKHNMVA5xgPOeQ/I+3Tz3CSstak1D1/kSM4EFoX+vQgXXPRVrB/vBO8xAR+DW8yeEaqA/Y+NzPFgKymYFBj+D99eRetBBklW0xn7gfLFY3Kl6ZByMpWd9mbNgw5aJOVWM94WPmk=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"        with catching_logs(\\n            self.caplog_handler, level=self.log_level,\\n        ) as caplog_handler, catching_logs(\\n            self.caplog_handler, level=self.level,\\n        ):\", \"replace\": \"        with catching_logs(\\n            self.caplog_handler, level=self.log_level,\\n        ) as caplog_handler, caplog_handler.set_level(self.level):\", \"file\": \"src/_pytest/logging.py\"}]}, \"id\": \"call_8429366591575918691\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tQUi0PzDBHd1Vhl/Z9/XZLnokPjLo9z3CxZfobMK8LD2VxYAKC3VXc1geJMMzdjqbycZ86k/y8TzhFxYGZE9g/btmjKiiIAF7M4m/MWGW5V67lTQE4idO6mVKJEDp/m2NH2Jat2NfOwGnscpuTadY1Pqp6ftGE8My+LEY638C9DCrhPYV5sjr0prc8jH31iBlNLWstVoHxR0SEwO4=\"}]"
+  ],
+  "error": null
+}

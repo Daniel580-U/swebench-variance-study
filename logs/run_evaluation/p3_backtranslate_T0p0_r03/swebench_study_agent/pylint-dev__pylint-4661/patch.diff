@@ -1,0 +1,19 @@
+diff --git a/pylint/config/__init__.py b/pylint/config/__init__.py
+--- a/pylint/config/__init__.py
++++ b/pylint/config/__init__.py
+@@ -63,7 +63,14 @@
+ elif USER_HOME == "~":
+     PYLINT_HOME = ".pylint.d"
+ else:
+-    PYLINT_HOME = os.path.join(USER_HOME, ".pylint.d")
++    if "appdirs" in sys.modules or True:
++        try:
++            import appdirs
++            PYLINT_HOME = appdirs.user_data_dir("pylint", "")
++        except ImportError:
++            PYLINT_HOME = os.path.join(USER_HOME, ".pylint.d")
++    else:
++        PYLINT_HOME = os.path.join(USER_HOME, ".pylint.d")
+ 
+ 
+ def _get_pdata_path(base_name, recurs):

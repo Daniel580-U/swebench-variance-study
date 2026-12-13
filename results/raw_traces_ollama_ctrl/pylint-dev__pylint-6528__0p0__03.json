@@ -1,0 +1,17 @@
+{
+  "instance_id": "pylint-dev__pylint-6528",
+  "backend": "ollama",
+  "model": "qwen2.5:latest",
+  "run_id": 3,
+  "temperature": 0.0,
+  "seed": 42,
+  "prompt_tokens": 1819,
+  "completion_tokens": 81,
+  "latency_sec": 26.7459,
+  "finish_reason": "STOP",
+  "truncated": false,
+  "raw_response": "```json\n{\"file\": \"pylint/checkers/base/name_checker/checker.py\", \"search\": \"C0104: Disallowed name \\\"bar\\\" (disallowed-name)\", \"replace\": \"C0104: Disallowed name \\\"bar\\\" (disallowed-name)\\nC0104: Ignored by --ignore flag (ignored-by-flag)\"}\n```",
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": ""
+}

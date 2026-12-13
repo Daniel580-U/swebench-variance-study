@@ -1,0 +1,16 @@
+diff --git a/seaborn/_core/plot.py b/seaborn/_core/plot.py
+--- a/seaborn/_core/plot.py
++++ b/seaborn/_core/plot.py
+@@ -837,8 +837,11 @@
+         # Apply statistical transform(s)
+         plotter._compute_stats(self, layers)
+ 
+-        # Process scale spec for semantic variables and coordinates computed by stat
++        # Apply scale spec for semantic variables and coordinates computed by stat
+         plotter._setup_scales(self, common, layers)
++
++        # Apply nominal scale axis tweaks (margins, grid, inversion)
++        plotter._nominal_axis_tweaks(self)
+ 
+         # TODO Remove these after updating other methods
+         # ---- Maybe have debug= param that attaches these when True?

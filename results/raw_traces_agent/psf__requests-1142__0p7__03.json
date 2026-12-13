@@ -1,0 +1,51 @@
+{
+  "instance_id": "psf__requests-1142",
+  "backend": "gemini_native",
+  "run_id": 3,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.7,
+  "seed": 45,
+  "turns_used": 3,
+  "prompt_tokens": 15201,
+  "completion_tokens": 272,
+  "thoughts_tokens": 0,
+  "latency_sec": 3.0923,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "Content-Length"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 2,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"Content-Length\"}, \"id\": \"call_11696739387456585647\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tAJRTd474WbLapvFzAOHJn/RgLOdAMtD9aBufgn/KtW4IEZrKp/baWhhn8anhJ7CPFdatyUgBAc1Yd7G7xXMlBw4fXoF9xDBVjIz5QYVC+LutXGZDCMh5rgr6DZo9UpaJkDp3MlDbWX3x/q29iaJCJ0XWBavzeUzrKtxo09a04+6clqBjTcF4u5rDR8RzKpl6/2FmlLLPaxmzITTs=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"        if not self.body and method not in ('GET', 'HEAD', 'OPTIONS'):\\n            self.headers['Content-Length'] = '0'\", \"search\": \"        if not self.body:\\n            self.headers['Content-Length'] = '0'\", \"file\": \"requests/models.py\"}, {\"replace\": \"        if body is not None and method not in ('GET', 'HEAD', 'OPTIONS'):\\n                self.headers['Content-Length'] = str(length)\", \"search\": \"        if body is not None:\\n                self.headers['Content-Length'] = str(length)\", \"file\": \"requests/models.py\"}]}, \"id\": \"call_18297359124279595347\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tv3YMghr4snjqlF5vJ1HKr+73sPPllDQVBnclSGfen7FkCw6FjDmBlE5v0Nu1Rn0AP3NChEng8na2Xa++g2/hS4KWdDLCFxZtc7071UMdx8OqAzOGy9TDlruxbfQFqEFJSCe4gYgJ84Czxw/xutjyPNkGLFxTBgOW9ou7nPE4sldeGYMoN8UqhoyH9FL4ZUhaFFvJeH0ZFVful7wU=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"        if not self.body:\\n            self.headers['Content-Length'] = '0'\", \"replace\": \"        if not self.body and method not in ('GET', 'HEAD', 'OPTIONS'):\\n            self.headers['Content-Length'] = '0'\", \"file\": \"requests/models.py\"}]}, \"id\": \"call_13475367238719523473\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3sqve1UpwgS8fCCScg7kFROqF8LxS5J6tuLR+bnxUV2aK/+Og92QHRHpqsN8VsLcBbgZR9PmefAsAZveozeSDCohKba9QT2sTfUSVt3U/5nemKwPe9P4xuWb4LSnpYuTZM2zpfV1KHBulv7pal6ROdvEL/C56mKw3TSiGphyOssTeSnDjqQfq9igoXk/KYQ8VQ0jax6uj9DvXKxjAg=\"}]"
+  ],
+  "error": null
+}

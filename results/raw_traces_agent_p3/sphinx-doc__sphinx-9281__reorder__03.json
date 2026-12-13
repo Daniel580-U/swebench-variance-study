@@ -1,0 +1,52 @@
+{
+  "instance_id": "sphinx-doc__sphinx-9281",
+  "perturbation": "reorder",
+  "backend": "gemini_native",
+  "run_id": 3,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 21816,
+  "completion_tokens": 192,
+  "thoughts_tokens": 0,
+  "latency_sec": 2.6556,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/sphinx/util/inspect.py b/sphinx/util/inspect.py\n--- a/sphinx/util/inspect.py\n+++ b/sphinx/util/inspect.py\n@@ -442,7 +442,9 @@\n                      (object_description(key), object_description(object[key]))\n                      for key in sorted_keys)\n             return \"{%s}\" % \", \".join(items)\n-    if isinstance(object, set):\n+    if isinstance(object, Enum):\n+        return \"%s.%s\" % (object.__class__.__name__, object.name)\n+    elif isinstance(object, set):\n         try:\n             sorted_values = sorted(object)\n         except TypeError:\n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "object_description"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"object_description\"}, \"id\": \"call_6639814754614676238\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3tHyow1WHlyQKiiywkf9mezY24JkDqL/kZnxFY+sRW2Qy5KqJ4omKtwNJWNUtVWIvN3qKB0Z/79YeCEiLAcWaMXcYaHM5xF7I8zn+5EDnZkEYiliWV9rYGwpgEz4zslaP9oCnGplcDk13EXQlzcpoQSuGsqpSJlAVOp86Dh7UVNkHi+gBlthmfS89rzOUbNpMKdUH/95FjzKeYodQ==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"    if isinstance(object, (set, frozenset)):\", \"file\": \"sphinx/util/inspect.py\", \"replace\": \"    if isinstance(object, Enum):\\n        return \\\"%s.%s\\\" % (object.__class__.__name__, object.name)\\n    elif isinstance(object, (set, frozenset)):\"}]}, \"id\": \"call_6886001577502969167\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3v5zBAuwukjfGyWOp1MJAafRbhnH4iHLyVvWiFECqSWXan9mcDVtvBEljb36SQJ+jieAUR7zT3HWhOfZV5MiG/hwC42u8M/LBaq1Iywb8qZP6qAhZNRcQ+YCmdjL4y2dKpr7W02RKUFsaAZMSRQH2DK7IXfXVqPWVUhrtz1ojElYIERHhSVbSVhCVm8oe7i6FmdOnP/7TnN+UYbqA==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"    if isinstance(object, Enum):\\n        return \\\"%s.%s\\\" % (object.__class__.__name__, object.name)\\n    elif isinstance(object, set):\", \"file\": \"sphinx/util/inspect.py\", \"search\": \"    if isinstance(object, set):\"}]}, \"id\": \"call_4218248661764363656\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3t/Rya1LAk69nIGpWzmIhhelh/TH86X3y1At/+4w001eU41FvMfRvJvJ7AKJOfrs8SQuEFP/QcL9BM4X425sEp3KI1iNCCHI3VF700moCwwvmgLU1raf9YqdiVwx/1WZW06XBEKf1cCre+mvvato5cXM7XlzPsOjLvYNyOzlfyZVlZburQheAUxteTeIGgt4ikU4hxpwC3A9flziA==\"}]"
+  ],
+  "error": null
+}

@@ -1,0 +1,52 @@
+{
+  "instance_id": "mwaskom__seaborn-3069",
+  "perturbation": "backtranslate",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 20878,
+  "completion_tokens": 220,
+  "thoughts_tokens": 0,
+  "latency_sec": 2.7744,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "Nominal"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"Nominal\"}, \"id\": \"call_2052180552322488180\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vYIiOJvOT+RySmHm3Y+Nd6evpyYJmRSjMGQBLwim1dQ+B5GuQGZTibOe1Bhk8ZhOHJtZR+sPyV/6NAD6M7I8ON144ganqci4AxS/v1BRTF5QyPFvZT7uHlr2wxj3lfIEUs2Ru3ec6cqyxvxXXfywZf/4Y5WYr+D50K68scpC7GxTvsNOeYS0HH6WlPnq5hViGk0hEgrigCrBAGQSQ=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"seaborn/_core/plot.py\", \"replace\": \"        # Apply categorical scale adaptations (margins, grid, invert y)\\n        for ax, sub_plots in plotter._subplots.items():\\n            for axis in [\\\"x\\\", \\\"y\\\"]:\\n                var = plotter._scales[axis].name if axis in plotter._scales else None # wait, let's check how scales are stored\\n\", \"search\": \"\"}]}, \"id\": \"call_4829472026887265247\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3s6f8siWhwFEGDSe8YqL+AGj2Z3q6ELlK0gcrTc+dVNxAUQvh19FnrGvz5egVmbB3fdy7saJq7X2hjBXRNmLHqHEcUqF/f++jJhsPUph/a76T0/+eWqPhOzV11kO9ysAjxf2f+5Wp2RF6iqbttl39F8pOwcYpyEzH/oqGlZlGE86IQKzNf5as0SKNlrQvT7UN25Z5aJc7feBN2hHy0=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"        # Add various figure decorations\\n        plotter._make_legend(self)\\n        plotter._finalize_figure(self)\", \"file\": \"seaborn/_core/plot.py\", \"search\": \"        # Add various figure decorations\\n        plotter._make_legend(self)\\n        plotter._finalize_figure(self)\"}]}, \"id\": \"call_15274597808322440587\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3u3pty6SJC1JW4CzmmJZIUY9Y0ealmeiPpVoY6Bb643IOjuTWk73eTS6gn1pgItps7eipqRpzXYkoz0YIHZW0ADcga5eJ8EFfqGnFXGifNR909ImeNCP06WLXkahgE/rUAhUVFLoFjq3rT7ejuvsxQFBPoWsWFf3DuqLdt39mM1NKXO+A0/TmSudg86HXeAf2EtzC567zvdj9qsmsg=\"}]"
+  ],
+  "error": null
+}

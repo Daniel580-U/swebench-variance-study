@@ -1,0 +1,76 @@
+2026-12-13 01:25:28,100 - INFO - Creating container for pylint-dev__pylint-4661...
+2026-12-13 01:25:30,477 - INFO - Container for pylint-dev__pylint-4661 created: 80012699034f03048b4fced60535a25331bd297f27f9953d726eb75f9fba0aee
+2026-12-13 01:25:32,629 - INFO - Container for pylint-dev__pylint-4661 started: 80012699034f03048b4fced60535a25331bd297f27f9953d726eb75f9fba0aee
+2026-12-13 01:25:32,631 - INFO - Intermediate patch for pylint-dev__pylint-4661 written to logs\run_evaluation\p3_paraphrase_T0p0_r01\swebench_study_agent\pylint-dev__pylint-4661\patch.diff, now applying to container...
+2026-12-13 01:25:33,072 - INFO - >>>>> Applied Patch:
+Checking patch pylint/config/__init__.py...
+Checking patch tests/lint/unittest_lint.py...
+Applied patch pylint/config/__init__.py cleanly.
+Applied patch tests/lint/unittest_lint.py cleanly.
+
+2026-12-13 01:25:34,137 - INFO - Git diff before:
+diff --git a/pylint/config/__init__.py b/pylint/config/__init__.py
+index 84774d0e..8542dadf 100644
+--- a/pylint/config/__init__.py
++++ b/pylint/config/__init__.py
+@@ -61,9 +61,9 @@ if "PYLINTHOME" in os.environ:
+     if USER_HOME == "~":
+         USER_HOME = os.path.dirname(PYLINT_HOME)
+ elif USER_HOME == "~":
+-    PYLINT_HOME = ".pylint.d"
++    PYLINT_HOME = os.path.join(USER_HOME, ".local", "share", "pylint")
+ else:
+-    PYLINT_HOME = os.path.join(USER_HOME, ".pylint.d")
++    PYLINT_HOME = os.path.join(USER_HOME, ".local", "share", "pylint")
+ 
+ 
+ def _get_pdata_path(base_name, recurs):
+diff --git a/tests/lint/unittest_lint.py b/tests/lint/unittest_lint.py
+index 004c2928..08d84b88 100644
+--- a/tests/lint/unittest_lint.py
++++ b/tests/lint/unittest_lint.py
+@@ -629,13 +629,13 @@ def pop_pylintrc():
+ def test_pylint_home():
+     uhome = os.path.expanduser("~")
+     if uhome == "~":
+-        expected = ".pylint.d"
++        expected = ".local/share/pylint"
+     else:
+-        expected = os.path.join(uhome, ".pylint.d")
++        expected = os.path.join(uhome, ".local", "share", "pylint")
+     assert config.PYLINT_HOME == expected
+ 
+     try:
+-        pylintd = join(tempfile.gettempdir(), ".pylint.d")
++        pylintd = join(tempfile.gettempdir(), ".local", "share", "pylint")
+         os.environ["PYLINTHOME"] = pylintd
+         try:
+             reload(config)
+2026-12-13 01:25:34,138 - INFO - Eval script for pylint-dev__pylint-4661 written to logs\run_evaluation\p3_paraphrase_T0p0_r01\swebench_study_agent\pylint-dev__pylint-4661\eval.sh; copying to container...
+2026-12-13 01:25:41,969 - INFO - Test runtime: 7.72 seconds
+2026-12-13 01:25:41,971 - INFO - Test output for pylint-dev__pylint-4661 written to logs\run_evaluation\p3_paraphrase_T0p0_r01\swebench_study_agent\pylint-dev__pylint-4661\test_output.txt
+2026-12-13 01:25:42,050 - INFO - Git diff after:
+diff --git a/pylint/config/__init__.py b/pylint/config/__init__.py
+index 84774d0e..8542dadf 100644
+--- a/pylint/config/__init__.py
++++ b/pylint/config/__init__.py
+@@ -61,9 +61,9 @@ if "PYLINTHOME" in os.environ:
+     if USER_HOME == "~":
+         USER_HOME = os.path.dirname(PYLINT_HOME)
+ elif USER_HOME == "~":
+-    PYLINT_HOME = ".pylint.d"
++    PYLINT_HOME = os.path.join(USER_HOME, ".local", "share", "pylint")
+ else:
+-    PYLINT_HOME = os.path.join(USER_HOME, ".pylint.d")
++    PYLINT_HOME = os.path.join(USER_HOME, ".local", "share", "pylint")
+ 
+ 
+ def _get_pdata_path(base_name, recurs):
+2026-12-13 01:25:42,050 - INFO - Git diff changed after running eval script
+2026-12-13 01:25:42,050 - INFO - Grading answer for pylint-dev__pylint-4661...
+2026-12-13 01:25:42,066 - INFO - report: {'pylint-dev__pylint-4661': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['tests/lint/unittest_lint.py::test_pylint_home']}, 'PASS_TO_PASS': {'success': [], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for pylint-dev__pylint-4661: resolved: False
+2026-12-13 01:25:42,066 - INFO - Attempting to stop container sweb.eval.pylint-dev__pylint-4661.p3_paraphrase_T0p0_r01...
+2026-12-13 01:25:59,110 - INFO - Container sweb.eval.pylint-dev__pylint-4661.p3_paraphrase_T0p0_r01 stopped successfully.
+2026-12-13 01:25:59,111 - INFO - Attempting to remove container sweb.eval.pylint-dev__pylint-4661.p3_paraphrase_T0p0_r01...
+2026-12-13 01:26:00,085 - INFO - Container sweb.eval.pylint-dev__pylint-4661.p3_paraphrase_T0p0_r01 removed successfully.

@@ -1,0 +1,42 @@
+{
+  "instance_id": "pytest-dev__pytest-6197",
+  "backend": "gemini_native",
+  "run_id": 3,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 2,
+  "prompt_tokens": 5145,
+  "completion_tokens": 90,
+  "thoughts_tokens": 0,
+  "latency_sec": 1.633,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/src/_pytest/python.py b/src/_pytest/python.py\n--- a/src/_pytest/python.py\n+++ b/src/_pytest/python.py\n@@ -178,7 +178,7 @@\n     if ext == \".py\":\n         if not parent.session.isinitpath(path):\n             if not path_matches_patterns(\n-                path, parent.config.getini(\"python_files\") + [\"__init__.py\"]\n+                path, parent.config.getini(\"python_files\")\n             ):\n                 return\n         ihook = parent.session.gethookproxy(path)\n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "__init__.py"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"__init__.py\"}, \"id\": \"call_16942463474283738710\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3uHq78vZnisMuMO6sQM6QExIUXr87CeRFq3LKnSwkuOA8hZc3fDnnw1yM3NgMOlGF/VhhEGoV/eolpxnvmxSu1nKgV8Q/agV8dHw/PUCsht/gr5QV76DmFTfw/yEk/VM9s7QdMDH2tq25jc4uNmV1PSdpW6EyZcrFwKTMvwPPg/dHzN7FBZ+V24vv94lHShVi8SgEiitDQ7Q+F7JdU=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"src/_pytest/python.py\", \"search\": \"            path, parent.config.getini(\\\"python_files\\\") + [\\\"__init__.py\\\"]\", \"replace\": \"            path, parent.config.getini(\\\"python_files\\\")\"}]}, \"id\": \"call_16887572833759629347\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vFjLomLvAGJv4y4p7qkfrmhgZtHd83ubZapPme1HX8X0aallzuUcyzlJ6Zz8WiwIof0FfMmmcr/1AldxHpC0ndO/OQYt+9pZkV+cLpOY8cnDpqYIqUkOh5qi0Vri3QxbT5Lgz9B0aOXJqZAOorFcBZFMA7euEXLFkMXr5UqckW9Ft9+K8mM/kFMU7Gi73KtOi7z+chNzhTm4cZa2U=\"}]"
+  ],
+  "error": null
+}

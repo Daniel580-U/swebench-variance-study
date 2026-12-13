@@ -1,0 +1,70 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-14053",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 5,
+  "prompt_tokens": 27458,
+  "completion_tokens": 312,
+  "thoughts_tokens": 0,
+  "latency_sec": 7.0774,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/sklearn/tree/export.py b/sklearn/tree/export.py\n--- a/sklearn/tree/export.py\n+++ b/sklearn/tree/export.py\n@@ -890,9 +890,11 @@\n         value_fmt = \"{}{} value: {}\\n\"\n \n     if feature_names:\n-        feature_names_ = [feature_names[i] for i in tree_.feature]\n+        feature_names_ = [feature_names[i] if i != _tree.TREE_UNDEFINED else None\n+                          for i in tree_.feature]\n     else:\n-        feature_names_ = [\"feature_{}\".format(i) for i in tree_.feature]\n+        feature_names_ = [\"feature_{}\".format(i) if i != _tree.TREE_UNDEFINED else None\n+                          for i in tree_.feature]\n \n     export_text.report = \"\"\n \n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "export_text"
+    },
+    {
+      "turn": 2,
+      "action": "read_file",
+      "finish_reason": "STOP",
+      "path": "sklearn/tree/export.py",
+      "start_line": 800,
+      "end_line": 960
+    },
+    {
+      "turn": 3,
+      "action": "read_file",
+      "finish_reason": "STOP",
+      "path": "sklearn/tree/tests/test_export.py",
+      "start_line": 310,
+      "end_line": 400
+    },
+    {
+      "turn": 4,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    },
+    {
+      "turn": 5,
+      "action": "finish",
+      "finish_reason": "STOP",
+      "summary": "Fixed IndexError in export_text when a decision tree has only one feature (or when accessing feature_names with TREE_UNDEFINED / -2 index)."
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"export_text\"}, \"id\": \"call_4352668253633388725\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vM8j0LFA1z7YiN8bu/PxE+j4EzbKKLJado+lAMfE5nFN0heNdxdLBruPCoKtuJyjdELdsfBzspmrpexClPTfzHf0BYB+e0ZJBHHlIsoKMC4xfew/gvVxRsz/mjGWwRVA0Wzoq7nLOc4QAMgyaod8GNR8zDhOroLEWnIeONmGmZ1yzMCOoFy/29GxbfYwWCMnHPk4oS6EURDg9Cc30=\"}]",
+    "[{\"functionCall\": {\"name\": \"read_file\", \"args\": {\"end_line\": 960, \"path\": \"sklearn/tree/export.py\", \"start_line\": 800}, \"id\": \"call_18261774524781808765\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tgHvlIlp+Lbi4eFqsKUsBShhrkKInPDUtB/S40bVtJx/zA+pGMg2vqyJVMCHrj/yxjva0qgRjvcHVKJc1tApxWzdbvbW74A9l5Nw0xpP0v6c11sfE4ozjOVgEKjd5DcFOXiXE/G0e/uzPPTectlDumhH5IrAaNL6i4M8h2uZndtqgsh35VDD+YEXRuZSHy+w0eQI3dPW69pPHvmKY=\"}]",
+    "[{\"functionCall\": {\"name\": \"read_file\", \"args\": {\"start_line\": 310, \"path\": \"sklearn/tree/tests/test_export.py\", \"end_line\": 400}, \"id\": \"call_2072986392492919855\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3ugFR4HAKcW4la3pumU82wl3AIRJphwtpm1W3V+BL2Tk5mRbk4lTycYGMoDxE4And+FSa4Dx8GK5m0Xayti7937rm/R1V7O6pUPS9viL3jIPEo/9J2fhTAfoPadIBKCKSzmIl9rsMPCZFvL0l9IEoOZ4cKJtO2Qo5iMMOnG0gVMjgcEhhmD97t218LZKvmireZz7uEeADgv6cQA2WE=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"sklearn/tree/export.py\", \"search\": \"    if feature_names:\\n        feature_names_ = [feature_names[i] for i in tree_.feature]\\n    else:\\n        feature_names_ = [\\\"feature_{}\\\".format(i) for i in tree_.feature]\", \"replace\": \"    if feature_names:\\n        feature_names_ = [feature_names[i] if i != _tree.TREE_UNDEFINED else None\\n                          for i in tree_.feature]\\n    else:\\n        feature_names_ = [\\\"feature_{}\\\".format(i) if i != _tree.TREE_UNDEFINED else None\\n                          for i in tree_.feature]\"}]}, \"id\": \"call_1125013674652157277\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vfBHbnu7M0MUmQFfBFKPU9QWmfc/r5+/zuEzidL+3B6sMr00fNrWy10FCL7MNKDm6NLV6BCR9D55Q4Cme7tEAP9N+ZuNeupo5N2m9BuFF8hunWsxOuyAhcsyLqUAtNfMeFItAtF8ol7l6Q9hENH+iakqZNXj16jZh5KIEmC6vPtOZHtnzpKg5PDmWLQgaAs0pANOannPjhaNxPQiU=\"}]",
+    "[{\"functionCall\": {\"name\": \"finish\", \"args\": {\"summary\": \"Fixed IndexError in export_text when a decision tree has only one feature (or when accessing feature_names with TREE_UNDEFINED / -2 index).\"}, \"id\": \"call_11196230203469910003\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3ujNS2qsu2fwtcwz7vFWhgTXowBnPDhuk94yYKrE7f69OZo1UOj6ILim1h7ZhyR9+NxhSx7H6jpRuVmitqOHxVa4tJ0mYLQcr8k2QHbZuACt77E0AFFqp3i5J2Ckr3LW+T5LrASHn7oa5K/icY+2GbhvnlyAcIc6iE5u78NnEQ+Vi1t39OnLJXgi9wXSNookKs8Sabn59UwJb+yPwg=\"}]"
+  ],
+  "error": null
+}

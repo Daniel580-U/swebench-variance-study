@@ -1,0 +1,60 @@
+{
+  "instance_id": "pydata__xarray-7233",
+  "backend": "gemini_native",
+  "run_id": 2,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.7,
+  "seed": 44,
+  "turns_used": 4,
+  "prompt_tokens": 45652,
+  "completion_tokens": 204,
+  "thoughts_tokens": 0,
+  "latency_sec": 4.8902,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/xarray/core/rolling.py b/xarray/core/rolling.py\n--- a/xarray/core/rolling.py\n+++ b/xarray/core/rolling.py\n@@ -788,9 +788,7 @@\n \n         attrs = self.obj.attrs if keep_attrs else {}\n \n-        return Dataset(dataset, coords=self.obj.coords, attrs=attrs).isel(\n-            {d: slice(None, None, s) for d, s in zip(self.dim, strides)}\n-        )\n+        return Dataset(dataset, coords=self.obj.coords, attrs=attrs)\n \n \n class Coarsen(CoarsenArithmetic, Generic[T_Xarray]):\n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "construct"
+    },
+    {
+      "turn": 2,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "def construct"
+    },
+    {
+      "turn": 3,
+      "action": "read_file",
+      "finish_reason": "STOP",
+      "path": "xarray/core/rolling.py",
+      "start_line": 710,
+      "end_line": 940
+    },
+    {
+      "turn": 4,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"construct\"}, \"id\": \"call_16390284450258907858\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3tQ6z/HoYopxxPSxRKmudU3QD/FVTqtdEC8G2mMXoHYoz+DnQIkaHtns76tkfETTPSi4dx7E79jZQvUfK5kt1qgUwgptnFVSdECXEQcQoGk9wCgAm1ErfHWHPkbatBlqrc38THeEtRSZPLd8PJ6CcqRe/3MdVDbrd8+wogKRP9Nr0uBLlEBOvBW44P+wIxKlQUJqjyhNR2igP01HA==\"}]",
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"def construct\"}, \"id\": \"call_530624565240554729\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3vnCCXsdNHd498sCZ+XzetKyDp6pSbSk+P2VZhy2GqcpkTgOYldOnbGzFbTm26Eggl7LRtUIbDj552Q+AwyVNObEi13ddJtcbblESFJu5Q2tKXXhiyjCBnbLAbn129OuMx/aWWl5WRUiNzo80mS4QLlcTgGItHl4xu3kMPHF52ek2M5Li1xfmtFOa48pDOt67hEBvmMsGQ1pvM9rw==\"}]",
+    "[{\"functionCall\": {\"name\": \"read_file\", \"args\": {\"start_line\": 710, \"path\": \"xarray/core/rolling.py\", \"end_line\": 940}, \"id\": \"call_12469617829864764779\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3uder50Byz9mKmAmacblsyK5acPsG5VfQolY8TJHcQiSiULvFf1zkVasTYgY0nxyVNA3LCyLUL3DSUCta4BRSf+2/R1bo9oNdAP+AzIawy8gG4tpgUsaUCpRDKXUa5+XGA9tKGn/Tl1Gb1TVFyPbhhup2vm3IRQbakGqLp5s8PADwXuigeiGA5dz8gyIDH5Gfgisgp4c5EoEzXTjg==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"        attrs = self.obj.attrs if keep_attrs else {}\\n\\n        return Dataset(dataset, coords=self.obj.coords, attrs=attrs).isel(\\n            {d: slice(None, None, s) for d, s in zip(self.dim, strides)}\\n        )\", \"file\": \"xarray/core/rolling.py\", \"replace\": \"        attrs = self.obj.attrs if keep_attrs else {}\\n\\n        return Dataset(dataset, coords=self.obj.coords, attrs=attrs)\"}]}, \"id\": \"call_9332959660460284126\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3ubiDpM+16wJQRSegP/Tw0mJStGhBc9H6OHvrckim8hHgQPtknmf0kMJV203qZNNMJ85NJOsTH96ydlMxpyb8pev4UHi7gfwK6mYfB6lJ+eLtI7rfiX2Qct3tcvL4s9iVxMV8v/+bS3ywca69zs1i4/1V/LamZ0HUzKalwpn+BQ58Qkrqs8CYY3CsYA0Mr3NO2LvsHTmA8Xx0sgOg==\"}]"
+  ],
+  "error": null
+}

@@ -1,0 +1,44 @@
+{
+  "instance_id": "pallets__flask-5014",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.7,
+  "seed": 43,
+  "turns_used": 2,
+  "prompt_tokens": 14460,
+  "completion_tokens": 138,
+  "thoughts_tokens": 0,
+  "latency_sec": 1.8861,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/src/flask/blueprints.py b/src/flask/blueprints.py\n--- a/src/flask/blueprints.py\n+++ b/src/flask/blueprints.py\n@@ -190,6 +190,9 @@\n             root_path=root_path,\n         )\n \n+        if not name:\n+            raise ValueError(\"'name' may not be empty.\")\n+\n         if \".\" in name:\n             raise ValueError(\"'name' may not contain a dot '.' character.\")\n \n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "read_file",
+      "finish_reason": "STOP",
+      "path": "src/flask/blueprints.py",
+      "start_line": 170,
+      "end_line": 206
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"read_file\", \"args\": {\"end_line\": 206, \"start_line\": 170, \"path\": \"src/flask/blueprints.py\"}, \"id\": \"call_5167826890818726964\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3s5pUPAxGHf1NdhihNlgrmGrRq8XAYSuJuGvr7LI1S+RW7/jGvxpP6Y84tE5uWHzzBAqmDXJvhj2GzY1MfzAReRHF2ybCdUG/9ut2c3S4T2Hd2k++0wON8DqVNtj6TF4HvwcjncLEq6Ceqzk6jl8Da3pOjKFsNEooTbmMTSmyaBGKRJKlfu0tmYFU7o1kC6KJnheK4UseT8bEveywk=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"        if not name:\\n            raise ValueError(\\\"'name' may not be empty.\\\")\\n\\n        if \\\".\\\" in name:\\n            raise ValueError(\\\"'name' may not contain a dot '.' character.\\\")\", \"search\": \"        if \\\".\\\" in name:\\n            raise ValueError(\\\"'name' may not contain a dot '.' character.\\\")\", \"file\": \"src/flask/blueprints.py\"}]}, \"id\": \"call_2973586812986252072\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3sdb2IPLFeyJraR2YsqlD7HYo1v6Da7WH8lyfBlFVuR/plWMdwXvo9tSTQqlkyqvTaKLsP2m3qwAqkrXyhzAftZk4lV87FSsgFBFLMbGwPmfjj9RPo8BwQX67eFw3CXgLki8tSAVxVwN+dC+Ll1GJyVNNa0CZe7H+Q7xGqyifow4TcI7Kl2Rzc6hKbKFZEcF65BxFrDd/U9skDcLFI=\"}]"
+  ],
+  "error": null
+}

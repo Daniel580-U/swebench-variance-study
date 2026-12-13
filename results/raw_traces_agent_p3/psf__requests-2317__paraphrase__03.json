@@ -1,0 +1,43 @@
+{
+  "instance_id": "psf__requests-2317",
+  "perturbation": "paraphrase",
+  "backend": "gemini_native",
+  "run_id": 3,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 2,
+  "prompt_tokens": 15631,
+  "completion_tokens": 75,
+  "thoughts_tokens": 0,
+  "latency_sec": 1.6137,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/requests/sessions.py b/requests/sessions.py\n--- a/requests/sessions.py\n+++ b/requests/sessions.py\n@@ -425,7 +425,7 @@\n             If Tuple, ('cert', 'key') pair.\n         \"\"\"\n \n-        method = builtin_str(method)\n+        method = to_native_string(method)\n \n         # Create the Request.\n         req = Request(\n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "builtin_str(method)"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"builtin_str(method)\"}, \"id\": \"call_2604381301458833502\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3v7AHgh04gOtiSsCa2YEVOnreydB5MZbHArs5dBQCABuCJ6/uFIKy3bcYO2ayPKLIz1afB4UfzbpOcgGjL/5p83n9EMDyvbq3G6G7n5UUYmf+BWwpyX8CgFfc5sJqrRDbxqAI1LBws6fJG/H86vA1y4DWyWvYgSC8oueKUhS8WqwI7WieaIHsRn6ckci1Y2PLG48FoNFWWdxgQTYg0=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"requests/sessions.py\", \"replace\": \"        method = to_native_string(method)\", \"search\": \"        method = builtin_str(method)\"}]}, \"id\": \"call_14627456693977788601\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tPkrAluT13woUv0XNPI/8scC3nxDvTVBRPWXw8OsbVG79cZvnCWcGgnhkoMK017N9g6HCVYKE10X0t5G4LuBFATA9HzLW5AZsEX278fFxSbMVQXyd9Z7EEm7I1KtWTKAVGcICc/d8lja3FmR00zNifqa8ugZUImsHMv9sLdU0MNI0K5ptd0Rzj0yx6Uus+gzaDe9kX6E4cCWRMUps=\"}]"
+  ],
+  "error": null
+}

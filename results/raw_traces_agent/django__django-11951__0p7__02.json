@@ -1,0 +1,51 @@
+{
+  "instance_id": "django__django-11951",
+  "backend": "gemini_native",
+  "run_id": 2,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.7,
+  "seed": 44,
+  "turns_used": 3,
+  "prompt_tokens": 21751,
+  "completion_tokens": 300,
+  "thoughts_tokens": 0,
+  "latency_sec": 2.659,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "bulk_create"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"bulk_create\"}, \"id\": \"call_2888610732432068742\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vb9OXAi2I5B4Z6pJJktjf6hJa6iAa7VWlYUEhNVP1nxrw48/ahbZFazSpcpys5FuD/xXPC0h7UdwZhFydsPxFbbDYyi+UXgr5TFG1yU2Pm1ucVXHDu8GiobY0TP+Dvac4Fy/Eq7FQs478Q07d5vPo90S2ma23GsNGOZkBPJK0UO8UFiAh7enuLcd46jD2jPCcID+Ld9Duzo7WdkPI=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"django/db/models/query.py\", \"replace\": \"        max_batch_size = connections[self.db].ops.bulk_batch_size(fields, objs)\\n        batch_size = min(batch_size, max_batch_size) if batch_size else max_batch_size\\n        ops = connections[self.db].ops\", \"search\": \"        batch_size = batch_size or connections[self.db].ops.bulk_batch_size(fields, objs)\\n        ops = connections[self.db].ops\"}]}, \"id\": \"call_15486503567140960882\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3uJHzs77nwHPZ9VmQjRYTFGq+ZLe1cSxLpHUann9tUF3fgCi8psOIOoVzzkhZGwZ1/SVFyoWlk67O5xN0L6Zj0YoRnJQbTGajhCetLnU2tBQPRgWK/maKMBp10O7cG7GL/sITAA8A7pLBTqiS6D+Vks5GccMXJRnm4l4gqupXJy3C+tvysIHC6Kqm2npPWXB1yIDIT+KRHAkdPuicY=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"        batch_size = batch_size or connections[self.db].ops.bulk_batch_size(fields, objs)\\n        ops = connections[self.db].ops\", \"file\": \"django/db/models/query.py\", \"replace\": \"        max_batch_size = connections[self.db].ops.bulk_batch_size(fields, objs)\\n        batch_size = min(batch_size, max_batch_size) if batch_size else max_batch_size\\n        ops = connections[self.db].ops\"}]}, \"id\": \"call_10694570928616360331\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3skL2ygZR26exjW0bxZOswR7gpQVexKKG0gXEcStyFfH+mIjO/MSNsH12c+lKoV1ucddxoghlPb9c8dVT6mUkGTPFqMZTLGigHtvqnsz1RlD9X/ih8IyYVX0p4QSAv7VMJzx+znk/fuVkBWzefIk7TD5nVJshm8XfYjCN+Wt/ZcJGVUUnlVOu368XMwHpwbmQpvmYlKon/IcCbgHnI=\"}]"
+  ],
+  "error": null
+}

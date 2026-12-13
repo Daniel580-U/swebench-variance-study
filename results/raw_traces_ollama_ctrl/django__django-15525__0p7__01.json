@@ -1,0 +1,17 @@
+{
+  "instance_id": "django__django-15525",
+  "backend": "ollama",
+  "model": "qwen2.5:latest",
+  "run_id": 1,
+  "temperature": 0.7,
+  "seed": 43,
+  "prompt_tokens": 1759,
+  "completion_tokens": 53,
+  "latency_sec": 20.2335,
+  "finish_reason": "STOP",
+  "truncated": false,
+  "raw_response": "```json\n{\"file\": \"django/core/serializers/base.py\", \"search\": \"def build_instance(self, Model, data, using):\", \"replace\": \"def build_instance(self, Model, data, using, db_alias=None):\"}\n```",
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": ""
+}

@@ -1,0 +1,17 @@
+{
+  "instance_id": "astropy__astropy-14995",
+  "backend": "ollama",
+  "model": "qwen2.5:latest",
+  "run_id": 2,
+  "temperature": 0.0,
+  "seed": 42,
+  "prompt_tokens": 758,
+  "completion_tokens": 114,
+  "latency_sec": 32.5579,
+  "finish_reason": "STOP",
+  "truncated": false,
+  "raw_response": "```json\n{\n  \"file\": \"astropy/astropy/src/astropy/nddata/nddata.py\",\n  \"search\": \"n1.mask = None\\nn2.mask = None\\nresult = np.bitwise_or(n1.data, n2.data, out=result)\",\n  \"replace\": \"n1.mask = np.zeros_like(n1.data, dtype=bool)\\nn2.mask = np.zeros_like(n2.data, dtype=bool)\\nresult = np.bitwise_or(n1.data, n2.data, out=result)\"\n}\n```",
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": ""
+}

@@ -1,0 +1,45 @@
+{
+  "instance_id": "sphinx-doc__sphinx-10466",
+  "perturbation": "backtranslate",
+  "backend": "gemini_native",
+  "run_id": 3,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 2,
+  "prompt_tokens": 11557,
+  "completion_tokens": 186,
+  "thoughts_tokens": 0,
+  "latency_sec": 2.0363,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/sphinx/builders/gettext.py b/sphinx/builders/gettext.py\n--- a/sphinx/builders/gettext.py\n+++ b/sphinx/builders/gettext.py\n@@ -32,7 +32,7 @@\n     \"\"\"An entry of translatable message.\"\"\"\n     def __init__(self, text: str, locations: List[Tuple[str, int]], uuids: List[str]):\n         self.text = text\n-        self.locations = locations\n+        self.locations = list(dict.fromkeys(locations))\n         self.uuids = uuids\n \n \n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "read_file",
+      "finish_reason": "STOP",
+      "path": "sphinx/builders/gettext.py",
+      "start_line": 31,
+      "end_line": 75
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"read_file\", \"args\": {\"path\": \"sphinx/builders/gettext.py\", \"end_line\": 75, \"start_line\": 31}, \"id\": \"call_12494794032052584125\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3vods9A4qU2uSZ3K1x9DPnPounIo4nypn+1D1zo7MUL7aSIqiR0o08HD5UcISX9FOFh/Gz1tqnoz3FBkvNz9/55dt+CSW9GfeEujUQVjDJ6k2+DZ0TK7pQJWb77D+q0v8AZvObP83WHO4x74u8gT8E8ZJzXClKkos5eDJjMlbL4m4uT++ws459wOxbrIgVK6vs+Z+wTr53CL4mEqw==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"    def __init__(self, text: str, locations: List[Tuple[str, int]], uuids: List[str]):\\n        self.text = text\\n        self.locations = list(dict.fromkeys(locations))\\n        self.uuids = uuids\", \"file\": \"sphinx/builders/gettext.py\", \"search\": \"    def __init__(self, text: str, locations: List[Tuple[str, int]], uuids: List[str]):\\n        self.text = text\\n        self.locations = locations\\n        self.uuids = uuids\"}]}, \"id\": \"call_12067209995316321009\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3uE8Hi5730AobYnxkmfncaYGuIi0vTcsGK+ljiAaBvw3yuk7FeYoMYviPNTioNmmEkrwCF6A+KkTSHpM6Z/6NR70GOY2/V8QLl1ZkvwEtxGUM3qS/eSGlTBaHL82sFNNAk4InbfWnLJHG70x4IdX18SQDbCHQcSOCunyNvPZTybMEunIeyVsV8Ys4PNJlp34aeEjqYZkZZ0H32qeg==\"}]"
+  ],
+  "error": null
+}

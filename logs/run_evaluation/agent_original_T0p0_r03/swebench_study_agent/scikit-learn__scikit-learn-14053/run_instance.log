@@ -1,0 +1,52 @@
+2026-12-12 23:59:42,719 - INFO - Creating container for scikit-learn__scikit-learn-14053...
+2026-12-12 23:59:45,248 - INFO - Container for scikit-learn__scikit-learn-14053 created: f01af533d2986d363bac6212bdf99e791b22c8c056ff0f53200ba4b66f417e96
+2026-12-12 23:59:47,756 - INFO - Container for scikit-learn__scikit-learn-14053 started: f01af533d2986d363bac6212bdf99e791b22c8c056ff0f53200ba4b66f417e96
+2026-12-12 23:59:47,757 - INFO - Intermediate patch for scikit-learn__scikit-learn-14053 written to logs\run_evaluation\agent_original_T0p0_r03\swebench_study_agent\scikit-learn__scikit-learn-14053\patch.diff, now applying to container...
+2026-12-12 23:59:48,251 - INFO - >>>>> Applied Patch:
+Checking patch sklearn/tree/export.py...
+Applied patch sklearn/tree/export.py cleanly.
+
+2026-12-12 23:59:48,603 - INFO - Git diff before:
+diff --git a/sklearn/tree/export.py b/sklearn/tree/export.py
+index 1fe11e596..cc83a2b99 100644
+--- a/sklearn/tree/export.py
++++ b/sklearn/tree/export.py
+@@ -871,9 +871,9 @@ def export_text(decision_tree, feature_names=None, max_depth=10,
+         raise ValueError("max_depth bust be >= 0, given %d" % max_depth)
+ 
+     if (feature_names is not None and
+-            len(feature_names) != tree_.n_features):
++            len(feature_names) != decision_tree.n_features_):
+         raise ValueError("feature_names must contain "
+-                         "%d elements, got %d" % (tree_.n_features,
++                         "%d elements, got %d" % (decision_tree.n_features_,
+                                                   len(feature_names)))
+ 
+     if spacing <= 0:
+2026-12-12 23:59:48,604 - INFO - Eval script for scikit-learn__scikit-learn-14053 written to logs\run_evaluation\agent_original_T0p0_r03\swebench_study_agent\scikit-learn__scikit-learn-14053\eval.sh; copying to container...
+2026-12-12 23:59:58,492 - INFO - Test runtime: 9.78 seconds
+2026-12-12 23:59:58,493 - INFO - Test output for scikit-learn__scikit-learn-14053 written to logs\run_evaluation\agent_original_T0p0_r03\swebench_study_agent\scikit-learn__scikit-learn-14053\test_output.txt
+2026-12-12 23:59:58,608 - INFO - Git diff after:
+diff --git a/sklearn/tree/export.py b/sklearn/tree/export.py
+index 1fe11e596..cc83a2b99 100644
+--- a/sklearn/tree/export.py
++++ b/sklearn/tree/export.py
+@@ -871,9 +871,9 @@ def export_text(decision_tree, feature_names=None, max_depth=10,
+         raise ValueError("max_depth bust be >= 0, given %d" % max_depth)
+ 
+     if (feature_names is not None and
+-            len(feature_names) != tree_.n_features):
++            len(feature_names) != decision_tree.n_features_):
+         raise ValueError("feature_names must contain "
+-                         "%d elements, got %d" % (tree_.n_features,
++                         "%d elements, got %d" % (decision_tree.n_features_,
+                                                   len(feature_names)))
+ 
+     if spacing <= 0:
+2026-12-12 23:59:58,608 - INFO - Grading answer for scikit-learn__scikit-learn-14053...
+2026-12-12 23:59:58,628 - INFO - report: {'scikit-learn__scikit-learn-14053': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['sklearn/tree/tests/test_export.py::test_export_text']}, 'PASS_TO_PASS': {'success': ['sklearn/tree/tests/test_export.py::test_graphviz_toy', 'sklearn/tree/tests/test_export.py::test_graphviz_errors', 'sklearn/tree/tests/test_export.py::test_friedman_mse_in_graphviz', 'sklearn/tree/tests/test_export.py::test_precision', 'sklearn/tree/tests/test_export.py::test_export_text_errors'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for scikit-learn__scikit-learn-14053: resolved: False
+2026-12-12 23:59:58,630 - INFO - Attempting to stop container sweb.eval.scikit-learn__scikit-learn-14053.agent_original_T0p0_r03...
+2026-12-13 00:00:16,079 - INFO - Container sweb.eval.scikit-learn__scikit-learn-14053.agent_original_T0p0_r03 stopped successfully.
+2026-12-13 00:00:16,080 - INFO - Attempting to remove container sweb.eval.scikit-learn__scikit-learn-14053.agent_original_T0p0_r03...
+2026-12-13 00:00:17,548 - INFO - Container sweb.eval.scikit-learn__scikit-learn-14053.agent_original_T0p0_r03 removed successfully.

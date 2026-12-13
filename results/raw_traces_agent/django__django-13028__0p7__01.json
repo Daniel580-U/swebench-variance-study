@@ -1,0 +1,44 @@
+{
+  "instance_id": "django__django-13028",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.7,
+  "seed": 43,
+  "turns_used": 2,
+  "prompt_tokens": 14504,
+  "completion_tokens": 236,
+  "thoughts_tokens": 0,
+  "latency_sec": 2.2027,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py\n--- a/django/db/models/sql/query.py\n+++ b/django/db/models/sql/query.py\n@@ -1124,7 +1124,7 @@\n \n     def check_filterable(self, expression):\n         \"\"\"Raise an error if expression cannot be used in a WHERE clause.\"\"\"\n-        if not getattr(expression, 'filterable', True):\n+        if hasattr(expression, 'resolve_expression') and not getattr(expression, 'filterable', True):\n             raise NotSupportedError(\n                 expression.__class__.__name__ + ' is disallowed in the filter '\n                 'clause.'\n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "read_file",
+      "finish_reason": "STOP",
+      "path": "django/db/models/sql/query.py",
+      "start_line": 1120,
+      "end_line": 1140
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"read_file\", \"args\": {\"path\": \"django/db/models/sql/query.py\", \"start_line\": 1120, \"end_line\": 1140}, \"id\": \"call_3344848067142906743\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3s3PwPmiBkFbeyh3cO+y2e1j66Tfkjzg967EN1+2omulmudGwzNDRxJxDenpgt+mAPqyyWLMzfVixwTKmp57fgGygEzjqMKQwyJhrFUS4a5UGuLLzz6Rsb3TyVPHb0oe/Zgikf3u35/He9K46YkhDvKBKC3R45h1dDwO/YZmCJXfkdX4qQTkOrXi9IkrOQPvELax7eS5JbXwfgw4NQ=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"    def check_filterable(self, expression):\\n        \\\"\\\"\\\"Raise an error if expression cannot be used in a WHERE clause.\\\"\\\"\\\"\\n        if hasattr(expression, 'resolve_expression') and not getattr(expression, 'filterable', True):\\n            raise NotSupportedError(\\n                expression.__class__.__name__ + ' is disallowed in the filter '\\n                'clause.'\\n            )\", \"search\": \"    def check_filterable(self, expression):\\n        \\\"\\\"\\\"Raise an error if expression cannot be used in a WHERE clause.\\\"\\\"\\\"\\n        if not getattr(expression, 'filterable', True):\\n            raise NotSupportedError(\\n                expression.__class__.__name__ + ' is disallowed in the filter '\\n                'clause.'\\n            )\", \"file\": \"django/db/models/sql/query.py\"}]}, \"id\": \"call_10899813358279426863\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3swTw613hom1ClrzaBTcLFZyCXLvs3MvJ9owybMAq8JR3ulndxVSTK4OJwTpzFgxpfKQk4lzCeqrz95ePk0oIzt12Htgh+r98LSNd9kJlJMW2MfzkENszae1Ry/jod5u79NsWO48vd0b5tXVUatKWx2OJfG9+V5heZSl5lMoA5nxIYXdtSgOPiwRtR5Ji2NNaCqpThFvmmVqDuUhdo=\"}]"
+  ],
+  "error": null
+}

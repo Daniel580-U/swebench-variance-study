@@ -1,0 +1,51 @@
+{
+  "instance_id": "sphinx-doc__sphinx-9258",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.7,
+  "seed": 43,
+  "turns_used": 3,
+  "prompt_tokens": 23772,
+  "completion_tokens": 57,
+  "thoughts_tokens": 0,
+  "latency_sec": 3.3559,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "test_info_field_list_piped_type"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 0,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 0,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"test_info_field_list_piped_type\"}, \"id\": \"call_17319173221477565957\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3scNoAlJZJZlnx3NYP/E5uA6Wn0yP4uKVZO48d0iN6cPrrUmT2wnW9z5qiCmYZo6y4qctyMS8xTr4oMDdJXPqw0uYddEwS+NRyRlFK5iLhndpQQU+eaRQ3jVIsO/BzPcT5bOKfopb0YZXJ/c/uAwF0TzFMDtU0xQ2r8iyAkGgN6qnP9Jf1/0v1OlMen+FBBdlZKyzQKTpcV2m5YNNs=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": []}, \"id\": \"call_13166128393395034764\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3sFYUFitA0ccVhdpCjBevVcu5sRAiWTsgMdzbjVCGYgtmB/ykmSsajOLIGuxxx3IxyeoJvKU4n+E8Tu/RzFStUgtZy3IHW44GW26vqDuv2FOZKVgAl6QQmE/BClu98aZz3rCEzl6T6fU7wlcl9IgJc6X3rnZUmvW/PbpNKsBkXjD55om/jFFknE1Vz2Xd4rjncP+DaAk//gx+K6Rm0=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": []}, \"id\": \"call_639661477429368568\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3v9uz/NyHzAr+GoDb2nasAFxVECfdl9ec4YFf3aLrH3oS0TM9iCQsphM5/1e5c03wLeOzYPloDVXSkLnPsYJWwMFSAuYX4aTEa3ma3sYKkG4NE1kL34yIVA2wc9xHAkMhBpchm/xZwL/7+qQq/B6R84tYABylt//nWUkjtMF1XuTLAdaP5nyv3TlSDHjn1IHYzYln3hHY1i13HQLzw=\"}]"
+  ],
+  "error": null
+}

@@ -1,0 +1,60 @@
+{
+  "instance_id": "pydata__xarray-6461",
+  "backend": "gemini_native",
+  "run_id": 3,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.7,
+  "seed": 45,
+  "turns_used": 4,
+  "prompt_tokens": 35095,
+  "completion_tokens": 258,
+  "thoughts_tokens": 0,
+  "latency_sec": 6.5056,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/xarray/core/computation.py b/xarray/core/computation.py\n--- a/xarray/core/computation.py\n+++ b/xarray/core/computation.py\n@@ -1829,7 +1829,7 @@\n     if keep_attrs is True:\n         # keep the attributes of x, the second parameter, by default to\n         # be consistent with the `where` method of `DataArray` and `Dataset`\n-        keep_attrs = lambda attrs, context: attrs[1]\n+        keep_attrs = lambda attrs, context: attrs[1] if len(attrs) > 1 else attrs[0]\n \n     # alignment for three arguments is complicated, so don't support it yet\n     return apply_ufunc(\n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "keep_attrs"
+    },
+    {
+      "turn": 2,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "keep_attrs"
+    },
+    {
+      "turn": 3,
+      "action": "read_file",
+      "finish_reason": "STOP",
+      "path": "xarray/core/computation.py",
+      "start_line": 1740,
+      "end_line": 1860
+    },
+    {
+      "turn": 4,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"keep_attrs\"}, \"id\": \"call_15971010788235499705\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3s9bCdRIncNmQMX2YgEyBIt57CKJ3LU3vDFpPVJzxfqbgUG+Z0t+irC8oG8OvZU73Gzcc04uwNJqe+WWw2djlLiIeYtEGncKbkBhz3c97TVlQD1rPDJ3nSA43GT1kAgqNoRNHrFk6IrDVg+FA0i3EB7j+NEJrecXEhUorLffEYNYpNv1jnpxtkse6g6txVfPlV07l3/H5ve38V7plI=\"}]",
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"keep_attrs\", \"path_prefix\": \"xarray/core/computation.py\"}, \"id\": \"call_3562235347981612868\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vq7v8oa1X33ssgd0NucQt6BNmF3XhjogL04pNyWcYxC7ychmGA5TrQ8j0rBSZ/fGuKvyBqRsCs9QPMHqUmPaN/yY8RknSr6fh0g8rf/I+YvOqKLMKdw9jY3AyGyYP+hXZSSwqZ4iBu+oC4palSX4znVfv6QnpEk3SZgq5cMZl5l7tu6g3z9Cu0QSAMebOnuRvs1BmIXQ1L8wfFbkA=\"}]",
+    "[{\"functionCall\": {\"name\": \"read_file\", \"args\": {\"start_line\": 1740, \"path\": \"xarray/core/computation.py\", \"end_line\": 1860}, \"id\": \"call_8680986743326141054\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tjhttVR40msrZOGP5Cxb4z0ZoZh/hqfJbd8RC2AgoDhEoGyFVBJWTHr0suoyHlLewpzCGNxYUr1yLuX7FEHDNsQIJLj1p+mvxLiouzu3duxNja+qV1FnonlMiTZThWiXuLsnpkRyAPr0zezaQm9jmxnonWZbB8jSU8/A8+zKTCSODIOVYRe0Eu5+Wmlqoni5fx3y2NLksJsR+8P80=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"    if keep_attrs is True:\\n        # keep the attributes of x, the second parameter, by default to\\n        # be consistent with the `where` method of `DataArray` and `Dataset`\\n        keep_attrs = lambda attrs, context: attrs[1]\", \"replace\": \"    if keep_attrs is True:\\n        # keep the attributes of x, the second parameter, by default to\\n        # be consistent with the `where` method of `DataArray` and `Dataset`\\n        keep_attrs = lambda attrs, context: attrs[1] if len(attrs) > 1 else attrs[0]\", \"file\": \"xarray/core/computation.py\"}]}, \"id\": \"call_7219474015710500607\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tIibOh3LNmuKfw9UWvFMciTXFaAeycNIOjoYxh/I5y5qw9fTGFAZ52S8YXupZT4mHqr9MtHdU5evYIUK0FqAGZ/23GoNXgJdix/ZOA3kpl1VFE3vnmn7+ZnlzZLzjhcPOPi+zrYTJbUfKl/gE+4PM8UcdORY4LkwHYEfZIJVtu85Fb0L3bwNptE54O5VcjDZQ8D+WRQklqtTEh3sk=\"}]"
+  ],
+  "error": null
+}

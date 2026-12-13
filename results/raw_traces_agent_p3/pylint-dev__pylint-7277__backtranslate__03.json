@@ -1,0 +1,52 @@
+{
+  "instance_id": "pylint-dev__pylint-7277",
+  "perturbation": "backtranslate",
+  "backend": "gemini_native",
+  "run_id": 3,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 13677,
+  "completion_tokens": 190,
+  "thoughts_tokens": 0,
+  "latency_sec": 2.77,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "sys.path"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"sys.path\"}, \"id\": \"call_9787523265889521785\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3sY4mU0wiSJG5PmAQYtViL5jochJJuCRRqvD+LSdVqq0lxtDrabJRaGOLu7F+cMLNpUE1rwFFlj2AxAJGP4Kfyx8iyzurRXrOYj0MVc1MwG/pL2sEjIXbinK0DJKeUDa1LMbaaDGPfaip+I+6QdK1ZfCIiiWhew2rVV0pkSgn21LP06LgeO0toMsd/VK/5P3f+US+HWngJ7gJmcsFw=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"    if sys.path:\\n        sys.path.pop(0)\", \"replace\": \"    if sys.path and sys.path[0] in (\\\"\\\", \\\".\\\", os.getcwd()):\\n        sys.path.pop(0)\", \"file\": \"pylint/__init__.py\"}]}, \"id\": \"call_15330137322104186792\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vcrTeBhezZOEoqOKLaFlvD9YVsrEqjAIGMHFZ0B9TXRBP5wrM+TdmLV0KK5/yOkyb0Q9QUAz34NLu50BX6mOosYchmBMBiTcoq8ZV2MB46ZSKaOBEIAxZL4n9Loo5KF3f3Vda3lIroy6TaAJH+2G9GnWO72fcwvH9/zTCwBV42tsuE2qeY3YBx5zD2c9qxfjQFwPQ74+NKoxgvA8k=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"    if sys.path:\\n        # pylint: disable=import-outside-toplevel\\n        import os\", \"replace\": \"    if sys.path and sys.path[0] in (\\\"\\\", \\\".\\\", os.getcwd()):\\n        sys.path.pop(0)\", \"file\": \"pylint/__init__.py\"}]}, \"id\": \"call_12485423519688613553\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3sSmVPj7L8bzLCmhjNasxoKbaBX8l/7uexPGI6Pb6kArxoy98z+6K726snlULuqyTMtSFiK2fS9jtnVglmIXBJQFUejV8vAzfoIdIuUEC2RlW/68VovDjAYDx7AcK9+zqIfzB8zHTblHpTXFQaFWNSvSFyPNkMJbXvFpkvPyKz/yfijpr8foRsc7tWXWriikpqDr5ijv7TmWudHQiM=\"}]"
+  ],
+  "error": null
+}

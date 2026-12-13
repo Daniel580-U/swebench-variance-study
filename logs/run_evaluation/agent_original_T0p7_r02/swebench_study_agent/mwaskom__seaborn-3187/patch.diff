@@ -1,0 +1,23 @@
+diff --git a/seaborn/_core/scales.py b/seaborn/_core/scales.py
+--- a/seaborn/_core/scales.py
++++ b/seaborn/_core/scales.py
+@@ -648,6 +648,7 @@
+ 
+         else:
+             formatter = ScalarFormatter()
++        formatter.set_powerlimits((0, 0))
+ 
+         return formatter
+ 
+
+diff --git a/seaborn/utils.py b/seaborn/utils.py
+--- a/seaborn/utils.py
++++ b/seaborn/utils.py
+@@ -699,6 +699,7 @@
+         formatter = mpl.ticker.LogFormatter()
+     else:
+         formatter = mpl.ticker.ScalarFormatter()
++        formatter.set_powerlimits((0, 0))
+     formatter.axis = dummy_axis()
+ 
+     # TODO: The following two lines should be replaced

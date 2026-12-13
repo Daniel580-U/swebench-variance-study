@@ -1,0 +1,52 @@
+{
+  "instance_id": "astropy__astropy-13579",
+  "perturbation": "reorder",
+  "backend": "gemini_native",
+  "run_id": 3,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 32672,
+  "completion_tokens": 488,
+  "thoughts_tokens": 0,
+  "latency_sec": 3.0044,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "SlicedLowLevelWCS"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"SlicedLowLevelWCS\"}, \"id\": \"call_16413293422283828741\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3t9Jp+cUR0yC61yjSYT8Rr91Q6VF7j8MaTn6X900A1NNYYZfA8m44eiPE04E4ovCZm8FAu1Qsoj5megkFqXyNgeioZCNq2CMT8FFHudMrEYOYFqlSwjkgQ1r3vfJrTYALwY5ITlbYkeEC1r131n+Qw/v7B1BGIplSMkL40Qsy/KUrVnsKG4BjvHHLY05dmmA4buaDdhdeQi6k8BYg==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"astropy/wcs/wcsapi/wrappers/sliced_wcs.py\", \"search\": \"        world_arrays = list(world_arrays)\\n        for i, coord_type in enumerate(self._world_slice_types):\\n            if coord_type == 'slicer':\\n                pass\\n            elif coord_type == 'value':\\n                world_arrays.insert(i, 1)\\n            else:\\n                raise TypeError(f\\\"Unrecognized world slice type: {coord_type}\\\")\", \"replace\": \"        world_arrays = list(world_arrays)\\n        for i, coord_type in enumerate(self._world_slice_types):\\n            if coord_type == 'slicer':\\n                pass\\n            elif coord_type == 'value':\\n                world_arrays.insert(i, self._world_slice_values[i])\\n            else:\\n                raise TypeError(f\\\"Unrecognized world slice type: {coord_type}\\\")\"}]}, \"id\": \"call_714996859686017180\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3vT0DkpZJ7IGFMsbbEazJUuR1M1B+5OQx3WTAOkReC66sVaLDHO3zQzdAZLEfOkpW67oniiozNDCxAkNv5nxAr1FLkE85k8vf/NbbmN+cmprDjYJ78GQMy/C/TGoXCXfhL7vP4GrEEKisFyZk2Ncya+yo57rWMpWoK/gqMCVqVZ8lljbGZdbfzXONwguNuq/ba5c9qcPai80u+rZw==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"        world_arrays = list(world_arrays)\\n        for i, coord_type in enumerate(self._world_slice_types):\\n            if coord_type == 'slicer':\\n                pass\\n            elif coord_type == 'value':\\n                world_arrays.insert(i, self._world_slice_values[i])\\n            else:\\n                raise TypeError(f\\\"Unrecognized world slice type: {coord_type}\\\")\", \"file\": \"astropy/wcs/wcsapi/wrappers/sliced_wcs.py\", \"search\": \"        world_arrays = list(world_arrays)\\n        for i, coord_type in enumerate(self._world_slice_types):\\n            if coord_type == 'slicer':\\n                pass\\n            elif coord_type == 'value':\\n                world_arrays.insert(i, 1)\\n            else:\\n                raise TypeError(f\\\"Unrecognized world slice type: {coord_type}\\\")\"}]}, \"id\": \"call_14677617823067538583\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3tR3Ass3ecpHO9RGoWOTrNjjDecMXuNO7rnRIKwNgWKpc6mLK/Q9tdflUSVpDIl/Bd5XWSVqg0EZp8aTuMtzr3YGYhtCQiH1ho35fMW1L6xZspSru9NvcEH/ZILJvBTDQwbsWmySzFHvoCMq0dYHrytKDxRsEY+JbwJJ3xkTOacCQyDxjvu3XeHzA8krvDu3etAAkC1yCeXQ6o8Tw==\"}]"
+  ],
+  "error": null
+}

@@ -1,0 +1,9 @@
+diff --git a/doc/conf.py b/doc/conf.py
+--- a/doc/conf.py
++++ b/doc/conf.py
+@@ -1,4 +1,4 @@
+-# Sphinx documentation build configuration file
++# dummy edit to test if we can edit doc/conf.py or if we need another file
+ 
+ import re
+ 

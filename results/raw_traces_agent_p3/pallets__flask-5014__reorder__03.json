@@ -1,0 +1,45 @@
+{
+  "instance_id": "pallets__flask-5014",
+  "perturbation": "reorder",
+  "backend": "gemini_native",
+  "run_id": 3,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 2,
+  "prompt_tokens": 14460,
+  "completion_tokens": 138,
+  "thoughts_tokens": 0,
+  "latency_sec": 3.101,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/src/flask/blueprints.py b/src/flask/blueprints.py\n--- a/src/flask/blueprints.py\n+++ b/src/flask/blueprints.py\n@@ -190,6 +190,9 @@\n             root_path=root_path,\n         )\n \n+        if not name:\n+            raise ValueError(\"'name' may not be empty.\")\n+\n         if \".\" in name:\n             raise ValueError(\"'name' may not contain a dot '.' character.\")\n \n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "read_file",
+      "finish_reason": "STOP",
+      "path": "src/flask/blueprints.py",
+      "start_line": 170,
+      "end_line": 206
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"read_file\", \"args\": {\"end_line\": 206, \"start_line\": 170, \"path\": \"src/flask/blueprints.py\"}, \"id\": \"call_11116839204083470784\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3vTaYMKLGCtq2QMFZPJ8cSzqaVyxvXC3DbEG+kl1MqCpBoKA485w9m9hvUHW5qp6QthMg29h3437js33cndFlZohoXzYaTiIhi44pJBP2wTPWe9iJz7TweiuRgcIhnC3fGx+8PPshMO9327JoWmi6R296xokzgOy++cKz3mHdn04NnsKrpMLW6arRwyhBXBOtO8pAcYpYR0jzbSOg==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"src/flask/blueprints.py\", \"search\": \"        if \\\".\\\" in name:\\n            raise ValueError(\\\"'name' may not contain a dot '.' character.\\\")\", \"replace\": \"        if not name:\\n            raise ValueError(\\\"'name' may not be empty.\\\")\\n\\n        if \\\".\\\" in name:\\n            raise ValueError(\\\"'name' may not contain a dot '.' character.\\\")\"}]}, \"id\": \"call_16019446028424453292\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3uRBq9y6QEQVichVf/93LCR/+3EtReBKRAiGc/G8iyoN9XJ56++vmoNsAdt2X8algAySiJ8eBp8/1sGWdDV7kTtjbAnQamH9o9Lus4eVCfm+HohKVZIN70CbphdUMpzIQKTfGf4Fd73/E2QB3/Xg9h/in03q1B124xPae1GX3/PDm4831q71Roilx3UfM57gj7kUiRCCu0k6Hu4Xw==\"}]"
+  ],
+  "error": null
+}

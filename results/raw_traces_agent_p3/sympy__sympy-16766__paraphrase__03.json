@@ -1,0 +1,45 @@
+{
+  "instance_id": "sympy__sympy-16766",
+  "perturbation": "paraphrase",
+  "backend": "gemini_native",
+  "run_id": 3,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 2,
+  "prompt_tokens": 10107,
+  "completion_tokens": 213,
+  "thoughts_tokens": 0,
+  "latency_sec": 2.0013,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/sympy/printing/pycode.py b/sympy/printing/pycode.py\n--- a/sympy/printing/pycode.py\n+++ b/sympy/printing/pycode.py\n@@ -357,6 +357,10 @@\n         PREC = precedence(expr)\n         return self._operators['not'] + self.parenthesize(expr.args[0], PREC)\n \n+    def _print_Indexed(self, expr):\n+        base, *index = expr.args\n+        return \"{}[{}]\".format(str(base), \", \".join([self._print(ind) for ind in index]))\n+\n \n for k in PythonCodePrinter._kf:\n     setattr(PythonCodePrinter, '_print_%s' % k, _print_known_func)\n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "read_file",
+      "finish_reason": "STOP",
+      "path": "sympy/printing/pycode.py",
+      "start_line": 345,
+      "end_line": 360
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"read_file\", \"args\": {\"start_line\": 345, \"end_line\": 360, \"path\": \"sympy/printing/pycode.py\"}, \"id\": \"call_13366347658208620978\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3viS8WJ6kMInzGbkl7OX6aECzdiPzp7vFPT5LCRZOFwt6QkE0HuqOGpHVEU2lIbkaGElu6AeSXlAOYlcwis+kNpX2UN8bVYJGU/pG7lgxFHr3SkROwdOV4cn9kVCmtHIWefTWRsMUibnN73vMpJAy6WD7uDyS5Ox8NygWnDXOq8ccWHIN/2XEkgh/ErzhvZDUvQiquuFyK4jdJbZ/U=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"    def _print_Not(self, expr):\\n        PREC = precedence(expr)\\n        return self._operators['not'] + self.parenthesize(expr.args[0], PREC)\\n\\n    def _print_Indexed(self, expr):\\n        base, *index = expr.args\\n        return \\\"{}[{}]\\\".format(str(base), \\\", \\\".join([self._print(ind) for ind in index]))\", \"file\": \"sympy/printing/pycode.py\", \"search\": \"    def _print_Not(self, expr):\\n        PREC = precedence(expr)\\n        return self._operators['not'] + self.parenthesize(expr.args[0], PREC)\"}]}, \"id\": \"call_12739393704670566256\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tqy6LhajG0tTKnkdctklHkssM8Vu5lCtfnBcI276Wpojl4kPxDFVDzRCyC9sa9LDj+zD0b32wFfxTJovDx/nDpFpnqYC8Rb9JwJxRfxau8TDngoj/OZhDYHVQZl1Ip4yx3RjsS0UXsf2aMz1VM3Ng5tdaQGKrOeyPe4MQ6POID87JDUIdw4CQBDiYe8MfxJpNu8CQEuoheDFZlOTk=\"}]"
+  ],
+  "error": null
+}

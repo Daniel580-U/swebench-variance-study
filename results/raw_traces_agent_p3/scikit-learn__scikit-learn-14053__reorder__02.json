@@ -1,0 +1,52 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-14053",
+  "perturbation": "reorder",
+  "backend": "gemini_native",
+  "run_id": 2,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 18472,
+  "completion_tokens": 316,
+  "thoughts_tokens": 0,
+  "latency_sec": 3.4442,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "export_text"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"export_text\"}, \"id\": \"call_7060313290273400752\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3urBW4uJrneIWXJ1mU0QLCRBFkF0w4QuVF2Zk6ajOAbePgvisP+MujOwNjP+Giy6bqu7c1uLPa2WozhOIIVO+z2gVrARSWjnmUp79Ssf2Y+SJ+s8phDPoAiPoRdNZCMXxjdJJ6tPcxWdw5l7mvdVhtyzzR6M0KnqFK67SCyEqIisHIrxHXhjywPvMfi8o1mCeBneMp83QVso9L6TA==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"    if feature_names and len(feature_names) != decision_tree.n_features_:\\n        raise ValueError(\\\"feature_names must contain \\\"\\n                         \\\"io.n_features_ elements, got %d\\\"\\n                         % len(feature_names))\", \"replace\": \"    if feature_names:\\n        if len(feature_names) != decision_tree.n_features_:\\n            raise ValueError(\\\"feature_names must contain \\\"\\n                             \\\"io.n_features_ elements, got %d\\\"\\n                             % len(feature_names))\", \"file\": \"sklearn/tree/export.py\"}]}, \"id\": \"call_8187359000397002199\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3tTbMYg8jWllPJq5OaCUU35V7WxcWuwRN/Uq7cni6jfVyLPBQM1Al6XKExdEN4JgEe5Lx5iiPSoxXbKr+GKQNlUkArAoG6/km8QbmuOzmuC2knAkphpCqmi6QrXt5B1mHftodiOodjzRuOxt2jDc6XFWWjnkZNebu1P+dK735gYwTqTCGFTJ6nV9IHev7YLjvOzzoJXSBnxliqb0Q==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"sklearn/tree/export.py\", \"search\": \"    if feature_names and len(feature_names) != decision_tree.n_features_:\\n        raise ValueError(\\\"feature_names must contain \\\"\\n                         \\\"n_features elements, got %d\\\"\\n                         % len(feature_names))\", \"replace\": \"    if feature_names:\\n        if len(feature_names) != decision_tree.n_features_:\\n            raise ValueError(\\\"feature_names must contain \\\"\\n                             \\\"n_features elements, got %d\\\"\\n                             % len(feature_names))\"}]}, \"id\": \"call_3844548693287352289\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3uUB6+nwLjbRRnairLscbvK0oFnSyyhcnx3IIVYYXXBneQglynGqSPHSllqCObw2Iem636BeKth5PgpxedZ7q+6eE/s8dEGOJqrVijgKQw9ICIvr3qZCzUFRX7+jvQ+X4bAUI3gKcdCWzj1o36g9aAhwArrGzF5EwZoyk0ODmHCaurl/S14GTZTJf/K7tVZ4IAWvNduxCGbXAbY3Q==\"}]"
+  ],
+  "error": null
+}

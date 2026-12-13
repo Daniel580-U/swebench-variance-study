@@ -1,0 +1,52 @@
+{
+  "instance_id": "django__django-11848",
+  "perturbation": "reorder",
+  "backend": "gemini_native",
+  "run_id": 2,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 18890,
+  "completion_tokens": 531,
+  "thoughts_tokens": 0,
+  "latency_sec": 2.8869,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "parse_http_date"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"parse_http_date\"}, \"id\": \"call_2353415020202674519\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3t0YYgueVErZnRx/GAYuKfWiQjE0AP6tbHMwfPPH4XXv/yvOlonr+U5/osBy8B7rRUJvAp4gYytBT/Ht4QaFqy/FJOTZQxEHKJViTr+BbXTx5h+WOHCKoXkEPqoIJd9proz/1e8VX2rN0u/KH1vdt8lfpmv8kwks+mgqt1PoM1rnsX0sCu1+fJcdT2TI4oJRbXFvDibfJt7LWZe4sQ=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"    if year < 100:\\n        import datetime\\n        current_year = datetime.datetime.utcnow().year\\n        # RFC 7231 section 7.1.1.1 / RFC 2822 section 3.3:\\n        # Two-digit years are interpreted as falling within the range 50 years\\n        # before and 50 years after the current year.\\n        if year + 2000 < current_year - 50:\\n            year += 2100\\n        elif year + 2000 > current_year + 50:\\n            year += 1900\\n        else:\\n            year += 2000\\n    elif year < 1000:\\n        raise ValueError(\\\"Year is too small (%d).\\\" % year)\", \"file\": \"django/utils/http.py\", \"search\": \"    if year < 100:\\n        if year < 70:\\n            year += 2000\\n        else:\\n            year += 1900\\n    elif year < 1000:\\n        raise ValueError(\\\"Year is too small (%d).\\\" % year)\"}]}, \"id\": \"call_2928616242482465754\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3uE7yO6CTAVYfguRwXUMgRpeqhUkSe7EkS/D69+cseS7QyTylN7Rs9aGLzb1gsmLHQR53IEdlnN2KoT3q1t11Y+vRUUkA4wZmlNx7p7YPAqILETW8KBMyZzS7PK5535wTvmUwp2xivncJ31BDLABPfkoLIpvmhnLUfXZk6TzksHQ08Lbh5BFbY2InGR0WuBxyoJniy7UhpRWk8frpA=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"    if year < 100:\\n        import datetime\\n        current_year = datetime.datetime.utcnow().year\\n        if year + 2000 < current_year - 50:\\n            year += 2100\\n        elif year + 2000 > current_year + 50:\\n            year += 1900\\n        else:\\n            year += 2000\\n    elif year < 1000:\\n        raise ValueError(\\\"Year is too small (%d).\\\" % year)\", \"file\": \"django/utils/http.py\", \"search\": \"    if year < 100:\\n        if year < 70:\\n            year += 2000\\n        else:\\n            year += 1900\\n    elif year < 1000:\\n        raise ValueError(\\\"Year is too small (%d).\\\" % year)\"}]}, \"id\": \"call_14023660998118710425\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vq7XnlFijXTkmY31Rkuoi2cFlf0fDCJDwewuJfzizGrI8M0BylTXnewOH+RD37vqVtDHDOBgI8U4bXU536h1SvNXwI1YlE2XXXdDf+N05M+Lfkx4mr5VMLgq/EiGwJLLx2gzRMCrNA0K32ILkOdYi3cGUApKCwTNmHigbrqBVrMUxeiE0xsgaPrnOwI3pSfGyhy6MSA/PsjmJcdvs=\"}]"
+  ],
+  "error": null
+}

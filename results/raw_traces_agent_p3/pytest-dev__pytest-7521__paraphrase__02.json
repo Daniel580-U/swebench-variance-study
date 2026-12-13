@@ -1,0 +1,52 @@
+{
+  "instance_id": "pytest-dev__pytest-7521",
+  "perturbation": "paraphrase",
+  "backend": "gemini_native",
+  "run_id": 2,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 7071,
+  "completion_tokens": 366,
+  "thoughts_tokens": 0,
+  "latency_sec": 3.3824,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "EncodedFile"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"EncodedFile\"}, \"id\": \"call_14216272956460415733\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3uE1/7vQmBec47YkFc5fT0hMh4CG5SHsjXmMnCTwMGJOL66H/lUvA1SwSMlPhpkt4NDmII1kzud9m3TzfQmxn+Y1cOVZrphtjY5EauP70yWzqepQgT31xvKGn/IYmKxfm/4KMnS39dz7kV9wddeUBs0As2wPAXsjhBA+PfjHK5QbMbrjg10MrJTKIty0o9+x5EgpHk5Im4BEJywR1k=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"class EncodedFile(io.TextIOWrapper):\\n    def write(self, obj: str) -> int:\\n        res = super().write(obj)\\n        self.flush()\\n        return res\\n\\n    def writelines(self, lines: Iterable[str]) -> None:\\n        super().writelines(lines)\\n        self.flush()\", \"search\": \"class EncodedFile(io.TextIOWrapper):\\n    pass\", \"file\": \"src/_pytest/capture.py\"}]}, \"id\": \"call_4884698843914538805\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tOkGQAU6dz9kP+DLSGB3neY/Jr/PFzIXdbrnjqp90JqikF5A8Dbf96lkxLRqI4bR/o5q1o2BDx9BLzMc4VepbVdYn7fFZSnonUeum9a4v/B92Wz9r5HQ9a9MRnT3CweCVvClrlo2rdk5i4gWtSi76ybxuSj+eVJqq7EtqCYSXlutHc7IA94veQtEXVZ+myWcYuU5tD0piqf+S47ow=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"class EncodedFile(io.TextIOWrapper):\\n    # XXX: the original implementation of EncodedFile (derived from\\n    # py.io.TextIOWrapper) was specialized to support newline translation\\n    # and upgrading write operations.\\n    pass\", \"replace\": \"class EncodedFile(io.TextIOWrapper):\\n    def write(self, data):\\n        # Pytest's EncodedFile used to be a subclass of py.std.io.TextIOWrapper\\n        # or similar, which flushed after every write to mimic how terminal streams\\n        # behave (preserving \\\\r without buffering until \\\\n).\\n        res = super().write(data)\\n        self.flush()\\n        return res\\n\\n    def writelines(self, lines):\\n        res = super().writelines(lines)\\n        self.flush()\\n        return res\", \"file\": \"src/_pytest/capture.py\"}]}, \"id\": \"call_13205466079370163112\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3ufncqbOd9njjG4z/6PfnHvOWikRkjNL4WN8Nfs4kQufA8w5wXsoQMV0eY0zgHvRKlv6PIeMouw738xp+VI4qWnoyTcLpl43X1hK8h+EAC9arxAb995Yesi+M8sGTgu21jEmDel1UFJnfKbJaVrWsPL3D6oKi2APzaGT8RNhZFPprFmteA3Bjt+mo17W1+jsuQqew9aYLUdgCTrPo8=\"}]"
+  ],
+  "error": null
+}

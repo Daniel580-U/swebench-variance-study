@@ -1,0 +1,52 @@
+{
+  "instance_id": "matplotlib__matplotlib-22871",
+  "perturbation": "paraphrase",
+  "backend": "gemini_native",
+  "run_id": 3,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 18307,
+  "completion_tokens": 481,
+  "thoughts_tokens": 0,
+  "latency_sec": 4.4016,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "ConciseDateFormatter"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"ConciseDateFormatter\"}, \"id\": \"call_13410042859383332386\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3u4kxZMaKtNFN+/7PC64D2DX2NEm55FL9Yn0gncxynozGoXKl6DMqI8EpnJfFY/8WcRQs7J0BmSql9f3lqKlqOhTnExRGAJTdrFZ1He5HngPLpYpT1tR2sg5scL3QwmJvYPvuScTaXLYDOtdZrS8uNOCsmmtSTba/CzrFn/17QjJWpyL942lHa8wgSmmpK5jAtt1SHPQjkD9a5iimE=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"        # determine if years are needed:\\n        # if any date is outside the current year, or if the span\\n        # is greater than or equal to 1 year, then we need years.\\n        # But wait, what if the span is less than 1 year, but crosses\\n        # or includes Jan 1? Wait, let's see how original code did it:\\n        # original:\\n        # span = (vmin - vmax) # wait, or vmax - vmin\\n        # actually let's read the exact lines around line 750 in lib/matplotlib/dates.py\", \"search\": \"        # determine if years are needed:\", \"file\": \"lib/matplotlib/dates.py\"}]}, \"id\": \"call_796422052082348941\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3ss8/EfGr0LjrzOYr6OFmA2L+YIQVoVGIEuZeP72Nk4xnrAY1ONiWFjPQ1h2XmFsDHExuvx2h0TbYGsMS7Q8hy5auFyNxcQRrTgkvSTuOnI+8AEc+RLaP9AgJ5mYyB4JPhGPoXKhTitADaUZmm/cnYFrZ1rHPTcdRiClYN+BNWrEUAAZujVKNMcUb5MCMxOuwBd3CJiAJQbHF0BCtA=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"        # determine if years are needed:\\n        # if any date is outside the current year, or if the span\\n        # is greater than or equal to 1 year, then we need years.\\n        # But wait, what if the span is less than 1 year, but crosses\\n        # or includes Jan 1? Wait, let's see how original code did it:\\n        # span = (vmin - vmax) # wait, or vmax - vmin\\n        # actually let's read the exact lines around line 750 in lib/matplotlib/dates.py\", \"search\": \"        # determine if years are needed:\\n        # if any date is outside the current year, or if the span\\n        # is greater than or equal to 1 year, then we need years.\\n        # But wait, what if the span is less than 1 year, but crosses\\n        # or includes Jan 1? Wait, let's see how original code did it:\\n        # span = (vmin - vmax) # wait, or vmax - vmin\\n        # actually let's read the exact lines around line 750 in lib/matplotlib/dates.py\", \"file\": \"lib/matplotlib/dates.py\"}]}, \"id\": \"call_5450327425353572917\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tjIljPrQN49sVM+T/NK4H36T6h/Jn9VlIEJKfgzkPnGecWBF24aHi6aeJqkEL+tXGbclp4AKTA4sXr3k3XtEfYyNj0D0E3arxOrCwBpQN5mvOD3E/U5ISmTXOWQUxIUDB3qBmQ50lHkMQMy/UJs3AK8G+pNMAEdSG1cHezFmai2bcIkYRMRU+bK2ahTI6dfC1j27lmqak1u4Goe0A=\"}]"
+  ],
+  "error": null
+}

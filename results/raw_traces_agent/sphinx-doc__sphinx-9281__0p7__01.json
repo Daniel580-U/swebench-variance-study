@@ -1,0 +1,42 @@
+{
+  "instance_id": "sphinx-doc__sphinx-9281",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.7,
+  "seed": 43,
+  "turns_used": 2,
+  "prompt_tokens": 14288,
+  "completion_tokens": 99,
+  "thoughts_tokens": 0,
+  "latency_sec": 2.2074,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/sphinx/util/inspect.py b/sphinx/util/inspect.py\n--- a/sphinx/util/inspect.py\n+++ b/sphinx/util/inspect.py\n@@ -442,7 +442,9 @@\n                      (object_description(key), object_description(object[key]))\n                      for key in sorted_keys)\n             return \"{%s}\" % \", \".join(items)\n-    if isinstance(object, set):\n+    if isinstance(object, Enum):\n+        return \"%s.%s\" % (object.__class__.__name__, object.name)\n+    elif isinstance(object, set):\n         try:\n             sorted_values = sorted(object)\n         except TypeError:\n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "object_description"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"object_description\"}, \"id\": \"call_10953845561033133660\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tv1P+DkC8vweqETI5JgITjxo1jrqcMrVdPDQ8cQcmpuChlDZSvxP3m9F3ZEHfUCkDglHgCM2T/SLe+ZgKsTgHkD/1V2s6EflzRDSIkJx2TtJQrbp/gp14vqmwGZ9o/qJ8XFaQzmAV16v8GQQqkIFKVXbAsFGGvwOOUoY5YmMzvDd6MWW08ue0NLsUfstIjOQxPE8wpF4iMrEPUt+g=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"sphinx/util/inspect.py\", \"replace\": \"    if isinstance(object, Enum):\\n        return \\\"%s.%s\\\" % (object.__class__.__name__, object.name)\\n    elif isinstance(object, set):\", \"search\": \"    if isinstance(object, set):\"}]}, \"id\": \"call_14681464022012377269\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3ubGF5YvrGwkMU8TxbWt6ec1O1TdZ60qBeEcPafDH3AP18cnZ29C185BhkTzvM9+VQjYG3+SDjufQZ4p8lW1l0jMuKViuoQbPtS7V+oI0UVaRZrnF2Jj8qXAxUS4SmqTpnG+/tyrOPNrqcxoV/jVs8ukdJ3FiEUmFDsYXZIILU90z8ipTuGDQvJfR0i5yfzEajihtG09TqGUL+LIsE=\"}]"
+  ],
+  "error": null
+}

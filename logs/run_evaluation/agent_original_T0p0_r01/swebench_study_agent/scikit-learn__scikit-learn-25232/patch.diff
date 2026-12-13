@@ -1,0 +1,56 @@
+diff --git a/sklearn/impute/_iterative.py b/sklearn/impute/_iterative.py
+--- a/sklearn/impute/_iterative.py
++++ b/sklearn/impute/_iterative.py
+@@ -112,10 +112,14 @@
+         imputed target feature. Can provide significant speed-up when the
+         number of features is huge. If `None`, all features will be used.
+ 
+-    initial_strategy : {'mean', 'median', 'most_frequent', 'constant'}, \
+-            default='mean'
+-        Which strategy to use to initialize the missing values. Same as the
+-        `strategy` parameter in :class:`~sklearn.impute.SimpleImputer`.
++    fill_value : str or numerical value, default=None
++        When `initial_strategy=="constant"`, `fill_value` is used to replace all
++        occurrences of `missing_values`. If left to the default, `fill_value`
++        will be 0 when imputing numerical data.
++        If `np.nan`, it can be used for optimal compatibility with decision
++        tree-based estimators.
++
++        .. versionadded:: 1.3
+ 
+     imputation_order : {'ascending', 'descending', 'roman', 'arabic', \
+             'random'}, default='ascending'
+@@ -281,6 +285,7 @@
+         "initial_strategy": [
+             StrOptions({"mean", "median", "most_frequent", "constant"})
+         ],
++        "fill_value": [None, "nans", "missing_values", Integral, Real, str],
+         "imputation_order": [
+             StrOptions({"ascending", "descending", "roman", "arabic", "random"})
+         ],
+@@ -301,7 +306,7 @@
+         tol=1e-3,
+         n_nearest_features=None,
+         initial_strategy="mean",
+-        imputation_order="ascending",
++        fill_value=None,
+         skip_complete=False,
+         min_value=-np.inf,
+         max_value=np.inf,
+@@ -322,7 +327,7 @@
+         self.tol = tol
+         self.n_nearest_features = n_nearest_features
+         self.initial_strategy = initial_strategy
+-        self.imputation_order = imputation_order
++        self.fill_value = fill_value
+         self.skip_complete = skip_complete
+         self.min_value = min_value
+         self.max_value = max_value
+@@ -613,6 +618,7 @@
+             self.initial_imputer_ = SimpleImputer(
+                 missing_values=self.missing_values,
+                 strategy=self.initial_strategy,
++                fill_value=self.fill_value,
+                 keep_empty_features=self.keep_empty_features,
+             )
+             X_filled = self.initial_imputer_.fit_transform(X)

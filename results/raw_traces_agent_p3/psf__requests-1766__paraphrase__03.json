@@ -1,0 +1,43 @@
+{
+  "instance_id": "psf__requests-1766",
+  "perturbation": "paraphrase",
+  "backend": "gemini_native",
+  "run_id": 3,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 2,
+  "prompt_tokens": 7838,
+  "completion_tokens": 115,
+  "thoughts_tokens": 0,
+  "latency_sec": 1.7288,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/requests/auth.py b/requests/auth.py\n--- a/requests/auth.py\n+++ b/requests/auth.py\n@@ -144,7 +144,7 @@\n         if entdig:\n             base += ', digest=\"%s\"' % entdig\n         if qop:\n-            base += ', qop=auth, nc=%s, cnonce=\"%s\"' % (ncvalue, cnonce)\n+            base += ', qop=\"auth\", nc=%s, cnonce=\"%s\"' % (ncvalue, cnonce)\n \n         return 'Digest %s' % (base)\n \n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "qop"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"qop\"}, \"id\": \"call_17086013082580924588\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tFIQB8Y8WInGUtvcRf0N8V991I+3XDYKsmUDjh8+fuokO3ErmRxyxy4V+DkfRnpO3VxyFC9UMA/BC4SGgQZjUKokrTG3K+/ZlYIdF3c+O+4v/s5f+qDCfos2WD5hBEhjAXT0qcOqwSpltgk7XZ3Eg6paz7CsqT5YzlwJVcnepO5BbVyf1OyUSThejcrAU9MFTDmXc79YteKkHhHhM=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"        if qop:\\n            base += ', qop=\\\"auth\\\", nc=%s, cnonce=\\\"%s\\\"' % (ncvalue, cnonce)\", \"file\": \"requests/auth.py\", \"search\": \"        if qop:\\n            base += ', qop=auth, nc=%s, cnonce=\\\"%s\\\"' % (ncvalue, cnonce)\"}]}, \"id\": \"call_7392891616667411658\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3uABZa8Ag9Of9v3ry07+UFuKMKnSbRZmShHJ+usdbdQDoopWvoio3HIIN+Wsuhuv5yspd1GaOJv51A60s5vr4W7pf6V96L7SoHyQxg1ShHiYSi4EWpbc3sMxn+rrzQtrX3H7udffh8q9a0nP7AT824UUZM5mXJxdl6Oj63F2ah6lLL9XoupyBKJc7eH+lV1dSCkMMmz9sef5XFcxZc=\"}]"
+  ],
+  "error": null
+}

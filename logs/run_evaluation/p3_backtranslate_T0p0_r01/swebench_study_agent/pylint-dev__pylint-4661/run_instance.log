@@ -1,0 +1,60 @@
+2026-12-13 00:55:31,453 - INFO - Creating container for pylint-dev__pylint-4661...
+2026-12-13 00:55:35,025 - INFO - Container for pylint-dev__pylint-4661 created: 6b9bb2ed4e9306bb93dbf6d5f72bd0316ca3ede6737e5c1d0cd9e071a6696e6c
+2026-12-13 00:55:37,060 - INFO - Container for pylint-dev__pylint-4661 started: 6b9bb2ed4e9306bb93dbf6d5f72bd0316ca3ede6737e5c1d0cd9e071a6696e6c
+2026-12-13 00:55:37,062 - INFO - Intermediate patch for pylint-dev__pylint-4661 written to logs\run_evaluation\p3_backtranslate_T0p0_r01\swebench_study_agent\pylint-dev__pylint-4661\patch.diff, now applying to container...
+2026-12-13 00:55:37,504 - INFO - >>>>> Applied Patch:
+Checking patch pylint/config/__init__.py...
+Applied patch pylint/config/__init__.py cleanly.
+
+2026-12-13 00:55:38,415 - INFO - Git diff before:
+diff --git a/pylint/config/__init__.py b/pylint/config/__init__.py
+index 84774d0e..ab626c59 100644
+--- a/pylint/config/__init__.py
++++ b/pylint/config/__init__.py
+@@ -63,7 +63,14 @@ if "PYLINTHOME" in os.environ:
+ elif USER_HOME == "~":
+     PYLINT_HOME = ".pylint.d"
+ else:
+-    PYLINT_HOME = os.path.join(USER_HOME, ".pylint.d")
++    if "appdirs" in sys.modules or True:
++        try:
++            import appdirs
++            PYLINT_HOME = appdirs.user_data_dir("pylint", "")
++        except ImportError:
++            PYLINT_HOME = os.path.join(USER_HOME, ".pylint.d")
++    else:
++        PYLINT_HOME = os.path.join(USER_HOME, ".pylint.d")
+ 
+ 
+ def _get_pdata_path(base_name, recurs):
+2026-12-13 00:55:38,416 - INFO - Eval script for pylint-dev__pylint-4661 written to logs\run_evaluation\p3_backtranslate_T0p0_r01\swebench_study_agent\pylint-dev__pylint-4661\eval.sh; copying to container...
+2026-12-13 00:55:52,523 - INFO - Test runtime: 14.00 seconds
+2026-12-13 00:55:52,525 - INFO - Test output for pylint-dev__pylint-4661 written to logs\run_evaluation\p3_backtranslate_T0p0_r01\swebench_study_agent\pylint-dev__pylint-4661\test_output.txt
+2026-12-13 00:55:52,605 - INFO - Git diff after:
+diff --git a/pylint/config/__init__.py b/pylint/config/__init__.py
+index 84774d0e..ab626c59 100644
+--- a/pylint/config/__init__.py
++++ b/pylint/config/__init__.py
+@@ -63,7 +63,14 @@ if "PYLINTHOME" in os.environ:
+ elif USER_HOME == "~":
+     PYLINT_HOME = ".pylint.d"
+ else:
+-    PYLINT_HOME = os.path.join(USER_HOME, ".pylint.d")
++    if "appdirs" in sys.modules or True:
++        try:
++            import appdirs
++            PYLINT_HOME = appdirs.user_data_dir("pylint", "")
++        except ImportError:
++            PYLINT_HOME = os.path.join(USER_HOME, ".pylint.d")
++    else:
++        PYLINT_HOME = os.path.join(USER_HOME, ".pylint.d")
+ 
+ 
+ def _get_pdata_path(base_name, recurs):
+2026-12-13 00:55:52,605 - INFO - Grading answer for pylint-dev__pylint-4661...
+2026-12-13 00:55:52,618 - INFO - report: {'pylint-dev__pylint-4661': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['tests/lint/unittest_lint.py::test_pylint_home']}, 'PASS_TO_PASS': {'success': [], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for pylint-dev__pylint-4661: resolved: False
+2026-12-13 00:55:52,620 - INFO - Attempting to stop container sweb.eval.pylint-dev__pylint-4661.p3_backtranslate_T0p0_r01...
+2026-12-13 00:56:09,557 - INFO - Container sweb.eval.pylint-dev__pylint-4661.p3_backtranslate_T0p0_r01 stopped successfully.
+2026-12-13 00:56:09,558 - INFO - Attempting to remove container sweb.eval.pylint-dev__pylint-4661.p3_backtranslate_T0p0_r01...
+2026-12-13 00:56:10,529 - INFO - Container sweb.eval.pylint-dev__pylint-4661.p3_backtranslate_T0p0_r01 removed successfully.

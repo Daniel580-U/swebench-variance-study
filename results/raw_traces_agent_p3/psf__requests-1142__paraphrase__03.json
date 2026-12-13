@@ -1,0 +1,52 @@
+{
+  "instance_id": "psf__requests-1142",
+  "perturbation": "paraphrase",
+  "backend": "gemini_native",
+  "run_id": 3,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 14905,
+  "completion_tokens": 289,
+  "thoughts_tokens": 0,
+  "latency_sec": 2.6154,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "content-length"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"content-length\"}, \"id\": \"call_8415170840071278506\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3sv9iMBh0VYwYy9qCoTVcAkjTN+TuktroYyBksxVqdviqaqGU9YJ0VRINpWFc3/jIdcZnVDmASnua+kpJVx6WmNHexQoqnZP/MihXdA5buy8d3qqJKmaRMXdcVDUBiX8nYivLWl5DszO7mWiIP1FmUPBklaC9QkgN/hvS54r1sxyx0z3ZA1ctyBYM8uJwo7Zzu2PHSIKQpjNojpeg==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"            # Add Content-Length if it's not a GET request or if it has body\\n            if body is not None:\\n                headers['Content-Length'] = str(len(body))\\n            elif method != 'GET':\\n                headers['Content-Length'] = '0'\", \"search\": \"            # Add Content-Length\\n            if body is not None:\\n                headers['Content-Length'] = str(len(body))\\n            else:\\n                headers['Content-Length'] = '0'\", \"file\": \"requests/sessions.py\"}]}, \"id\": \"call_15013939100326408922\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3tgsQZr0Y6v6sy2LgVaIHbBPe0Lt+U8CQekg2pu+Pipu6Q3JI+czL8yJEtm1lejx+i9ECjVlFAANoC5MMzp2TMhBkxLXKfQNmEUSDNmZep7SwEEEkulo+1nPxX5zCCY+YlPH+ivMTE5Ou5JwYLE9/u1VZQWw97m/r1ZPE6z5NNLc+6jzSLSzM/L/xHKpnaAeXqArlIRZsnXnHg+xg==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"requests/sessions.py\", \"search\": \"            # Add Content-Length\\n            if body is not None:\\n                headers['Content-Length'] = str(len(body))\\n            else:\\n                headers['Content-Length'] = '0'\", \"replace\": \"            # Add Content-Length\\n            if body is not None:\\n                headers['Content-Length'] = str(len(body))\\n            elif method != 'GET':\\n                headers['Content-Length'] = '0'\"}]}, \"id\": \"call_5286785662804630339\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3s6G5haY6o/7Wx8tlKxSC64kkAnYZ8oB0sJseushe4X10WdtY0sWxpJSQo2iM4BsxYjhKO5/TDKI3Zsli/1F5DJ7H8hJsW1Fo6sPP9Lvx+SDrEWunsoPx1zi62A9x9jkm77q3T/42LBBISONylIDKnXxe91w7Xpd/Zk/jnjRUe+7qkx/Hg3ftByBT//LrtyZvM+DjM+ASpIL4cvRA==\"}]"
+  ],
+  "error": null
+}

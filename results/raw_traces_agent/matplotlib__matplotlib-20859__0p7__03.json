@@ -1,0 +1,60 @@
+{
+  "instance_id": "matplotlib__matplotlib-20859",
+  "backend": "gemini_native",
+  "run_id": 3,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.7,
+  "seed": 45,
+  "turns_used": 4,
+  "prompt_tokens": 31920,
+  "completion_tokens": 558,
+  "thoughts_tokens": 0,
+  "latency_sec": 4.5118,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/lib/matplotlib/legend.py b/lib/matplotlib/legend.py\n--- a/lib/matplotlib/legend.py\n+++ b/lib/matplotlib/legend.py\n@@ -434,9 +434,9 @@\n             self.isaxes = True\n             self.axes = parent\n             self.set_figure(parent.figure)\n-        elif isinstance(parent, Figure):\n+        elif isinstance(parent, FigureBase):\n             self.isaxes = False\n-            self.set_figure(parent)\n+            self.set_figure(parent if isinstance(parent, Figure) else parent.figure)\n         else:\n             raise TypeError(\"Legend needs either Axes or Figure as parent\")\n         self.parent = parent\n\ndiff --git a/lib/matplotlib/figure.py b/lib/matplotlib/figure.py\n--- a/lib/matplotlib/figure.py\n+++ b/lib/matplotlib/figure.py\n@@ -1587,6 +1587,9 @@\n         for ax in self.axes:\n             if ax.get_visible():\n                 bbox_artists.extend(ax.get_default_bbox_extra_artists())\n+        for subfig in self.subfigs:\n+            if subfig.get_visible():\n+                bbox_artists.extend(subfig.get_default_bbox_extra_artists())\n         return bbox_artists\n \n     def get_tightbbox(self, renderer, bbox_extra_artists=None):\n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "Legend needs either Axes or Figure as parent"
+    },
+    {
+      "turn": 2,
+      "action": "read_file",
+      "finish_reason": "STOP",
+      "path": "lib/matplotlib/legend.py",
+      "start_line": 420,
+      "end_line": 455
+    },
+    {
+      "turn": 3,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "FigureBase"
+    },
+    {
+      "turn": 4,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 2,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"path_prefix\": \"lib/matplotlib\", \"query\": \"Legend needs either Axes or Figure as parent\"}, \"id\": \"call_12348624475966974768\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vaq5/FR2dxm4yFvmwRaA48wpFfdaxo2TF5SR+NXyFlNw6az3JIZHRx7NIUwjlIb2iK3tD9ZWdGgZYdzmrMXiUU39TcU+xwY9CQeiO/iXJ8KlzQiom3oG3zfcT9cejB00Nfk3fSXgF679yPnfi4DyPEQhTnL/1oJjTsOWQVCQA/8rws4iW+oNPSy38kbAgX1RNYPGXltwQ+QmCk4hg=\"}]",
+    "[{\"functionCall\": {\"name\": \"read_file\", \"args\": {\"path\": \"lib/matplotlib/legend.py\", \"end_line\": 455, \"start_line\": 420}, \"id\": \"call_11596425224974890055\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vB5C9QnjG/KhaP0ziVwdwzZCCVmOKXttlWSEH/nCh1jJj9ijW5gZEuPZ9WySZ+cUIAteFwJWUjeXokLto+WVGTkz9rNNlEsqHUpeTSSJne3sTa9BfaxIe3NVt0tdfP5zxlCafsRk51sWELYqhp2C538aRbIvy0NjUQ3LqZvt9exqAxgKwVSALrVVNhPZuiVixahmdV8a7rFvbUo1M=\"}]",
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"FigureBase\", \"path_prefix\": \"lib/matplotlib\"}, \"id\": \"call_9272777616203064072\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3sgxtkAuC28L9cn1uuVQrdF8TJYQf6H4DbzcY6OPXVf21opTzz4wbUw+9AafrfdJw6TfCvkkRvgVn05T+bvwLNV3jtm6KLKupuxIdWopSjMRKtXwlnYQQLGlsou84u6jgxYuxZ96W8HVUARFQJRjdO4bsmY/J+xu8hv7x+AztZN0aFyza7SpoDr6xkjU/60zloEMSS2+Zlhv2DLwmA=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"lib/matplotlib/legend.py\", \"search\": \"        if isinstance(parent, Axes):\\n            self.isaxes = True\\n            self.axes = parent\\n            self.set_figure(parent.figure)\\n        elif isinstance(parent, Figure):\\n            self.isaxes = False\\n            self.set_figure(parent)\\n        else:\\n            raise TypeError(\\\"Legend needs either Axes or Figure as parent\\\")\", \"replace\": \"        if isinstance(parent, Axes):\\n            self.isaxes = True\\n            self.axes = parent\\n            self.set_figure(parent.figure)\\n        elif isinstance(parent, FigureBase):\\n            self.isaxes = False\\n            self.set_figure(parent if isinstance(parent, Figure) else parent.figure)\\n        else:\\n            raise TypeError(\\\"Legend needs either Axes or Figure as parent\\\")\"}, {\"file\": \"lib/matplotlib/figure.py\", \"search\": \"    def get_default_bbox_extra_artists(self):\\n        bbox_artists = [artist for artist in self.get_children()\\n                        if (artist.get_visible() and artist.get_in_layout())]\\n        for ax in self.axes:\\n            if ax.get_visible():\\n                bbox_artists.extend(ax.get_default_bbox_extra_artists())\\n        return bbox_artists\", \"replace\": \"    def get_default_bbox_extra_artists(self):\\n        bbox_artists = [artist for artist in self.get_children()\\n                        if (artist.get_visible() and artist.get_in_layout())]\\n        for ax in self.axes:\\n            if ax.get_visible():\\n                bbox_artists.extend(ax.get_default_bbox_extra_artists())\\n        for subfig in self.subfigs:\\n            if subfig.get_visible():\\n                bbox_artists.extend(subfig.get_default_bbox_extra_artists())\\n        return bbox_artists\"}]}, \"id\": \"call_5209004579813786582\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tgc06137U97Ds/oveZvp+VCBIspO2xQ9zxbw4sS1WDVYINNhV9F4AgVyoYn9Z1NKdJRZB8zyDRd0kOza1sZKC1/9d0awLYTFDzz6A6cSfc5gGZQtx8tIT7aOzEsXEeKRF/HWVPesrlbxtcRcZOT/yAnLjh4bG0d1UNekAUAJhQ9KgWyMkASXxXXx0ezKtmPzkbhK3W2YdDUPd74M0=\"}]"
+  ],
+  "error": null
+}

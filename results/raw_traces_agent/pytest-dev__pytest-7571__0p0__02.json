@@ -1,0 +1,51 @@
+{
+  "instance_id": "pytest-dev__pytest-7571",
+  "backend": "gemini_native",
+  "run_id": 2,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 20044,
+  "completion_tokens": 752,
+  "thoughts_tokens": 0,
+  "latency_sec": 3.5186,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": false,
+  "patch_applied_precheck": false,
+  "patch_diff": "",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "set_level"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"set_level\"}, \"id\": \"call_2193600189762995738\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3sQtlJeDN1LpCeEamAnPuMrkgf2VJ8Wri06YL0VqCyUPXuVadGwQuwWraiWvZ1StzV+6Oo+3krP5WGQAE91MvJ9QUB4jL5d7Naq4HdFVj4KEmxlQ+5B+YLxAC9FJPwA3Dt0HFJO7xWmCZjK0QNHReH35bUjtwApS9bsndtj7/IybFYCmnSqp1kVHImAWNoMn9Rf40wXZ8DAGo2wDvc=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"    def set_level(self, level: Union[int, str], logger: Optional[str] = None) -> None:\\n        \\\"\\\"\\\"Set the log level.\\n\\n        The log levels set are restored automatically at the end of the test.\\n        \\\"\\\"\\\"\\n        if logger is None:\\n            self._initial_logger_levels.setdefault(\\n                None, self.handler.level\\n            )\\n            self.handler.setLevel(level)\\n        else:\\n            logger_obj = logging.getLogger(logger)\\n            self._initial_logger_levels.setdefault(\\n                logger, logger_obj.level\\n            )\\n            logger_obj.setLevel(level)\", \"file\": \"src/_pytest/logging.py\", \"replace\": \"    def set_level(self, level: Union[int, str], logger: Optional[str] = None) -> None:\\n        \\\"\\\"\\\"Set the log level.\\n\\n        The log levels set are restored automatically at the end of the test.\\n        \\\"\\\"\\\"\\n        import warnings\\n\\n        warnings.warn(\\n            \\\"caplog.set_level() is deprecated, use logging.getLogger().setLevel() instead\\\",\\n            DeprecationWarning,\\n            stacklevel=2,\\n        )\\n\\n        first_call = not self._initial_logger_levels\\n\\n        if logger is None:\\n            self._initial_logger_levels.setdefault(\\n                None, self.handler.level\\n            )\\n            self.handler.setLevel(level)\\n        else:\\n            logger_obj = logging.getLogger(logger)\\n            self._initial_logger_levels.setdefault(\\n                logger, logger_obj.level\\n            )\\n            logger_obj.setLevel(level)\"}]}, \"id\": \"call_17313787902991496126\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3s1N5h3fCEru2e2OQpE9Z7p2Jbj9Nek6jmvTLxvxgsVWHZw2DV+fmH1BHA7QZBSNRs5UcT4OEGRygNFDh0VWLgNlbbHzSDPHcKKCRLkPmqkW70p6KIaAQdHIHS6fVKkI/7csoGiLlhh2nYgPnS/ldsym3DQxv2yp5VL0tuX45aD9KOXsMnO5QkAZU+JoEBJwClx0ed0SpELGagaxWc=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"replace\": \"    def set_level(self, level: Union[int, str], logger: Optional[str] = None) -> None:\\n        \\\"\\\"\\\"Set the log level.\\n\\n        The log levels set are restored automatically at the end of the test.\\n        \\\"\\\"\\\"\\n        if logger is None:\\n            self._initial_logger_levels.setdefault(\\n                None, self.handler.level\\n            )\\n            self.handler.setLevel(level)\\n        else:\\n            logger_obj = logging.getLogger(logger)\\n            self._initial_logger_levels.setdefault(\\n                logger, logger_obj.level\\n            )\\n            logger_obj.setLevel(level)\", \"file\": \"src/_pytest/logging.py\", \"search\": \"    def set_level(self, level: Union[int, str], logger: Optional[str] = None) -> None:\\n        \\\"\\\"\\\"Set the log level.\\n\\n        The log levels set are restored automatically at the end of the test.\\n        \\\"\\\"\\\"\\n        first_call = not self._initial_logger_levels\\n\\n        if logger is None:\\n            self._initial_logger_levels.setdefault(\\n                None, self.handler.level\\n            )\\n            self.handler.setLevel(level)\\n        else:\\n            logger_obj = logging.getLogger(logger)\\n            self._initial_logger_levels.setdefault(\\n                logger, logger_obj.level\\n            )\\n            logger_obj.setLevel(level)\"}]}, \"id\": \"call_2453755166429452786\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tiX+BtWGWKhiLf9e6fLZL9DyhrcRQl7IcF/uKLR39UvB9lhBlP9RPG4RBXJhh2V2jIvMWXP0R0hTavszAC4lJyto77Lt0r19K7bVqe2E+IywPy8QX0NU/+fSu1agL3LnMO4eImHeKCHGXbJiRBMLDNcCOkkhcbCPZVfVE+CtPcC0BmibanyrTf5lclUPc2xgB1iwiaKPX/X779Sc0=\"}]"
+  ],
+  "error": null
+}

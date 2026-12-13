@@ -1,0 +1,54 @@
+{
+  "instance_id": "scikit-learn__scikit-learn-14496",
+  "perturbation": "reorder",
+  "backend": "gemini_native",
+  "run_id": 2,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 18154,
+  "completion_tokens": 329,
+  "thoughts_tokens": 0,
+  "latency_sec": 2.6941,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/sklearn/cluster/optics_.py b/sklearn/cluster/optics_.py\n--- a/sklearn/cluster/optics_.py\n+++ b/sklearn/cluster/optics_.py\n@@ -437,7 +437,9 @@\n     n_samples = X.shape[0]\n     _validate_size(min_samples, n_samples, 'min_samples')\n     if min_samples <= 1:\n-        min_samples = max(2, min_samples * n_samples)\n+        min_samples = int(round(max(2, min_samples * n_samples)))\n+    else:\n+        min_samples = int(min_samples)\n \n     # Start all points as 'unprocessed' ##\n     reachability_ = np.empty(n_samples)\n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "read_file",
+      "finish_reason": "STOP",
+      "path": "sklearn/cluster/optics_.py",
+      "start_line": 330,
+      "end_line": 490
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"read_file\", \"args\": {\"end_line\": 490, \"start_line\": 330, \"path\": \"sklearn/cluster/optics_.py\"}, \"id\": \"call_4564446457237356561\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3sbQ93oU3j60CTYPRddB1TzAE7BFbUeH+4naY2z9b6PL7fVquk99l3BID6kAZWZWoQyBm+0FG3gHf4wALn6PY7AwM/DSxRkS/vvziETWo3jl5nT6Kq9Hkber+UoUBK9B+BZiNEnmmol4qEAbSMMZoLW8VD2Hm3ZfeorGiTLFSgFdf0cRNrHTej1Xj8ZrDnO2JMz+/JKoRulsUbcyMc=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"    if min_samples <= 1:\\n        min_samples = max(2, min_samples * n_samples)\", \"replace\": \"    if min_samples <= 1:\\n        min_samples = int(round(max(2, min_samples * n_samples)))\\n    else:\\n        min_samples = int(min_samples)\", \"file\": \"sklearn/cluster/optics_.py\"}]}, \"id\": \"call_14502146593381151710\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3twl0jkhkwViTsVXRnOesMYy6dYIM4wyDTeC4mhu++b6IbafKRT69L3bJyE5FaUH1yI7UvTlB8sT9xVjAk6DpKOEvABWTlaVF0tqBd7oeqUV4Ppz7tmJiTGalz8UECrZZMLzNYhx+5OBueZ30Q5MmTXDigx4jLsR5mQXU0ONVoCfiQq38WdFq4WrSqmI0b8EuoymyeNgIuFwpeia4c=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"    n_samples = X.shape[0]\\n    _validate_size(min_samples, n_samples, 'min_samples')\\n    if min_samples <= 1:\\n        min_samples = max(2, min_samples * n_samples)\", \"replace\": \"    n_samples = X.shape[0]\\n    _validate_size(min_samples, n_samples, 'min_samples')\\n    if min_samples <= 1:\\n        min_samples = int(round(max(2, min_samples * n_samples)))\\n    else:\\n        min_samples = int(min_samples)\", \"file\": \"sklearn/cluster/optics_.py\"}]}, \"id\": \"call_888518789169443345\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vXXVvG81bM9IxI6NSbG2uv7tUy5INAxgSse86xXEok7FyeyeZm4wzbMgH5+GmQe/MmnlkTeyop8YUWIlof8CCMcL12VFCNeD7xH2eLkk90MGXX7n7UkjElEr+Rps7GlyBNcLEFBDSWI5VCJ1vZKA7n2X+tIBnT1jFuGkoHaix/RrSo0wOVwKHXpV5SkuxKLSL1XVNVGBvgvefO9Zs=\"}]"
+  ],
+  "error": null
+}

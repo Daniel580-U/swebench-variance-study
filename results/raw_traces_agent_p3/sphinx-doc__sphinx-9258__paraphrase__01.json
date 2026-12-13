@@ -1,0 +1,52 @@
+{
+  "instance_id": "sphinx-doc__sphinx-9258",
+  "perturbation": "paraphrase",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 3,
+  "prompt_tokens": 23796,
+  "completion_tokens": 208,
+  "thoughts_tokens": 0,
+  "latency_sec": 3.9956,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/doc/conf.py b/doc/conf.py\n--- a/doc/conf.py\n+++ b/doc/conf.py\n@@ -149,7 +149,7 @@\n                         objname='setuptools configuration value',\n                         indextemplate='pair: %s; setuptools configuration value')\n     fdesc = GroupedField('parameter', label='Parameters',\n-                         names=['param'], can_collapse=True)\n+                         names=['param', 'type'], can_collapse=True)\n     app.add_object_type('event', 'event', 'pair: %s; event', parse_event,\n                         doc_field_types=[fdesc])\n \n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "test_info_field_list_piped_type"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 0,
+      "apply_ok": false
+    },
+    {
+      "turn": 3,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"test_info_field_list_piped_type\"}, \"id\": \"call_3176124940301238827\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3vaKF5CHVX5L1jdYF2IXJVNbeOOkR/gq42t8ZLv2wsA4dUsAt+rIQEY3fj1Fs3+3qwuEwiOqd9czt5qv+LGhs8QG1CSYl4rvdMqm7ixmESvJB+OwFCub4PsF8p2rgXdrX61WL7SNVyJ4Vwi6mcYxq0NaN1MUaE+fwT5EFFVRRkvkc1TEI3agSvClbRFLJ4+KFV7bJziKjqS9TKDvg==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": []}, \"id\": \"call_3562013165914206632\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3uJAfXlfA/wTcU0csRtNY3LbPoL1Hs4Oj7pHJ61mtYWzwbfcWbaE8Pi6KMA/2q7suUuXhpaGi3nM+zD7UKSB/8TKSZZrO4lKANgdHJiFOHno/9stv5UpGJZmAFqczQ4cDXVkYyc/ZgwAdq12nnKn7PV7Rbdohwbe681uqgrI06NRZUqLq7u7ee6eWn1X1K1mWGoMz6lSB+Fm8JZew==\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"file\": \"doc/conf.py\", \"replace\": \"    fdesc = GroupedField('parameter', label='Parameters',\\n                         names=['param', 'type'], can_collapse=True)\\n    app.add_object_type('event', 'event', 'pair: %s; event', parse_event,\\n                        doc_field_types=[fdesc])\", \"search\": \"    fdesc = GroupedField('parameter', label='Parameters',\\n                         names=['param'], can_collapse=True)\\n    app.add_object_type('event', 'event', 'pair: %s; event', parse_event,\\n                        doc_field_types=[fdesc])\"}]}, \"id\": \"call_8461985782356723421\"}, \"thoughtSignature\": \"EqMBCqABAVjVB3vyNbybO2K0UZai9uasq9Y3tCLfJoIqd1rnn4AOmexVhjdNdvWyNFdc0/EEguOdWgGL1Mynr2X1jwntA+5E60QCD0AUCPwRkocYeg5LzlX8rFGaZDMKP8kUIibh4jkNSW7DXnnEkBzofpn82IJY7fKUNBFrgdohZxuoGCeAyPhdYauJNR5ZW42HXGHqMTsaM1W5av0BX0/KDKVdlA==\"}]"
+  ],
+  "error": null
+}

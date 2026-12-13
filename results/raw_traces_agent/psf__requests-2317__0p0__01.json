@@ -1,0 +1,42 @@
+{
+  "instance_id": "psf__requests-2317",
+  "backend": "gemini_native",
+  "run_id": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "seed": 42,
+  "turns_used": 2,
+  "prompt_tokens": 15575,
+  "completion_tokens": 75,
+  "thoughts_tokens": 0,
+  "latency_sec": 1.7959,
+  "truncated_turns": 0,
+  "any_truncated": false,
+  "finish_reasons": [
+    "STOP",
+    "STOP"
+  ],
+  "patch_valid_syntax": true,
+  "patch_applied_precheck": true,
+  "patch_diff": "diff --git a/requests/sessions.py b/requests/sessions.py\n--- a/requests/sessions.py\n+++ b/requests/sessions.py\n@@ -425,7 +425,7 @@\n             If Tuple, ('cert', 'key') pair.\n         \"\"\"\n \n-        method = builtin_str(method)\n+        method = to_native_string(method)\n \n         # Create the Request.\n         req = Request(\n",
+  "trajectory": [
+    {
+      "turn": 1,
+      "action": "grep",
+      "finish_reason": "STOP",
+      "query": "builtin_str(method)"
+    },
+    {
+      "turn": 2,
+      "action": "propose_edits",
+      "finish_reason": "STOP",
+      "n_edits": 1,
+      "apply_ok": true
+    }
+  ],
+  "raw_turns": [
+    "[{\"functionCall\": {\"name\": \"grep\", \"args\": {\"query\": \"builtin_str(method)\"}, \"id\": \"call_6040713085988933338\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3vyCtSacvb0SZIU5oZKVTHP+oFYbwoFELO4YyeEuRqGqkn89QQabc0LipfxChrw48KlrTTUgiyC/h8oyNuJNpJoNzAT+e6J7nnBL6AfKehUAUI0F6WQqYJ6986xkSuMMrC1rK0fnuwqNgBqVfVcwEkNukWpvnBaa34E+gS6/98D6nAP17eZrE4Fv+okbxxG489MUfU1W37HhB1neZU=\"}]",
+    "[{\"functionCall\": {\"name\": \"propose_edits\", \"args\": {\"edits\": [{\"search\": \"        method = builtin_str(method)\", \"file\": \"requests/sessions.py\", \"replace\": \"        method = to_native_string(method)\"}]}, \"id\": \"call_12418912155518841172\"}, \"thoughtSignature\": \"EqQBCqEBAVjVB3tAu7lENZdieRsyrTDAVry+XosmClt7E4RVEh2Y8COjTO4EU+7xu2hgaC9UVWW4dG+8d5+BKnZVbND7G6Zd0WSlfCJJKbSKfAA7FaV+l9vn6pUaDT7znlxwgDKLYk236G041QQ+yhaMN9whN7AJFMXWJ+zFbV/+u30ZAXDQQZs9WiEBBKc3o38LRza7IYKkHVEJGXr0nPKcLxXkkD8=\"}]"
+  ],
+  "error": null
+}

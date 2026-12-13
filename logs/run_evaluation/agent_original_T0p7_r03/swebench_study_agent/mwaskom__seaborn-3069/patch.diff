@@ -1,0 +1,11 @@
+diff --git a/seaborn/_core/plot.py b/seaborn/_core/plot.py
+--- a/seaborn/_core/plot.py
++++ b/seaborn/_core/plot.py
+@@ -841,6 +841,7 @@
+         plotter._setup_scales(self, common, layers)
+ 
+         # TODO Remove these after updating other methods
++
+         # ---- Maybe have debug= param that attaches these when True?
+         plotter._data = common
+         plotter._layers = layers
